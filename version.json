@@ -3,7 +3,7 @@
  "version": "1.0",
  "name": "1.0 pre-release",
  "date": "2026-12-26",
- "build": "5c2359239e",
+ "build": "f0ac9409f9",
  "news": [
   "The app has a new name: GymTracker. Your log, your backups and your files carry on as they are.",
   "28 plates for workouts and recipes: 14 colours, 7 metals, and 7 thematic ones that move: demonic, angelic, blossom, fire, ice, lightning and galaxy.",
@@ -19,8 +19,8 @@
    60113
   ],
   "app.js": [
-   "89ae1b44ff0f6e4d4106",
-   1004808
+   "5a413368557bb3997550",
+   1004782
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",
