@@ -2,7 +2,10 @@
 import { APP, OUT, adb, connect, finish, has, js, key, nodes, note, ok, press, run, screenText, seen, sh, shot, start, stop, tap, text, until, wait } from './phone.mjs';
 const alarms = () => sh('dumpsys alarm').split('\n').filter(l => /RTC|ELAPSED/.test(l) && l.includes(APP)).length;
 run(async () => {
-  await start(); await seen('Food today'); await tap('Settings'); await tap('Add sample workouts'); await wait(3500); shot('settings');
+  await start('', true); ok(await has('What do you want to use?') && await has('Rest alarm'), 'a new person is asked what to use', (await text()).slice(0, 200)); shot('setup'); await tap('Effort rating'); await tap('Start'); await wait(2000); shot('setup-asks');
+  if (/Allow/i.test(screenText())) { ok(true, 'and Android asks about notifications, because the rest alarm is on'); await press(/^Allow$/i, 12000, /permission/); await wait(1000); } else ok(false, 'Android should ask about notifications now', screenText().slice(0, 300));
+  ok(await has('Pick your first workout'), 'then comes the first page'); await start(); ok(!(await has('What do you want to use?')), 'and the question is asked once');
+  await seen('Food today'); await tap('Settings'); await tap('Add sample workouts'); await wait(3500); shot('settings');
   await js(`document.querySelector('#android').scrollIntoView({ block: 'start' })`); await wait(400); shot('extras');
   await tap('Reminders'); await tap('To weigh myself'); await wait(1500); if (/Allow/i.test(screenText())) await press(/^Allow$/i, 12000, /permission/); await wait(800);
   const at = await js(`(() => { const d = new Date(Date.now() + 100000), t = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), i = document.querySelector('#at-weigh'); i.value = t; i.dispatchEvent(new Event('input', { bubbles: true })); return t; })()`); await wait(1500); shot('reminders'); ok(alarms() >= 1, `a reminder is set for ${at}`, sh('dumpsys alarm').split('\n').filter(l => l.includes(APP)).slice(0, 4)); key('HOME');

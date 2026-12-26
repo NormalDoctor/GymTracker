@@ -10,6 +10,8 @@ Brand products         Open Food Facts and its contributors, https://world.openf
 and barcodes           Open Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/
                        Contents: Database Contents License 1.0, https://opendatacommons.org/licenses/dbcl/1-0/
                        The selection of products in this app (js/data/brands-data.js in the source) is offered under the same licence.
+                       Most of them were found with the help of TryVit, https://github.com/ericsocrat/tryvit, which lists the Polish
+                       products of Open Food Facts.
 Food values            Anses, Ciqual French food composition table 2025, https://ciqual.anses.fr
                        Etalab Open Licence 2.0, https://www.etalab.gouv.fr/licence-ouverte-open-licence
                        US Department of Agriculture, FoodData Central, https://fdc.nal.usda.gov, public domain (CC0 1.0)
