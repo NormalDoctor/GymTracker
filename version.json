@@ -2,7 +2,7 @@
  "app": "gymtracker",
  "version": "1.1",
  "date": "2026-12-26",
- "build": "ddd7bdcfe6",
+ "build": "f998d80277",
  "news": [
   "GymTracker is now also an Android app, without permission to use the internet.",
   "Android only: the rest alarm rings with the phone locked. Train without unlocking, automatic backup, reminders, and a widget in five sizes.",
@@ -14,8 +14,8 @@
    57257
   ],
   "app.js": [
-   "3231f11d8df0e9e25d80",
-   815452
+   "ad72559e08cc100e650e",
+   815763
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",

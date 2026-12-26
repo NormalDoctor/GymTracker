@@ -9,7 +9,7 @@ Both are the same app, made from the same files. A backup of one can be restored
 
 | | Android app | Web version |
 | --- | --- | --- |
-| **Get it** | **[Download the APK](https://github.com/NormalDoctor/gymtracker/releases/latest)** | **[Open the web version](https://normaldoctor.github.io/gymtracker/)** |
+| **Get it** | **[Download version 1.1](https://github.com/NormalDoctor/gymtracker/raw/main/download/GymTracker-1.1.apk)** | **[Open the web version](https://normaldoctor.github.io/gymtracker/)** |
 | Runs on | Android 8 or newer | iPhone, Android, computer |
 | Internet | Never. The app has no permission to use it, so Android blocks every connection | Once, to store the app on the device |
 | When the rest is over | Rings even with the phone locked | Rings while the app is on the screen |
@@ -20,8 +20,9 @@ Your log stays when you update, in both of them.
 
 ### Installing the Android app
 
-1. Open the [download page](https://github.com/NormalDoctor/gymtracker/releases/latest) on your phone and tap the file that ends
-   in `.apk`.
+The newest version is **1.1**, from 26 December 2026. The app shows yours in its settings, under *The app*.
+
+1. On your phone, download [GymTracker-1.1.apk](https://github.com/NormalDoctor/gymtracker/raw/main/download/GymTracker-1.1.apk) (6 MB).
 2. Open the file. Android asks once whether your browser may install apps. Allow it. If Google Play Protect wants to scan the
    app first, let it. On newer Samsung phones, Auto Blocker stops apps that don't come from a store. Switch it off in the
    phone's settings under *Security and privacy*, install GymTracker, and switch it on again.
@@ -47,6 +48,7 @@ iPhone, install it before you log anything: the app on the home screen keeps a l
 | `start.js` | A safety net, in case the app doesn't start |
 | `pictures.bin`, `reader.wasm`, `archivo*.woff2` | The exercise drawings, the barcode reader and the typeface |
 | `sw.js`, `version.json`, `manifest.webmanifest`, `icon*` | Only for the web version: they store and update it on the device, and give it its name and icon |
+| `download/` | The finished Android app, signed |
 | `android/` | What turns the same files into the Android app. `android/build.sh` builds it, with nothing but the Android SDK |
 | `licenses.txt` | Whose work is inside, and under which licence |
 
