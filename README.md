@@ -3,13 +3,16 @@
 A log for workouts, meals and body weight, made for the phone. It works without a connection, and everything you enter stays
 on your phone. There is no account and no server.
 
+GymTracker is in **beta**, and so is every version up to now (1.0, 1.1 and 1.2). It is tested and made for every day, but it is
+still growing, so a screen can look different after an update. Your log always comes along.
+
 ## Two ways to get it
 
 Both are the same app, made from the same files. A backup of one can be restored in the other.
 
 | | Android app | Web version |
 | --- | --- | --- |
-| **Get it** | **[Download version 1.1](https://github.com/NormalDoctor/gymtracker/raw/main/download/GymTracker-1.1.apk)** | **[Open the web version](https://normaldoctor.github.io/gymtracker/)** |
+| **Get it** | **[Download version 1.2 beta](https://github.com/NormalDoctor/gymtracker/raw/main/download/GymTracker-1.2-beta.apk)** | **[Open the web version](https://normaldoctor.github.io/gymtracker/)** |
 | Runs on | Android 8 or newer | iPhone, Android, computer |
 | Internet | Never. The app has no permission to use it, so Android blocks every connection | Once, to store the app on the device |
 | When the rest is over | Rings even with the phone locked | Rings while the app is on the screen |
@@ -20,9 +23,9 @@ Your log stays when you update, in both of them.
 
 ### Installing the Android app
 
-The newest version is **1.1**, from 26 December 2026. The app shows yours in its settings, under *The app*.
+The newest version is **1.2 beta**, from 26 December 2026. The app shows yours in its settings, under *The app*.
 
-1. On your phone, download [GymTracker-1.1.apk](https://github.com/NormalDoctor/gymtracker/raw/main/download/GymTracker-1.1.apk) (6 MB).
+1. On your phone, download [GymTracker-1.2-beta.apk](https://github.com/NormalDoctor/gymtracker/raw/main/download/GymTracker-1.2-beta.apk) (6 MB).
 2. Open the file. Android asks once whether your browser may install apps. Allow it. If Google Play Protect wants to scan the
    app first, let it. On newer Samsung phones, Auto Blocker stops apps that don't come from a store. Switch it off in the
    phone's settings under *Security and privacy*, install GymTracker, and switch it on again.

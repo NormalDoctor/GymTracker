@@ -55,7 +55,8 @@ export const seen = t => until(() => has(t), `text: ${t}`, 10000);
 
 // ---------- The phone around it ----------
 export const key = k => sh(`input keyevent ${k}`);
-export const start = async (extra = '') => { key('WAKEUP'); sh('wm dismiss-keyguard'); sh(`am start -W -n ${APP}/.Main ${extra}`); await wait(1200); if (!awakeScreen()) { key('WAKEUP'); sh('wm dismiss-keyguard'); await wait(1000); } await connect(); };      // The lock screen goes dark after ten seconds, even right now
+// A new app asks what to use first. Most tests take the defaults.
+export const start = async (extra = '', leaveSetup = false) => { key('WAKEUP'); sh('wm dismiss-keyguard'); sh(`am start -W -n ${APP}/.Main ${extra}`); await wait(1200); if (!awakeScreen()) { key('WAKEUP'); sh('wm dismiss-keyguard'); await wait(1000); } await connect(); await until(() => js(`!!document.querySelector('.screen')`), 'the first screen', 8000).catch(() => null); if (!leaveSetup && await js(`!!document.querySelector('.setup .dock') && innerHeight > 0`).catch(() => false)) await tap('Use defaults'); };      // The lock screen goes dark after ten seconds, even right now
 export const stop = () => sh(`am force-stop ${APP}`);
 // Ends the app the way Android does it when it needs the memory
 export async function end() { const pid = sh(`pidof ${APP}`); sh(`run-as ${APP} kill -9 ${pid}`); await wait(600); if (sh(`pidof ${APP}`) === pid) { try { execFileSync('adb', ['root'], { timeout: 12000 }); } catch (e) { note('adb root took too long'); } await wait(4000); sh(`kill -9 ${pid}`); await wait(600); } const now = sh(`pidof ${APP}`); ok(now !== pid, 'the app was ended', [pid, now]); }
