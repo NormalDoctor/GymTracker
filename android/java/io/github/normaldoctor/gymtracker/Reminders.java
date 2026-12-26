@@ -20,11 +20,11 @@ import java.time.ZoneId;
 
 /**
  * Reminders at the times you chose. The page writes down what to remind you of:
- * [{id, at: minutes after midnight, days: [0 = Monday], or on: {"2026-12-28": "text"}, title, text, done: "2026-12-26", go}].
- * "done" is the last day it was already taken care of. On such a day nothing appears.
+ * [{id, at: minutes after midnight, days: [0 = Monday], or on: {"2026-12-28": "text"}, title, text, done: "2026-12-26", last, within, go}].
+ * "done" is the last day it was already taken care of. On such a day nothing appears, nor when "last" was less than "within" ago.
  */
 public final class Reminders extends BroadcastReceiver {
-    private static final String REMIND = "io.github.normaldoctor.gymtracker.REMIND", ALL = "train weigh food";
+    private static final String REMIND = "io.github.normaldoctor.gymtracker.REMIND", ALL = "train weigh food supps";
 
     static void set(Context c, String json) { Kept.of(c).edit().putString("reminders", json).apply(); schedule(c); }
     private static JSONArray list(Context c) { try { return new JSONArray(Kept.of(c).getString("reminders", "[]")); } catch (JSONException e) { return new JSONArray(); } }
@@ -55,13 +55,13 @@ public final class Reminders extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent in) {
         if (REMIND.equals(in.getAction())) {
             JSONArray l = list(c); String today = LocalDate.now().toString();
-            for (int i = 0; i < l.length(); i++) { JSONObject r = l.optJSONObject(i); if (r != null && r.optString("id").equals(in.getStringExtra("id")) && onDay(r, LocalDate.now()) && !today.equals(r.optString("done"))) show(c, r, today); }
+            for (int i = 0; i < l.length(); i++) { JSONObject r = l.optJSONObject(i); if (r != null && r.optString("id").equals(in.getStringExtra("id")) && onDay(r, LocalDate.now()) && !today.equals(r.optString("done")) && System.currentTimeMillis() - r.optLong("last") >= r.optLong("within")) show(c, r, today); }
         } else Widget.refresh(c);                                           // The phone was restarted, the app updated, or the clock changed
         schedule(c);
     }
     private static void show(Context c, JSONObject r, String today) {
         Notes.channels(c); JSONObject on = r.optJSONObject("on"); String text = on == null ? r.optString("text") : on.optString(today, r.optString("text"));
-        Notes.all(c).notify(100 + r.optString("id").hashCode() % 50, new Notification.Builder(c, Notes.REMIND).setSmallIcon(R.drawable.mark).setColor(c.getColor(R.color.red)).setContentTitle(r.optString("title")).setContentText(text).setAutoCancel(true)
+        Notes.all(c).notify(100 + ALL.indexOf(r.optString("id")), new Notification.Builder(c, Notes.REMIND).setSmallIcon(R.drawable.mark).setColor(c.getColor(R.color.red)).setContentTitle(r.optString("title")).setContentText(text).setAutoCancel(true)
             .setCategory(Notification.CATEGORY_REMINDER).setContentIntent(Notes.open(c, r.optString("go"))).setVisibility(Notification.VISIBILITY_PUBLIC).build());
     }
 }

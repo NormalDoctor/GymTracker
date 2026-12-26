@@ -13,7 +13,7 @@
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:id="@+id/next" android:gravity="center_vertical" android:layout_marginTop="12dp">
 <FrameLayout android:layout_width="30dp" android:layout_height="30dp">
 <ImageView android:id="@+id/disc" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/disc" android:tint="#1f5fc4" android:contentDescription="@null" />
-<ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/disc_lines" android:contentDescription="@null" />
+<ImageView android:id="@+id/disc_top" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/disc_lines" android:contentDescription="@null" />
 </FrameLayout>
 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="9dp" android:layout_weight="1">
 <TextView android:id="@+id/n" style="@style/W.Name" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Push day" android:maxLines="1" />
