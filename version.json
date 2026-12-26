@@ -3,7 +3,7 @@
  "version": "1.0",
  "name": "1.0 pre-release",
  "date": "2026-12-26",
- "build": "2c6106ae74",
+ "build": "e7d8361444",
  "news": [
   "The app has a new name: GymTracker. Your log, your backups and your files carry on as they are.",
   "21 plates for workouts and recipes instead of 14: more colours, and copper, bronze, jade steel and blue steel next to gold, silver and iron.",
@@ -20,8 +20,8 @@
    59838
   ],
   "app.js": [
-   "bf6bb001a37a3863ddae",
-   1022634
+   "a9b7ac872a4b053fe427",
+   1022573
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",
