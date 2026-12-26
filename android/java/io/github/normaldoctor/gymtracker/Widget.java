@@ -122,7 +122,7 @@ public class Widget extends AppWidgetProvider {
     }
     private static void next(Context c, RemoteViews v, Numbers n, float room, boolean twoLines) {
         boolean small = width(c, n.name, NAME, 15) > room; v.setTextViewText(R.id.n, n.name); v.setTextViewTextSize(R.id.n, TypedValue.COMPLEX_UNIT_SP, small ? 13 : 15); v.setInt(R.id.n, "setMaxLines", small && twoLines && width(c, n.name, NAME, 13) > room ? 2 : 1);
-        v.setTextViewText(R.id.n_when, n.when); v.setInt(R.id.disc, "setColorFilter", n.color); v.setOnClickPendingIntent(R.id.next, Notes.open(c, n.running ? "log" : "train"));
+        v.setTextViewText(R.id.n_when, n.when); v.setImageViewResource(R.id.disc, n.disc); v.setInt(R.id.disc, "setColorFilter", n.color); v.setOnClickPendingIntent(R.id.next, Notes.open(c, n.running ? "log" : "train"));
     }
 
     private static RemoteViews small(Context c, Numbers n, float w, float h) { float room = w - 28; RemoteViews v = page(c, R.layout.w_small, n, room, 32, 24); show(v, R.id.p_line, h >= 66); v.setTextViewText(R.id.p_line, line(c, room, PLAIN, n.proteinLine(), Numbers.big(n.p[0]) + " g protein", Numbers.big(n.p[0]) + " g")); return v; }
@@ -144,23 +144,45 @@ public class Widget extends AppWidgetProvider {
 
     /** The numbers as they are to be read today. */
     private static final class Numbers {
-        double[] kcal = {0, 0}, p = {0, 0}, c = {0, 0}, f = {0, 0}; String name = "Pick a workout", when = "Tap to choose"; int color = 0xffc3c9ce; boolean running;
+        double[] kcal = {0, 0}, p = {0, 0}, c = {0, 0}, f = {0, 0}; String name = "Pick a workout", when = "Tap to choose"; int color = 0xffc3c9ce, disc = R.drawable.disc; boolean running;
         Numbers(String json) {
             try {
                 JSONObject o = json == null ? new JSONObject() : new JSONObject(json); LocalDate today = LocalDate.now(); boolean fresh = today.toString().equals(o.optString("date"));
                 kcal = pair(o, "kcal", fresh); p = pair(o, "p", fresh); c = pair(o, "c", fresh); f = pair(o, "f", fresh);
                 JSONObject turn = o.optJSONObject("turn"); JSONArray next = o.optJSONArray("next"); String done = o.optString("done");
-                if (fresh && !o.isNull("running") && !o.optString("running").isEmpty()) { running = true; name = o.getString("running"); when = "Running"; color = color(o.optString("color")); return; }
+                if (fresh && !o.isNull("running") && !o.optString("running").isEmpty()) { running = true; name = o.getString("running"); when = "Running"; plate(o); return; }
                 if (next != null) for (int i = 0; i < next.length(); i++) {
                     JSONObject x = next.getJSONObject(i); LocalDate d = LocalDate.parse(x.getString("date")); if (d.isBefore(today) || d.equals(today) && today.toString().equals(done)) continue;
-                    name = x.getString("name"); color = color(x.optString("color")); long far = d.toEpochDay() - today.toEpochDay();
+                    name = x.getString("name"); plate(x); long far = d.toEpochDay() - today.toEpochDay();
                     when = far == 0 ? "Today" : far == 1 ? "Tomorrow" : d.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ENGLISH); return;
                 }
-                if (turn != null) { name = turn.getString("name"); color = color(turn.optString("color")); when = "Next in turn"; }
+                if (turn != null) { name = turn.getString("name"); plate(turn); when = "Next in turn"; }
             } catch (JSONException | RuntimeException e) { Log.w(Main.TAG, "widget numbers", e); }
         }
         private static double[] pair(JSONObject o, String k, boolean fresh) { JSONArray a = o.optJSONArray(k); return a == null ? new double[]{0, 0} : new double[]{fresh ? a.optDouble(0, 0) : 0, a.optDouble(1, 0)}; }
-        private static int color(String s) { switch (s) { case "red": return 0xffd7261e; case "blue": return 0xff1f5fc4; case "yellow": return 0xfff5be0b; case "green": return 0xff1b8046; case "black": return 0xff161616; default: return 0xffc3c9ce; } }
+        // The plate of a workout: a white disc in its colour, or a metal one with its own shine. The colours are the ones in js/lib/plates.js
+        private void plate(JSONObject x) {
+            String s = x.optString("color"); color = color(s);
+            disc = s.equals("gold") ? R.drawable.disc_gold : s.equals("silver") ? R.drawable.disc_silver : s.equals("iron") ? R.drawable.disc_iron : R.drawable.disc; if (disc != R.drawable.disc) color = 0;
+        }
+        private static int color(String s) {
+            switch (s) {
+                case "red": return 0xffd7261e;
+                case "orange": return 0xfff07c16;
+                case "yellow": return 0xfff5be0b;
+                case "green": return 0xff1b8046;
+                case "turquoise": return 0xff1fb8b4;
+                case "blue": return 0xff1f5fc4;
+                case "purple": return 0xff7038b4;
+                case "pink": return 0xfff07bb2;
+                case "white": return 0xfff6f6f4;
+                case "black": return 0xff161616;
+                case "gold": return 0xffdcb03a;
+                case "silver": return 0xffcfd5da;
+                case "iron": return 0xff4b5056;
+                default: return 0xffc3c9ce;
+            }
+        }
         static String big(double v) { return NumberFormat.getIntegerInstance(Locale.UK).format(Math.round(v)); }
         String left() { return big(kcal[1] > 0 ? Math.abs(kcal[1] - kcal[0]) : kcal[0]); }
         String[] leftUnit() { return kcal[1] <= 0 ? new String[]{" kcal", ""} : kcal[0] > kcal[1] ? new String[]{" kcal over", " over", ""} : new String[]{" kcal left", " left", ""}; }

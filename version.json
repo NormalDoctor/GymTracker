@@ -1,25 +1,20 @@
 {
  "app": "gymtracker",
- "version": "1.2",
- "name": "1.2 beta",
+ "version": "1.2.1",
+ "name": "1.2.1 beta",
  "date": "2026-12-26",
- "build": "22ed7b5dd9",
+ "build": "82799f2ea2",
  "news": [
-  "Weekly plan: put your workouts on the days you train, every week or every two weeks, without an end.",
-  "Optional workouts, in the weekly plan and in programs. “This week” on Today follows your plan.",
-  "Better weight suggestions: every set goes by its own weight and reps, and the weights you planned are used the first time.",
-  "Almost 200 more foods and 500 more brand products, among them beef mince with 10% and 12% fat, ciders, sauces and ready meals.",
-  "New people choose first what they want to use. Supersets, the muscle map and the plate calculator are always there now, and one-rep max is chosen for each exercise.",
-  "Your weight as a barbell is an option now, and off at first."
+  "More plate colours for your workouts and recipes: 14 in all, among them gold, silver and iron with a metallic shine."
  ],
  "files": {
   "app.css": [
-   "2712f204064108c40eb4",
-   57456
+   "12798cd0504ea7ca1d23",
+   59292
   ],
   "app.js": [
-   "1663c1625415b3415cf1",
-   925602
+   "438f74e01c516a72654e",
+   926765
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",
