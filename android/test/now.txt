@@ -1,8 +1,4 @@
-plates 34 default
-plates 36 default
-chat 34 google_apis
 chat 36 default
-native 36 google_apis
-files 36 google_apis
-extras 36 google_apis
-back 36 default
+first 36 default
+photos 36 google_apis
+keep 36 default
