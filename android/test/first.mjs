@@ -1,0 +1,12 @@
+// A first look: does the page run inside the app, and what can it do there?
+import { APP, OUT, adb, connect, finish, js, key, note, ok, seen, sh, shot, start, tap, text, wait, until } from './phone.mjs';
+note(sh('dumpsys package ' + APP + ' | grep -A40 "requested permissions" | head -40').replace(/\s*\n\s*/g, ' '));
+ok(!sh('dumpsys package ' + APP).includes('android.permission.INTERNET'), 'no permission for the internet');
+await start(); await wait(3000); shot('start');
+ok((await js('document.title')) === 'GymTracker', 'the app opens'); await seen('Food today');
+note(JSON.stringify(await js(`(async () => ({ ua: navigator.userAgent, w: innerWidth, h: innerHeight, dpr: devicePixelRatio, top: getComputedStyle(document.documentElement).getPropertyValue('--safe'), inset: (() => { const d = document.createElement('div'); d.style.paddingTop = 'env(safe-area-inset-top, 99px)'; document.body.append(d); const v = getComputedStyle(d).paddingTop; d.remove(); return v; })(), persisted: await navigator.storage.persisted(), persist: await navigator.storage.persist(), estimate: await navigator.storage.estimate(), wakeLock: 'wakeLock' in navigator, share: !!navigator.share, clip: !!navigator.clipboard, zip: typeof CompressionStream, detector: typeof BarcodeDetector, sw: 'serviceWorker' in navigator, online: navigator.onLine, dark: matchMedia('(prefers-color-scheme: dark)').matches, errors: window.__e }))()`)));
+note(await js(`fetch('https://example.com/').then(r => 'ANSWER ' + r.status, e => 'blocked: ' + e.message)`), await js(`new Promise(r => { const i = new Image(); i.onload = () => r('image loaded'); i.onerror = () => r('image blocked'); i.src = 'https://www.google.com/favicon.ico'; })`), await js(`new Promise(r => { try { const w = new WebSocket('wss://echo.websocket.org'); w.onopen = () => r('SOCKET OPEN'); w.onerror = () => r('socket blocked'); } catch (e) { r('socket blocked: ' + e.message); } })`));
+await tap('Start empty'); await wait(800); shot('empty-workout'); await tap('Add exercises'); await wait(900); shot('pick');
+await js(`document.querySelector('#search').focus()`); sh('input text bench'); await wait(1500); shot('keyboard'); note(JSON.stringify(await js(`({ h: innerHeight, vv: visualViewport.height, active: document.activeElement.id, value: document.activeElement.value })`)));
+key('BACK'); await wait(600); key('BACK'); await wait(900); shot('after-back'); note((await text()).slice(0, 200).replace(/\n+/g, ' | '));
+finish();

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app">GymTracker</string>
+    <string name="open_in">Open in GymTracker</string>
+    <string name="s_start">Start workout</string><string name="s_food">Log food</string><string name="s_scan">Scan barcode</string><string name="s_weigh">Log weight</string>
+    <string name="w21">Small</string><string name="w22">Square</string><string name="w23">Tall</string><string name="w41">Wide</string><string name="w42">Large</string>
+    <string name="w_small">Calories and protein today</string>
+    <string name="w_square">Calories, protein and your next workout</string>
+    <string name="w_tall">Calories, protein, your next workout, and buttons to log</string>
+    <string name="w_wide">Calories and protein side by side</string>
+    <string name="w_large">Calories, protein, carbs, fat and your next workout</string>
+</resources>

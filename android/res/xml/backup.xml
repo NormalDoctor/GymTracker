@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nothing goes into Google's cloud backup. When you set up a new phone from the old one, the second copy of the log moves along. -->
+<data-extraction-rules>
+    <cloud-backup><exclude domain="root" path="." /><exclude domain="file" path="." /><exclude domain="database" path="." /><exclude domain="sharedpref" path="." /><exclude domain="external" path="." /></cloud-backup>
+    <device-transfer><include domain="database" path="log.db" /><include domain="file" path="photos" /><include domain="sharedpref" path="app.xml" /></device-transfer>
+</data-extraction-rules>

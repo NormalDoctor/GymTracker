@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/w_bg" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="8dp" android:paddingBottom="8dp" android:gravity="center_vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="true">
+<TextView android:id="@+id/k" style="@style/W.Mid" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="950" />
+<TextView android:id="@+id/k_unit" style="@style/W.Soft" android:layout_width="0dp" android:layout_height="wrap_content" android:text=" kcal left" android:layout_weight="1" />
+</LinearLayout>
+<ProgressBar android:id="@+id/k_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp" android:minHeight="6dp" android:maxHeight="6dp" android:progressDrawable="@drawable/bar_ink" android:max="1000" android:progress="604" android:layout_marginTop="4dp" />
+<TextView android:id="@+id/p_line" style="@style/W.Soft" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="95 of 160 g protein" android:layout_marginTop="5dp" />
+</LinearLayout>

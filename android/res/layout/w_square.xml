@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/w_bg" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="12dp" android:paddingBottom="12dp" android:gravity="center_vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="true">
+<TextView android:id="@+id/k" style="@style/W.Big" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="950" />
+<TextView android:id="@+id/k_unit" style="@style/W.Soft" android:layout_width="0dp" android:layout_height="wrap_content" android:text=" kcal left" android:layout_weight="1" />
+</LinearLayout>
+<ProgressBar android:id="@+id/k_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp" android:minHeight="6dp" android:maxHeight="6dp" android:progressDrawable="@drawable/bar_ink" android:max="1000" android:progress="604" android:layout_marginTop="4dp" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:id="@+id/p_row" android:layout_marginTop="9dp">
+<TextView android:id="@+id/p_name" style="@style/W.Soft" android:layout_width="0dp" android:layout_height="wrap_content" android:text="Protein" android:layout_weight="1" />
+<TextView android:id="@+id/p" style="@style/W.Soft" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="95 / 160 g" android:textColor="@color/ink" android:textStyle="bold" />
+</LinearLayout>
+<ProgressBar android:id="@+id/p_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp" android:minHeight="6dp" android:maxHeight="6dp" android:progressDrawable="@drawable/bar_red" android:max="1000" android:progress="594" android:layout_marginTop="3dp" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:id="@+id/next" android:gravity="center_vertical" android:layout_marginTop="12dp">
+<FrameLayout android:layout_width="30dp" android:layout_height="30dp">
+<ImageView android:id="@+id/disc" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/disc" android:tint="#1f5fc4" android:contentDescription="@null" />
+<ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/disc_lines" android:contentDescription="@null" />
+</FrameLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="9dp" android:layout_weight="1">
+<TextView android:id="@+id/n" style="@style/W.Name" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Push day" android:maxLines="1" />
+<TextView android:id="@+id/n_when" style="@style/W.Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tomorrow" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>

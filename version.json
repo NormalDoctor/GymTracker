@@ -1,19 +1,21 @@
 {
  "app": "gymtracker",
- "version": "1.0",
+ "version": "1.1",
  "date": "2026-12-26",
- "build": "9c820b5c60",
+ "build": "ddd7bdcfe6",
  "news": [
-  "The first version you can install. Everything works offline."
+  "GymTracker is now also an Android app, without permission to use the internet.",
+  "Android only: the rest alarm rings with the phone locked. Train without unlocking, automatic backup, reminders, and a widget in five sizes.",
+  "What comes next after a rest is shown correctly when you haven’t entered the reps yet."
  ],
  "files": {
   "app.css": [
-   "5561ad88269f304736b9",
-   57030
+   "450471cb2fec08b9f258",
+   57257
   ],
   "app.js": [
-   "edd3fc068d7965b7a21b",
-   784238
+   "3231f11d8df0e9e25d80",
+   815452
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",
@@ -64,8 +66,8 @@
    958792
   ],
   "start.js": [
-   "4742f2da892137ff984c",
-   6130
+   "378574b26646c42f5c9a",
+   6826
   ]
  }
 }

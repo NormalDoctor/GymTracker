@@ -1,0 +1,65 @@
+# Builds the Android app and tries it on simulated phones. What comes out is put on branches named "android-out...".
+# Which tests run on which Android version is written in android/test/now.txt, one "test API kind" on each line.
+name: Android
+on:
+  push:
+    branches: [android]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      tests: ${{ steps.list.outputs.tests }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          mkdir -p out && set -o pipefail
+          android/build.sh 2>&1 | tee out/build.txt
+          cp android/build/gymtracker.apk out/gymtracker-unsigned.apk
+          node android/test/apis.mjs > out/apis.txt 2>&1 || true
+          android/build.sh debug 2>&1 | tee -a out/build.txt
+          cp android/build/gymtracker.apk out/gymtracker-test.apk
+          keytool -genkeypair -keystore /tmp/test.p12 -storetype PKCS12 -storepass testing -keyalg RSA -keysize 2048 -validity 100 -alias t -dname CN=test 2>/dev/null
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks /tmp/test.p12 --ks-pass pass:testing out/gymtracker-test.apk
+          rm -f out/*.idsig
+      - id: list
+        run: |
+          echo "tests=$(jq -Rnc '[inputs | select(test("\\S")) | split(" ") | {test: .[0], api: .[1], kind: (.[2] // "google_apis")}]' android/test/now.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: out }
+      - name: Send the result back
+        if: always()
+        run: android/test/back.sh android-out "${{ github.token }}"
+  try:
+    needs: build
+    if: needs.build.outputs.tests != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.build.outputs.tests) }}
+    name: ${{ matrix.test }} on ${{ matrix.api }} ${{ matrix.kind }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: apk }
+      - name: Start a simulated phone
+        run: |
+          mkdir -p out
+          android/test/emulator.sh ${{ matrix.api }} ${{ matrix.kind }} 2>&1 | tee out/phone.txt
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+      - name: Try the app
+        run: |
+          A=apk/gymtracker-test.apk; if [ -f android/test/$(basename ${{ matrix.test }}).apk ]; then A=android/test/$(basename ${{ matrix.test }}).apk; fi
+          adb install -r "$A"; adb logcat -c || true
+          APK=$A OUT=out timeout 1200 node android/test/${{ matrix.test }}.mjs 2>&1 | tee out/test.txt || true
+      - name: Send the result back
+        if: always()
+        run: |
+          cp /tmp/emulator.txt out/ 2>/dev/null || true
+          android/test/back.sh "android-out-${{ matrix.test }}-${{ matrix.api }}-${{ matrix.kind }}" "${{ github.token }}"

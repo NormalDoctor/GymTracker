@@ -10,7 +10,7 @@
 
   function el(tag, text, style) { var x = document.createElement(tag); if (text) x.textContent = text; if (style) x.style.cssText = style; return x; }
   function help(text, more) {
-    if (up || shown) return; shown = true; clearTimeout(slow);
+    if (up || shown) return; shown = true; clearTimeout(slow); if (window.GymTrackerPhone) window.GymTrackerPhone.ready();
     var root = document.getElementById('root') || document.body, box = el('div', '', 'max-width:560px;margin:0 auto;padding:12vh 20px 40px;line-height:1.5');
     function button(label, run, main) { var b = el('button', label, 'display:block;width:100%;min-height:50px;margin-top:10px;border-radius:10px;border:2px solid currentColor;font:inherit;font-weight:700;text-align:center;' + (main ? 'background:#000;color:#fff;' : 'background:none;color:inherit;')); b.type = 'button'; b.onclick = function () { b.disabled = true; run(function (say) { b.disabled = false; if (say) note.textContent = say; }); }; box.appendChild(b); }
     box.appendChild(el('h1', "GymTracker couldn't start", 'font-size:26px;line-height:1.2;margin:0 0 8px'));
@@ -48,6 +48,11 @@
     };
   }
   function hand(blob, done) {
+    // In the Android app the file goes through the shell, in pieces, and Android asks where to put it
+    var P = window.GymTrackerPhone; if (P) {
+      var id = P.begin('gymtracker-backup-' + new Date().toISOString().slice(0, 10) + '.json', 'application/json'), step = 1572864; if (!id) { done("There isn't enough space on this phone."); return; }
+      (function piece(at) { if (at >= blob.size) { P.end(id, 'save', ''); done('Choose where to save it.'); return; } var f = new FileReader(); f.onload = function () { P.add(id, String(f.result).split(',')[1]); piece(at + step); }; f.readAsDataURL(blob.slice(at, at + step)); })(0); return;
+    }
     var a = document.createElement('a'), url = URL.createObjectURL(blob); a.href = url; a.download = 'gymtracker-backup-' + new Date().toISOString().slice(0, 10) + '.json'; a.textContent = 'Tap here if the file did not save by itself'; a.style.cssText = 'display:block;margin-top:14px;color:inherit';
     // On an iPhone's home screen there are no downloads, so the file goes through the share sheet, with one more tap.
     var file = window.File && new File([blob], a.download.replace('json', 'txt'), { type: 'text/plain' });
