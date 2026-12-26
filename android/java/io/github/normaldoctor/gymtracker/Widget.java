@@ -120,12 +120,11 @@ public class Widget extends AppWidgetProvider {
         String eaten = Numbers.big(x[0]), of = eaten + " / " + Numbers.big(x[1]); float left = room - width(c, name, PLAIN, 13) - 6;
         v.setTextViewText(value, x[1] > 0 ? line(c, left, BOLD, of + " g", of, eaten + " g") : eaten + " g"); bar(v, bar, x);
     }
-    // The plate of a workout: a white disc in its colour, or a drawing of its own if it's a metal or a theme. The plates are listed in js/lib/plates.js,
-    // the drawings (disc_gold, disc_fire and so on) are made by the same tool as the icons.
+    // The plate of a workout: a white disc in its colour, or a drawing of its own if it's a metal. The plates are listed in js/lib/plates.js,
+    // the drawings (disc_gold, disc_silver and so on) are made by the same tool as the icons.
     private static void plate(Context c, RemoteViews v, String name) {
-        int own = name.matches("[a-z]+") ? c.getResources().getIdentifier("disc_" + name, "drawable", c.getPackageName()) : 0; boolean theme = own != 0 && !METALS.contains(name);
+        int own = METALS.contains(name) ? c.getResources().getIdentifier("disc_" + name, "drawable", c.getPackageName()) : 0;
         v.setImageViewResource(R.id.disc, own != 0 ? own : R.drawable.disc); v.setInt(R.id.disc, "setColorFilter", own != 0 ? 0 : color(name));
-        v.setImageViewResource(R.id.disc_top, theme ? R.drawable.disc_rim : R.drawable.disc_lines);
     }
     private static final java.util.List<String> METALS = java.util.Arrays.asList("gold", "silver", "iron", "copper", "bronze", "jade", "cobalt");
     private static int color(String name) {

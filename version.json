@@ -3,24 +3,25 @@
  "version": "1.0",
  "name": "1.0 pre-release",
  "date": "2026-12-26",
- "build": "f0ac9409f9",
+ "build": "b337ececb5",
  "news": [
   "The app has a new name: GymTracker. Your log, your backups and your files carry on as they are.",
-  "28 plates for workouts and recipes: 14 colours, 7 metals, and 7 thematic ones that move: demonic, angelic, blossom, fire, ice, lightning and galaxy.",
+  "21 plates for workouts and recipes instead of 14: more colours, and copper, bronze, jade steel and blue steel next to gold, silver and iron.",
   "Editing only saves with Done or Save. If you leave in any other way, the app asks first.",
   "“Active workouts” from your plan at the top of Train, and your own order after a tap on Edit.",
   "Similar exercises for when a machine is taken, and several gyms, each with its own bar, plates and machines.",
+  "Data from another app, a spreadsheet or your notes: copy a prompt for a chatbot under Settings, Export and import, and bring its answer into the app.",
   "Food prices, supplements to tick off, and a monthly recap as a picture. Each of the new features can be switched off in Settings.",
   "Android: a reminder for supplements. Two reminders at the same minute both show up now, and the one for food stays quiet when you have just logged something."
  ],
  "files": {
   "app.css": [
-   "b2e89fb66a1b05d204e3",
-   60113
+   "bdf27f686f06bbed8874",
+   59838
   ],
   "app.js": [
-   "5a413368557bb3997550",
-   1004782
+   "417b235bf11a6c09364d",
+   1022216
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",

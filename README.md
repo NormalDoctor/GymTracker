@@ -29,6 +29,8 @@ Your log stays when you update, in both of them.
   nutrients, food prices and supplements to tick off.
 - **Body weight**: the trend, weekly averages, pace and goal.
 - **Statistics** by day, week and month, and a monthly recap as a picture.
+- **Your data**: backups, export and import, spreadsheets, and a prompt for a chatbot that turns data from other apps, tables or notes
+  into a file you can import.
 
 Most of it can be switched off. A guide to all of it is in the app, in the settings.
 
