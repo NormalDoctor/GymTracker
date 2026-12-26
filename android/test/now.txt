@@ -1,4 +1,5 @@
-chat 36 default
-first 36 default
-photos 36 google_apis
-keep 36 default
+update 36 default
+update 34 google_apis
+final 36 google_apis
+native 26 google_apis
+native 31 default
