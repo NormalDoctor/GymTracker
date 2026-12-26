@@ -215,8 +215,9 @@ public final class Main extends Activity {
 
     // ---------- Back ----------
     private void backWorks(boolean can) {
+        android.util.Log.i("GymTracker", "BACKLOG works " + can + ", registered " + (back != null) + ", focus " + hasWindowFocus());
         if (Build.VERSION.SDK_INT < 33 || can == (back != null)) return;
-        if (can) { OnBackInvokedCallback c = () -> { if (canBack()) web.goBackOrForward(-1); }; back = c; getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, c); }
+        if (can) { OnBackInvokedCallback c = () -> { android.util.Log.i("GymTracker", "BACKLOG pressed " + canBack()); if (canBack()) web.goBackOrForward(-1); }; back = c; getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, c); }
         else { getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback((OnBackInvokedCallback) back); back = null; }
     }
     // Not canGoBack and goBack: those skip pages that were put into the history without a tap, as the app does when it opens again where you left off.
@@ -233,7 +234,7 @@ public final class Main extends Activity {
             if ("https".equals(u.getScheme()) || "http".equals(u.getScheme())) launch(new Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE), 0);
             return true;
         }
-        @Override public void doUpdateVisitedHistory(WebView v, String url, boolean again) { backWorks(v.canGoBackOrForward(-1)); }
+        @Override public void doUpdateVisitedHistory(WebView v, String url, boolean again) { android.webkit.WebBackForwardList l = v.copyBackForwardList(); android.util.Log.i("GymTracker", "BACKLOG visited " + again + " size " + l.getSize() + " at " + l.getCurrentIndex() + " can " + v.canGoBack() + " " + v.canGoBackOrForward(-1)); backWorks(v.canGoBackOrForward(-1)); }
         // Android ended the page to free memory: start it again
         @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { if (v == web) { root.removeView(v); web = null; v.destroy(); backWorks(false); open(); } return true; }
     }
