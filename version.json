@@ -3,7 +3,7 @@
  "version": "1.2",
  "name": "1.2 beta",
  "date": "2026-12-26",
- "build": "93e57b0a72",
+ "build": "22ed7b5dd9",
  "news": [
   "Weekly plan: put your workouts on the days you train, every week or every two weeks, without an end.",
   "Optional workouts, in the weekly plan and in programs. “This week” on Today follows your plan.",
@@ -18,8 +18,8 @@
    57456
   ],
   "app.js": [
-   "cfb512f6e80c86fa62c1",
-   925598
+   "1663c1625415b3415cf1",
+   925602
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",
