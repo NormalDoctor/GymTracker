@@ -6,7 +6,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 SDK=${ANDROID_HOME:?The Android SDK is missing}; TOOLS=$SDK/build-tools/${BUILD_TOOLS:-36.0.0}; LIB=$SDK/platforms/${PLATFORM:-android-36}/android.jar
 OUT=build; rm -rf $OUT; mkdir -p $OUT/{assets/www,gen,classes,dex}
-VERSION=$(node -p "JSON.parse(require('fs').readFileSync('../version.json')).version"); NAME=$(node -p "const v = JSON.parse(require('fs').readFileSync('../version.json')); v.name || v.version"); CODE=$(node -p "'$VERSION'.split('.').concat(0, 0).slice(0, 3).reduce((a, n) => a * 100 + +n, 0)")
+VERSION=$(node -p "JSON.parse(require('fs').readFileSync('../version.json')).version"); NAME=$(node -p "const v = JSON.parse(require('fs').readFileSync('../version.json')); v.name || v.version")
+# Android only installs a higher number over an older app. The betas went up to 10201 (1.2.1 beta), so 1.0 starts at 20000.
+CODE=$(node -p "10000 + '$VERSION'.split('.').concat(0, 0).slice(0, 3).reduce((a, n) => a * 100 + +n, 0)")
 # Everything the app needs. What only a website needs stays out.
 for f in index.html app.js app.css start.js pictures.bin reader.wasm archivo-latin.woff2 archivo-latin-ext.woff2 icon.svg licenses.txt; do cp ../$f $OUT/assets/www/; done
 $TOOLS/aapt2 compile --dir res -o $OUT/res.zip
