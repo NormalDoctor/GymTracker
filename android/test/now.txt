@@ -1,4 +1,3 @@
-final 34 default
-final 36 default
-update 36 google_apis
 update 34 default
+update 33 google_apis
+update 36 default
