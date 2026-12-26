@@ -1,6 +1,3 @@
-plates 36 default
-native 26 google_apis
-native 31 default
-rest 36 default
-back 36 default
-keep 34 default
+update 36 default
+update 34 default
+final 34 default
