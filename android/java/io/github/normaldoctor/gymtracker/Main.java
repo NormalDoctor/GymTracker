@@ -216,12 +216,13 @@ public final class Main extends Activity {
     // ---------- Back ----------
     private void backWorks(boolean can) {
         if (Build.VERSION.SDK_INT < 33 || can == (back != null)) return;
-        if (can) { OnBackInvokedCallback c = () -> { if (canBack()) web.goBackOrForward(-1); }; back = c; getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, c); }
+        if (can) { OnBackInvokedCallback c = () -> { if (canBack()) goBack(); }; back = c; getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, c); }
         else { getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback((OnBackInvokedCallback) back); back = null; }
     }
-    // Not canGoBack and goBack: those skip pages that were put into the history without a tap, as the app does when it opens again where you left off.
-    private boolean canBack() { return web != null && web.canGoBackOrForward(-1); }
-    @Override public void onBackPressed() { if (canBack()) web.goBackOrForward(-1); else moveTaskToBack(true); }
+    // Not WebView's canGoBack and goBack: they skip screens that got into the history without a tap, as they do when the app opens again where you left off.
+    private boolean canBack() { return web != null && web.copyBackForwardList().getCurrentIndex() > 0; }
+    private void goBack() { web.evaluateJavascript("history.back()", null); }
+    @Override public void onBackPressed() { if (canBack()) goBack(); else moveTaskToBack(true); }
 
     // ---------- The app's files ----------
     private final class Pages extends WebViewClient {
@@ -233,7 +234,7 @@ public final class Main extends Activity {
             if ("https".equals(u.getScheme()) || "http".equals(u.getScheme())) launch(new Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE), 0);
             return true;
         }
-        @Override public void doUpdateVisitedHistory(WebView v, String url, boolean again) { backWorks(v.canGoBackOrForward(-1)); }
+        @Override public void doUpdateVisitedHistory(WebView v, String url, boolean again) { backWorks(canBack()); }
         // Android ended the page to free memory: start it again
         @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { if (v == web) { root.removeView(v); web = null; v.destroy(); backWorks(false); open(); } return true; }
     }
