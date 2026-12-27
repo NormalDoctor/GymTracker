@@ -1,5 +1,6 @@
 // Where the start-up time of the built app goes.
-import { serve, browser } from './lib2.mjs'; const rate = +process.argv[2] || 4, s = await serve('/home/claude/dist/app'), t = await browser(s.url), { p, c, wait, btn } = t, cdp = await c.newCDPSession(p); await p.waitForFunction(async () => !!(await (await caches.open('gymtracker-now')).match('version'))); await s.off();
+import * as where from '../tools/where.mjs';
+import { serve, browser } from './lib2.mjs'; const rate = +process.argv[2] || 4, s = await serve(where.dist + '/app'), t = await browser(s.url), { p, c, wait, btn } = t, cdp = await c.newCDPSession(p); await p.waitForFunction(async () => !!(await (await caches.open('gymtracker-now')).match('version'))); await s.off();
 await btn('Settings').click(); await wait(500); await p.setInputFiles('#restore', '/tmp/ten-years.json'); await p.getByText(/^Backup from/).waitFor({ timeout: 60000 }); await btn('Restore it').click(); await p.getByText('Backup restored.').waitFor({ timeout: 60000 }); await wait(1000); await p.goBack(); await wait(500);
 await cdp.send('Emulation.setCPUThrottlingRate', { rate }); await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 250 });
 for (let i = 0; i < 2; i++) { await cdp.send('Profiler.start'); await p.reload({ waitUntil: 'commit' }); await p.locator('#app h1').first().waitFor(); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); const { profile } = await cdp.send('Profiler.stop');

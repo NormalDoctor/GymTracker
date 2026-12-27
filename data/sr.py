@@ -1,7 +1,8 @@
-import sys,collections
-D='/home/claude/research/gh/sr/syntagmatic_usda-sqlite/data/'
+# The USDA Standard Reference. Usage: python3 -I data/sr.py "beef raw" finds foods and their codes. Needs data/fetch.sh usda
+import os,sys,collections
+HERE=os.path.dirname(os.path.abspath(__file__)); D=HERE+'/sources/usda-sr/'; BIG=HERE+'/fetched/usda/data/'
 def rows(f):
-    for l in open(D+f,encoding='latin-1'):
+    for l in open((BIG if f=='NUT_DATA.txt' else D)+f,encoding='latin-1'):
         yield [x.strip('~') for x in l.rstrip('\r\n').split('^')]
 def foods(): return {r[0]:r[2] for r in rows('FOOD_DES.txt')}
 def nut():

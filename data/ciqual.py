@@ -1,5 +1,6 @@
-import csv,re,collections
-F='/home/claude/research/gh/off/offs/external-data/ciqual/ciqual/CIQUAL2025_ENG_2025_11_03.csv'
+# The French food composition table Ciqual 2025. On its own it lists the groups; cnames.py lists the foods of a group.
+import csv,os,re,collections
+F=os.path.dirname(os.path.abspath(__file__))+'/sources/ciqual/CIQUAL2025_ENG_2025_11_03.csv'
 def load():
     r=csv.reader(open(F,encoding='utf-8-sig',newline=''),delimiter='\t',quotechar='"'); h=[re.sub(r'\s+',' ',x).strip() for x in next(r)]; return h,[x for x in r if len(x)>50]
 def num(v):

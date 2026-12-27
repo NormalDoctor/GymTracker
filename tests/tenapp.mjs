@@ -1,4 +1,5 @@
 // The built app, installed and offline, with ten years of data and 180 photos brought in through "Restore". Usage: tenapp.mjs [slowdown]
+import * as where from '../tools/where.mjs';
 import fs from 'fs'; import { serve, browser, counter } from './lib2.mjs'; import { open } from './lib.mjs'; import { tenYears } from './tendata.mjs'; const rate = +process.argv[2] || 4, file = '/tmp/ten-years.json', { ok, sum, fail } = counter();
 if (!fs.existsSync(file) || process.argv[3] === 'new') {
   const a = await open({}); console.log(JSON.stringify(await a.p.evaluate(`(${tenYears.toString()})()`)));
@@ -6,7 +7,7 @@ if (!fs.existsSync(file) || process.argv[3] === 'new') {
   const [dl] = await Promise.all([a.p.waitForEvent('download'), a.p.evaluate(async () => { const B = await import('/js/backup.js'), b = await B.make(), l = document.createElement('a'); l.href = URL.createObjectURL(b.file); l.download = 'x.json'; l.click(); })]); await dl.saveAs(file); await a.close();
 }
 console.log('backup file', (fs.statSync(file).size / 1e6).toFixed(1), 'MB');
-const s = await serve('/home/claude/dist/app'), t = await browser(s.url), { p, c, errs, wait, btn, tab, sheet } = t, cdp = await c.newCDPSession(p);
+const s = await serve(where.dist + '/app'), t = await browser(s.url), { p, c, errs, wait, btn, tab, sheet } = t, cdp = await c.newCDPSession(p);
 try {
   await p.waitForFunction(async () => !!(await (await caches.open('gymtracker-now')).match('version')), null, { timeout: 20000 }); await s.off(); await cdp.send('Emulation.setCPUThrottlingRate', { rate });
   await btn('Settings').click(); await wait(600); let t0 = Date.now(); await p.setInputFiles('#restore', file); await p.getByText(/^Backup from/).waitFor({ timeout: 120000 }); console.log('reading the file', Date.now() - t0, 'ms'); console.log((await sheet().innerText()).replace(/\n+/g, ' | ').slice(0, 260)); t0 = Date.now(); await btn('Restore it').click(); await p.getByText('Backup restored.').waitFor({ timeout: 120000 }); console.log('restoring', Date.now() - t0, 'ms'); await wait(1500);

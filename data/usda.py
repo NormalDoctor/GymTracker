@@ -1,7 +1,8 @@
-import csv,sys,re
-F='/home/claude/research/food/pyf/pyfooda/data/fooddata.csv'
+# USDA FoodData Central, from inside the Python package pyfooda. Usage: python3 -I data/usda.py "beef raw" finds foods by name.
+import csv,io,os,sys,re,zipfile
+F=os.path.dirname(os.path.abspath(__file__))+'/sources/usda-fdc/pyfooda-0.6.0-py3-none-any.whl'
 def load():
-    return [r for r in csv.DictReader(open(F)) if r['data_type'] in ('sr_legacy_food','survey_fndds_food','foundation_food')]
+    return [r for r in csv.DictReader(io.TextIOWrapper(zipfile.ZipFile(F).open('pyfooda/data/fooddata.csv'),encoding='utf-8',newline='')) if r['data_type'] in ('sr_legacy_food','survey_fndds_food','foundation_food')]
 if __name__=='__main__':
     rows=load(); 
     for q in sys.argv[1:]:

@@ -1,5 +1,5 @@
-// All plates of the app as one picture, drawn by the app itself. Usage: plategraphic.mjs out.png
-import { open } from './lib.mjs'; const out = process.argv[2] || '/tmp/plates.png';
+// All plates of the app as one picture, drawn by the app itself. Usage: node tools/plategraphic.mjs out.png
+import { open } from '../tests/lib.mjs'; const out = process.argv[2] || '/tmp/plates.png';
 const { p, errs, close } = await open({ ctxOpts: { deviceScaleFactor: 3, viewport: { width: 412, height: 900 } } });
 await p.evaluate(async () => {
   const { html, render } = await import('/js/vendor/preact-htm.js'), { Plate, SidePlate } = await import('/js/ui.js'), { GROUPS } = await import('/js/lib/plates.js'), el = document.createElement('div'); for (const x of document.body.children) x.style.visibility = 'hidden'; document.body.append(el); el.id = 'all-plates'; const groups = GROUPS.filter(g => g[0] !== 'Thematic');

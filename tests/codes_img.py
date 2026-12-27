@@ -1,6 +1,6 @@
 # Draws realistic pictures of barcodes for testing the scanner: tilted, blurred, dark, noisy, on a curved pack, and a short video.
 import cv2, numpy as np, subprocess, sys, os
-out = '/home/claude/research/scan/img'; rng = np.random.default_rng(7)
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'files/scan'); rng = np.random.default_rng(7)
 L = '0001101 0011001 0010011 0111101 0100011 0110001 0101111 0111011 0110111 0001011'.split(); R = [''.join('10'[int(x)] for x in s) for s in L]; G = [s[::-1] for s in R]
 P = 'LLLLLL LLGLGG LLGGLG LLGGGL LGLLGG LGGLLG LGGGLL LGLGLG LGLGGL LGGLGL'.split()
 def bits(c):

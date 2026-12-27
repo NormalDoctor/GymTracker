@@ -1,6 +1,7 @@
 // Where the time goes when the app starts with ten years of data.
+import * as where from '../tools/where.mjs';
 import { open } from './lib.mjs'; import { tenYears } from './tendata.mjs';
-const rate = +process.argv[2] || 4, { p, c, close } = await open({ root: process.argv[3] || '/home/claude/gryf' }), cdp = await c.newCDPSession(p);
+const rate = +process.argv[2] || 4, { p, c, close } = await open({ root: process.argv[3] || where.app }), cdp = await c.newCDPSession(p);
 console.log(JSON.stringify(await p.evaluate(`(${tenYears.toString()})()`)));
 await cdp.send('Emulation.setCPUThrottlingRate', { rate });
 const r = await p.evaluate(async () => {

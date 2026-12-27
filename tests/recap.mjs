@@ -1,6 +1,7 @@
 // The monthly recap: figures, picture, months, what is on it, saving, and where it shows up. Usage: recap.mjs [dark]
+import * as where from '../tools/where.mjs';
 import { kit } from './kit.mjs'; import fs from 'fs'; const { p, dark, wait, sheet, body, run, ok, btn, tab, go, back, shot, clean, end, stop } = await kit('v1'); p.setDefaultTimeout(6000); const D = dark ? 'dark' : 'light';
-const save = async name => { const b = await p.evaluate(() => document.querySelector('canvas.recap').toDataURL('image/png')); fs.writeFileSync(`/home/claude/shots/v1/${D}-recap-${name}.png`, Buffer.from(b.split(',')[1], 'base64')); };
+const save = async name => { const b = await p.evaluate(() => document.querySelector('canvas.recap').toDataURL('image/png')); fs.writeFileSync(`${where.out}/shots/v1/${D}-recap-${name}.png`, Buffer.from(b.split(',')[1], 'base64')); };
 try {
   await clean(); await run(async ({ S, F, U }) => {
     const plan = [['w1', 'Push', 'copper', [['bench-press', 80, 8], ['overhead-press', 45, 8]]], ['w2', 'Pull', 'purple', [['deadlift', 130, 5], ['pull-up', null, 8]]], ['w3', 'Legs', 'gold', [['back-squat', 100, 6], ['standing-calf-raise', 60, 12]]]], out = []; let n = 0;

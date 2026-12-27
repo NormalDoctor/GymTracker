@@ -1,6 +1,7 @@
 // How the app feels after ten years of regular use. Usage: ten.mjs [slowdown] [root]
+import * as where from '../tools/where.mjs';
 import { open } from './lib.mjs'; import { tenYears } from './tendata.mjs';
-const rate = +process.argv[2] || 4, root = process.argv[3] || '/home/claude/gryf', { p, c, errs, close } = await open({ root }), cdp = await c.newCDPSession(p);
+const rate = +process.argv[2] || 4, root = process.argv[3] || where.app, { p, c, errs, close } = await open({ root }), cdp = await c.newCDPSession(p);
 console.log(JSON.stringify(await p.evaluate(`(${tenYears.toString()})()`))); await cdp.send('Emulation.setCPUThrottlingRate', { rate }); console.log('slowdown', rate); const slow = [], rows = [];
 const time = async (name, act, sel, max = 400) => { const t = await p.evaluate(() => performance.now()); await act(); await p.locator(sel).first().waitFor({ timeout: 60000 }); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); const ms = Math.round(await p.evaluate(() => performance.now()) - t); rows.push([name, ms]); if (ms > max) slow.push(`${name} ${ms}`); await p.waitForTimeout(250); };
 const btn = n => p.getByRole('button', { name: n, exact: true }), tab = t => p.locator('nav.tabs button', { hasText: t }).click(), word = t => p.locator('.words').first().getByRole('tab', { name: t, exact: true }).click(), back = async () => { await p.goBack(); await p.waitForTimeout(450); }, heap = async () => Math.round((await cdp.send('Runtime.getHeapUsage')).usedSize / 1e6);

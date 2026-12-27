@@ -1,7 +1,8 @@
 // The colours of the plates: choosing one, and every place that shows it. Usage: plates.mjs [dark]
+import * as where from '../tools/where.mjs';
 import { open } from './lib.mjs'; import fs from 'fs'; let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
 const dark = process.argv.includes('dark'), D = dark ? 'dark' : 'light', { p, errs, close } = await open({ dark, now: '2026-12-30T12:00:00', w: 412, h: 915, ctxOpts: { timezoneId: 'Europe/Warsaw' } });
-const wait = (ms = 350) => p.waitForTimeout(ms), btn = n => p.getByRole('button', { name: n, exact: true }), shot = n => p.screenshot({ path: `/home/claude/shots/plates/${D}-${n}.png` }), tab = async n => { await p.locator('nav.tabs button', { hasText: n }).click(); await wait(); };
+const wait = (ms = 350) => p.waitForTimeout(ms), btn = n => p.getByRole('button', { name: n, exact: true }), shot = n => p.screenshot({ path: `${where.out}/shots/plates/${D}-${n}.png` }), tab = async n => { await p.locator('nav.tabs button', { hasText: n }).click(); await wait(); };
 const run = (f, a) => p.evaluate(async ([src, a]) => { const S = await import('/js/store.js'), T = await import('/js/lib/train.js'), U = await import('/js/lib/util.js'), X = await import('/js/share.js'), P = await import('/js/lib/plates.js'), nav = await import('/js/nav.js'); return await (new Function('S', 'T', 'U', 'X', 'P', 'nav', 'a', 'return (' + src + ')(S, T, U, X, P, nav, a)'))(S, T, U, X, P, nav, a); }, [f.toString(), a]);
 const lum = c => { const f = v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }, con = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
 const rgb = s => { const h = s.match(/^#([0-9a-f]{3,8})$/i); if (h) { const x = h[1].length < 6 ? [...h[1]].map(q => q + q).join('') : h[1]; return [0, 2, 4].map(i => parseInt(x.slice(i, i + 2), 16)); } return s.match(/[\d.]+/g).slice(0, 3).map(Number); };
@@ -20,7 +21,7 @@ try {
   // A red plate inside a golden workout is red
   ok(await p.evaluate(() => { const o = document.createElement('div'); o.dataset.c = 'gold'; o.innerHTML = '<i data-c="red"></i>'; document.body.append(o); const v = getComputedStyle(o.firstChild).getPropertyValue('--shine'); o.remove(); return !v.trim(); }), 'the shine stays with its own plate');
   // The widget on Android knows them all: plain colours by name, metals as drawings
-  const A = '/home/claude/gymtracker/android/', java = fs.existsSync(A) ? fs.readFileSync(A + 'java/io/github/normaldoctor/gymtracker/Widget.java', 'utf8') : ''; for (const [id, , hex] of groups[0][1]) if (id !== 'steel') ok(new RegExp(`case "${id}": return 0xff${hex.slice(1)};`).test(java), 'widget: ' + id); for (const id of shiny) ok(fs.existsSync(`${A}res/drawable/disc_${id}.xml`), 'widget: ' + id);
+  const A = where.android + '/', java = fs.existsSync(A) ? fs.readFileSync(A + 'java/io/github/normaldoctor/gymtracker/Widget.java', 'utf8') : ''; for (const [id, , hex] of groups[0][1]) if (id !== 'steel') ok(new RegExp(`case "${id}": return 0xff${hex.slice(1)};`).test(java), 'widget: ' + id); for (const id of shiny) ok(fs.existsSync(`${A}res/drawable/disc_${id}.xml`), 'widget: ' + id);
 
   // Choosing one, for a workout
   await run(async S => { await S.wipe(false); for (const k of ['seeded', 'seededFood', 'seededStats']) S.setKV(k, 1); }); await wait(300);

@@ -1,4 +1,19 @@
 #!/bin/bash
-# Runs every test and prints one line for each. Usage: all.sh [names]
-cd /home/claude/tools; export NOW=${NOW-2026-12-25T18:00:00}; node build.mjs > /tmp/build.log 2>&1 || { cat /tmp/build.log; exit 1; }
-for t in ${@:-flows t8 t9 food food2 codes meals plan shop stats weight suggest week setup plates active gyms prices supps recap chat guide data xchg upgrade idle offline update swidths fwidths}; do s=$(date +%s); timeout 290 ./run.sh $t.mjs > /tmp/t-$t.log 2>/dev/null; echo "$t $(( $(date +%s) - s )) s: $(grep -v 'agent-proxy\|accounts.google\|^- \|If a host\|Allowed domains\|Use the Read\|gvt1' /tmp/t-$t.log | grep 'FAIL\|passed\|STOP\|rests\|busy\|good\|failed\|cut off\|look at\|still a ready\|rror' | tr '\n' ' ' | cut -c1-420)"; done
+# Builds the app, runs the tests and prints one line for each set: ok, or BAD with what was found. Ends with an error if anything is bad.
+# Usage: tests/all.sh          the usual sets, about 17 minutes
+#        tests/all.sh release  all sets that have to pass before a release, about 25 minutes. Safari's engine comes on top, see safari.mjs
+#        tests/all.sh NAMES    only these, such as: tests/all.sh food food2
+# The whole output of a set is in /tmp/t-NAME.log. Some sets expect a certain day, so all of them run on 25 December 2026.
+cd "$(dirname "$0")"; export NOW=${NOW-2026-12-25T18:00:00}
+USUAL="flows t8 t9 food food2 codes meals plan shop stats weight suggest week setup plates active gyms prices supps recap chat guide data xchg upgrade idle offline update swidths fwidths"
+SETS=${*:-$USUAL}; [ "$SETS" = release ] && SETS="$USUAL share edit android awidths nwidths setupwidths"
+node ../tools/build.mjs > /tmp/build.log 2>&1 || { cat /tmp/build.log; exit 1; }
+all=0
+for t in $SETS; do
+  s=$(date +%s); log=/tmp/t-$t.log; timeout 600 node $t.mjs > $log 2>&1; code=$?
+  bad=$(grep -E '^FAIL|^STOP|STOPPED|(^| )[1-9][0-9]* failed|PAGEERROR|: false|to look at$|screens are busy|^   (small|clip|page|overlap|wraps|text wider|[A-Z]+\.)' $log)
+  end=$(grep -E '[0-9]+ passed|all good|no errors|every screen rests|nothing cut off' $log | tail -1)
+  [ $code = 124 ] && bad="stopped after 10 minutes. $bad"; [ -n "$end" ] || bad="didn't come to its end: $(tail -3 $log | cut -c1-300) $bad"
+  if [ -n "$bad" ]; then all=1; echo "BAD  $t $(( $(date +%s) - s )) s: $(echo "$bad" | head -12 | cut -c1-300)"; else echo "ok   $t $(( $(date +%s) - s )) s: $end"; fi
+done
+exit $all

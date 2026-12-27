@@ -1,4 +1,4 @@
-// 849 foods, values per 100 g, per 100 ml or per piece. Built by tools/foods.py; don't edit by hand.
+// 849 foods, values per 100 g, per 100 ml or per piece. Built by data/foods.py; don't edit by hand.
 // c: Ciqual 2025, Anses (Etalab open licence). u: USDA food composition tables (public domain). m: both, or a label plus one of them. l: typical product labels.
 // id*|name|Polish|category|unit|portions|other search words|source|values. A star marks everyday foods. An empty value is unknown.
 export const COLS = 'kcal p c sug sta fib f sat mono poly ala epa la chol salt alc wat va vd ve vk vc b1 b2 b3 b5 b6 b9 b12 ca fe mg ph k zn cu mn se io'.split(' ');

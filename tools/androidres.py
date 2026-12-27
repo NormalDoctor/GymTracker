@@ -1,7 +1,7 @@
 # Draws the icons, bars and widget layouts of the Android app. Run it after changing something here; the result is kept in the repository.
 import re, os
 A = 'xmlns:android="http://schemas.android.com/apk/res/android"'; X = '<?xml version="1.0" encoding="utf-8"?>\n'
-R = '/home/claude/gymtracker/android/res/'
+HERE = os.path.dirname(os.path.abspath(__file__)); R = HERE + '/../android/res/'
 def put(f, t): open(R + f, 'w').write(X + t + '\n')
 def circle(cx, cy, r): n = lambda v: f'{v:.3f}'.rstrip('0').rstrip('.'); return f'M{n(cx - r)},{n(cy)}a{n(r)},{n(r)} 0 1,0 {n(2 * r)},0a{n(r)},{n(r)} 0 1,0 {n(-2 * r)},0Z'
 def vector(size, view, body): return f'<vector {A} android:width="{size}dp" android:height="{size}dp" android:viewportWidth="{view}" android:viewportHeight="{view}">\n{body}\n</vector>'
@@ -18,7 +18,7 @@ put('drawable/mark.xml', vector(24, 24, path(flat(12, (11, 7.5, 6.4, 3)), '#ffff
 put('mipmap-anydpi-v26/icon.xml', f'<adaptive-icon {A}><background android:drawable="@android:color/white" /><foreground android:drawable="@drawable/icon_front" /><monochrome android:drawable="@drawable/icon_flat" /></adaptive-icon>')
 
 # Icons for shortcuts and buttons, from the same set as in the app
-icons = dict(re.findall(r"^\s+(\w+): '(.*)',$", open('/home/claude/gryf/js/data/icons.js').read(), re.M))
+icons = dict(re.findall(r"^\s+(\w+): '(.*)',$", open(HERE + '/../app/js/data/icons.js').read(), re.M))
 def shapes(name):
     out = []
     for tag, at in re.findall(r'<(\w+) ([^>]*?)/?>', icons[name]):
@@ -45,7 +45,7 @@ put('drawable/b_line.xml', f'<ripple {A} android:color="#66888888"><item><shape>
 put('drawable/disc.xml', vector(44, 44, path(circle(22, 22, 20.4), '#ffffff')))
 # Metals: the shades of the app (js/lib/plates.js), as Android draws them
 import json, subprocess
-P = json.loads(subprocess.run(['node', '-e', "import('/home/claude/gryf/js/lib/plates.js').then(p => console.log(JSON.stringify(p.METALS)))"], capture_output=True, text=True, check=True).stdout)
+P = json.loads(subprocess.run(['node', '-e', f"import('{os.path.realpath(HERE)}/../app/js/lib/plates.js').then(p => console.log(JSON.stringify(p.METALS)))"], capture_output=True, text=True, check=True).stdout)
 def items(stops): return ''.join(f'<item android:offset="{at:g}" android:color="{c}" />' for at, c in stops)
 def linear(x1, y1, x2, y2, stops): return f'<aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="{x1:g}" android:startY="{y1:g}" android:endX="{x2:g}" android:endY="{y2:g}">{items(stops)}</gradient></aapt:attr>'
 def shine(r, back, stops):

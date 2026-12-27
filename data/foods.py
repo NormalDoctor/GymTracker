@@ -1,6 +1,7 @@
-# Builds js/data/foods.js from the curated list plus the Ciqual and USDA tables.
-import sys,json,re,collections
-sys.path.insert(0,'/home/claude/tools')
+# Builds app/js/data/foods-data.js from the lists in data/lists plus the Ciqual and USDA tables. Usage: python3 -I data/foods.py [check] [write]
+# Needs the big USDA table once: data/fetch.sh usda
+import os,sys,json,re,collections
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import ciqual,sr,usda
 N='kcal p c sug sta fib f sat mono poly ala epa la chol salt alc wat va vd ve vk vc b1 b2 b3 b5 b6 b9 b12 ca fe mg ph k zn cu mn se io'.split()
 IX={n:i for i,n in enumerate(N)}
@@ -94,7 +95,7 @@ def rnd(k,v):
     s=f'{r:g}' if r<1e6 else str(int(r)); return s[1:] if s.startswith('0.') else s
 def lines():
     for f in('list1.txt','list2.txt','list3.txt'):
-        for l in open('/home/claude/tools/food/'+f,encoding='utf-8'):
+        for l in open(HERE+'/lists/'+f,encoding='utf-8'):
             l=l.rstrip('\n')
             if l and not l.startswith('#'): yield l
 def build():
@@ -148,8 +149,8 @@ if __name__=='__main__':
         bad=[x for x in out if '`' in x or '${' in x or '\\' in x]
         if bad: raise SystemExit('characters: '+str(bad[:3]))
         src=collections.Counter(x.split('|')[7] for x in out)
-        t="// %d foods, values per 100 g, per 100 ml or per piece. Built by tools/foods.py; don't edit by hand.\n"%len(out)
+        t="// %d foods, values per 100 g, per 100 ml or per piece. Built by data/foods.py; don't edit by hand.\n"%len(out)
         t+="// c: Ciqual 2025, Anses (Etalab open licence). u: USDA food composition tables (public domain). m: both, or a label plus one of them. l: typical product labels.\n"
         t+="// id*|name|Polish|category|unit|portions|other search words|source|values. A star marks everyday foods. An empty value is unknown.\n"
         t+="export const COLS = '"+' '.join(N)+"'.split(' ');\nexport const FOOD_DATA = `\n"+'\n'.join(out)+"\n`;\n"
-        open('/home/claude/gryf/js/data/foods-data.js','w',encoding='utf-8').write(t); print('written',len(t.encode()),dict(src))
+        open(HERE+'/../app/js/data/foods-data.js','w',encoding='utf-8').write(t); print('written',len(t.encode()),dict(src))

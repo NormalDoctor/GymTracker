@@ -1,5 +1,6 @@
 // Handing a file over: the share sheet on phones, with a way out when it refuses.
-import { serve, browser, counter } from './lib2.mjs'; const { ok, sum, fail } = counter(), IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1', s = await serve('/home/claude/dist/app');
+import * as where from '../tools/where.mjs';
+import { serve, browser, counter } from './lib2.mjs'; const { ok, sum, fail } = counter(), IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1', s = await serve(where.dist + '/app');
 for (const [name, ua, types, mode] of [['iPhone', IPHONE, ['json', 'csv', 'txt'], 'ok'], ['iPhone, refused', IPHONE, ['json', 'txt'], 'NotAllowedError'], ['iPhone, changed my mind', IPHONE, ['json', 'txt'], 'AbortError'], ['Android, no .json', null, ['csv', 'txt'], 'ok'], ['computer', null, [], 'ok']]) {
   const t = await browser(s.url, { ctx: ua ? { userAgent: ua } : {} }), { p, btn, wait, sheet } = t; await p.addInitScript(([types, mode]) => { navigator.canShare = types.length ? d => types.includes(d.files[0].name.split('.').pop()) : undefined; navigator.share = async d => { window.sent = [d.files[0].name, d.files[0].type, d.files[0].size, d.title]; if (mode !== 'ok') throw new DOMException('no', mode); }; }, [types, mode]); await p.reload(); await wait(900);
   try {

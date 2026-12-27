@@ -1,5 +1,6 @@
-import re, glob, collections, sys
-root = '/home/claude/ericsocrat/tryvit/db/pipelines/'
+# Reads the TryVit copy of Open Food Facts data (data/fetch.sh tryvit). Used by pick.py. On its own it compares it with our list.
+import os, re, glob, collections, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); root = HERE + '/fetched/tryvit/db/pipelines/'
 def ok_code(c):
     if not re.fullmatch(r'\d{8}|\d{13}', c): return False
     d = [int(x) for x in c[:-1]][::-1]; return (10 - sum(x * (3 if i % 2 == 0 else 1) for i, x in enumerate(d)) % 10) % 10 == int(c[-1])
@@ -23,7 +24,7 @@ if __name__ == '__main__':
     print(len(d), 'products', len(bad), 'with a wrong check digit', len(odd), 'whose energy does not add up'); print(collections.Counter(x['cat'] for x in d.values()))
     # Against the products checked by hand on their pages
     same = diff = 0
-    for l in open('/home/claude/tools/food/brands.txt', encoding='utf8'):
+    for l in open(HERE + '/lists/brands.txt', encoding='utf8'):
         if l.startswith('#') or not l.strip(): continue
         codes, kind, unit, por, name, brand, alt, vals = l.rstrip('\n').split('|'); v = vals.split()[:8]
         for c in codes.split(','):

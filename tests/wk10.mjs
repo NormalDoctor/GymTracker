@@ -1,5 +1,6 @@
 // The new parts of 1.0 in Safari's engine: the 21 plates, the bar, the question about changes, and the picture of the month.
-import { safari } from './safari.mjs'; import { serve } from './lib2.mjs'; import fs from 'fs'; const s = await serve('/home/claude/dist/app'), t = await safari({ w: 390, h: 800 }); console.log(t.caps.browserName, t.caps.browserVersion); let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
+import * as where from '../tools/where.mjs';
+import { safari } from './safari.mjs'; import { serve } from './lib2.mjs'; import fs from 'fs'; const s = await serve(where.dist + '/app'), t = await safari({ w: 390, h: 800 }); console.log(t.caps.browserName, t.caps.browserVersion); let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
 const px = sel => t.run(sel => { const c = document.querySelector(sel); if (!c) return ''; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0, a = 0; for (let i = 3; i < d.length; i += 4) { a += d[i] > 0; h = (h * 31 + d[i - 1]) | 0; } return `${c.width} ${a > 0 ? 'drawn' : 'empty'} ${h}`; }, sel);
 try {
   await t.go(s.url); await t.wait(4000); await t.click('button', 'Use defaults', 900); await t.click('nav.tabs button', 'Train'); await t.click('button', 'New'); await t.click('.platebtn', null, 900); ok(await t.run(() => document.querySelectorAll('.pgroup [role=radio]').length) === 21, '21 plates'); await t.shot('/tmp/wk10-choose.png');

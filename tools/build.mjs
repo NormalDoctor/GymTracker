@@ -1,13 +1,14 @@
-// Builds GymTracker from the source folder. Usage: node build.mjs [source] [target]
+// Builds GymTracker from its source. Usage: node tools/build.mjs [source, usually app/] [target, usually dist/]
 //   <target>/app      the installable app: a handful of files in one folder, to be put on GitHub Pages or any other web address
 //   <target>/preview  the same app as a preview for Claude, without the parts a hosted preview can't use
-import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import { build } from 'esbuild';
-const src = process.argv[2] || '/home/claude/gryf', target = process.argv[3] || '/home/claude/dist', read = f => fs.readFileSync(path.join(src, f)), text = f => read(f).toString('utf8'), sha = b => crypto.createHash('sha256').update(b).digest('hex').slice(0, 20);
+import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import * as where from './where.mjs';
+const { build } = where.need('esbuild');
+const src = path.resolve(process.argv[2] || where.app), target = path.resolve(process.argv[3] || where.dist), read = f => fs.readFileSync(path.join(src, f)), text = f => read(f).toString('utf8'), sha = b => crypto.createHash('sha256').update(b).digest('hex').slice(0, 20);
 // Everything ready-made keeps its id for good, because what people logged points to it. This list only ever grows.
-const idFile = '/home/claude/tools/released-ids.json', data = async (f, names) => { const m = await import(path.join(src, 'js/data', f)); return names.flatMap(n => m[n].map(o => o.id)); };
+const idFile = where.root + '/tools/released-ids.json', data = async (f, names) => { const m = await import(path.join(src, 'js/data', f)); return names.flatMap(n => m[n].map(o => o.id)); };
 const now = { exercises: await data('exercises.js', ['PRESET_EXERCISES']), workouts: await data('workouts.js', ['PRESET_WORKOUTS']), programs: await data('workouts.js', ['PRESET_PROGRAMS']), foods: [...await data('foods.js', ['PRESET_FOODS']), ...await data('brands.js', ['PRESET_BRANDS'])], recipes: await data('recipes.js', ['PRESET_RECIPES']) };
 const known = fs.existsSync(idFile) ? JSON.parse(fs.readFileSync(idFile)) : {}; for (const [k, l] of Object.entries(known)) { const gone = l.filter(id => !now[k].includes(id)); if (gone.length) throw new Error(`Ready-made ${k} are missing, which would leave holes in people's logs: ${gone.join(', ')}`); }
-if (src === '/home/claude/gryf') fs.writeFileSync(idFile, JSON.stringify(now));
+if (src === where.app) fs.writeFileSync(idFile, JSON.stringify(now));
 const { VERSION, NAME, DATE, NEWS } = await import(path.join(src, 'js/version.js') + '?' + Date.now());
 
 // The drawings in one file: length of the list, the list, the pictures.

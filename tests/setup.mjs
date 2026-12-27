@@ -1,6 +1,7 @@
 // The setup screen: only for new people, "Use defaults", own choice, opened again from Settings, and on a (pretend) Android phone.
+import * as where from '../tools/where.mjs';
 import { open } from './lib.mjs'; import { execSync } from 'child_process';
-let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }; const root = process.env.ROOT || '/home/claude/dist/app', shots = '/home/claude/shots/setup-';
+let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }; const root = process.env.ROOT || where.dist + '/app', shots = where.out + '/shots/setup-';
 const all = [];
 for (const dark of [false, true]) {
   const { p, errs, close, c, url } = await open({ setup: true, root, dark, now: '2026-12-26T12:00:00' }); all.push(errs); const wait = (ms = 350) => p.waitForTimeout(ms), btn = n => p.getByRole('button', { name: n, exact: true }), sw = n => p.getByRole('switch', { name: new RegExp('^' + n) });

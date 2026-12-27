@@ -1,8 +1,9 @@
 """Turn the Everkinetic line drawings (CC BY-SA 4.0) into one two-frame WebP per exercise.
-Left cell = start position, right cell = the most recognisable position. Black ink on transparent."""
+Left cell = start position, right cell = the most recognisable position. Black ink on transparent.
+Usage: python3 -I data/drawings.py, about 4 minutes. Needs data/fetch.sh everkinetic. Run data/makeicons.mjs afterwards."""
 import cv2, numpy as np, subprocess, os, sys
 from PIL import Image
-EK='/home/claude/research/gh/everkinetic/src/'; OUT='/home/claude/gryf/img/ex/'; TMP='/home/claude/research/out/svgpng/'
+HERE=os.path.dirname(os.path.abspath(__file__)); EK=HERE+'/fetched/everkinetic/src/'; OUT=HERE+'/../app/img/ex/'; TMP='/tmp/svgpng/'; os.makedirs(TMP,exist_ok=True)
 CELL=560; PAD=14
 MAP='''
 bench-press bench-press 12

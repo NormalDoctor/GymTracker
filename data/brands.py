@@ -1,8 +1,8 @@
-# Checks the brand products and packs them into the app. python3 -I brands.py [write]
-import re, sys
-src = '/home/claude/tools/food/brands.txt'; out = '/home/claude/gryf/js/data/brands-data.js'
+# Checks the brand products in data/lists/brands.txt and packs them into the app. Usage: python3 -I data/brands.py [write]
+import os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); src = HERE + '/lists/brands.txt'; out = HERE + '/../app/js/data/brands-data.js'
 foods = {}
-for l in open('/home/claude/gryf/js/data/foods-data.js', encoding='utf8'):
+for l in open(HERE + '/../app/js/data/foods-data.js', encoding='utf8'):
     p = l.rstrip('\n').split('|')
     if len(p) == 9: foods[p[0].rstrip('*')] = p
 def ok_code(c):

@@ -1,1 +1,6 @@
+node_modules/
+dist/
+out/
 android/build/
+data/fetched/
+__pycache__/

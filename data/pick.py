@@ -1,10 +1,11 @@
-# Finds the picked products in the TryVit copy of Open Food Facts data, checks them, and writes them in the form of brands.txt.
-import re, sys; sys.path.insert(0, __file__.rsplit('/', 1)[0]); import tvn
+# Finds the products named in a list like data/lists/pick.txt in the TryVit copy of Open Food Facts data, checks them, and writes them in the
+# form of brands.txt to /tmp/picked.txt. Usage: python3 -I data/pick.py [list]. Needs the data once: data/fetch.sh tryvit
+import os, re, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import tvn
 d = tvn.load(); used = set()
-for l in open('/home/claude/tools/food/brands.txt', encoding='utf8'):
+for l in open(HERE + '/lists/brands.txt', encoding='utf8'):
     if l[0] != '#' and '|' in l: used |= set(l.split('|')[0].split(','))
 out, miss, odd = [], [], []
-for l in open(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/tools/food/pick.txt', encoding='utf8'):
+for l in open(sys.argv[1] if len(sys.argv) > 1 else HERE + '/lists/pick.txt', encoding='utf8'):
     l = l.rstrip('\n')
     if not l or l[0] == '#': continue
     where, name, brand, kind, unit, por, alt = l.rsplit('|', 6); b, n = where.split('~', 1)

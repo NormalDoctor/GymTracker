@@ -1,5 +1,6 @@
 // The scanner against pictures and a live (played back) camera, and everything that hangs on barcodes.
-import { open } from './lib.mjs'; import fs from 'fs'; const dir = '/home/claude/research/scan/img/';
+import * as where from '../tools/where.mjs';
+import { open } from './lib.mjs'; import fs from 'fs'; const dir = where.files + '/scan/';
 const cam = c => ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${dir}cam-${c}.mjpeg`]; let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
 const tools = p => { const wait = (ms = 300) => p.waitForTimeout(ms), sheet = () => p.locator('.sheet').last(); return { wait, sheet, btn: n => p.getByRole('button', { name: n, exact: true }), S: (f, a) => p.evaluate(async ([src, a]) => { const S = await import('/js/store.js'), F = await import('/js/lib/food.js'), U = await import('/js/lib/util.js'), X = await import('/js/share.js'); return await (new Function('S', 'F', 'U', 'X', 'a', 'return (' + src + ')(S,F,U,X,a)'))(S, F, U, X, a); }, [f.toString(), a]), tab: async t => { await p.locator('nav.tabs button', { hasText: t }).click(); await wait(350); }, word: async t => { await p.locator('.words').first().getByRole('tab', { name: t, exact: true }).click(); await wait(250); } }; };
 // 1 pictures, straight through the reader

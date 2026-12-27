@@ -13,7 +13,7 @@ run(async () => {
   // Everything of the page gone, down to its folder
   stop(); inside('rm -rf app_webview'); await start(); await wait(800); ok((await all()).text === a.text, 'even when the whole web storage is gone');
   // Installed over
-  note(adb('install', '-r', process.env.APK || 'out/gymtracker-test.apk').trim()); await start(); await wait(800); ok((await all()).text === a.text, 'a new version over the old one keeps the log'); ok(await has('Food today'), 'and opens as usual');
+  note(adb('install', '-r', process.env.APK).trim()); await start(); await wait(800); ok((await all()).text === a.text, 'a new version over the old one keeps the log'); ok(await has('Food today'), 'and opens as usual');
   // A broken storage: the start-up help offers the second copy
   stop(); note(inside('cd app_webview/Default/IndexedDB && for f in */*; do echo broken > $f; done; ls -la *')); await start(); await wait(3000); shot('broken'); note((await text()).slice(0, 300).replace(/\n+/g, ' | ')); if (await has('Use the second copy')) { await tap('Use the second copy').catch(() => {}); await wait(5000); await connect(); await wait(1500); shot('second'); } ok((await all()).text === a.text, 'a damaged storage comes back too', (await text()).slice(0, 200));
 });
