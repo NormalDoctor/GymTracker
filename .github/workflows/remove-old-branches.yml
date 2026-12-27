@@ -1,0 +1,24 @@
+# Removes the branches from before 27 December 2026 that have done their work: "source", which is part of main now, "android", whose history is
+# kept as the tag "history/android-1.0", and the results of old tests on "android-out…". It only runs when it is started by hand.
+name: Remove old branches
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Remove them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: repos/${{ github.repository }}
+        run: |
+          gh api "$R/branches?per_page=100" --paginate --jq '.[].name' | grep -E '^(source|android(-out.*)?)$' > branches.txt || echo "There are none."
+          while read -r b; do
+            case "$b" in
+              source) [ "$(gh api "$R/compare/main...source" --jq .ahead_by)" = 0 ] || { echo "kept $b: main doesn't have all of it"; continue; } ;;
+              android) [ "$(gh api "$R/compare/history%2Fandroid-1.0...android" --jq .ahead_by)" = 0 ] || { echo "kept $b: the tag doesn't have all of it"; continue; } ;;
+            esac
+            gh api -X DELETE "$R/git/refs/heads/$b" && echo "removed $b"
+          done < branches.txt

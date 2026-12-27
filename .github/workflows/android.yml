@@ -1,12 +1,19 @@
-# Builds the Android app and tries it on simulated phones. What comes out is put on branches named "android-out...".
-# Which tests run on which Android version is written in android/test/now.txt, one "test API kind" on each line.
+# Builds the Android app from docs/ and android/, signs it, and tries it on simulated phones. It only runs when it is started: with
+# tools/phones.sh, or on GitHub under Actions, "Android", "Run workflow". What comes out is on the branch "test-results".
+#
+# Tests: "none" only builds and signs, "all" takes the list in android/test/all.txt, anything else is a list of its own, such as
+# "rest 36 default, update 34 default": the test, the Android API level, the kind of system image.
 name: Android
 on:
-  push:
-    branches: [android]
   workflow_dispatch:
+    inputs:
+      tests:
+        description: 'Tests: none, all, or a list such as: rest 36 default, update 34 default'
+        default: none
 permissions:
   contents: write
+concurrency:
+  group: android
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,26 +21,45 @@ jobs:
     outputs:
       tests: ${{ steps.list.outputs.tests }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - name: docs/ has to be what the source makes
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1 }
+        run: |
+          (cd tools && npm ci --no-audit --no-fund --loglevel=error)
+          tools/site.sh check
       - name: Build
         run: |
           mkdir -p out && set -o pipefail
           android/build.sh 2>&1 | tee out/build.txt
-          cp android/build/gymtracker.apk out/gymtracker-unsigned.apk
+          cp android/build/gymtracker.apk out/unsigned.apk
           node android/test/apis.mjs > out/apis.txt 2>&1 || true
           android/build.sh debug 2>&1 | tee -a out/build.txt
-          cp android/build/gymtracker.apk out/gymtracker-test.apk
-          keytool -genkeypair -keystore /tmp/test.p12 -storetype PKCS12 -storepass testing -keyalg RSA -keysize 2048 -validity 100 -alias t -dname CN=test 2>/dev/null
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks /tmp/test.p12 --ks-pass pass:testing out/gymtracker-test.apk
-          rm -f out/*.idsig
-      - id: list
+      - name: Sign the test version with a key for the day, and make sure that such a key is refused for the real one
         run: |
-          echo "tests=$(jq -Rnc '[inputs | select(test("\\S")) | split(" ") | {test: .[0], api: .[1], kind: (.[2] // "google_apis")}]' android/test/now.txt)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+          keytool -genkeypair -keystore /tmp/day.p12 -storetype PKCS12 -storepass testing -keyalg RSA -keysize 2048 -validity 100 -alias t -dname CN=test 2>/dev/null
+          export SIGNING_KEY="$(base64 /tmp/day.p12)" SIGNING_PASSWORD=testing
+          EXPECT=$(keytool -exportcert -keystore /tmp/day.p12 -storepass testing -alias t 2>/dev/null | sha256sum | cut -d' ' -f1) android/sign.sh android/build/gymtracker.apk out/test.apk
+          if android/sign.sh out/unsigned.apk /tmp/wrong.apk; then echo "android/sign.sh took a key that isn't ours"; exit 1; fi
+      - name: Sign the real one
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          set -o pipefail
+          if [ -z "$SIGNING_KEY" ]; then echo "::warning::Not signed: the secrets SIGNING_KEY and SIGNING_PASSWORD are missing. See notes/releasing.md"; echo "not signed: the secrets are missing" > out/signed.txt; exit 0; fi
+          android/sign.sh out/unsigned.apk out/GymTracker.apk 2>&1 | tee out/signed.txt
+      - name: Fetch the version people have now
+        run: |
+          git fetch -q --depth 1 origin main; f=$(git ls-tree --name-only origin/main download/ | grep '\.apk$' | tail -1)
+          git show "origin/main:$f" > out/before.apk; echo "before: $f" | tee -a out/build.txt
+      - id: list
+        env: { TESTS: "${{ inputs.tests || 'none' }}" }
+        run: |
+          case "$TESTS" in none) L= ;; all) L=$(cat android/test/all.txt) ;; *) L=$(tr ',;' '\n\n' <<< "$TESTS") ;; esac
+          if [ ! -f out/GymTracker.apk ] && grep -qE '^ *(final|update) ' <<< "$L"; then echo "::warning::The tests final and update need the signed app, so they are left out."; L=$(grep -vE '^ *(final|update) ' <<< "$L" || true); fi
+          echo "tests=$(jq -Rnc '[inputs | gsub("^\\s+|\\s+$"; "") | select(. != "") | split(" ") | {test: .[0], api: .[1], kind: (.[2] // "google_apis")}]' <<< "$L")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
         with: { name: apk, path: out }
-      - name: Send the result back
-        if: always()
-        run: android/test/back.sh android-out "${{ github.token }}"
   try:
     needs: build
     if: needs.build.outputs.tests != '[]'
@@ -44,22 +70,45 @@ jobs:
     name: ${{ matrix.test }} on ${{ matrix.api }} ${{ matrix.kind }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      OUT: out/${{ matrix.test }}-${{ matrix.api }}-${{ matrix.kind }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            android
+            docs
+      - uses: actions/download-artifact@v8
         with: { name: apk, path: apk }
       - name: Start a simulated phone
         run: |
-          mkdir -p out
-          android/test/emulator.sh ${{ matrix.api }} ${{ matrix.kind }} 2>&1 | tee out/phone.txt
+          mkdir -p "$OUT"
+          android/test/emulator.sh ${{ matrix.api }} ${{ matrix.kind }} 2>&1 | tee "$OUT/phone.txt"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
       - name: Try the app
         run: |
-          A=apk/gymtracker-test.apk; if [ -f android/test/$(basename ${{ matrix.test }}).apk ]; then A=android/test/$(basename ${{ matrix.test }}).apk; fi
+          case ${{ matrix.test }} in final) A=apk/GymTracker.apk ;; update) A=apk/before.apk ;; *) A=apk/test.apk ;; esac
           adb install -r "$A"; adb logcat -c || true
-          APK=$A OUT=out timeout 1200 node android/test/${{ matrix.test }}.mjs 2>&1 | tee out/test.txt || true
-      - name: Send the result back
+          APK=$A NEW=apk/GymTracker.apk timeout 1200 node android/test/${{ matrix.test }}.mjs 2>&1 | tee "$OUT/test.txt" || true
+      - if: always()
+        run: cp /tmp/emulator.txt "$OUT/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
         if: always()
+        with: { name: "test-${{ matrix.test }}-${{ matrix.api }}-${{ matrix.kind }}", path: out }
+  results:
+    needs: [build, try]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: android }
+      - uses: actions/download-artifact@v8
+        with: { name: apk, path: out/apk }
+      - uses: actions/download-artifact@v8                             # One folder for each test
+        with: { pattern: test-*, path: out, merge-multiple: true }
+      - name: Put everything on the branch "test-results", in place of what was there
+        run: android/test/back.sh test-results "${{ github.token }}"
+      - name: Say what failed
         run: |
-          cp /tmp/emulator.txt out/ 2>/dev/null || true
-          android/test/back.sh "android-out-${{ matrix.test }}-${{ matrix.api }}-${{ matrix.kind }}" "${{ github.token }}"
+          cat out/summary.txt; ! grep -q '^FAIL' out/summary.txt

@@ -23,3 +23,9 @@ plates 34 default
 plates 36 default
 chat 34 default
 chat 36 google_apis
+first 36 default
+final 34 default
+final 36 default
+update 33 google_apis
+update 34 default
+update 36 default

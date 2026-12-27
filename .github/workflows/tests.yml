@@ -1,0 +1,72 @@
+# Runs the browser tests, several sets at a time, and checks that the published files belong together. It runs when something is pushed to the
+# branches "next" or "main". On "main" it only does the second part, because everything there has been on "next" before.
+name: Tests
+on:
+  push:
+    branches: [next, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+jobs:
+  files:
+    name: The published files belong together
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: cd tools && npm ci --no-audit --no-fund --loglevel=error
+      - run: tools/check.sh
+      - run: tools/site.sh check
+      - name: The app in download/ is made from docs/ and signed with the right key (on "next" it may lag behind)
+        run: tools/released.sh || [ "$GITHUB_REF" != refs/heads/main ]
+  browser:
+    name: ${{ matrix.sets }}
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        sets:
+          - fwidths
+          - edit
+          - food food2 meals
+          - flows t8 t9 codes plan shop
+          - swidths plates active gyms prices supps recap
+          - stats weight suggest week setup chat guide data
+          - xchg upgrade idle offline update share
+          - android awidths setupwidths widths
+          - nwidths
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: cd tools && npm ci --no-audit --no-fund --loglevel=error
+      - run: google-chrome --version && tests/all.sh ${{ matrix.sets }}
+      - name: What the bad ones said
+        if: failure()
+        run: for t in ${{ matrix.sets }}; do echo "=== $t"; tail -c 6000 /tmp/t-$t.log; done
+  safari:
+    name: Safari's engine
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04                                             # Newer ones don't have these packages under these names any more
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: cd tools && npm ci --no-audit --no-fund --loglevel=error
+      - run: |
+          sudo apt-get update -q > /dev/null && sudo apt-get install -y -q webkit2gtk-driver libwebkit2gtk-4.1-0 xvfb > /dev/null
+          which WebKitWebDriver; ls /usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser; dpkg -s libwebkit2gtk-4.1-0 | grep ^Version
+      - run: tests/all.sh wk10 wk
+      - name: What the bad ones said
+        if: failure()
+        run: for t in wk10 wk; do echo "=== $t"; tail -c 6000 /tmp/t-$t.log; done
