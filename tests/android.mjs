@@ -2,7 +2,8 @@
 import * as where from '../tools/where.mjs';
 import { open } from './lib.mjs'; import { FAKE } from './fakephone.mjs';
 let good = 0, bad = 0; const ok = (is, what, more = '') => { if (is) good++; else bad++; console.log(is ? 'ok  ' : 'FAIL', what, is ? '' : typeof more === 'string' ? more : JSON.stringify(more)?.slice(0, 400)); };
-const s = await open({ setup: true, root: process.env.ROOT || where.dist + '/app', w: 412, h: 860 }); const { p, c, errs } = s; await p.evaluate(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); localStorage.clear(); indexedDB.deleteDatabase('gryf'); }); await p.goto('about:blank'); errs.length = 0; await c.addInitScript(FAKE);
+// The pretend phone is there from the start. Opening the web version first and clearing up after it once left its service worker behind.
+const s = await open({ blank: true, root: process.env.ROOT || where.dist + '/app', w: 412, h: 860 }); const { p, c, errs } = s; await c.addInitScript(FAKE);
 const load = async () => { await p.goto(s.url); await p.waitForFunction(() => document.querySelector('nav.tabs, .screen'), null, { timeout: 15000 }); await p.waitForTimeout(400); }, calls = n => p.evaluate(n => window.__calls.filter(x => !n || x[0] === n), n), last = async n => (await calls(n)).at(-1), body = () => p.evaluate(() => document.body.innerText), on = (n, d) => p.evaluate(([n, d]) => window.GYMTRACKER.on(n, d), [n, d]);
 const tap = async (t, o = {}) => { await p.getByRole(o.role || 'button', { name: t, exact: o.exact }).nth(o.nth || 0).click(); await p.waitForTimeout(o.wait || 350); };
 await load();
@@ -13,7 +14,7 @@ await sw('Train without').click(); await tap('Start', { exact: true, wait: 600 }
 await p.evaluate(async () => { localStorage.clear(); await new Promise(r => { const q = indexedDB.deleteDatabase('gryf'); q.onsuccess = q.onerror = q.onblocked = r; }); }); await p.goto('about:blank'); await load(); await tap('Use defaults', { exact: true, wait: 500 });
 ok(!(await calls('ask')).some(x => x[1] === 'notify'), 'and asks nothing with the defaults'); await load();
 ok((await calls('ready')).length === 1, 'tells the shell that it is ready'); ok((await last('bars'))?.[1] === '#161616', 'colours the area behind the clock', await last('bars'));
-ok(!/home screen|Install/.test(await body()), 'no word about installing'); ok(await p.evaluate(() => !navigator.serviceWorker.controller) && (await p.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)) === 0, 'no service worker');
+ok(!/home screen|Install/.test(await body()), 'no word about installing'); { const left = await p.evaluate(async () => [navigator.serviceWorker.controller?.state, ...(await navigator.serviceWorker.getRegistrations()).map(r => [r.installing, r.waiting, r.active].map(w => w?.state || '-').join('/'))].filter(Boolean)); ok(!left.length, 'no service worker', left); }
 
 // ---------- Training: the rest is handed over ----------
 await tap('Start empty'); await tap('Add exercises'); await p.locator('#search').fill('bench press'); await p.waitForTimeout(600); await p.locator('[role=dialog]').getByText('Barbell bench press', { exact: true }).first().click(); await p.waitForTimeout(300); await p.locator('[role=dialog]').getByRole('button', { name: /^Add/ }).last().click(); await p.waitForTimeout(700);
