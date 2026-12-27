@@ -1,22 +1,56 @@
-# Inputs of the data scripts
+# Foods, products, exercises, drawings
 
-The scripts in `tools/` have fixed paths: what is in `source/` was under `/home/claude/` (`gryf`, `tools`, `research`, `old`, `later`), and the repository itself was at `/home/claude/gymtracker`.
+What the app brings along is made here. Every script writes straight into `app/`. Run on 27 December 2026, all of them gave exactly the files that
+are in version 1.0.
 
-## Not in here: too big, or not ours to publish
+The build stops if an id that was ever released is missing (`tools/released-ids.json`), because people's logs point to it.
 
-| What | From | Version and date | Goes to | Used by |
-|---|---|---|---|---|
-| `NUT_DATA.txt` (29.6 MB), USDA Standard Reference | https://github.com/syntagmatic/usda-sqlite, `data/` | commit `50f78af3d455901f8d4ab33f003cf6f515996968`, 2015-08-21 | `research/gh/sr/syntagmatic_usda-sqlite/data/` | `sr.py`, `foods.py` |
-| `fooddata.csv` (66 MB), USDA FoodData Central | inside `food/pyf/pyfooda-0.6.0-py3-none-any.whl`, which is here: `python3 -m zipfile -e pyfooda-0.6.0-py3-none-any.whl .` | pyfooda 0.6.0 (PyPI), 2026-02-21 | `research/food/pyf/pyfooda/data/` | `usda.py`, `foods.py` |
-| Everkinetic drawings (`src/`, 278 MB), CC BY-SA 4.0 | https://github.com/everkinetic/data | commit `446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6`, 2022-02-20 | `research/gh/everkinetic/` | `drawings.py` |
-| TryVit, a list of Polish products from Open Food Facts (`db/pipelines/`, 12 MB). Its author offers the curated data under CC BY-NC-SA 4.0 | https://github.com/ericsocrat/tryvit | commit `94d4457fe97170e2d417fb9193dcc93e4e895a14`, 2026-12-17 | `ericsocrat/tryvit/` | `tvn.py`, `pick.py` |
+## Adding things
 
-## In here
+**Foods** (849). Add a line to `lists/list1.txt` to `list3.txt`, then `python3 -I data/foods.py write`. The code at the start says where the values
+come from: a number is Ciqual, `s…` the USDA Standard Reference, `F…` a dish of the USDA by its name, `L…` a typical label (the table `L` in
+`foods.py`), `M…` a mix, `P…` a pure substance. A second code after `+` fills the gaps of the first. To find codes: `python3 -I data/sr.py "beef raw"`,
+the same with `usda.py`; `ciqual.py` lists the groups of Ciqual and `cnames.py <group>` the foods in one.
 
-| What | From | Version and date |
-|---|---|---|
-| Ciqual 2025 (Anses), Etalab Open Licence 2.0 | https://github.com/openfoodfacts/openfoodfacts-server, `external-data/ciqual/ciqual/` | table of 2025-11-03, commit `ae942841f471cae6553d2980dbde0f38c6c7fe15`, 2026-12-25 |
-| `FOOD_DES.txt`, `WEIGHT.txt`, USDA Standard Reference, public domain | https://github.com/syntagmatic/usda-sqlite, `data/` | commit `50f78af3d455901f8d4ab33f003cf6f515996968`, 2015-08-21 |
-| react-native-body-highlighter, MIT | npm | 3.2.0 |
-| Archivo (`@fontsource-variable/archivo`), OFL 1.1 | npm | 6.0.0 |
-| `tools/node_modules`: preact, htm, zxing-wasm, and from lucide-static only the 115 icons the app uses | npm | 10.29.8, 3.1.1, 3.1.9, 1.96.0 |
+**Products** (558 with 621 barcodes). A line straight into `lists/brands.txt`, then `python3 -I data/brands.py write`. Or from TryVit: a line in
+`lists/pick2.txt` (brand and name as TryVit writes them, then what the app shows), `python3 -I data/pick.py <list>`, and the lines from
+`/tmp/picked.txt` go into `brands.txt`. A product's id is `b` plus the **first** barcode in its line, so new ones go to the end. What a label doesn't
+say is estimated from the plain food named in the line.
+
+**Exercises** (219). A line in `app/js/data/exercises-upper.js` or `exercises-lower.js`. Workouts and programs are in `workouts.js`, recipes in
+`recipes.js`. All texts there are written by hand.
+
+**Drawings** (170). A line in `MAP` in `drawings.py`: our id, the name at Everkinetic, the order of the two pictures. Then `python3 -I data/drawings.py`
+(about 4 minutes) and `node data/makeicons.mjs`, which also lists the drawings. 46 exercises have none and three borrow one.
+
+**Icons.** Put the SVG from Lucide 1.96.0 into `sources/lucide`, or one of our own into `sources/own`, add it to the list in `makeicons.mjs` and run it.
+The app icon: `rsvg-convert -w 192 -h 192 app/icons/icon.svg -o app/icons/icon-192.png`, the same with 180 and 512. `icon-maskable-512.png` is the
+icon at about 82% of its size; its original is gone.
+
+**Body diagram.** `node data/makebody.mjs`.
+
+**Bundled code** in `app/js/vendor`. Bundle `vendor-entry.js` with `esbuild --bundle --format=esm --minify` next to preact 10.29.8 and htm 3.1.1, and
+a file with the line `export { prepareZXingModule, readBarcodes } from 'zxing-wasm/reader';` next to zxing-wasm 3.1.9. The comment in the first line
+is put in front by hand. The packages as they were used are in Git: `git show 4447ea0:source/tools/node_modules/…`.
+
+## Where the inputs come from
+
+| What | From | Version | Where |
+| --- | --- | --- | --- |
+| Ciqual 2025 (Anses), Etalab Open Licence 2.0 | openfoodfacts/openfoodfacts-server, `external-data/ciqual/ciqual/` | table of 3 November 2025, commit `ae942841` | `sources/ciqual` |
+| USDA Standard Reference, public domain | syntagmatic/usda-sqlite, `data/` | commit `50f78af3` | `sources/usda-sr`, the big table `NUT_DATA.txt` with `data/fetch.sh usda` |
+| USDA FoodData Central, public domain | the Python package pyfooda | 0.6.0 | `sources/usda-fdc`, read from inside the package |
+| Polish products from Open Food Facts | ericsocrat/tryvit, `db/pipelines/` | commit `94d4457f` | `data/fetch.sh tryvit`. Its author offers it under CC BY-NC-SA 4.0, so it stays out of this repository |
+| Exercise drawings by Everkinetic, CC BY-SA 4.0 | everkinetic/data | commit `446bb9a3` | `data/fetch.sh everkinetic`, about 280 MB |
+| Body diagram, MIT | react-native-body-highlighter | 3.2.0 | `sources/body-highlighter` |
+| Icons, ISC | lucide-static, only those the app uses | 1.96.0 | `sources/lucide` |
+| Typeface Archivo, OFL 1.1 | @fontsource-variable/archivo | 6.0.0 | `sources/archivo` |
+
+## Values to be careful with
+
+- 36 foods with the source `l` have typical label values and no vitamins, 48 with `m` are put together from several sources.
+- `brands.py` prints nine products whose energy doesn't fit their other values. For the beers the alcohol is missing in the source.
+- Two ciders have no confirmed barcode. They have a name in that place, and it is part of their id.
+- For products the salt is left out where the source gives a missing or unbelievable value.
+- The muscle groups and texts of the exercises come without a source.
+- The API of Open Food Facts doesn't allow robots. Read single pages instead.

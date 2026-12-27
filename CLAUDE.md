@@ -1,0 +1,69 @@
+# GymTracker: how to work on it
+
+An offline log for workouts, food and body weight. One app in two forms: a web version (GitHub Pages) and an Android app that packs the same
+files. Plain HTML, CSS and JavaScript modules with Preact, no framework around it. The Android part is a thin Java shell without Gradle.
+
+People's logs are only on their devices. **Nothing you change may lose them or cut them off from updates.** Read "What must never change" first.
+
+## Where things are
+
+| Folder | What is in it |
+| --- | --- |
+| `app/` | The source of the app. `app/README.md` says what each part does |
+| `android/` | The shell around it, and the tests on simulated phones. `android/README.md` |
+| `data/` | What foods, products, exercises, drawings and icons are made from. `data/README.md` |
+| `tests/` | The browser tests. `tests/README.md` |
+| `tools/` | Build, checks, the way to GitHub's simulated phones |
+| `docs/` | The finished web version. **Built, never edit it.** GitHub Pages only serves a folder with this name |
+| `download/` | The finished, signed Android app of the current release |
+| `later/` | Finished but parked: plates that move |
+| `notes/` | Decisions, open points, how a release is made |
+
+## Commands
+
+They work from any clone, in any folder.
+
+| | |
+| --- | --- |
+| `node tools/build.mjs` | Builds into `dist/` (not in Git): `dist/app` is the web version, `dist/preview` a preview for a Claude artifact |
+| `tools/site.sh` | Builds and replaces `docs/`. `tools/site.sh check` only compares |
+| `tools/check.sh` | Reads every script as a module. `node --check` alone overlooks mistakes |
+| `tests/all.sh` | Builds and runs the usual tests, about 17 minutes. With names only those: `tests/all.sh food food2` |
+| `tools/phones.sh` | GitHub builds and signs the Android app of this branch and puts it into `out/phones/`. With `all` or a list it also runs the tests on simulated phones |
+
+They need Node 22, esbuild 0.28.2, Playwright 1.63.0 and Chrome. In Claude's workspace all of that is there; elsewhere run `npm ci` in `tools/`.
+There is no Android SDK in Claude's workspace, and no Safari engine. GitHub does both.
+
+## Branches
+
+- `main` is what people have. Everything on it belongs together: `app/`, `docs/` and `download/` come from the same build.
+- `next` is for work. A push there runs all browser tests on GitHub in about 6 minutes, Safari's engine included.
+- `test-results` holds what came out of the last run on simulated phones. It is overwritten every time.
+
+## Rules
+
+- **Only push to `main` after the owner's yes.** `next` is free.
+- The guide in the app (`app/js/data/guide.js`) changes together with the app. `guide.mjs` fails when a setting isn't mentioned or a button in the text doesn't exist.
+- Strictly offline. No request to any server, no lookup of barcodes, no internet permission on Android.
+- Editing saves only with Done or Save. Leaving in any other way asks whether to discard the changes: `nav.useDraft` for pages, `nav.useAsk` for dialogs. What is logged is saved at once.
+- Look and wording: `notes/decisions.md`. The colours are settled.
+- Class names share one style sheet. Search `app/css/app.css` before you use a new one.
+- This repository is public. No signing key, no passwords, no personal data, not in tests either.
+
+## What must never change
+
+- **The signing key.** Android refuses an update signed with another one. It is in the secrets of this repository, see `notes/releasing.md`.
+- **Android's version code only goes up.** It is 10000 + the version: 1.0 is 20000, 1.0.1 is 20001, 1.1 is 20100.
+- **Names that hold data**, some of them older than the name of the app: the database `gryf` (stores and `VERSION = 1` in `app/js/db.js`), the database `gymtracker-copies`, the caches `gymtracker-now` and `gymtracker-app-…`, `app: 'gymtracker'` and `kind`, `format`, `schema` in files, `GymTrackerPhone` and `GYMTRACKER`, the package `io.github.normaldoctor.gymtracker`. Files marked `gryf` have to stay readable.
+- **Ids** of foods, products, exercises, workouts, programs, recipes and plates. Logs point to them. The build stops if one is missing (`tools/released-ids.json`). A product's id is `b` plus the first barcode in its line, so new barcodes go to the end.
+- **The two addresses.** `normaldoctor.github.io` for the web version: with another domain, logs stay behind, and with another path, installed apps stop finding updates. `https://appassets.androidplatform.net/` inside the Android app.
+- **`docs/` stays flat**, and `version.json` keeps its form: installed apps read `build`, `files`, `name` and `news`. `sw.js` stays as it is, to the byte.
+- **In the shell:** the class names of the widget, the notification channels, `log.db`, the settings file `app`, `io.github.normaldoctor.gymtracker.files`.
+- **Never make a new repository under an earlier name of this one.** Links in released versions go there, and GitHub forwards them only as long as that name is free.
+
+If stored data needs a new form: raise `SCHEMA` and add a step to `STEPS` in `app/js/store.js`. New things have gone into the store `kv` so far.
+
+## How the owner likes to work
+
+Short messages, read on a phone. Work in steps, with something to look at after each one. Ask before big extra features. During longer work, a
+short update in the chat every 10 minutes on the clock: what is done, what is next. Files with personal data go into the chat, never on GitHub.

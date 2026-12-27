@@ -1,0 +1,55 @@
+# What was decided
+
+The first list comes from the owner and only changes with their word. The second was worked out along the way and can be changed.
+
+## Settled by the owner
+
+**Look**
+
+- The colours of the first preview are approved.
+- Plates come in two groups, colour and metallic, all on one page under their headers. The metals: gold, silver, iron, copper, a green and a blue one.
+- The plates that move (`later/thematic-plates`) were finished, then left out of 1.0. They may come later.
+- The body weight drawn as a barbell is an option, off at first. The widget comes in several sizes, two columns wide among them.
+
+**Wording**
+
+- The name is GymTracker. English texts, Polish names allowed everywhere.
+- The area on top of Train is called "Active workouts". The question when you leave an editor: "Do you want to discard changes?", Yes or No.
+
+**Behaviour**
+
+- Strictly offline. No barcode lookup on the internet, no internet permission in the Android app.
+- An update never loses data. There is a full backup in Settings that can be restored.
+- Fast with ten years of regular use.
+- Editing saves only with Done or Save. Any other way out asks first.
+- Every value can be typed. Ready-made items can be hidden. Everything can be shared as JSON.
+- Every food can have a barcode, and known brand products bring theirs along.
+- Shopping list: animations, and a grace period after a tap.
+- Meals: several ways to split the day, with a section for snacks that can be switched off.
+- Meal plan: a calendar with a sliding window for several days, one tap for one day. Meals can be moved, edited and deleted.
+- Weekly plan without an end, every week or every two weeks, separate from the programs, with optional workouts. "This week" follows the active plan.
+- Supersets, muscle map and plate calculator are always on. One-rep max is chosen for each exercise, on for bench press, squat and deadlift.
+- New people see a setup first, "Use defaults" skips it. With programs off, the Plan tab shows only the weekly plan.
+- Workouts can be sorted by hand after a tap on Edit. The ones of the active plan stand on top.
+- Similar exercises, several gyms, food prices, supplements and the monthly recap can be switched off. They are on at first.
+- Export and import has a button that copies a prompt for a chatbot, which explains the exact format of the file.
+- The guide and "Restore default settings" are the last two things in Settings.
+- The estimate of burned calories under Weight stays, for information.
+- The web version and the Android app stay side by side.
+
+**Turned down**
+
+- An adaptive calorie target, progress photos.
+- For now: strength goals, interval timer, fridge and freezer, what still fits, body measurements, steps and sleep, plates to earn.
+
+## Worked out along the way
+
+- It looks like a printed training log: black on white (white on black in the dark), ruled lists, wide headings in Archivo, colour only from the plates. Protein is red, carbs blue, fat yellow, fibre green, alcohol black. A full plate is 100 kcal.
+- Plain words and sentence case, no middle dots. Buttons at least 44 px, text at least 13 px. A comma works as a decimal sign, search works without Polish accents.
+- No red for going over a target. Targets never fall below 1,200 kcal or the resting needs. Unknown nutrients count as "at least", never as zero.
+- Bronze is the seventh metal. The green and the blue one are called "Jade steel" and "Blue steel". New workouts take turns through eight colours and never get a metal.
+- The order you sort by hand is kept. Only the handles go away again.
+- 1.0 comes after 1.2.1 beta, so Android's version codes started again at 20000.
+- The Android shell has no third-party code. It keeps a second copy of the log, because Android may clear the storage of a web page.
+- Only the newest APK is in `download/`, and every release is one commit on `main`.
+- For US foods the energy is worked out from the parts. Values below the detection limit count half. Tomato passata uses the average of 19 labels.

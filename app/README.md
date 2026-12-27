@@ -1,6 +1,7 @@
-# GymTracker
+# The app
 
-A log for workouts, meals and body weight that works offline. Plain HTML, CSS and JavaScript modules, no build step to run it.
+Plain HTML, CSS and JavaScript modules with Preact. No build step is needed to run it: `node tests/serve.mjs app 8123` from the main folder, then
+open <http://127.0.0.1:8123/>.
 
 - `index.html` starts `js/app.js`, which picks the screen from `js/screens/`. `start.js` runs before it and helps when the app
   doesn't start: back to the version before, or the log as a file.
@@ -17,23 +18,29 @@ A log for workouts, meals and body weight that works offline. Plain HTML, CSS an
 - `js/calendar.js` is the calendar with a sliding window, `js/drag.js` moves food around in the plan.
 - `js/scan.js` reads barcodes on the device, with the camera or from a photo. `js/lib/codes.js` checks the numbers.
 - `js/data/` has the ready-made exercises, workouts, programs, foods, recipes and the sample data.
+- `js/nav.js` knows where you are. `useDraft` (pages) and `useAsk` (dialogs) keep unfinished changes and ask before they are lost, `back` and
+  `leave` go away.
+- `js/phone.js` and `js/android.js` talk to the Android shell. `js/screens/android.js` has the pages only the Android app shows.
+- `js/lib/plain.js` is the way in for data from other apps: the prompt for a chatbot, reading its answer, and what didn't fit.
+- `js/lib/plates.js` is the one list of plate colours. The same colours are in `css/app.css` and in the widget; `tests/plates.mjs` compares them.
+- `js/screens/setup.js` has `FEATURES`, the one list of optional features, for the setup and the settings.
+- `js/version.js` has the version, its name and what is new.
 
-## Building and releasing
+How it is built and released: `CLAUDE.md` and `notes/releasing.md` in the main folder.
 
-`node build.mjs` in the tools folder packs everything into 18 files for a web address (`dist/app`) and a preview for Claude
-(`dist/preview`). For a release: raise `VERSION` and `DATE` in `js/version.js`, add a line to `NEWS`, update the guide, run the
-tests, build, and upload all files.
+## Looks odd, is there for a reason
 
-Rules that keep people's logs safe:
-
-- The database keeps its name `gryf`, the app's first name.
-- Ids of ready-made exercises, workouts, programs, foods and recipes never change or disappear. The build checks this.
-- When something has to be stored differently, `SCHEMA` in `js/store.js` goes up by one and `STEPS` gets a function for it.
-- `sw.js` stays as it is whenever possible.
+- **The database is called `gryf`**, after the first name of the app, because it holds people's data.
+- **`js/scan.js` doesn't use `BarcodeDetector` in the Android app.** There it ends the whole app.
+- **`rounded` in `js/screens/recap.js`** draws rounded corners itself, because Safari 15 has no `roundRect`.
+- **Photos are stored as bytes**, because Safari can't always store blobs.
+- **Files leave the app in two taps** (`HandOver` in `js/screens/data.js`): first they are made, then saved or shared. An iPhone gets the share sheet only.
+- **`VERSION` in `js/db.js` stays 1.** A higher number would lock out the version before, which `start.js` goes back to in an emergency.
+- **Rows with `imp`** came in through a chatbot. A corrected file takes their place as long as they weren't changed since.
 
 ## Food values
 
-`js/data/foods-data.js` is generated, so don't edit it by hand. Values are per 100 g or 100 ml. An empty value means
+`js/data/foods-data.js` is generated, so don't edit it by hand. How: `data/README.md` in the main folder. Values are per 100 g or 100 ml. An empty value means
 "not known", which the app shows as "at least" in totals and never counts as zero.
 
 - Most foods come from the Ciqual 2025 table by Anses, France (Etalab open licence 2.0).

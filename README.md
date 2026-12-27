@@ -3,8 +3,8 @@
 A log for workouts, meals and body weight, made for the phone. It works without a connection, and everything you enter stays
 on your phone. There is no account and no server.
 
-This is a **pre-release of version 1.0**: complete and made for every day, before the last polish. Until then the app was called
-GymTracker, and this address still has the old name. Your log comes along with every update.
+This is a **pre-release of version 1.0**: complete and made for every day, before the last polish.
+Your log comes along with every update.
 
 ## Two ways to get it
 
@@ -12,7 +12,7 @@ Both are the same app, made from the same files. A backup of one can be restored
 
 | | Android app | Web version |
 | --- | --- | --- |
-| **Get it** | **[Download version 1.0 (pre-release)](https://github.com/NormalDoctor/gymtracker/raw/main/download/GymTracker-1.0.apk)** | **[Open the web version](https://normaldoctor.github.io/gymtracker/)** |
+| **Get it** | **[Download version 1.0 (pre-release)](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.0.apk)** | **[Open the web version](https://normaldoctor.github.io/GymTracker/)** |
 | Runs on | Android 8 or newer | iPhone, Android, computer |
 | Internet | Never. The app has no permission to use it, so Android blocks every connection | Once, to store the app on the device |
 | When the rest is over | Rings even with the phone locked | Rings while the app is on the screen |
@@ -38,7 +38,7 @@ Most of it can be switched off. A guide to all of it is in the app, in the setti
 
 The newest version is **1.0**, a pre-release from 26 December 2026. The app shows yours in its settings, under *The app*.
 
-1. On your phone, download [GymTracker-1.0.apk](https://github.com/NormalDoctor/gymtracker/raw/main/download/GymTracker-1.0.apk) (6 MB).
+1. On your phone, download [GymTracker-1.0.apk](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.0.apk) (6 MB).
 2. Open the file. Android asks once whether your browser may install apps. Allow it. If Google Play Protect wants to scan the
    app first, let it. On newer Samsung phones, Auto Blocker stops apps that don't come from a store. Switch it off in the
    phone's settings under *Security and privacy*, install GymTracker, and switch it on again.
@@ -53,20 +53,29 @@ certificate is `82:88:94:59:CC:86:80:4A:D4:3B:CB:D6:A8:5A:E0:62:FE:65:BA:2B:A5:5
 
 ### Installing the web version
 
-Open <https://normaldoctor.github.io/gymtracker/> on your phone, then follow “Put GymTracker on your home screen” in the app. On an
+Open <https://normaldoctor.github.io/GymTracker/> on your phone, then follow “Put GymTracker on your home screen” in the app. On an
 iPhone, install it before you log anything: the app on the home screen keeps a log of its own.
 
-## The files
+**Installed it before 27 December 2026?** The address has changed. The app on your home screen keeps working and keeps your log, but it
+doesn't find updates any more. Open the new address, install it there, and remove the old icon:
 
-| File | What it is |
+- On Android and on a computer your log is there already, as long as you use the same browser.
+- On an iPhone, save a backup in the old app first (*Settings*, *Your data*) and restore it in the new one.
+
+## What is in this repository
+
+| Folder | What it is |
 | --- | --- |
-| `index.html`, `app.js`, `app.css` | The app |
-| `start.js` | A safety net, in case the app doesn't start |
-| `pictures.bin`, `reader.wasm`, `archivo*.woff2` | The exercise drawings, the barcode reader and the typeface |
-| `sw.js`, `version.json`, `manifest.webmanifest`, `icon*` | Only for the web version: they store and update it on the device, and give it its name and icon |
+| `app/` | The source of the app |
+| `android/` | What turns it into the Android app, and its tests on simulated phones |
+| `docs/` | The finished web version, built from `app/`. This is what the address above shows. Don't edit it by hand: the app checks the fingerprint of every file and would refuse the update |
 | `download/` | The finished Android app, signed |
-| `android/` | What turns the same files into the Android app. `android/build.sh` builds it, with nothing but the Android SDK |
-| `licenses.txt` | Whose work is inside, and under which licence |
+| `data/` | What the foods, products, exercises and drawings are made from |
+| `tests/`, `tools/` | The browser tests, and the tools to build and release |
+| `later/` | Finished, but kept for later: plates that move |
+| `notes/` | What was decided, what is open, how a release is made |
 
-The app's files are built from its source. Don't edit them by hand: the web version checks the fingerprint of every file and would
-refuse the update.
+`node tools/build.mjs` builds the web version and `android/build.sh` the Android app. `CLAUDE.md` explains how to work on it.
+
+The licences of everything that isn't ours are in `docs/licenses.txt`. The list of products in `app/js/data/brands-data.js` contains information from
+[Open Food Facts](https://openfoodfacts.org) and is offered under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
