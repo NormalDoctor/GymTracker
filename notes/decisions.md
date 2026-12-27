@@ -13,7 +13,7 @@ The first list comes from the owner and only changes with their word. The second
 
 **Wording**
 
-- The name is GymTracker. English texts, Polish names allowed everywhere.
+- The name is GymTracker, everywhere: in the app, in this repository and in its old commits. English texts, Polish names allowed everywhere.
 - The area on top of Train is called "Active workouts". The question when you leave an editor: "Do you want to discard changes?", Yes or No.
 
 **Behaviour**
@@ -50,6 +50,7 @@ The first list comes from the owner and only changes with their word. The second
 - Bronze is the seventh metal. The green and the blue one are called "Jade steel" and "Blue steel". New workouts take turns through eight colours and never get a metal.
 - The order you sort by hand is kept. Only the handles go away again.
 - 1.0 comes after 1.2.1 beta, so Android's version codes started again at 20000.
+- The Android app has had its full name, `io.github.normaldoctor.gymtracker`, since 1.0.1 (27 December 2026). For Android it is another app than the one before, so people bring their log over with a backup once.
 - The Android shell has no third-party code. It keeps a second copy of the log, because Android may clear the storage of a web page.
 - Only the newest APK is in `download/`, and every release is one commit on `main`.
 - For US foods the energy is worked out from the parts. Values below the detection limit count half. Tomato passata uses the average of 19 labels.

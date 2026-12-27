@@ -4,7 +4,11 @@
 //
 // Keep this file as it is whenever possible. Browsers look for a new one by themselves now and then, and that is the only
 // thing they look at: the app itself never changes until you update it.
-const APP = 'gymtracker-app-', NOW = 'gymtracker-now';
+//
+// There are two kinds of caches: <name>-now says which version is in use, and <name>-app-<build> holds one version. The name is the one the
+// app had on the day it was stored on this device. That was another one before 27 December 2026, so it is looked up, here as well as in
+// js/update.js and start.js.
+const named = async () => (await caches.keys()).find(k => /^gym\w+-now$/.test(k))?.slice(0, -4) || 'gymtracker';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
@@ -15,9 +19,10 @@ self.addEventListener('fetch', e => {
 });
 
 async function answer(request, url) {
-  const page = request.mode === 'navigate', path = url.origin + url.pathname, now = await caches.open(NOW).then(c => c.match('version')).then(r => r && r.json()).catch(() => null);
+  const page = request.mode === 'navigate', path = url.origin + url.pathname, name = await named().catch(() => 'gymtracker');
+  const now = await caches.open(name + '-now').then(c => c.match('version')).then(r => r && r.json()).catch(() => null);
   if (now) {
-    const cache = await caches.open(APP + now.now), hit = await cache.match(path) || (page && await cache.match('./'));
+    const cache = await caches.open(`${name}-app-${now.now}`), hit = await cache.match(path) || (page && await cache.match('./'));
     if (hit) return hit;
     if (!page) return new Response('', { status: 404 });
   }

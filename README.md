@@ -3,8 +3,8 @@
 A log for workouts, meals and body weight, made for the phone. It works without a connection, and everything you enter stays
 on your phone. There is no account and no server.
 
-This is a **pre-release of version 1.0**: complete and made for every day, before the last polish.
-Your log comes along with every update.
+This is a **pre-release of version 1.0**: complete and made for every day, before the last polish. Your log
+comes along with every update.
 
 ## Two ways to get it
 
@@ -12,7 +12,7 @@ Both are the same app, made from the same files. A backup of one can be restored
 
 | | Android app | Web version |
 | --- | --- | --- |
-| **Get it** | **[Download version 1.0 (pre-release)](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.0.apk)** | **[Open the web version](https://normaldoctor.github.io/GymTracker/)** |
+| **Get it** | **[Download version 1.0.1 (pre-release)](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.0.1.apk)** | **[Open the web version](https://normaldoctor.github.io/GymTracker/)** |
 | Runs on | Android 8 or newer | iPhone, Android, computer |
 | Internet | Never. The app has no permission to use it, so Android blocks every connection | Once, to store the app on the device |
 | When the rest is over | Rings even with the phone locked | Rings while the app is on the screen |
@@ -36,9 +36,9 @@ Most of it can be switched off. A guide to all of it is in the app, in the setti
 
 ### Installing the Android app
 
-The newest version is **1.0**, a pre-release from 26 December 2026. The app shows yours in its settings, under *The app*.
+The newest version is **1.0.1**, a pre-release from 27 December 2026. The app shows yours in its settings, under *The app*.
 
-1. On your phone, download [GymTracker-1.0.apk](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.0.apk) (6 MB).
+1. On your phone, download [GymTracker-1.0.1.apk](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.0.1.apk) (6 MB).
 2. Open the file. Android asks once whether your browser may install apps. Allow it. If Google Play Protect wants to scan the
    app first, let it. On newer Samsung phones, Auto Blocker stops apps that don't come from a store. Switch it off in the
    phone's settings under *Security and privacy*, install GymTracker, and switch it on again.
@@ -48,8 +48,18 @@ The newest version is **1.0**, a pre-release from 26 December 2026. The app show
 
 Don't uninstall an older version first, because that deletes your log. Just install the new one over it.
 
+**Installed the Android app before 27 December 2026?** Your phone sees this one as a new app, so your log doesn't come along by
+itself, just this once:
+
+1. Install the new app as above, and keep the old one for now.
+2. In the old app open *Settings*, tap *Save a backup*, then *Send it*, and choose *GymTracker* in the list of apps. The new
+   app opens and shows what is in the backup. Tap *Restore it*.
+3. Look around in the new app. When everything is there, uninstall the old one.
+4. The widget, the folder for automatic backups, the ringtone and the permission for notifications belong to each app, so set them
+   again.
+
 Every version is signed with the same key, so Android only accepts updates that come from here. The fingerprint (SHA-256) of its
-certificate is `82:88:94:59:CC:86:80:4A:D4:3B:CB:D6:A8:5A:E0:62:FE:65:BA:2B:A5:5F:A6:4D:89:A9:23:FE:8C:BF:49:E3`.
+certificate is `EB:CF:2E:58:81:4C:90:B5:67:E3:0D:D0:08:7A:AA:DD:83:30:96:22:1B:14:0E:A8:D4:F2:AA:01:C0:A7:BA:26`.
 
 ### Installing the web version
 

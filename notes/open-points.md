@@ -1,6 +1,6 @@
 # Open points
 
-**Before the final 1.0.** 1.0 is out as a pre-release. What the last polish is, hasn't been agreed yet. A new number for the final version is cleaner: with 1.0.1 Android can tell the two apart.
+**Before the final version.** 1.0.1 is out as a pre-release. What the last polish is, hasn't been agreed yet. The final version needs a new number, such as 1.0.2 or 1.1, so that Android can tell the two apart.
 
 **Not tried on a real device yet**
 

@@ -38,7 +38,8 @@ jobs:
         run: |
           keytool -genkeypair -keystore /tmp/day.p12 -storetype PKCS12 -storepass testing -keyalg RSA -keysize 2048 -validity 100 -alias t -dname CN=test 2>/dev/null
           export SIGNING_KEY="$(base64 /tmp/day.p12)" SIGNING_PASSWORD=testing
-          EXPECT=$(keytool -exportcert -keystore /tmp/day.p12 -storepass testing -alias t 2>/dev/null | sha256sum | cut -d' ' -f1) android/sign.sh android/build/gymtracker.apk out/test.apk
+          keytool -exportcert -rfc -keystore /tmp/day.p12 -storepass testing -alias t > /tmp/day.pem 2>/dev/null
+          CERT=/tmp/day.pem EXPECT=$(openssl x509 -in /tmp/day.pem -outform der | sha256sum | cut -d' ' -f1) android/sign.sh android/build/gymtracker.apk out/test.apk
           if android/sign.sh out/unsigned.apk /tmp/wrong.apk; then echo "android/sign.sh took a key that isn't ours"; exit 1; fi
       - name: Sign the real one
         env:

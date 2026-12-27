@@ -13,8 +13,10 @@ A commit that changes nothing in `app/` doesn't need any of this, only a green *
 
 ## The signing key
 
-Android installs an update only if it is signed with the same key as the version on the phone. There is one key for good. The fingerprint of its
-certificate is in `README.md` and in `android/sign.sh`, which refuses any other key.
+Android installs an update only if it is signed with the same key and certificate as the version on the phone. There is one of each for good. The
+certificate is public: `android/certificate.pem`. Its fingerprint is in `README.md` and in `android/sign.sh`, which refuses any other key. It was
+made on 27 December 2026 with the key that was already there, when the app got its new full name. The file with the key holds an older certificate,
+which isn't used.
 
 GitHub holds the key as two secrets of this repository. Nobody can read them there, not even the owner, so **the owner keeps the original
 safe**. They are set on GitHub under *Settings*, *Secrets and variables*, *Actions*, *New repository secret*:

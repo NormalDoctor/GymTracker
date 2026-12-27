@@ -17,6 +17,11 @@ const from64 = t => { if (Uint8Array.fromBase64) return Uint8Array.fromBase64(t)
 const through = (blob, stream) => new Response(blob.stream().pipeThrough(stream));
 const canZip = typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
 
+// The mark in everything the app writes. It is the full name, because "GymTracker" alone stands in what chatbots make (lib/plain.js), and
+// earlier versions would take one for the other. Files from every version stay readable: the app had other names before, and they began like this.
+export const MARK = 'io.github.normaldoctor.gymtracker';
+export const ours = o => o?.app === MARK || /^(gym|gryf)/.test(o?.app);
+
 // ---------- What a log holds, in numbers ----------
 const COUNTED = [['sessions', 'workout done', 'workouts done'], ['meals', 'food logged', 'foods logged'], ['weights', 'weigh-in'], ['workouts', 'workout plan'], ['programs', 'program'], ['exercises', 'exercise'], ['recipes', 'recipe'], ['foods', 'food'], ['photos', 'photo']];
 const real = l => l.filter(o => !o.hidden && !o.gone && !o.plan && !(o.star != null && Object.keys(o).length <= 5)).length;
@@ -39,7 +44,7 @@ export const fileName = (at = Date.now()) => `gymtracker-backup-${ymd(at)}.json`
 // Returns the file, ready to be saved or sent.
 export async function make({ photos = true, step } = {}) {
   const text = await logText(), ids = photos ? await db.keys('photos') : [], holds = { ...await holdsNow(), photos: ids.length };
-  const head = { app: 'gymtracker', kind: 'backup', format: 2, saved: new Date().toISOString(), version: VERSION, build: BUILD, schema: S.SCHEMA, holds, about: 'A backup of GymTracker, the workout and meal log. To use it, open the app and go to Settings, Your data, Restore.' };
+  const head = { app: MARK, kind: 'backup', format: 2, saved: new Date().toISOString(), version: VERSION, build: BUILD, schema: S.SCHEMA, holds, about: 'A backup of GymTracker, the workout and meal log. To use it, open the app and go to Settings, Your data, Restore.' };
   const parts = [JSON.stringify(head), '\n'];
   if (canZip) parts.push('{"gz":"', await squeeze(text), '"}\n'); else parts.push('{"data":', text, '}\n');
   let n = 0;
@@ -72,7 +77,7 @@ async function* lines(file) {
   }
 }
 const NOT = 'This file is not a GymTracker backup.';
-export const isBackup = head => (head?.app === 'gymtracker' && head.kind === 'backup') || (head?.app === 'gryf' && !!head.data);
+export const isBackup = head => ours(head) && (head.kind === 'backup' || (head.app === 'gryf' && !!head.data));
 export async function read(file) {
   let head = null, data = null, whole = false; const photos = [];
   for await (const line of lines(file)) {
@@ -122,13 +127,16 @@ export async function combine(b) {
 // ---------- Safety copies ----------
 // They live in a database of their own, so whatever happens to the log, they don't change. The newest five are kept.
 // Photos never change, so each one is stored once, however many copies it belongs to.
+// The database keeps the name it got on the first day. That was another one before 27 December 2026, so it is looked up.
 const KEEP = 5;
-const box = (mode, use) => new Promise((ok, no) => {
-  const r = indexedDB.open('gymtracker-copies', 1);
+let found = null;
+const boxName = () => (found ||= Promise.resolve(indexedDB.databases?.()).then(l => l?.map(d => d.name).find(n => /^gym\w+-copies$/.test(n)), () => null).then(n => n || 'gymtracker-copies'));
+const box = (mode, use) => boxName().then(name => new Promise((ok, no) => {
+  const r = indexedDB.open(name, 1);
   r.onupgradeneeded = () => { r.result.createObjectStore('copies', { keyPath: 'id' }); r.result.createObjectStore('photos', { keyPath: 'id' }); };
   r.onerror = () => no(r.error);
   r.onsuccess = () => { const d = r.result, tx = d.transaction(['copies', 'photos'], mode), q = use(tx.objectStore('copies'), tx.objectStore('photos')); tx.oncomplete = () => { d.close(); ok(Array.isArray(q) ? q.map(x => x.result) : q?.result); }; tx.onabort = () => { d.close(); no(tx.error || new Error('Not saved')); }; };
-});
+}));
 export const WHY = { update: 'Before an update', restore: 'Before restoring', week: 'Kept every week', undo: 'Made by you' };
 export async function keepCopy(why) {
   const text = await logText(), body = canZip ? await zipped(text) : text, data = await body.arrayBuffer(), holds = await holdsNow(), at = Date.now();

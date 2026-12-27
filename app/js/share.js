@@ -25,7 +25,7 @@ const LISTS = ['workouts', 'programs', 'exercises', 'recipes', 'foods', 'shoppin
 // pick: ids for workouts, programs, exercises, recipes and foods. A span of days for plan, sessions, meals and weights. shopping: true.
 // Everything they need comes along: your own exercises, the workouts in a program, your own recipes and foods.
 export function collect(pick, name = '') {
-  const out = { app: 'gymtracker', kind: 'share', format: 2, version: VERSION, name, plan: null, ...Object.fromEntries(LISTS.map(k => [k, []])) }, by = (k, of) => uniq(pick[k] || []).map(of).filter(Boolean);
+  const out = { app: B.MARK, kind: 'share', format: 2, version: VERSION, name, plan: null, ...Object.fromEntries(LISTS.map(k => [k, []])) }, by = (k, of) => uniq(pick[k] || []).map(of).filter(Boolean);
   const my = pick.week ? T.myWeek() : null, week = my && { two: my.two, weeks: my.weeks.slice(0, my.two ? 2 : 1).map(l => l.filter(d => S.workout(d.w)).map(({ day, w, opt }) => ({ day, w, ...(opt ? { opt } : {}) }))) };
   const programs = by('programs', S.program), workouts = uniq([...(pick.workouts || []), ...(week?.weeks.flat().map(d => d.w) || []), ...programs.flatMap(p => p.pattern.flat().map(d => d.w))]).map(S.workout).filter(Boolean);
   const sessions = pick.sessions ? S.sessions().filter(s => within(ymd(s.start), pick.sessions)) : [], days = r => [...S.loggedDays().keys()].filter(d => within(d, r)).sort();
@@ -57,14 +57,14 @@ export async function toText(p, photos) {
 export async function toFile(p, photos) {
   const text = await toText(p, photos); if (text.length < 2e5) return new Blob([text], { type: 'application/json' });
   const { photos: pics, ...rest } = JSON.parse(text), gz = await B.squeeze(new Blob([JSON.stringify(rest)])); if (!gz) return new Blob([text], { type: 'application/json' });
-  return new Blob([JSON.stringify({ app: 'gymtracker', kind: 'share', format: 2, version: VERSION, name: p.name, about: 'Made with GymTracker, the workout and meal log. To add it, open the app and go to Settings, Export and import.', photos: pics, gz })], { type: 'application/json' });
+  return new Blob([JSON.stringify({ app: B.MARK, kind: 'share', format: 2, version: VERSION, name: p.name, about: 'Made with GymTracker, the workout and meal log. To add it, open the app and go to Settings, Export and import.', photos: pics, gz })], { type: 'application/json' });
 }
 export const fileName = p => `gymtracker-${slug(p.name)}.json`;
 
 // ---------- Reading what someone sent. Nothing in it is trusted: every field is checked and cut to size. ----------
 const str = (v, max) => (typeof v === 'string' ? v.slice(0, max) : ''), num = (v, a, b) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : null), arr = v => (Array.isArray(v) ? v : []);
 const cleanSet = s => ({ id: uid('s'), k: ['work', 'warm', 'drop', 'fail'].includes(s?.k) ? s.k : 'work', min: num(s?.min, 1, 1000), max: num(s?.max, 1, 1000), t: num(s?.t, 1, 86400), w: num(s?.w, 0, 2000), d: num(s?.d, 1, 1e6) });
-const OURS = ['gymtracker', 'gryf'], ODD = "GymTracker can't read this. Paste the whole text, or pick the file you were sent.";
+const fromApp = p => B.ours(p) && ['share', 'backup'].includes(p.kind), ODD = "GymTracker can't read this. Paste the whole text, or pick the file you were sent.";
 const cleanN = n => (n && typeof n === 'object' ? Object.fromEntries(NUTRIENT_LIST.map(x => [x.id, num(n[x.id], 0, 1e6)]).filter(x => x[1] != null)) : null);
 const dayOf = d => ({ day: Math.round(num(d?.day, 0, 6) ?? 0), w: str(d?.w, 60), ...(d?.opt ? { opt: true } : {}) });
 const isDay = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(+fromYmd(v));
@@ -77,7 +77,7 @@ export async function open(input) {
   const blob = typeof input === 'string' ? new Blob([input]) : input, start = await blob.slice(0, 400).text();
   if (/^\s*\{/.test(start) && (/"kind":"backup"/.test(start) || (/"app":"gryf"/.test(start) && !/"kind":"share"/.test(start)))) return fromBackup(await B.read(blob));
   const text = await blob.text(); let p; try { p = JSON.parse(text); } catch (e) { p = null; }
-  if (!p || !OURS.includes(p.app)) { const all = p ? [p] : objects(text), ours = all.find(x => OURS.includes(x.app)); if (!ours) return answer(all); p = ours; }
+  if (!fromApp(p)) { const all = p ? [p] : objects(text), found = all.find(fromApp); if (!found) return answer(all); p = found; }
   if (p && typeof p.gz === 'string') { try { p = { ...JSON.parse(await B.unsqueeze(p.gz)), photos: p.photos }; } catch (e) { throw new Error('This file is damaged. Ask for it again.'); } }
   return read(p);
 }
@@ -89,12 +89,12 @@ function answer(all) {
 async function fromBackup(b) {
   const { data } = b, photos = {}, own = (n, l) => l.filter(o => !o.hidden && !o.gone && (o.custom || !S.isPreset(n, o.id)) && typeof o.name === 'string');
   for (const p of b.photos) photos[p.id] = p.blob;
-  const p = read({ app: 'gymtracker', kind: 'share', name: b.at ? `Backup from ${fmtFull(b.at)}` : 'Backup', ...Object.fromEntries(['workouts', 'programs', 'exercises', 'recipes', 'foods'].map(n => [n, own(n, data[n])])), week: data.kv?.find(o => o.id === 'myWeek')?.value, shopping: data.shopping.filter(x => !x.done), sessions: data.sessions, meals: data.meals.filter(e => !e.plan), days: data.days, weights: data.weights, photos });
+  const p = read({ app: B.MARK, kind: 'share', name: b.at ? `Backup from ${fmtFull(b.at)}` : 'Backup', ...Object.fromEntries(['workouts', 'programs', 'exercises', 'recipes', 'foods'].map(n => [n, own(n, data[n])])), week: data.kv?.find(o => o.id === 'myWeek')?.value, shopping: data.shopping.filter(x => !x.done), sessions: data.sessions, meals: data.meals.filter(e => !e.plan), days: data.days, weights: data.weights, photos });
   return { ...p, backup: true };
 }
 export function read(p) {
   if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { throw new Error(ODD); } }
-  if (!OURS.includes(p?.app) || p.kind !== 'share') throw new Error(ODD);
+  if (!fromApp(p) || p.kind !== 'share') throw new Error(ODD);
   const pics = o => arr(o?.photos).slice(0, 12).filter(x => typeof x === 'string' && (p.photos?.[x] instanceof Blob || (typeof p.photos?.[x] === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(p.photos[x])))), web = v => (/^https?:\/\//.test(v || '') ? str(v, 500) : ''), color = (c, or) => (isPlate(c) ? c : or);
   const exercises = arr(p.exercises).slice(0, 3000).map(e => ({ old: str(e?.id, 60), id: str(e?.id, 60), name: str(e?.name, 120).trim() || 'Exercise', pl: str(e?.pl, 120), type: TYPES[e?.type] ? e.type : 'wr', eq: EQUIPMENT[e?.eq] ? e.eq : null, main: arr(e?.main).filter(m => MUSCLES[m]), help: arr(e?.help).filter(m => MUSCLES[m]), steps: arr(e?.steps).slice(0, 30).map(x => str(x, 600)).filter(Boolean), cue: str(e?.cue, 300), notes: str(e?.notes, 3000), link: web(e?.link), photos: pics(e), step: num(e?.step, 0.25, 50), bar: num(e?.bar, 0, 60), img: /^[a-z0-9-]{1,60}$/.test(e?.img || '') ? e.img : null }));
   const workouts = arr(p.workouts).slice(0, 3000).map(w => ({ old: str(w?.id, 60), name: str(w?.name, 120).trim() || 'Shared workout', color: color(w?.color, 'blue'), note: str(w?.note, 1000), items: arr(w?.items).slice(0, 60).map(i => ({ id: uid('i'), ex: str(i?.ex, 60), rest: num(i?.rest, 0, 1800) ?? 120, group: str(i?.group, 4) || null, note: str(i?.note, 1000), sets: arr(i?.sets).slice(0, 30).map(cleanSet) })).filter(i => i.sets.length) }));

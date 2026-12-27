@@ -30,7 +30,8 @@ How it is built and released: `CLAUDE.md` and `notes/releasing.md` in the main f
 
 ## Looks odd, is there for a reason
 
-- **The database is called `gryf`**, after the first name of the app, because it holds people's data.
+- **The database is called `gryf`**, after the first name of the app, because it holds people's logs. Caches, safety copies and files from before
+  27 December 2026 have another name in front as well. The app finds them by how they begin and end (`js/update.js`, `js/backup.js`, `js/db.js`).
 - **`js/scan.js` doesn't use `BarcodeDetector` in the Android app.** There it ends the whole app.
 - **`rounded` in `js/screens/recap.js`** draws rounded corners itself, because Safari 15 has no `roundRect`.
 - **Photos are stored as bytes**, because Safari can't always store blobs.

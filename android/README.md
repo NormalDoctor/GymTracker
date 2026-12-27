@@ -5,7 +5,7 @@ address `https://appassets.androidplatform.net/`. Android 8 or newer (API 26), m
 use the internet.
 
 - `build.sh` builds it with nothing but the Android SDK and Java. The version comes from `docs/version.json`.
-- `sign.sh` signs it. See `notes/releasing.md`.
+- `sign.sh` signs it with the key from GitHub's secrets and the certificate in `certificate.pem`. See `notes/releasing.md`.
 - `res/` comes from `tools/androidres.py` for the most part: icons, bars, widget layouts, metal plates. `res/raw/rest.ogg` is the sound of the rest alarm. How it was made isn't known any more.
 - `test/` has the tests for simulated phones. `all.txt` is the full list: test, Android API level, kind of system image.
 

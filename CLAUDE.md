@@ -49,17 +49,19 @@ There is no Android SDK in Claude's workspace, and no Safari engine. GitHub does
 - Look and wording: `notes/decisions.md`. The colours are settled.
 - Class names share one style sheet. Search `app/css/app.css` before you use a new one.
 - This repository is public. No signing key, no passwords, no personal data, not in tests either.
+- The app is GymTracker everywhere. If you come across the name it had before, in an old backup for example, don't write it into anything here: not into code, tests, notes or commit messages.
 
 ## What must never change
 
-- **The signing key.** Android refuses an update signed with another one. It is in the secrets of this repository, see `notes/releasing.md`.
+- **The signing key and its certificate.** Android refuses an update signed with another one. The key is in the secrets of this repository, the certificate is `android/certificate.pem`. See `notes/releasing.md`.
 - **Android's version code only goes up.** It is 10000 + the version: 1.0 is 20000, 1.0.1 is 20001, 1.1 is 20100.
-- **Names that hold data**, some of them older than the name of the app: the database `gryf` (stores and `VERSION = 1` in `app/js/db.js`), the database `gymtracker-copies`, the caches `gymtracker-now` and `gymtracker-app-…`, `app: 'gymtracker'` and `kind`, `format`, `schema` in files, `GymTrackerPhone` and `GYMTRACKER`, the package `io.github.normaldoctor.gymtracker`. Files marked `gryf` have to stay readable.
+- **Names that hold data:** the database `gryf` (stores and `VERSION = 1` in `app/js/db.js`), named after the first name of the app; the mark `io.github.normaldoctor.gymtracker` in `app`, and `kind`, `format`, `schema` in files; the package `io.github.normaldoctor.gymtracker`.
+- **What was stored or exported before 27 December 2026** has another name in front. The app goes by how names begin and end (`gym…-now`, `gym…-app-<build>`, `gym…-copies`, `gym…-log`, and files marked `gym…` or `gryf`), in `app/sw.js`, `app/start.js`, `app/js/update.js`, `app/js/backup.js` and `app/js/db.js`. Leave that as it is.
 - **Ids** of foods, products, exercises, workouts, programs, recipes and plates. Logs point to them. The build stops if one is missing (`tools/released-ids.json`). A product's id is `b` plus the first barcode in its line, so new barcodes go to the end.
 - **The two addresses.** `normaldoctor.github.io` for the web version: with another domain, logs stay behind, and with another path, installed apps stop finding updates. `https://appassets.androidplatform.net/` inside the Android app.
 - **`docs/` stays flat**, and `version.json` keeps its form: installed apps read `build`, `files`, `name` and `news`. `sw.js` stays as it is, to the byte.
 - **In the shell:** the class names of the widget, the notification channels, `log.db`, the settings file `app`, `io.github.normaldoctor.gymtracker.files`.
-- **Never make a new repository under an earlier name of this one.** Links in released versions go there, and GitHub forwards them only as long as that name is free.
+- **Never make a new repository under an earlier name of this one.** Links in versions from before 27 December 2026 go there, and GitHub forwards them only as long as that name is free.
 
 If stored data needs a new form: raise `SCHEMA` and add a step to `STEPS` in `app/js/store.js`. New things have gone into the store `kv` so far.
 

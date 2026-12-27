@@ -29,7 +29,7 @@ const own = { ...files, 'index.html': page.replace(/<meta name="claude:search"[^
 const mark = sha(Object.entries(own).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([f, b]) => f + sha(b)).join()).slice(0, 10);
 own['app.js'] = app.replace('__BUILD__', mark); if (own['app.js'] === app) throw new Error('no build mark');
 const listed = Object.fromEntries(Object.entries(own).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([f, b]) => [f, [sha(b), Buffer.byteLength(b)]]));
-put(target + '/app', { ...own, 'sw.js': text('sw.js'), 'version.json': JSON.stringify({ app: 'gymtracker', version: VERSION, name: NAME, date: DATE, build: mark, news: NEWS[0][2], files: listed }, null, 1), 'README.md': text('README-app.md') });
+put(target + '/app', { ...own, 'sw.js': text('sw.js'), 'version.json': JSON.stringify({ app: 'io.github.normaldoctor.gymtracker', version: VERSION, name: NAME, date: DATE, build: mark, news: NEWS[0][2], files: listed }, null, 1), 'README.md': text('README-app.md') });
 // The preview keeps the source files as they are, so they stay easy to read and to change.
 const pre = target + '/preview'; fs.rmSync(pre, { recursive: true, force: true }); fs.cpSync(src, pre, { recursive: true }); for (const f of ['NOTES.md', 'README.md', 'README-app.md', 'sw.js', 'manifest.webmanifest']) fs.rmSync(path.join(pre, f), { force: true });
 fs.writeFileSync(pre + '/index.html', text('index.html').replace('<link rel="manifest" href="manifest.webmanifest">\n', ''));

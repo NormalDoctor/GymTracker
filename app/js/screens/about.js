@@ -10,7 +10,7 @@ import { Btn, Icon, Row, Sec, Sheet } from '../ui.js';
 import { fmtFull, fromYmd } from '../lib/util.js';
 import { Busy, RestoreButton, sizeText } from './data.js';
 
-const preview = !!window.GYMTRACKER?.preview, ANDROID = 'https://github.com/NormalDoctor/gymtracker#installing-the-android-app';
+const preview = !!window.GYMTRACKER?.preview, ANDROID = 'https://github.com/NormalDoctor/GymTracker#installing-the-android-app';
 
 // ---------- Installing ----------
 const STEPS = {

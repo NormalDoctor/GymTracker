@@ -8,6 +8,7 @@ import { CATS, NUTRIENT_LIST } from '../data/nutrients.js';
 import { TAGS } from '../data/recipes.js';
 import { DOW_LONG, big, fold, plural, ymd } from './util.js';
 import { isPlate } from './plates.js';
+import { MARK } from '../backup.js';
 
 // ---------- Words for what the app keeps as short codes ----------
 const TYPE = { 'weight and reps': 'wr', reps: 'bw', assisted: 'as', time: 't', 'distance and time': 'dt', 'weight and distance': 'wd' }, KIND = { 'warm-up': 'warm', drop: 'drop', failure: 'fail' }, low = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, (Array.isArray(v) ? v[0] : v).toLowerCase()]));
@@ -201,7 +202,7 @@ export function convert(files) {
   const file = {}, from = new WeakMap(), once = l => [...new Map(l.map(x => [JSON.stringify(x), x])).values()]; files = files.map(f => (f.data && typeof f.data === 'object' && !Array.isArray(f.data) ? { ...f, ...f.data } : f));
   files.forEach((f, i) => { for (const k of PART) if (f[k]) { if (k === 'weekly_plan' || k === 'meal_plan') { file[k] ||= f[k]; continue; } const l = list(f[k]); for (const x of l) if (x && typeof x === 'object') from.set(x, i); file[k] = [...(file[k] || []), ...l]; } }); for (const k of ['workouts', 'programs', 'exercises', 'foods', 'recipes']) if (file[k]) file[k] = once(file[k]);
   // The same trouble in many places is said once, with the first places.
-  const found = new Map(), say = (part, at, what) => { const k = `${part}|${what}`; if (!found.has(k)) found.set(k, { part, what, at: [] }); found.get(k).at.push(at); }, notes = [], out = { app: 'gymtracker', kind: 'share', format: 2, name: text(files.find(f => text(f.name))?.name) || 'From a chatbot', exercises: [], workouts: [], programs: [], recipes: [], foods: [], sessions: [], meals: [], days: [], weights: [], shopping: [], sections: {} }, today = ymd(), used = new Map(), nth = (x, k) => { const q = `${from.get(x)} ${k}`, n = used.get(q) || 0; used.set(q, n + 1); return n; };        // The same thing twice on a day counts twice, but not when a second file repeats it
+  const found = new Map(), say = (part, at, what) => { const k = `${part}|${what}`; if (!found.has(k)) found.set(k, { part, what, at: [] }); found.get(k).at.push(at); }, notes = [], out = { app: MARK, kind: 'share', format: 2, name: text(files.find(f => text(f.name))?.name) || 'From a chatbot', exercises: [], workouts: [], programs: [], recipes: [], foods: [], sessions: [], meals: [], days: [], weights: [], shopping: [], sections: {} }, today = ymd(), used = new Map(), nth = (x, k) => { const q = `${from.get(x)} ${k}`, n = used.get(q) || 0; used.set(q, n + 1); return n; };        // The same thing twice on a day counts twice, but not when a second file repeats it
   const date = (o, part, i, what) => { const d = day(pick(o, 'date', 'day', 'start')); if (!d) { const s = text(pick(o, 'date', 'day')); say(part, `item ${i + 1}${s ? ` ("${s}")` : ''}`, `${s ? "the date doesn't exist or isn't written like 2025-03-31" : 'the date is missing'}. ${what}`); return null; } if (d.date > today) { say(part, d.date, `the date is in the future. ${what}`); return null; } return d; };
 
   // Exercises: the app's own first, then the ones described in the file. All others are made from what is known about them.

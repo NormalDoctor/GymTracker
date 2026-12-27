@@ -42,10 +42,9 @@ function connect(wait = 8000) {
 const ready = async () => db || connect();
 
 // Remembered outside the database: this device has a log. If the database then won't open, the app says so instead of
-// showing an empty log, which would look as if everything was gone.
-const MARK = 'gymtracker-log';
-const marked = () => { try { return !!localStorage.getItem(MARK); } catch (e) { return false; } };
-const mark = () => { try { localStorage.setItem(MARK, '1'); } catch (e) { /* private window */ } };
+// showing an empty log, which would look as if everything was gone. Any app name in front counts: it was another one before 27 December 2026.
+const marked = () => { try { return Object.keys(localStorage).some(k => /^gym\w+-log$/.test(k)); } catch (e) { return false; } };
+const mark = () => { try { localStorage.setItem('gymtracker-log', '1'); } catch (e) { /* private window */ } };
 
 export async function open() {
   try {

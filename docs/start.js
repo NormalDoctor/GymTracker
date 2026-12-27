@@ -23,14 +23,21 @@
   }
 
   // ---------- The version before ----------
-  function before(then) { if (!window.caches || G.preview) return then(null); caches.open('gymtracker-now').then(function (c) { return c.match('version'); }).then(function (r) { return r && r.json(); }).then(function (v) { return v && v.before ? caches.has('gymtracker-app-' + v.before).then(function (has) { return has ? v.before : null; }) : null; }).then(then, function () { then(null); }); }
-  function switchTo(v, done) { caches.open('gymtracker-now').then(function (c) { return c.put('version', new Response(JSON.stringify({ now: v }))); }).then(function () { location.reload(); }, function (e) { done(String(e.message || e)); }); }
+  // What is stored here keeps the name the app had on that day, see sw.js
+  function named() { return caches.keys().then(function (all) { var k = all.filter(function (x) { return /^gym\w+-now$/.test(x); })[0]; return k ? k.slice(0, -4) : 'gymtracker'; }); }
+  function before(then) {
+    if (!window.caches || G.preview) return then(null);
+    named().then(function (name) {
+      return caches.open(name + '-now').then(function (c) { return c.match('version'); }).then(function (r) { return r && r.json(); }).then(function (v) { return v && v.before ? caches.has(name + '-app-' + v.before).then(function (has) { return has ? v.before : null; }) : null; });
+    }).then(then, function () { then(null); });
+  }
+  function switchTo(v, done) { named().then(function (name) { return caches.open(name + '-now'); }).then(function (c) { return c.put('version', new Response(JSON.stringify({ now: v }))); }).then(function () { location.reload(); }, function (e) { done(String(e.message || e)); }); }
 
   // ---------- The log as a backup file, read straight from the device ----------
   function save(done) {
     var r = indexedDB.open('gryf'); r.onerror = function () { done("The log can't be read right now. Restart your phone, then try again."); };
     r.onsuccess = function () {
-      var db = r.result, names = [].slice.call(db.objectStoreNames), parts = [JSON.stringify({ app: 'gymtracker', kind: 'backup', format: 2, saved: new Date().toISOString(), about: 'Saved by the start-up help. Restore it in GymTracker: Settings, Your data.' }), '\n{"data":{'], photos = [], schema = 1, left = names.length;
+      var db = r.result, names = [].slice.call(db.objectStoreNames), parts = [JSON.stringify({ app: 'io.github.normaldoctor.gymtracker', kind: 'backup', format: 2, saved: new Date().toISOString(), about: 'Saved by the start-up help. Restore it in GymTracker: Settings, Your data.' }), '\n{"data":{'], photos = [], schema = 1, left = names.length;
       if (!left) { done('There is no log on this device.'); return; }
       var tx = db.transaction(names, 'readonly');
       names.forEach(function (n) { tx.objectStore(n).getAll().onsuccess = function (e) {

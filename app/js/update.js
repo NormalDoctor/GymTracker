@@ -3,20 +3,22 @@ import * as B from './backup.js';
 import { BUILD } from './version.js';
 import { android } from './phone.js';
 
-const APP = 'gymtracker-app-', NOW = 'gymtracker-now', preview = !!window.GYMTRACKER?.preview;
+const preview = !!window.GYMTRACKER?.preview;
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', webmanifest: 'application/manifest+json', woff2: 'font/woff2', png: 'image/png', svg: 'image/svg+xml', wasm: 'application/wasm', bin: 'application/octet-stream', txt: 'text/plain; charset=utf-8' };
 export const possible = () => !preview && !android && BUILD !== 'source' && 'serviceWorker' in navigator && 'caches' in window && !!crypto.subtle;
 
 const online = path => fetch(`${path}?online=${Date.now()}`, { cache: 'no-store' });
 const sha = async body => [...new Uint8Array(await crypto.subtle.digest('SHA-256', body))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 20);
-const pointer = async () => { try { const r = await (await caches.open(NOW)).match('version'); return r ? await r.json() : null; } catch (e) { return null; } };
-const point = async v => (await caches.open(NOW)).put('version', new Response(JSON.stringify(v), { headers: { 'content-type': 'application/json' } }));
-const listOf = async build => { try { const r = await (await caches.open(APP + build)).match('version.json'); return r ? await r.json() : null; } catch (e) { return null; } };
+// What is stored here keeps the name the app had on that day, see sw.js. A new device gets today's.
+const named = async () => (await caches.keys()).find(k => /^gym\w+-now$/.test(k))?.slice(0, -4) || 'gymtracker', inUse = async () => caches.open(`${await named()}-now`), prefix = async () => `${await named()}-app-`;
+const pointer = async () => { try { const r = await (await inUse()).match('version'); return r ? await r.json() : null; } catch (e) { return null; } };
+const point = async v => (await inUse()).put('version', new Response(JSON.stringify(v), { headers: { 'content-type': 'application/json' } }));
+const listOf = async build => { try { const r = await (await caches.open(await prefix() + build)).match('version.json'); return r ? await r.json() : null; } catch (e) { return null; } };
 
 // Puts one complete version on the device: what didn't change is copied over, the rest is downloaded. Every file is checked
 // against its fingerprint. If anything is missing or different, the whole version is thrown away and the old one stays in use.
 async function bring(list, step, from) {
-  const first = !from, name = APP + list.build, was = first ? null : await listOf(from), old = was && await caches.open(APP + from), files = Object.entries(list.files), all = files.reduce((a, [, f]) => a + f[1], 0); let done = 0;
+  const first = !from, own = await prefix(), name = own + list.build, was = first ? null : await listOf(from), old = was && await caches.open(own + from), files = Object.entries(list.files), all = files.reduce((a, [, f]) => a + f[1], 0); let done = 0;
   await caches.delete(name); const to = await caches.open(name);
   try {
     for (const [path, [hash, size]] of files) {
@@ -49,7 +51,7 @@ export async function store(done) {
   } catch (e) { console.warn('Not stored for offline use', e); say('failed'); addEventListener('online', () => state === 'failed' && store(done), { once: true }); }
 }
 // The version before the current one is kept, in case the new one doesn't start. Older ones go.
-const sweep = async p => { for (const k of await caches.keys()) if (k.startsWith(APP) && k !== APP + p.now && k !== APP + p.before) await caches.delete(k); };
+const sweep = async p => { const own = await prefix(); for (const k of await caches.keys()) if (k.startsWith(own) && k !== own + p.now && k !== own + p.before) await caches.delete(k); };
 
 // ---------- "Check for updates" ----------
 export async function check() {
