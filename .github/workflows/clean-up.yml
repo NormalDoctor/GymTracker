@@ -1,0 +1,22 @@
+# Once only: the old commits were written again on 27 December 2026, and this puts the tag history/android-1.0 on the new ones. Start it on
+# GitHub under Actions, "Finish the clean-up", "Run workflow". After that this file can go.
+name: Finish the clean-up
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - run: |
+          set -euo pipefail; T=history/android-1.0
+          NEW=$(git rev-parse --verify -q origin/android-history) || { echo "Already done."; exit 0; }
+          git tag -d "$T" > /dev/null 2>&1 || true
+          GIT_COMMITTER_NAME='github-actions[bot]' GIT_COMMITTER_EMAIL='41898282+github-actions[bot]@users.noreply.github.com' git tag -a "$T" "$NEW" -m "The branch android on the way to 1.0: every step and every try on simulated phones, 26 December 2026"
+          git push -q --force origin "refs/tags/$T"
+          git push -q origin --delete android-history
+          echo "The tag $T is on ${NEW:0:7} now, and the helper branch is gone."
