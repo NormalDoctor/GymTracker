@@ -1,0 +1,300 @@
+# code|English|Polish|category|portions (first one is the usual)|options|other search words
+#VEG
+20385+20276*|Tomato|Pomidor|veg|medium:125,slice:20||pomidory
+20172|Cherry tomatoes|Pomidorki koktajlowe|veg|piece:15,handful:100||pomidory cherry
+20137|Tinned tomatoes|Pomidory z puszki|veg|can:400,half can:200||canned chopped krojone pelati
+20260+s11547|Tomato passata|Passata pomidorowa|veg|glass:250,tbsp:15,carton:500,bottle:700||przecier
+20268+s11546|Tomato paste|Koncentrat pomidorowy|veg|tbsp:20,tsp:7||puree
+20256|Sun-dried tomatoes in oil|Suszone pomidory w oleju|veg|piece:8||
+20019*|Cucumber|Ogórek świeży|veg|medium:200,slice:7||ogorki zielony
+s11941*|Pickled cucumber, brined|Ogórek kiszony|veg|medium:65,large:110||kiszone sour pickle dill fermented
+11004|Gherkin in vinegar|Ogórek konserwowy|veg|piece:30||korniszon pickle
+20087*|Red pepper|Papryka czerwona|veg|medium:160,half:80||bell sweet
+20085|Green pepper|Papryka zielona|veg|medium:160,half:80||bell sweet
+20168|Yellow pepper|Papryka żółta|veg|medium:160,half:80||bell sweet
+20034*|Onion|Cebula|veg|medium:100,slice:10||
+20238|Red onion|Cebula czerwona|veg|medium:90,slice:10||
+s11291|Spring onions|Dymka|veg|piece:25,tbsp:6||scallions zielona cebulka
+11003|Chives|Szczypiorek|veg|tbsp:4||
+11000|Garlic|Czosnek|veg|clove:4,bulb:45||główka head
+20039|Leek|Por|veg|medium:150||
+20009*|Carrot|Marchew|veg|medium:75,large:120||marchewka
+20352|Carrot, boiled|Marchew gotowana|veg|medium:70||marchewka
+20055|Celeriac|Seler korzeniowy|veg|slice:30,whole:450||celery root
+20023|Celery|Seler naciowy|veg|stalk:40,bunch:400||
+20181|Parsnip|Pasternak|veg|medium:120||
+20091|Beetroot, raw|Burak surowy|veg|medium:120||beets buraki
+20003*|Beetroot, cooked|Burak gotowany|veg|medium:110,portion:150||beets buraczki
+20116*|White cabbage|Kapusta biała|veg|portion:100||
+20014|Red cabbage|Kapusta czerwona|veg|portion:100||
+s11114|Savoy cabbage|Kapusta włoska|veg|portion:100||
+20167|Chinese cabbage|Kapusta pekińska|veg|portion:100||napa
+20340|Pak choi|Kapusta pak choi|veg|piece:120||bok choy
+s11439*|Sauerkraut|Kapusta kiszona|veg|portion:100,tbsp:20||kwaszona fermented cabbage
+20346|Kale|Jarmuż|veg|handful:30,portion:70||
+20057*|Broccoli, raw|Brokuł surowy|veg|portion:150,whole:400||brokuly
+20350|Broccoli, boiled|Brokuł gotowany|veg|portion:150||brokuly
+20016|Cauliflower, raw|Kalafior surowy|veg|portion:150||
+20017|Cauliflower, boiled|Kalafior gotowany|veg|portion:150||
+20309|Brussels sprouts, boiled|Brukselka gotowana|veg|portion:150||
+20059*|Spinach, raw|Szpinak świeży|veg|handful:30,pack:125||baby
+20027|Spinach, cooked|Szpinak gotowany|veg|portion:150||
+20083|Spinach, frozen|Szpinak mrożony|veg|portion:150||
+20031*|Lettuce|Sałata masłowa|veg|handful:30,leaf:8||salad
+20200|Iceberg lettuce|Sałata lodowa|veg|portion:60||
+20171|Romaine lettuce|Sałata rzymska|veg|portion:60||cos
+20217|Rocket|Rukola|veg|handful:20||arugula
+20099|Lamb's lettuce|Roszponka|veg|handful:20||corn salad
+20272+20031|Mixed salad leaves|Mix sałat|veg|handful:30,pack:125||mesclun
+20020*|Courgette, raw|Cukinia surowa|veg|medium:250,large:350||zucchini
+20021|Courgette, cooked|Cukinia gotowana|veg|portion:150||zucchini
+20053|Aubergine, raw|Bakłażan surowy|veg|medium:300||eggplant oberzyna
+20002|Aubergine, cooked|Bakłażan gotowany|veg|portion:150||eggplant
+20061|Green beans, raw|Fasolka szparagowa surowa|veg|portion:150||french string
+20320|Green beans, boiled|Fasolka szparagowa gotowana|veg|portion:150||french string
+20084|Green peas, frozen|Groszek zielony mrożony|veg|portion:100,tbsp:15||
+20326|Green peas, boiled|Groszek zielony gotowany|veg|portion:100,tbsp:15||
+20036|Green peas, tinned|Groszek konserwowy|veg|tbsp:15,can:240||canned
+20173|Mangetout|Groszek cukrowy|veg|handful:40||snow peas
+20066*|Sweetcorn, tinned|Kukurydza konserwowa|veg|tbsp:15,can:285||canned corn
+20049|Corn on the cob, cooked|Kolba kukurydzy gotowana|veg|piece:150||
+20056*|Mushrooms, raw|Pieczarki surowe|veg|piece:20,portion:100||champignon grzyby
+20125|Mushrooms, fried without fat|Pieczarki smażone bez tłuszczu|veg|portion:100||champignon grzyby
+20160|Porcini mushroom|Borowik|veg|piece:50||cep prawdziwek grzyby
+20103|Chanterelles|Kurki|veg|portion:100||grzyby
+20114|Oyster mushroom|Boczniak|veg|portion:100||grzyby
+20045*|Radish|Rzodkiewka|veg|piece:12,bunch:150||
+20065|Kohlrabi|Kalarepa|veg|piece:200||
+20201|Swede|Brukiew|veg|portion:150||rutabaga
+20064|Turnip|Rzepa|veg|piece:120||
+20166|Pumpkin, raw|Dynia surowa|veg|portion:150||squash
+20332|Pumpkin, roasted|Dynia pieczona|veg|portion:150||squash
+20138|Butternut squash|Dynia piżmowa|veg|portion:150||
+20279+s11011|Asparagus, raw|Szparagi surowe|veg|piece:20||
+20299|Asparagus, boiled|Szparagi gotowane|veg|piece:18,portion:150||
+13004*|Avocado|Awokado|veg|half:75,whole:150||
+20028|Fennel|Koper włoski|veg|piece:230||fenkuł
+20155|Artichoke hearts, tinned|Serca karczochów|veg|piece:20||
+20111|Sorrel|Szczaw|veg|handful:30||
+20301|Swiss chard, boiled|Boćwina gotowana|veg|portion:150||botwina
+20151|Chilli pepper|Papryczka chili|veg|piece:15||
+15029|Alfalfa sprouts|Kiełki lucerny|veg|handful:15||
+20183|Bean sprouts|Kiełki fasoli mung|veg|handful:30||
+20101|Mixed vegetables, frozen|Mieszanka warzywna mrożona|veg|portion:200||
+20274+20101|Stir-fry vegetables, frozen|Warzywa na patelnię|veg|portion:225,pack:450||
+13033|Green olives|Oliwki zielone|veg|piece:4||
+13032|Black olives|Oliwki czarne|veg|piece:4||
+11014*|Parsley|Natka pietruszki|veg|tbsp:4,bunch:30||
+11093|Dill|Koper|veg|tbsp:4,bunch:25||koperek
+11033|Basil|Bazylia świeża|veg|leaf:0.5,tbsp:3,bunch:25||
+11094|Coriander|Kolendra|veg|tbsp:4,bunch:30||cilantro
+11027|Mint|Mięta|veg|tbsp:3||
+11074|Ginger root|Imbir świeży|veg|slice:3,tsp:3,cm:6||
+11016|Horseradish|Chrzan|veg|tsp:7||
+11040|Capers|Kapary|veg|tsp:4||
+#FRUIT
+13039*|Apple|Jabłko|fruit|medium:180,small:130||jablka
+13005*|Banana|Banan|fruit|medium:120,large:150,small:90||banany
+13037*|Pear|Gruszka|fruit|medium:170||
+13034*|Orange|Pomarańcza|fruit|medium:150||
+13024*|Mandarin|Mandarynka|fruit|piece:70||clementine tangerine
+13040|Grapefruit|Grejpfrut|fruit|half:130,whole:260||
+13009|Lemon|Cytryna|fruit|piece:80,slice:8||
+2028|Lemon juice|Sok z cytryny|fruit|tbsp:15,tsp:5||
+13067|Lime|Limonka|fruit|piece:50||
+13014*|Strawberries|Truskawki|fruit|handful:100,piece:15||
+13015*|Raspberries|Maliny|fruit|handful:60,pack:125||
+13028*|Blueberries|Borówki amerykańskie|fruit|handful:60,pack:125||jagody
+13029|Blackberries|Jeżyny|fruit|handful:60||
+13997|Mixed berries|Mieszanka owoców jagodowych|fruit|handful:80||owoce leśne frozen mrożone
+13007|Blackcurrants|Porzeczki czarne|fruit|handful:60||
+13019|Redcurrants|Porzeczki czerwone|fruit|handful:60||
+13020|Gooseberries|Agrest|fruit|handful:80||
+13008|Cherries|Czereśnie|fruit|handful:100,piece:7||sweet
+13110|Sour cherries|Wiśnie|fruit|handful:100||morello
+13100*|Plum|Śliwka|fruit|piece:45||sliwki węgierka
+13043|Peach|Brzoskwinia|fruit|medium:130||
+13399|Nectarine|Nektarynka|fruit|medium:130||
+13000|Apricot|Morela|fruit|piece:40||
+13395*|Grapes|Winogrona|fruit|handful:100||
+13021*|Kiwi|Kiwi|fruit|piece:75||
+13002|Pineapple|Ananas|fruit|slice:80||
+13716|Pineapple in juice, tinned|Ananas z puszki w soku|fruit|slice:35||canned
+13025|Mango|Mango|fruit|half:120,whole:240||
+13036*|Watermelon|Arbuz|fruit|slice:300||
+13026|Cantaloupe melon|Melon|fruit|slice:150||
+13018|Pomegranate|Granat|fruit|half:90||
+13066|Persimmon|Kaki|fruit|piece:170||sharon persymona
+13035|Papaya|Papaja|fruit|half:150||
+13016|Passion fruit|Marakuja|fruit|piece:20||
+13023|Lychees|Liczi|fruit|piece:12||
+13012|Fig|Figa świeża|fruit|piece:50||
+13047|Rhubarb|Rabarbar|fruit|stalk:60||
+13010|Quince|Pigwa|fruit|piece:90||
+13011*|Dates, dried|Daktyle suszone|fruit|piece:8||
+13013|Figs, dried|Figi suszone|fruit|piece:20||
+13001*|Apricots, dried|Morele suszone|fruit|piece:8||
+13042*|Prunes|Śliwki suszone|fruit|piece:9||
+13046*|Raisins|Rodzynki|fruit|tbsp:15,handful:30||
+13178|Cranberries, dried|Żurawina suszona|fruit|tbsp:12||
+13111|Apple rings, dried|Jabłka suszone|fruit|handful:20||
+13089|Banana, dried|Banan suszony|fruit|handful:30||chips
+13187|Apple purée, no added sugar|Mus jabłkowy bez cukru|fruit|pouch:100,tbsp:15||compote applesauce
+#GRAIN
+4008|Potatoes, raw, peeled|Ziemniaki surowe|grain|medium:90,portion:250||potato kartofle
+4003*|Potatoes, boiled|Ziemniaki gotowane|grain|medium:80,portion:200||potato kartofle
+4026|Potatoes, baked|Ziemniaki pieczone|grain|medium:80,portion:200||potato roast
+4018|Mashed potatoes with milk and butter|Purée ziemniaczane|grain|portion:200||puree
+4030|Oven chips|Frytki z piekarnika|grain|portion:150||french fries
+4032|Chips, deep-fried|Frytki smażone|grain|portion:120||french fries
+s11672|Potato pancakes|Placki ziemniaczane|grain|piece:50||latkes
+25510|Gnocchi, cooked|Gnocchi gotowane|grain|portion:200||kopytka
+4101|Sweet potato, raw|Batat surowy|grain|medium:200||
+4102|Sweet potato, cooked|Batat gotowany|grain|portion:200||
+9100|White rice, dry|Ryż biały suchy|grain|bag:100,portion:75||
+s20445*|White rice, cooked|Ryż biały gotowany|grain|portion:180,tbsp:20||basmati jasmine jaśminowy
+9119+9100|Basmati rice, dry|Ryż basmati suchy|grain|bag:100,portion:75||
+9102|Brown rice, dry|Ryż brązowy suchy|grain|bag:100,portion:75||wholegrain
+s20037*|Brown rice, cooked|Ryż brązowy gotowany|grain|portion:180,tbsp:20||wholegrain
+9111|Wild rice, cooked|Ryż dziki gotowany|grain|portion:180||
+s20009|Buckwheat, roasted, dry|Kasza gryczana sucha|grain|bag:100,portion:75||groats kasha prażona palona
+s20010*|Buckwheat, roasted, cooked|Kasza gryczana gotowana|grain|portion:180,tbsp:20||groats kasha
+9380|Buckwheat, unroasted, dry|Kasza gryczana niepalona sucha|grain|bag:100,portion:75||groats biała
+9330|Millet groats, dry|Kasza jaglana sucha|grain|bag:100,portion:75||
+9331|Millet groats, cooked|Kasza jaglana gotowana|grain|portion:180,tbsp:20||
+9321|Pearl barley, dry|Kasza jęczmienna sucha|grain|bag:100,portion:75||pęczak perłowa
+9322|Pearl barley, cooked|Kasza jęczmienna gotowana|grain|portion:180,tbsp:20||pęczak perłowa
+9690|Bulgur, dry|Kasza bulgur sucha|grain|bag:100,portion:75||
+9691|Bulgur, cooked|Kasza bulgur gotowana|grain|portion:180,tbsp:20||
+9681|Couscous, dry|Kuskus suchy|grain|portion:75||
+9683|Couscous, cooked|Kuskus gotowany|grain|portion:180,tbsp:20||
+9340|Quinoa, dry|Komosa ryżowa sucha|grain|portion:75||
+9341|Quinoa, cooked|Komosa ryżowa gotowana|grain|portion:180,tbsp:20||
+9610|Semolina, dry|Kasza manna sucha|grain|tbsp:12,portion:40||
+9614|Polenta, dry|Kasza kukurydziana sucha|grain|portion:60||corn grits
+9810|Pasta, dry|Makaron suchy|grain|portion:100||spaghetti penne
+9811*|Pasta, cooked|Makaron gotowany|grain|portion:220||spaghetti penne
+9870|Wholewheat pasta, dry|Makaron pełnoziarnisty suchy|grain|portion:100||
+9871*|Wholewheat pasta, cooked|Makaron pełnoziarnisty gotowany|grain|portion:220||
+9821|Egg pasta, dry|Makaron jajeczny suchy|grain|portion:80||noodles
+9822|Egg pasta, cooked|Makaron jajeczny gotowany|grain|portion:200||noodles
+9876|Red lentil pasta, cooked|Makaron z soczewicy gotowany|grain|portion:200||
+9900|Rice noodles, dry|Makaron ryżowy suchy|grain|portion:75||
+9901|Rice noodles, cooked|Makaron ryżowy gotowany|grain|portion:200||
+32140*|Oat flakes|Płatki owsiane|grain|portion:50,tbsp:10||rolled oats oatmeal porridge
+9313|Porridge made with water|Owsianka na wodzie|grain|bowl:250||oatmeal
+9640|Oat bran|Otręby owsiane|grain|tbsp:8||
+9621|Wheat bran|Otręby pszenne|grain|tbsp:5||
+9660|Wheat germ|Zarodki pszenne|grain|tbsp:8||
+32014|Cornflakes|Płatki kukurydziane|grain|bowl:30||corn flakes
+32138|Muesli with fruit and nuts|Musli z owocami i orzechami|grain|bowl:60,tbsp:12||
+32145|Granola with nuts|Granola z orzechami|grain|bowl:50,tbsp:12||
+9345|Amaranth, dry|Amarantus|grain|tbsp:12||
+9436|Wheat flour, white|Mąka pszenna|grain|tbsp:12,cup:150||plain
+9415|Wheat flour, wholemeal|Mąka pszenna pełnoziarnista|grain|tbsp:12,cup:150||
+9480|Spelt flour|Mąka orkiszowa|grain|tbsp:12,cup:150||
+9533|Rye flour|Mąka żytnia|grain|tbsp:12,cup:150||
+9540|Buckwheat flour|Mąka gryczana|grain|tbsp:12,cup:150||
+9520|Rice flour|Mąka ryżowa|grain|tbsp:12,cup:150||
+9545|Corn flour|Mąka kukurydziana|grain|tbsp:12,cup:150||maize
+4090|Potato starch|Skrobia ziemniaczana|grain|tbsp:12||mąka ziemniaczana
+9580|Chickpea flour|Mąka z ciecierzycy|grain|tbsp:12||
+7500|Breadcrumbs|Bułka tarta|grain|tbsp:10||
+11010|Fresh yeast|Drożdże świeże|grain|cube:42||
+11046|Baking powder|Proszek do pieczenia|grain|tsp:4||
+#BREAD
+7125*|Wheat and rye bread|Chleb pszenno-żytni|bread|slice:35||zwykły mixed
+7106*|Wholegrain rye bread|Chleb żytni pełnoziarnisty|bread|slice:45||razowy
+7255|Bread with seeds|Chleb z ziarnami|bread|slice:40||wieloziarnisty multigrain
+7200|White toast bread|Chleb tostowy|bread|slice:25||sandwich
+7111|Wholemeal toast bread|Chleb tostowy pełnoziarnisty|bread|slice:28||sandwich
+7116|Gluten-free bread|Chleb bezglutenowy|bread|slice:30||
+s18353*|White roll|Bułka kajzerka|bread|roll:55||kaiser
+7110|Wholemeal bread roll|Bułka grahamka|bread|roll:65||graham
+7001|Baguette|Bagietka|bread|piece:60,whole:250||
+7180|Pita bread|Chleb pita|bread|piece:60||
+7815*|Wheat tortilla|Tortilla pszenna|bread|piece:62||wrap
+7258|Bagel|Bajgiel|bread|piece:85||
+7259|Burger bun|Bułka do burgera|bread|piece:55||hamburger
+s18027|Challah|Chałka|bread|slice:40||egg bread
+7710|Milk roll|Bułka mleczna|bread|piece:40||maślana
+7742|Brioche|Brioszka|bread|piece:50||
+7615|Croissant|Croissant|bread|piece:55||rogalik
+7730|Chocolate croissant|Croissant z czekoladą|bread|piece:65||pain au chocolat
+7352*|Rice cakes|Wafle ryżowe|bread|piece:9||
+7354|Corn cakes|Wafle kukurydziane|bread|piece:8||
+7410|Crispbread|Pieczywo chrupkie|bread|piece:10||
+7300|Rusks|Sucharki|bread|piece:9||
+7351|Crackers|Krakersy|bread|piece:4,handful:30||
+38107|Salted pretzel sticks|Paluszki słone|bread|handful:30||
+#LEGUMES
+20501|White beans, dry|Fasola biała sucha|legume|portion:60||haricot
+20502|White beans, boiled|Fasola biała gotowana|legume|portion:150,tbsp:20||haricot
+20511|White beans, tinned|Fasola biała z puszki|legume|can:240,tbsp:20||haricot canned konserwowa
+20524*|Kidney beans, tinned|Fasola czerwona z puszki|legume|can:240,tbsp:20||red canned konserwowa
+20503|Kidney beans, boiled|Fasola czerwona gotowana|legume|portion:150||red
+s16015|Black beans, boiled|Fasola czarna gotowana|legume|portion:150||
+20516|Chickpeas, dry|Ciecierzyca sucha|legume|portion:60||cieciorka
+20532*|Chickpeas, tinned|Ciecierzyca z puszki|legume|can:240,tbsp:20||cieciorka canned
+20507|Chickpeas, boiled|Ciecierzyca gotowana|legume|portion:150||cieciorka
+20535*|Red lentils, dry|Soczewica czerwona sucha|legume|portion:60,tbsp:15||
+20589|Red lentils, boiled|Soczewica czerwona gotowana|legume|portion:150||
+20585|Green lentils, dry|Soczewica zielona sucha|legume|portion:60,tbsp:15||
+20587|Green lentils, boiled|Soczewica zielona gotowana|legume|portion:150||
+20515|Split peas, dry|Groch łuskany suchy|legume|portion:60||
+20506|Split peas, boiled|Groch łuskany gotowany|legume|portion:150||
+20543|Broad beans, boiled|Bób gotowany|legume|portion:150||fava
+s11212|Edamame, boiled|Edamame gotowane|legume|portion:100||soybeans soja
+20901|Soybeans, dry|Soja sucha|legume|portion:60||
+20904*|Tofu|Tofu naturalne|legume|portion:100,pack:180||
+20912|Smoked tofu|Tofu wędzone|legume|portion:100,pack:180||
+20917|Tempeh|Tempeh|legume|portion:100||
+25598|Seitan|Seitan|legume|portion:100||
+20591|Soya mince, soaked|Granulat sojowy namoczony|legume|portion:100||textured protein
+25621+s16158*|Hummus|Hummus|legume|tbsp:25,pack:200||
+20914|Plant-based burger|Burger roślinny|legume|piece:90||vegan soy sojowy
+25571|Falafel|Falafel|legume|piece:25||
+20194+s16006|Baked beans in tomato sauce|Fasola w sosie pomidorowym|legume|can:400,portion:200||
+#NUTS
+15000*|Almonds|Migdały|nut|handful:30,piece:1.2||
+15005*|Walnuts|Orzechy włoskie|nut|handful:30,half:3||
+15004*|Hazelnuts|Orzechy laskowe|nut|handful:30||
+15054|Cashews, roasted|Nerkowce prażone|nut|handful:30||
+15044|Pistachios, shelled|Pistacje|nut|handful:30||
+15001*|Peanuts|Orzechy ziemne|nut|handful:30||arachidowe fistaszki
+15002|Peanuts, roasted and salted|Orzechy ziemne solone|nut|handful:30||arachidowe fistaszki
+15202*|Peanut butter|Masło orzechowe|nut|tbsp:18,tsp:7||
+s12195|Almond butter|Masło migdałowe|nut|tbsp:18,tsp:7||
+s12062|Ground almonds|Mielone migdały|nut|tbsp:8||mąka migdałowa flour
+15008|Brazil nuts|Orzechy brazylijskie|nut|piece:4||
+15026|Pecans|Orzechy pekan|nut|handful:30||
+15027|Macadamia nuts|Orzechy makadamia|nut|handful:30||
+15025|Pine nuts|Orzeszki piniowe|nut|tbsp:9||pinioli
+15048+s19822|Nuts and dried fruit mix|Mieszanka studencka|nut|handful:30||trail mix bakalie
+15011*|Sunflower seeds|Słonecznik łuskany|nut|tbsp:10,handful:30||pestki
+15064*|Pumpkin seeds|Pestki dyni|nut|tbsp:10,handful:30||
+15010|Sesame seeds|Sezam|nut|tbsp:9||
+15203|Tahini|Tahini|nut|tbsp:15||pasta sezamowa
+15047*|Chia seeds|Nasiona chia|nut|tbsp:12||
+15034*|Flaxseed|Siemię lniane|nut|tbsp:10||linseed len
+15063|Hemp seeds, hulled|Nasiona konopi łuskane|nut|tbsp:10||
+11061|Poppy seeds|Mak|nut|tbsp:9||
+15007|Desiccated coconut|Wiórki kokosowe|nut|tbsp:6||
+15006|Coconut, fresh|Kokos świeży|nut|piece:45||
+15020|Chestnuts, boiled|Kasztany jadalne|nut|piece:10||
+#FATS
+17270*|Olive oil|Oliwa z oliwek|fat|tbsp:10,tsp:5||extra virgin
+17130*|Rapeseed oil|Olej rzepakowy|fat|tbsp:10,tsp:5||canola
+17440|Sunflower oil|Olej słonecznikowy|fat|tbsp:10,tsp:5||
+17180|Linseed oil|Olej lniany|fat|tbsp:10,tsp:5||flaxseed
+16050|Coconut oil|Olej kokosowy|fat|tbsp:10,tsp:5||
+17220|Walnut oil|Olej z orzechów włoskich|fat|tbsp:10,tsp:5||
+17400|Sesame oil|Olej sezamowy|fat|tbsp:10,tsp:5||
+17100|Avocado oil|Olej z awokado|fat|tbsp:10,tsp:5||
+16400*|Butter|Masło|fat|tsp:5,tbsp:12,thin spread:7||
+16401|Clarified butter|Masło klarowane|fat|tbsp:10,tsp:5||ghee
+16415|Light butter, 40% fat|Masło o obniżonej zawartości tłuszczu|fat|tsp:5,thin spread:7||
+16591|Margarine|Margaryna|fat|tsp:5,thin spread:7||spread
+16520|Lard|Smalec|fat|tbsp:12||
+11054*|Mayonnaise|Majonez|fat|tbsp:20,tsp:8||
+11079|Light mayonnaise|Majonez lekki|fat|tbsp:20,tsp:8||

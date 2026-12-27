@@ -1,0 +1,15 @@
+import { open } from './lib.mjs'; const dark=process.argv[2]==='dark'; const {p,errs,close}=await open({dark}); const out='/home/claude/research/out/'+(dark?'d-':'l-');
+const shot=async(n,full)=>{await p.waitForTimeout(420);await p.screenshot({path:out+n+'.png',fullPage:!!full})};
+console.log('records per recent workout:', await p.locator('.pr-tag').allInnerTexts());
+await p.getByRole('button',{name:'Start workout'}).click(); await shot('20log');
+const ok=()=>p.locator('.ok[aria-pressed=false]').first();
+await ok().click(); await shot('21rest');
+await p.locator('.cell').nth(2).click(); await shot('22keypad');
+for(const k of ['1','2','5']) await p.locator('.pad4 button',{hasText:new RegExp('^'+k+'$')}).click(); await shot('23typed');
+await p.getByRole('button',{name:'Next',exact:true}).click(); await p.locator('.pad4 button',{hasText:/^6$/}).click(); await p.getByRole('button',{name:'Log set',exact:true}).click(); await shot('24logged');
+await ok().click(); await p.waitForTimeout(200); await shot('25next');
+for(let i=0;i<4;i++){ await ok().click(); await p.waitForTimeout(150);} await shot('26more',1);
+await p.getByRole('button',{name:'Back',exact:true}).click(); await p.locator('nav.tabs button',{hasText:'Train'}).click(); await shot('27live');
+await p.locator('.live button').click(); await p.waitForTimeout(300); await p.getByRole('button',{name:'Finish',exact:true}).click(); await shot('28finish');
+await p.getByRole('button',{name:'Finish and save'}).click(); await p.waitForTimeout(900); await shot('29summary',1);
+console.log(errs.join('\n')||'no errors'); await close();

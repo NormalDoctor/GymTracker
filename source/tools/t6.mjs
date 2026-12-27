@@ -1,0 +1,14 @@
+import { open } from './lib.mjs'; const dark=process.argv[2]==='dark'; const {p,errs,close}=await open({dark}); const out='/home/claude/research/out/'+(dark?'d-':'l-');
+const shot=async(n,full)=>{await p.waitForTimeout(420);await p.screenshot({path:out+n+'.png',fullPage:!!full})}; const tab=async t=>{await p.locator('nav.tabs button',{hasText:t}).click();await p.waitForTimeout(250)}; const btn=(n)=>p.getByRole('button',{name:n,exact:true}); const ok=()=>p.locator('.ok[aria-pressed=false]').first();
+await tab('Train'); await btn('Start Arms and shoulders').click(); await shot('40superset');
+for(let i=0;i<3;i++){await ok().click(); await p.waitForTimeout(200);} await shot('41supersetB');
+await btn('Finish').click(); await p.waitForTimeout(300); await btn('Finish and save').click(); await p.waitForTimeout(700); await btn('Done').click(); await p.waitForTimeout(400);
+await tab('Train'); await btn('Start an empty workout').click(); await p.waitForTimeout(400); await shot('42empty'); await btn('Add exercises').click(); await p.waitForTimeout(300);
+for (const [q,n] of [['plank','Plank'],['running','Running'],['pull-up','Pull-up'],['farmer',"Farmer's walk"],['assisted pull','Assisted pull-up']]){ await p.locator('#search').fill(q); await p.waitForTimeout(80); await p.locator('.sheet .row',{hasText:n}).filter({hasNotText:'Create'}).first().click(); }
+await shot('43pickmany'); await p.locator('.sheet .ft button').click(); await p.waitForTimeout(500); await shot('44mixed',1);
+await p.locator('.ex.open .cell').first().click(); await shot('45timepad'); await btn('Start the stopwatch').click(); await p.waitForTimeout(2300); await shot('46watch'); await btn('Stop the stopwatch').click(); await p.waitForTimeout(100); await btn('Log set').click(); await p.waitForTimeout(200);
+await p.locator('.ex .go',{hasText:'Running'}).click(); await p.waitForTimeout(250); await p.locator('.ex.open .cell').first().click(); for(const k of ['5','.','2']) await p.locator('.pad4 button',{hasText:k==='.'?/^\.$/:new RegExp('^'+k+'$')}).click(); await btn('Next').click(); for(const k of ['2','8','3','0']) await p.locator('.pad4 button',{hasText:new RegExp('^'+k+'$')}).click(); await shot('47cardio'); await btn('Log set').click(); await p.waitForTimeout(200); 
+await p.locator('.ex .go',{hasText:'Pull-up'}).last().click(); await p.waitForTimeout(250); await shot('48pullup',1);
+await btn('Finish').click(); await p.waitForTimeout(300); await shot('49finish'); await btn('Finish and save').click(); await p.waitForTimeout(800); await shot('50summary',1);
+await btn('Save as a workout').click(); await p.waitForTimeout(400); await p.locator('#note-text').fill('Mieszany trening'); await btn('Save').click(); await p.waitForTimeout(500); await btn('Done').click(); await p.waitForTimeout(400); await tab('Train'); console.log('saved plan shown:', await p.getByRole('button',{name:/Mieszany trening/}).count());
+console.log(errs.join('\n')||'no errors'); await close();

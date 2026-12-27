@@ -1,0 +1,13 @@
+// Pictures of the moving plates at several moments, big and in their real size. Usage: scenes.mjs out.png [theme ...]
+import { chromium } from './lib.mjs'; import fs from 'fs';
+const [out, ...only] = process.argv.slice(2), src = fs.readFileSync('/home/claude/gryf/js/lib/scenes.js', 'utf8').replace(/export const rounded/, 'const rounded').replace(/export const FACES/, 'window.FACES').replace(/, SIDES = /, '; window.SIDES = ');
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1500, height: 1000 } }); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => m.type() === 'error' && console.log(m.text()));
+await p.setContent('<body style="margin:0;background:#fff"><canvas id="c"></canvas></body>'); await p.addScriptTag({ content: src });
+const r = await p.evaluate(only => {
+  const ids = only.length ? only : Object.keys(FACES), S = 150, sm = 46, ts = [0, 1.7, 3.8, 6, 8, 11.4, 14.2], W = ts.length * (S + 10) + 40 + 5 * 96, H = ids.length * (S + 14), c = document.getElementById('c'); c.width = W; c.height = H; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); const time = {};
+  const face = (id, t, x, y, s) => { g.save(); g.translate(x, y); g.scale(s / 44, s / 44); g.save(); g.beginPath(); g.arc(22, 22, 20.4, 0, 7); g.clip(); FACES[id](g, t); g.restore(); g.lineWidth = 2; g.strokeStyle = '#000'; g.beginPath(); g.arc(22, 22, 20.4, 0, 7); g.stroke(); g.fillStyle = '#fff'; g.lineWidth = 1.8; g.beginPath(); g.arc(22, 22, 6.4, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#000'; g.beginPath(); g.arc(22, 22, 2.6, 0, 7); g.fill(); g.restore(); };
+  const side = (id, t, x, y, h) => { g.save(); g.translate(x, y); g.scale(h / 80, h / 80); g.save(); g.beginPath(); g.roundRect(0, 0, 44, 80, 6); g.clip(); SIDES[id](g, t); g.restore(); g.lineWidth = 2; g.strokeStyle = '#000'; g.beginPath(); g.roundRect(0, 0, 44, 80, 6); g.stroke(); g.restore(); };
+  ids.forEach((id, i) => { const y = i * (S + 14) + 6; ts.forEach((t, k) => face(id, t, k * (S + 10) + 6, y, S)); const x = ts.length * (S + 10) + 20; [0.6, 2.4, 9, 13].forEach((t, k) => side(id, t, x + k * 90, y, 146)); face(id, 1, x + 370, y, 46); side(id, 1, x + 420, y, 80); face(id, 5, x + 370, y + 60, 46); const a = performance.now(); for (let q = 0; q < 200; q++) face(id, q / 30, 0, -400, 132); g.getImageData(0, 0, 1, 1); time[id] = +((performance.now() - a) / 200).toFixed(3); });
+  return { W, H, time };
+}, only);
+console.log(JSON.stringify(r.time)); await p.setViewportSize({ width: r.W, height: r.H }); await p.locator('#c').screenshot({ path: out }); await b.close();

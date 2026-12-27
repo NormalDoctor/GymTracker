@@ -1,0 +1,17 @@
+// What a slow step spends its time on, with ten years of data. Usage: tenprof.mjs <step> ...
+import { open } from './lib.mjs'; import { tenYears } from './tendata.mjs'; const { p, c, close } = await open({}), cdp = await c.newCDPSession(p); await p.evaluate(`(${tenYears.toString()})()`); await p.reload(); await p.waitForTimeout(1500); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+const btn = n => p.getByRole('button', { name: n, exact: true }), tab = t => p.locator('nav.tabs button', { hasText: t }).click(), word = t => p.locator('.words').first().getByRole('tab', { name: t, exact: true }).click(), wait = ms => p.waitForTimeout(ms || 500);
+const steps = {
+  recipes: [async () => { await tab('Food'); await wait(); }, () => word('Recipes'), '.row .amt'], exercises: [async () => { await tab('Train'); await wait(); }, () => word('Exercises'), '.row'],
+  exercise: [async () => { await tab('Train'); await wait(); await word('Exercises'); await wait(); await p.locator('#search').fill('bench press'); await wait(); }, () => p.locator('.row', { hasText: 'Barbell bench press' }).first().click(), 'h1'],
+  weighins: [async () => { await tab('Progress'); await wait(); await word('Weight'); await wait(); }, () => btn('All weigh-ins').click(), '.row'], allyears: [async () => { await tab('Progress'); await wait(); await word('Weight'); await wait(); }, () => p.getByRole('radio', { name: 'All', exact: true }).click(), '.chart'],
+  progress: [async () => { await tab('Today'); await wait(); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); }, () => tab('Progress'), '.sec'], add: [async () => { await tab('Food'); await wait(); }, () => p.locator('.addrow button').first().click(), '.sheet .rowx'], start: [async () => {}, () => p.reload({ waitUntil: 'commit' }), '.eatcard'], month: [async () => { await tab('Progress'); await wait(); await word('Food'); await wait(); }, () => p.getByRole('radio', { name: 'Month', exact: true }).click(), '.mgrid'],
+};
+await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 300 });
+for (const name of process.argv.slice(2)) {
+  const [before, act, sel] = steps[name]; await before(); await wait(700); await cdp.send('Profiler.start'); const t = Date.now(); await act(); await p.locator(sel).first().waitFor(); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); const ms = Date.now() - t, { profile } = await cdp.send('Profiler.stop');
+  const by = Object.fromEntries(profile.nodes.map(n => [n.id, n])), up = {}; profile.nodes.forEach(n => (n.children || []).forEach(k => { up[k] = n.id; })); const self = {}, tot = {}, label = n => `${n.callFrame.functionName || '(anon)'} ${n.callFrame.url.split('/').pop()}:${n.callFrame.lineNumber + 1}`;
+  profile.samples.forEach((s, i) => { const dt = profile.timeDeltas[i] / 1000; let n = by[s]; self[label(n)] = (self[label(n)] || 0) + dt; const seen = new Set(); for (let id = s; id; id = up[id]) { const l = label(by[id]); if (!seen.has(l)) { seen.add(l); tot[l] = (tot[l] || 0) + dt; } } });
+  const top = (o, n, f = () => true) => Object.entries(o).filter(([k]) => f(k)).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => `${v.toFixed(0)} ${k}`).join(' | '); console.log(`\n## ${name} ${ms} ms, elements ${await p.evaluate(() => document.querySelectorAll('*').length)}\nself: ${top(self, 9)}\ntotal: ${top(tot, 14, k => !/preact|\(root\)|\(program\)|\(idle\)|\(anon\) :/.test(k))}`);
+}
+await close();

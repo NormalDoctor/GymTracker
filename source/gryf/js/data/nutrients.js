@@ -1,0 +1,95 @@
+// What the app knows about each nutrient. Daily goals are EFSA's dietary reference values for adults (2017, sodium 2019),
+// safe upper levels are EFSA's too (2024 summary). Limits for salt and saturated fat follow the WHO.
+// goal: [men, women], or perKcal for goals that grow with the energy you eat. max: safe upper level from all food. limit: stay under it.
+// g: 1 macro, 2 details of carbs and fat, 3 other, 4 vitamins, 5 minerals.
+const N = (id, name, unit, g, o = {}) => ({ id, name, unit, g, ...o });
+const LIST = [
+  N('kcal', 'Energy', 'kcal', 0),
+  N('p', 'Protein', 'g', 1, { c: 'red',
+    what: 'Builds and repairs muscle, and keeps you full.',
+    gym: 'For lifting, 1.4 to 2.2 g per kg of body weight a day covers almost everyone, and more adds little. Spread it over three to five meals.',
+    low: 'You gain muscle more slowly, and you lose more of it while dieting.',
+    high: 'Healthy kidneys handle it well. If you have kidney disease, ask your doctor for a target first.' }),
+  N('c', 'Carbs', 'g', 1, { c: 'blue',
+    what: 'The main fuel for hard sets. Your muscles store it as glycogen.',
+    gym: 'Eat more of it on training days, with some in the hours before and after you train.',
+    low: 'Long sessions with many sets feel harder than they should.',
+    high: 'What you don\'t burn or store as glycogen ends up as body fat, like any surplus.' }),
+  N('f', 'Fat', 'g', 1, { c: 'yellow',
+    what: 'Part of every cell. It also carries vitamins A, D, E and K into the body.',
+    gym: 'Around 0.8 to 1 g per kg of body weight is a good floor. A lot of fat right before training can sit heavy.',
+    low: 'Very low fat for weeks on end can lower testosterone a little and leaves you short of essential fats.',
+    high: 'Fat has 9 kcal per gram, so the calories add up fast.' }),
+  N('fib', 'Fibre', 'g', 1, { c: 'green', goal: [25, 25],
+    what: 'Feeds your gut bacteria, keeps digestion regular and helps you feel full.',
+    gym: 'Keep high-fibre meals away from the last hour or two before training if your stomach complains.',
+    low: 'Constipation and hunger, and over the years a higher risk of heart and bowel disease.',
+    high: 'A sudden jump causes gas and cramps. Build up over a few weeks and drink enough.' }),
+
+  N('sug', 'Sugars', 'g', 2, { of: 'c',
+    what: 'All sugars together, including the ones that belong in fruit and milk.',
+    gym: 'Fast sugar helps around long or very hard sessions. The rest of the day, let most carbs come from grains, potatoes, pulses and fruit.',
+    high: 'The WHO advises keeping added sugars and those in juice and honey under 10% of your energy, about 60 g on 2,500 kcal. This figure can\'t tell them apart from the sugar in fruit and milk.' }),
+  N('sta', 'Starch', 'g', 2, { of: 'c', what: 'The slow part of carbs, from grains, potatoes and pulses.', gym: 'The usual way to refill glycogen between sessions.' }),
+  N('sat', 'Saturated fat', 'g', 2, { of: 'f', limitPct: 10,
+    what: 'The kind that is solid at room temperature: butter, cheese, fatty meat, coconut oil.',
+    gym: 'You don\'t need a minimum of it for training.',
+    high: 'It raises LDL cholesterol. The WHO advises staying under 10% of your energy. Swapping butter and fatty meat for fish, nuts and rapeseed or olive oil does most of the work.' }),
+  N('mono', 'Monounsaturated fat', 'g', 2, { of: 'f', what: 'The main fat in olive oil, rapeseed oil, avocado, almonds and hazelnuts.', gym: 'A good choice for most of your fat.' }),
+  N('poly', 'Polyunsaturated fat', 'g', 2, { of: 'f', what: 'Omega-3 and omega-6 together. Your body can\'t make them, so they have to come from food.', gym: 'Oily fish, walnuts, seeds and rapeseed oil cover it.' }),
+  N('epa', 'Omega-3 from fish', 'g', 2, { of: 'f', dec: 2, goal: [0.25, 0.25],
+    what: 'EPA and DHA, the long-chain omega-3 fats. They support the heart, the brain and the eyes.',
+    gym: 'One or two meals of oily fish a week average out to the daily goal. Some studies see a little less soreness, others don\'t.',
+    low: 'If you never eat fish, an algae or fish oil capsule fills the gap.' }),
+  N('ala', 'Plant omega-3', 'g', 2, { of: 'f', dec: 2, pct: 0.5, what: 'Alpha-linolenic acid. The body turns only a little of it into the kind found in fish.', gym: 'A spoon of ground flaxseed or rapeseed oil covers the day.' }),
+  N('la', 'Omega-6', 'g', 2, { of: 'f', pct: 4, what: 'Linoleic acid, from sunflower oil, nuts and seeds.', gym: 'Most people get enough without trying.' }),
+
+  N('salt', 'Salt', 'g', 3, { dec: 1, limit: 5,
+    what: 'Its sodium keeps fluids in balance and lets nerves and muscles fire.',
+    gym: 'You lose some in sweat. After long or hot sessions a salty meal helps you hold on to the water you drink.',
+    high: 'The WHO and EFSA advise about 5 g a day. More raises blood pressure in many people. Bread, cold cuts, cheese and ready meals bring most of it.' }),
+  N('chol', 'Cholesterol', 'mg', 3, { what: 'Found only in animal foods, most of all in egg yolks and liver.', gym: 'For most people the cholesterol in food changes blood cholesterol less than saturated fat does. If yours is high, follow your doctor\'s advice.' }),
+  N('alc', 'Alcohol', 'g', 3, { dec: 1, what: 'Has 7 kcal per gram and nothing your muscles can use.', gym: 'Drinking after training slows muscle repair and spoils sleep.', high: 'There is no amount without some risk. A 500 ml beer holds about 20 g.' }),
+  N('wat', 'Water in food and drinks', 'g', 3, { goal: [2500, 2000], what: 'Everything you drink plus the water inside food.', gym: 'Weigh yourself before and after a hard session: each kilogram lost is about a litre to drink back.', low: 'Losing 2% of your weight in sweat is enough to make training harder.' }),
+
+  N('va', 'Vitamin A', 'µg', 4, { goal: [750, 650],
+    what: 'Keeps eyesight, skin and the immune system working. Orange and dark green vegetables bring it as beta-carotene, liver and eggs as retinol.',
+    gym: 'Nothing special for training, and easy to cover with vegetables.',
+    low: 'Rare in Europe.', high: 'Retinol from liver, cod liver and tablets builds up in the body: stay under 3,000 µg a day on average. In pregnancy skip liver and retinol supplements. Beta-carotene from vegetables is safe.' }),
+  N('vd', 'Vitamin D', 'µg', 4, { goal: [15, 15], max: 100, dec: 1,
+    what: 'Lets you absorb calcium. Bones and muscles need it to work normally.',
+    gym: 'Low levels go with weaker muscles, and topping up a shortage helps.',
+    low: 'Very common. Few foods hold much, and from October to March the sun in Poland is too low for your skin to make it. That is when a supplement makes sense: ask your doctor or pharmacist about the dose. 1 µg is 40 IU.',
+    high: 'Only possible with supplements. More than 100 µg (4,000 IU) a day needs a doctor\'s advice.' }),
+  N('ve', 'Vitamin E', 'mg', 4, { goal: [13, 11], max: 300, dec: 1, what: 'Protects the fats in your cells from damage.', gym: 'Food is enough. High-dose tablets don\'t help and may dull your gains from training.', low: 'Rare if you use vegetable oil, nuts or seeds.' }),
+  N('vk', 'Vitamin K', 'µg', 4, { goal: [70, 70], what: 'Needed for blood to clot and for strong bones. Green leaves are full of it.', gym: 'A handful of spinach, kale or parsley covers the day.', high: 'If you take warfarin or acenocoumarol, keep your intake steady and talk to your doctor before changing it.' }),
+  N('vc', 'Vitamin C', 'mg', 4, { goal: [110, 95], what: 'Makes collagen for tendons, ligaments and skin. Helps you absorb iron from plants.', gym: 'Food amounts are plenty. A gram or more a day from tablets can dull some of the gains from training.', low: 'Slow healing and tiredness. Peppers, berries, kiwi, citrus and cabbage fix it quickly.' }),
+  N('b1', 'Thiamin (B1)', 'mg', 4, { perMJ: 0.1, dec: 2, what: 'Helps turn carbs into energy.', gym: 'The more you eat, the more you need, so the goal follows your calories. Pork, whole grains and pulses are rich in it.' }),
+  N('b2', 'Riboflavin (B2)', 'mg', 4, { goal: [1.6, 1.6], dec: 2, what: 'Works in the steps that release energy from food.', gym: 'Dairy, eggs, liver and almonds bring most of it.' }),
+  N('b3', 'Niacin (B3)', 'mg', 4, { perMJ: 1.6, dec: 1, what: 'Needed to release energy from food.', gym: 'Your body also makes it from protein, so with a high-protein diet you get more than this figure shows.', high: 'High-dose tablets cause flushing and can harm the liver. Food is safe.' }),
+  N('b5', 'Pantothenic acid (B5)', 'mg', 4, { goal: [5, 5], dec: 1, what: 'Part of the system that burns fat and carbs.', gym: 'It is in almost everything, so a shortage is rare.' }),
+  N('b6', 'Vitamin B6', 'mg', 4, { goal: [1.7, 1.6], max: 12, dec: 2, what: 'Works on protein and on releasing stored carbs.', gym: 'Poultry, fish, potatoes and bananas cover it easily.', high: 'More than 12 mg a day over a long time can damage nerves. That only happens with supplements, energy drinks and pre-workouts, so check their labels.' }),
+  N('b9', 'Folate (B9)', 'µg', 4, { goal: [330, 330], what: 'Needed to make new cells, red blood cells included.', gym: 'Green vegetables, pulses and liver are the best sources.', low: 'Anaemia and tiredness. Women who may become pregnant are advised to take folic acid as well: ask a doctor or pharmacist.' }),
+  N('b12', 'Vitamin B12', 'µg', 4, { goal: [4, 4], dec: 1, what: 'Makes red blood cells and keeps nerves healthy.', gym: 'Fish, meat, eggs and dairy bring enough.', low: 'Tiredness and numbness. Plants hold none, so on a vegan diet you need a supplement or fortified food.' }),
+
+  N('ca', 'Calcium', 'mg', 5, { goal: [950, 950], max: 2500, what: 'Builds bone, and gives the signal that makes a muscle contract.', gym: 'Lifting makes bones stronger, and calcium is what they are built from.', low: 'Bones thin out slowly over the years. Dairy, fortified plant drinks, tofu and small fish with bones help most.', high: 'More than 2,500 mg a day, usually from tablets, can cause kidney stones.' }),
+  N('fe', 'Iron', 'mg', 5, { goal: [11, 16], dec: 1, what: 'Carries oxygen in your blood and in your muscles.', gym: 'Hard training raises the need a little. Iron from meat is absorbed best. With plants, add something with vitamin C.', low: 'Tiredness and poor stamina. Women who have periods need the most and run short most often.', high: 'Take iron tablets only after a blood test.' }),
+  N('mg', 'Magnesium', 'mg', 5, { goal: [350, 300], what: 'Helps muscles and nerves work and releases energy from food.', gym: 'Sweat takes some with it. Pumpkin seeds, nuts, buckwheat, cocoa and pulses bring it back.', low: 'Tiredness and muscle twitches, though most cramps have other causes.', high: 'From food it is harmless. More than 250 mg a day from tablets can cause diarrhoea.' }),
+  N('ph', 'Phosphorus', 'mg', 5, { goal: [550, 550], what: 'Part of bones and of ATP, the energy your muscles run on.', gym: 'A high-protein diet always brings enough.' }),
+  N('k', 'Potassium', 'mg', 5, { goal: [3500, 3500], what: 'Works against sodium: it keeps blood pressure down and muscles firing.', gym: 'Potatoes, tomatoes, pulses, bananas and dairy bring most of it.', low: 'Common in people who eat few vegetables.', high: 'Food is safe for healthy kidneys. With kidney disease, ask your doctor.' }),
+  N('zn', 'Zinc', 'mg', 5, { goal: [11.7, 9.3], max: 25, dec: 1, what: 'Needed to build protein, keep testosterone normal and fight infections.', gym: 'Meat, pumpkin seeds, cheese and pulses bring most of it. If you eat a lot of whole grains and pulses you absorb less and need a bit more.', high: 'More than 25 mg a day for months blocks copper. That only happens with tablets.' }),
+  N('cu', 'Copper', 'mg', 5, { goal: [1.6, 1.3], max: 5, dec: 2, what: 'Helps use iron and strengthens connective tissue.', gym: 'Liver, nuts, seeds, cocoa and buckwheat are rich in it.' }),
+  N('mn', 'Manganese', 'mg', 5, { goal: [3, 3], dec: 1, what: 'Helps form bone and connective tissue.', gym: 'Whole grains, nuts and tea cover it easily.' }),
+  N('se', 'Selenium', 'µg', 5, { goal: [70, 70], max: 255, what: 'Protects cells and keeps the thyroid working.', gym: 'Soils in Poland hold little of it, so fish, eggs and meat matter more than bread.', high: 'Brazil nuts hold so much that one or two a day is enough. A handful every day is too much.' }),
+  N('io', 'Iodine', 'µg', 5, { goal: [150, 150], max: 600, what: 'The thyroid needs it to set how fast you burn energy.', gym: 'Iodised salt, fish, dairy and eggs bring most of it.', low: 'Easy to miss if you use sea salt or Himalayan salt, which hold almost none. Many foods have no iodine figure, so the total here is often too low.' }),
+];
+export const NUTRIENTS = Object.fromEntries(LIST.map(n => [n.id, n]));
+export const NUTRIENT_LIST = LIST;
+export const GROUP = { 2: 'More about carbs and fat', 3: 'Salt, water and the rest', 4: 'Vitamins', 5: 'Minerals' };
+
+export const CATS = {
+  veg: ['Vegetables', 'carrot'], fruit: ['Fruit', 'apple'], grain: ['Grains and potatoes', 'wheat'], bread: ['Bread', 'bread'], meat: ['Meat', 'beef'], cold: ['Cold cuts', 'ham'], fish: ['Fish and seafood', 'fish'],
+  dairy: ['Dairy and eggs', 'milk'], legume: ['Beans and tofu', 'bean'], nut: ['Nuts and seeds', 'nut'], fat: ['Fats and oils', 'droplet'], sweet: ['Sweets and snacks', 'cookie'], drink: ['Drinks', 'cup'], sauce: ['Sauces and spices', 'pot'], supp: ['Supplements', 'pill'], dish: ['Ready meals', 'utensils'], other: ['Other', 'basket'],
+};
+// The order in which things turn up when you walk through a shop.
+export const AISLES = ['veg', 'fruit', 'bread', 'meat', 'cold', 'fish', 'dairy', 'grain', 'legume', 'nut', 'fat', 'sauce', 'sweet', 'drink', 'supp', 'dish', 'other'];

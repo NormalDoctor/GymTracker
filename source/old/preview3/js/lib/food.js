@@ -1,0 +1,156 @@
+// Everything worked out from food: amounts, totals, targets, goals, sources, search. No screens in here.
+import * as S from '../store.js';
+import { CATS, NUTRIENTS, NUTRIENT_LIST } from '../data/nutrients.js';
+import { find, fold, fromYmd, trim, uid, weekStart, ymd } from './util.js';
+
+export const KEYS = NUTRIENT_LIST.map(n => n.id);
+export const KJ = 4.184;
+const PER = { p: 4, c: 4, f: 9, fib: 2, alc: 7 };                                  // kcal per gram, as on EU labels
+export const energyOf = n => Object.entries(PER).reduce((a, [k, v]) => a + (n?.[k] || 0) * v, 0);
+// What each part of the food adds to the energy, scaled so the parts match the stated kcal.
+export const energyParts = n => { const all = energyOf(n), k = all > 0 && n.kcal > 0 ? n.kcal / all : 0; return Object.fromEntries(Object.entries(PER).map(([x, v]) => [x, (n?.[x] || 0) * v * k])); };
+
+// ---------- Amounts ----------
+export const base = f => (f?.u === 'pc' ? f.por?.[0]?.[0] || 'portion' : f?.u || 'g');
+// Every unit you can enter an amount in: [name, grams]. The first one is grams or millilitres, unless the food only comes in pieces.
+export const units = f => (f?.u === 'pc' ? (f.por?.length ? f.por : [['portion', 1]]) : [[f?.u || 'g', 1], ...(f?.por || [])]);
+export const unitG = (f, u) => (units(f).find(x => x[0] === u) || [0, 1])[1];
+export const toG = (f, q, u) => (q || 0) * unitG(f, u);
+const SAME = ['g', 'ml', 'tbsp', 'tsp', 'medium', 'large', 'small'], ODD = { half: 'halves', leaf: 'leaves', bunch: 'bunches', splash: 'splashes', pinch: 'pinches', glass: 'glasses', pouch: 'pouches' };
+const KNOWN = 'slice piece can cup clove portion handful pack bar scoop bowl roll fillet bottle tub square tablet capsule stalk cube shot whole ball triangle bag'.split(' ');
+export const unitName = (u, q) => (q <= 1 || SAME.includes(u) ? u : ODD[u] || (KNOWN.includes(u) ? u + 's' : /^(half can|small tub|thin spread)$/.test(u) ? u + 's' : u));
+export const amount = (q, u) => (['g', 'ml'].includes(u) ? `${trim(q, q < 10 ? 1 : 0)} ${u}` : q === 1 ? `1 ${u}` : q === 0.5 && !SAME.includes(u) ? (u === 'half' ? '½ half' : `½ ${u}`) : `${trim(q, 2)} ${unitName(u, q)}`);
+// "2 slices (70 g)". Grams and millilitres don't need the second part.
+export const amountLong = (f, q, u) => { const a = amount(q, u), g = toG(f, q, u); return ['g', 'ml'].includes(u) || f?.u === 'pc' ? a : `${a} (${trim(g, g < 10 ? 1 : 0)} ${f?.u || 'g'})`; };
+
+// ---------- Adding up ----------
+export const scale = (n, k) => { const o = {}; for (const x of KEYS) if (n?.[x] != null) o[x] = n[x] * k; return o; };
+export const nutOf = (f, g) => scale(f?.n, f?.u === 'pc' ? g : g / 100);
+// Totals, and for each nutrient the names of the foods whose figure is unknown.
+export function addUp(parts) {
+  const n = {}, miss = {};
+  for (const k of KEYS) n[k] = 0;
+  for (const { n: x, name } of parts) for (const k of KEYS) if (x?.[k] != null) n[k] += x[k]; else if ((x?.kcal || 0) > 3 && k !== 'sta') (miss[k] = miss[k] || []).push(name);
+  return { n, miss };
+}
+export const itemG = i => (i.f ? toG(S.foodById(i.f), i.q, i.u) : 0);
+export function recipeTotals(r) {
+  const parts = (r.items || []).filter(i => i.f).map(i => { const f = S.foodById(i.f), g = toG(f, i.q, i.u); return { name: f?.name || 'Deleted food', n: nutOf(f, g), g: f?.u === 'pc' ? 0 : g }; }), t = addUp(parts), raw = parts.reduce((a, x) => a + x.g, 0), g = r.cooked || raw, serves = r.serves || 1;
+  return { ...t, raw, g, serves, per: scale(t.n, 1 / serves), perG: g / serves };
+}
+export const recipeInfo = r => S.fromMeals('recipe:' + r.id, () => recipeTotals(r));
+// A recipe seen as a food, so it can be logged and shown the same way: by the portion, or by weight once it's cooked.
+export const recipeFood = r => { const t = recipeInfo(r); return { id: r.id, name: r.name, pl: r.pl, u: 'g', n: scale(t.n, t.g ? 100 / t.g : 0), por: [['portion', t.perG || 1]], recipe: true, cat: 'dish' }; };
+
+export const entryFood = e => (e.f ? S.foodById(e.f) : null);
+export const entryName = e => (e.f ? entryFood(e)?.name || e.name || 'Deleted food' : e.name || 'Quick entry');
+export const entryN = e => e.n || nutOf(entryFood(e), e.g);
+export const entryAmount = e => (e.q == null ? '' : amount(e.q, e.u));
+export const isWater = e => e.f === 'c18066';
+const parts = list => list.map(e => ({ n: entryN(e), name: entryName(e) }));
+export const totals = list => addUp(parts(list));
+export const dayTotals = date => S.fromMeals('day:' + date, () => { const l = S.mealsOn(date), eaten = l.filter(e => !e.plan), plan = l.filter(e => e.plan), sum = totals(eaten); sum.n.wat += S.day(date).water || 0; return { list: l, eaten, plan, ...sum, planned: totals(plan).n }; });   // Glasses you ticked count as water too
+export const water = date => (S.day(date).water || 0) + S.mealsOn(date).filter(e => isWater(e) && !e.plan).reduce((a, e) => a + e.g, 0);
+export const mealsList = date => { const m = S.settings().meals, known = new Set(m.map(x => x.id)), lost = date ? S.mealsOn(date).filter(e => !known.has(e.meal)) : []; return lost.length ? [...m, { id: '*', name: 'Other' }] : m; };
+export const inMeal = (e, id) => (id === '*' ? !S.settings().meals.some(m => m.id === e.meal) : e.meal === id);
+export const mealName = id => S.settings().meals.find(m => m.id === id)?.name || 'Other';
+export const isFuture = date => date > ymd();
+// The meal you'd log right now: the one you usually log around this hour, or else a guess from the clock.
+export const mealNow = () => {
+  const list = S.settings().meals, d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+  const usual = S.fromMeals('now:' + Math.floor(h * 2), () => { const by = new Map(); for (const e of S.allMeals().values()) { if (e.plan) continue; const a = new Date(e.at); if (ymd(a) !== e.date || Math.abs(a.getHours() + a.getMinutes() / 60 - h) > 1.25) continue; if (!by.has(e.meal)) by.set(e.meal, new Set()); by.get(e.meal).add(e.date); } return by; });
+  const best = list.map(m => [usual.get(m.id)?.size || 0, m.id]).sort((a, b) => b[0] - a[0])[0];
+  if (best[0] >= 3) return best[1];
+  const main = list.filter(m => m.id !== 'snacks'), i = h < 4 ? main.length - 1 : Math.floor(((h - 5) / 17) * main.length);
+  return h >= 22 && list.length > main.length ? 'snacks' : main[Math.min(main.length - 1, Math.max(0, i))]?.id || list[0].id;
+};
+
+// ---------- What you ate before ----------
+export const lastUse = () => S.fromMeals('last', () => { const m = new Map(); for (const e of S.allMeals().values()) { const id = e.f || e.r; if (!id || e.q == null) continue; const x = m.get(id); if (!x || e.at > x.at) m.set(id, e); } return m; });
+export function often(mealId, max = 8) {                                            // Weighted towards this meal and the last weeks
+  return S.fromMeals('often:' + mealId, () => { const now = Date.now(), n = new Map(); for (const e of S.allMeals().values()) { const id = e.f ? 'f:' + e.f : e.r ? 'r:' + e.r : null; if (!id || e.plan) continue; const age = (now - fromYmd(e.date)) / 864e5; if (age > 90) continue; n.set(id, (n.get(id) || 0) + (mealId && e.meal === mealId ? 4 : 1) * (age < 14 ? 2 : 1)); } return [...n].sort((a, b) => b[1] - a[1]).map(x => x[0]); }).slice(0, max);
+}
+export const startAmount = f => { const l = lastUse().get(f.id); if (l && units(f).some(x => x[0] === l.u)) return { q: l.q, u: l.u, last: true }; if (f.recipe) return { q: 1, u: 'portion' }; const p = f.por?.[0]; return f.u === 'pc' ? { q: 1, u: base(f) } : p ? { q: 1, u: p[0] } : { q: 100, u: f.u || 'g' }; };
+
+// ---------- Making log entries ----------
+let tick = 0;
+export function entry({ date, meal, f, r, q, u, plan }) {
+  const food = f ? S.foodById(f) : recipeFood(S.recipe(r)), g = toG(food, q, u), e = { id: uid('m'), date, meal, at: Date.now() + (tick = (tick + 1) % 1000) / 1000, q, u, g };
+  if (f) e.f = f; else { e.r = r; e.name = food.name; e.n = nutOf(food, g); }
+  if (plan || isFuture(date)) e.plan = true;
+  return e;
+}
+export const resize = (e, q, u) => { const { n, ...x } = e; if (e.f) return { ...x, q, u, g: toG(S.foodById(e.f), q, u) }; const r = S.recipe(e.r), food = r && recipeFood(r), was = e.g || 1, g = food ? toG(food, q, u) : u === e.u ? (e.g * q) / (e.q || 1) : q; return { ...x, q, u, g, n: food ? nutOf(food, g) : scale(e.n, g / was) }; };
+export const copyTo = (e, date, meal, plan) => { const { id, updated, created, sample, plan: _, ...x } = e; return { ...x, id: uid('m'), date, meal: meal || e.meal, at: Date.now() + (tick = (tick + 1) % 1000) / 1000, ...(plan || isFuture(date) ? { plan: true } : {}) }; };
+
+// ---------- Targets ----------
+export const body = () => S.getKV('body') || {};
+export const TARGET0 = { kcal: 2000, p: 100, c: 235, f: 67, fib: 25 };
+export const saved = () => S.getKV('targets');
+export const trained = date => S.memo('trained', () => new Set(S.sessions().map(s => ymd(s.start)))).has(date) || (date === ymd() && !!S.active());
+export function targets(date = ymd()) {
+  const t = saved(), sex = body().sex, water = t?.water || (sex === 'f' ? 1600 : 2000);
+  if (!(t?.kcal > 0)) return { water, set: false };
+  const extra = t.extra && trained(date) ? t.extra : 0;
+  return { ...t, water, set: true, extra, c: t.c + extra, kcal: t.kcal + extra * 4 };
+}
+export const FLOOR = 1200;
+export const ACTIVITY = [[1.2, 'Mostly sitting, little training'], [1.4, 'Sitting job, 2 to 3 workouts a week'], [1.55, 'Sitting job, 4 to 6 workouts a week'], [1.75, 'On your feet all day, and training'], [1.95, 'Physical job and hard training']];
+export const AIMS = [['lose', 'Lose fat', -0.5], ['slow', 'Lose fat slowly', -0.25], ['keep', 'Stay the same', 0], ['gain', 'Build muscle', 0.2], ['bulk', 'Build muscle faster', 0.35]];
+// Mifflin-St Jeor for resting needs, times activity, plus or minus what your aim asks for: 1% of body weight a week is about 1,100 kcal a day per 100 kg.
+export function calc({ sex, age, height, weight, activity, aim, pkg, fpct }) {
+  const rest = 10 * weight + 6.25 * height - 5 * age + (sex === 'f' ? -161 : 5), burn = rest * activity, rate = AIMS.find(a => a[0] === aim)[2], want = burn + (rate / 100) * weight * 1100, floor = Math.max(rest, FLOOR), kcal = Math.round(Math.max(want, floor) / 10) * 10;
+  const m2 = (height / 100) ** 2, ref = weight / m2 > 30 ? 27 * m2 : weight, r5 = x => Math.round(x / 5) * 5, p = r5(ref * pkg), fib = Math.min(35, Math.max(25, r5((kcal * 13) / 1000))), f = r5(Math.max((kcal * fpct) / 900, ref * 0.7)), c = Math.max(0, r5((kcal - 4 * p - 9 * f - 2 * fib) / 4));
+  return { kcal, p, c, f, fib, rest: Math.round(rest), burn: Math.round(burn), week: (rate / 100) * weight, floored: want < floor, ref: Math.round(ref), water: sex === 'f' ? 1600 : 2000 };
+}
+
+// ---------- Daily goals for every nutrient. Yours first, then the reference value for your sex. ----------
+export function goal(k, date) {
+  const x = NUTRIENTS[k], t = targets(date), own = saved()?.own?.[k], sex = body().sex, kcal = t.kcal || (sex === 'f' ? 2000 : sex === 'm' ? 2500 : 2200);
+  if (['kcal', 'p', 'c', 'f', 'fib'].includes(k) && t.set && t[k]) return { v: t[k], own: true };
+  if (own) return { v: own, own: true, limit: !!(x.limit || x.limitPct) };
+  if (x.limitPct) return { v: (kcal * x.limitPct) / 900, limit: true };
+  if (x.limit) return { v: x.limit, limit: true };
+  if (x.pct) return { v: (kcal * x.pct) / 900 };
+  if (x.perMJ) return { v: (x.perMJ * kcal * KJ) / 1000 };
+  if (x.goal) return { v: sex === 'f' ? x.goal[1] : sex === 'm' ? x.goal[0] : Math.max(...x.goal) };
+  return null;
+}
+export const fmtN = (k, v) => { const x = NUTRIENTS[k]; if (v == null) return '–'; const d = v >= 100 ? 0 : x.dec ?? (x.unit === 'g' || v >= 10 ? (v < 10 ? 1 : 0) : 1); return (v >= 1000 ? Math.round(v).toLocaleString('en-GB') : trim(v, d)); };
+export const withUnit = (k, v) => (k === 'wat' && v >= 1000 ? `${trim(v / 1000, 1)} l` : `${fmtN(k, v)} ${k === 'wat' ? 'ml' : NUTRIENTS[k].unit}`);
+// The EU rules for labels: 15% of the reference value per 100 g (7.5% for drinks) counts as a source, twice that as high.
+const NRV = { va: 800, vd: 5, ve: 12, vk: 75, vc: 80, b1: 1.1, b2: 1.4, b3: 16, b5: 6, b6: 1.4, b9: 200, b12: 2.5, ca: 800, fe: 14, mg: 375, ph: 700, k: 2000, zn: 10, cu: 1, mn: 2, se: 55, io: 150 };
+export function claims(f) {
+  if (!f?.n || f.u === 'pc') return [];
+  const n = f.n, out = [], k = f.u === 'ml' ? 0.075 : 0.15;
+  if (n.p * 4 >= (n.kcal || 0) * 0.2 && n.p >= (f.u === 'ml' ? 3 : 8)) out.push('protein');
+  if (n.fib >= 6 && f.u !== 'ml') out.push('fibre');
+  if ((n.epa || 0) >= 0.08) out.push('omega-3');
+  return [...out, ...Object.keys(NRV).filter(x => n[x] >= NRV[x] * k * 2).sort((a, b) => n[b] / NRV[b] - n[a] / NRV[a]).slice(0, 6).map(x => NUTRIENTS[x].name.replace(/^[A-Z](?=[a-z]+ ?)/, c => c.toLowerCase()).replace(/^vitamin/, 'vitamin').replace(/ \(.*\)/, ''))];
+}
+// The foods that bring the most of a nutrient in a normal portion.
+export const bestSources = (k, max = 10) => S.visible('foods', S.foods()).filter(f => f.n[k] > 0 && f.u !== 'pc' && !['sauce', 'supp'].includes(f.cat) && !(f.n.alc > 1) && !/, dry$|flour|, raw$|energy drink/i.test(f.name.replace(/^(Egg|Salmon|Spinach|Carrot|Broccoli|Cauliflower|Mackerel|Herring), raw$/, ''))).map(f => { const [u, g] = f.por?.[0] || [f.u, 100]; return { f, u, g, v: nutOf(f, g)[k] }; }).sort((a, b) => b.v - a.v).slice(0, max);
+
+// ---------- Shopping: cooked foods are bought raw or dry ----------
+const RAW = Object.fromEntries(`c20003 c20091,c20350 c20057,c20017 c20016,c20027 c20059,c20021 c20020,c20002 c20053,c20320 c20061,c20125 c20056,c20332 c20166,c20299 c20279,c4003 c4008,c4026 c4008,c4102 c4101,s20445 c9100,s20037 c9102,s20010 s20009,c9331 c9330,c9322 c9321,c9691 c9690,c9683 c9681,c9341 c9340,c9811 c9810,c9871 c9870,c9822 c9821,c9901 c9900,c20502 c20501,c20507 c20516,c20589 c20535,c20587 c20585,c20506 c20515,c36018 c36017,c36306 c36304,c36200 c36204,c6251 c6250,c6257 c6256,c6100 c6103,c6230 c6231,s10043 s10024,c28203 c28204,c28101 c28100,c28010 c28001,s10220 s10219,c6520 c6521,c21503 c21502,c34002 c34001,c40116 c40111,c26230 c26036,c26023 c26043,c27014 c27009,c27004 c27003,c22010 c22000,c22014 c22000,c22505 c22000`.split(',').map(x => x.split(' ')));
+// Grains and beans take up water but keep their calories, so those tell how much to buy. Meat and fish shrink by about a quarter.
+const SHRINK = { veg: 1.1, meat: 1.35, fish: 1.2, dairy: 1 };
+export function toBuy(f, g) { const a = S.foodById(f), b = S.foodById(RAW[f]); return b && a?.n.kcal > 0 ? [b.id, g * (SHRINK[a.cat] || Math.min(1.2, Math.max(0.3, a.n.kcal / b.n.kcal)))] : [f, g]; }
+
+// ---------- Search ----------
+const texts = new WeakMap();
+const textOf = o => { let t = texts.get(o); if (!t) { t = ' ' + [o.name, o.pl, o.alt, o.brand].filter(Boolean).map(fold).join(' | '); texts.set(o, t); } return t; };
+// What a plain word usually means, so "rice" starts with rice and not with rice cakes.
+const PLAIN = Object.fromEntries(`rice ryz s20445,milk mleko c19041,egg eggs jajko jajka jajo jaja c22000,chicken kurczak kurczaka kura c36017,turkey indyk indyka c36304,bread chleb c7125,cheese ser sera c12736,flour maka maki c9436,oats oat oatmeal owsiane platki owsianka c32140,mince mielone s10219,pork wieprzowina s10024,protein bialko odzywka whey lwpc,yoghurt yogurt jogurt c19593,tea herbata c18154,coffee kawa c18151,potatoes potato ziemniaki kartofle pyry c4003,butter maslo c16400,oil olej c17130,apple apples jablko jablka c13039,tomato tomatoes pomidor pomidory c20385,fries frytki c4032,carrot carrots marchew marchewka marchewki c20009,rice ryzu s20445`.split(',').flatMap(l => { const w = l.split(' '), id = w.pop(); return w.map(x => [x, id]); }));
+export function search(list, q, use = lastUse()) {
+  const hits = find(list, textOf, q), plain = PLAIN[fold(q).trim()], meant = plain && list.find(o => o.id === plain);
+  if (meant) hits.set(meant, { cut: 0, q: fold(q).trim() });
+  // The name counts more than other words for the same thing, and a whole word more than the start of one.
+  const rank = (o, { cut, q: f }) => { const n = fold(o.name), p = fold(o.pl), names = ` ${n} | ${p} `, t = textOf(o); return (n === f || p === f ? 40 : 0) + (n.startsWith(f) || p.startsWith(f) ? 20 : names.includes(' ' + f) ? 12 : t.includes(' ' + f) ? 5 : 0) + (names.replace(/[,()]/g, ' ').includes(` ${f} `) ? 5 : 0) + (o === meant ? 30 : 0) - cut * 15 + (use.has(o.id) ? 12 : 0) + (o.star ? 6 : 0) + (S.isMine(o) ? 5 : 0) + (o.top ? 14 : 0) - n.length / 40; };
+  return [...hits].map(([o, h]) => [rank(o, h), o]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+}
+const ICON = [[/^egg|omelette|scrambled/i, 'egg'], [/beer/i, 'beer'], [/wine|cider/i, 'wine'], [/coffee|espresso|tea\b|cocoa|drinking choc/i, 'coffee'], [/^water|kombucha/i, 'glass'], [/banana/i, 'banana'], [/pizza/i, 'pizza'], [/soup|borscht|stock/i, 'soup'], [/salad|lettuce|rocket|leaves|coleslaw|spinach|kale|chard|sorrel/i, 'salad'], [/ice cream|sorbet/i, 'icecream'], [/orange|lemon|lime|grapefruit|mandarin/i, 'citrus'], [/cherr/i, 'cherry'], [/grape|berr|currant/i, 'grape'], [/chicken|turkey|duck|goose/i, 'chicken'], [/prawn|squid|mussel|surimi/i, 'shrimp'], [/popcorn/i, 'popcorn'], [/cake|brownie|tart|tiramisu|gingerbread|muffin/i, 'cake'], [/doughnut/i, 'donut'], [/candy|sweets|marzipan|halva|chocolate/i, 'candy'], [/croissant|brioche|challah/i, 'croissant'], [/parsley|dill|basil|mint|coriander|oregano|thyme|marjoram|bay|chives|herb/i, 'leaf']];
+export const iconOf = f => (f.recipe || f.serves ? 'chef' : (!['meat', 'cold'].includes(f.cat) || /chicken|turkey|duck|goose/i.test(f.name) ? ICON.find(x => x[0].test(f.name) && !(f.cat === 'dish' && x[1] === 'chicken'))?.[1] : null) || CATS[f.cat]?.[1] || 'utensils');
+
+// ---------- Weeks ----------
+export const weekDates = date => { const s = weekStart(fromYmd(date)); return Array.from({ length: 7 }, (_, i) => { const d = new Date(s); d.setDate(d.getDate() + i); return ymd(d); }); };

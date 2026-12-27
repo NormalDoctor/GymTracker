@@ -1,0 +1,4 @@
+import { open } from './lib.mjs';
+const { p, errs, close } = await open({ now: '2026-12-26T12:00:00', dark: true }), wait = (ms = 500) => p.waitForTimeout(ms), btn = n => p.getByRole('button', { name: n, exact: true }), pic = n => p.screenshot({ path: `/home/claude/shots/l15-${n}.png` });
+await btn('Food').click(); await wait(); await p.getByRole('tab', { name: 'Foods', exact: true }).click(); await wait(800); await p.locator('#search').fill('cydr'); await wait(); await pic('cydr'); await p.locator('.row, .rowx button').filter({ hasText: 'Cydr Lubelski' }).first().click(); await wait(700); await pic('lubelski'); await p.goBack(); await wait(); await p.locator('#search').fill('wołowina mielona'); await wait(); await pic('beef'); await p.locator('.row, .rowx button').filter({ hasText: '12% fat, raw' }).first().click(); await wait(700); await pic('beef12');
+console.log(errs.join('\n') || 'no page errors'); await close();

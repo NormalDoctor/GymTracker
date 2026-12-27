@@ -1,0 +1,374 @@
+#MEAT
+36017*|Chicken breast, raw|Pierś z kurczaka surowa|meat|portion:150,whole:200||filet fillet
+36018*|Chicken breast, grilled|Pierś z kurczaka grillowana|meat|portion:120||filet fillet pan fried smażona
+36019|Chicken thigh, skinless, raw|Udko z kurczaka bez skóry surowe|meat|piece:120||
+36024|Chicken leg meat, raw|Mięso z nogi kurczaka surowe|meat|portion:150||
+36006|Chicken leg, roasted, no skin|Noga z kurczaka pieczona bez skóry|meat|piece:120||
+36004|Chicken leg, roasted, with skin|Noga z kurczaka pieczona ze skórą|meat|piece:150||
+36022|Chicken drumstick, raw|Pałka z kurczaka surowa|meat|piece:75||podudzie
+36033|Chicken wings, roasted|Skrzydełka z kurczaka pieczone|meat|piece:35||
+36005*|Roast chicken, with skin|Kurczak pieczony ze skórą|meat|portion:150||
+s05332|Chicken mince, raw|Mięso mielone z kurczaka surowe|meat|portion:125||ground
+36304*|Turkey breast, raw|Pierś z indyka surowa|meat|portion:150||filet
+36306|Turkey breast, grilled|Pierś z indyka grillowana|meat|portion:120||filet
+36307|Turkey leg meat, raw|Udziec z indyka surowy|meat|portion:150||
+s05305|Turkey mince, raw|Mięso mielone z indyka surowe|meat|portion:125||ground
+36204|Duck with skin, raw|Kaczka ze skórą surowa|meat|portion:200||
+36200|Duck with skin, roasted|Kaczka pieczona ze skórą|meat|portion:150||
+36202|Duck meat, roasted|Mięso z kaczki pieczone|meat|portion:130||
+36503|Goose with skin, roasted|Gęś pieczona ze skórą|meat|portion:150||
+6250*|Beef mince, 5% fat, raw|Wołowina mielona 5% surowa|meat|portion:125||ground
+6251|Beef mince, 5% fat, cooked|Wołowina mielona 5% smażona|meat|portion:100||ground
+6254|Beef mince, 15% fat, raw|Wołowina mielona 15% surowa|meat|portion:125||ground
+6256|Beef mince, 20% fat, raw|Wołowina mielona 20% surowa|meat|portion:125||ground
+6257|Beef mince, 20% fat, cooked|Wołowina mielona 20% smażona|meat|portion:100||ground
+6116+s23373|Beef tenderloin, raw|Polędwica wołowa surowa|meat|portion:180||fillet
+6111+s23625|Beef sirloin, raw|Rostbef surowy|meat|portion:200||steak stek
+6110*|Beef sirloin steak, grilled|Stek z rostbefu grillowany|meat|portion:170||
+6103|Beef rib steak, raw|Antrykot wołowy surowy|meat|portion:250||ribeye stek
+6100|Beef rib steak, grilled|Antrykot wołowy grillowany|meat|portion:200||ribeye stek
+6231+s23093|Stewing beef, raw|Wołowina gulaszowa surowa|meat|portion:150||
+6230+s23090|Stewing beef, cooked|Wołowina duszona|meat|portion:120||
+6210|Roast beef|Pieczeń wołowa|meat|slice:40,portion:120||
+s10024*|Pork loin, raw|Schab surowy|meat|portion:150||
+s10043|Pork loin, roasted|Schab pieczony|meat|slice:40,portion:120||
+28204|Pork tenderloin, raw|Polędwiczka wieprzowa surowa|meat|portion:150||fillet
+28203+s10061|Pork tenderloin, cooked|Polędwiczka wieprzowa pieczona|meat|portion:120||fillet
+28100|Pork chop, raw|Kotlet wieprzowy surowy|meat|piece:150||schabowy
+28101|Pork chop, grilled|Kotlet wieprzowy grillowany|meat|piece:120||schabowy
+s10080|Pork neck, raw|Karkówka surowa|meat|slice:150||karczek
+28001|Pork shoulder, raw|Łopatka wieprzowa surowa|meat|portion:150||
+28010|Pork shoulder, cooked|Łopatka wieprzowa duszona|meat|portion:120||
+28460|Pork leg, raw|Szynka wieprzowa surowa|meat|portion:150||ham
+28002|Pork belly, raw|Boczek surowy|meat|slice:30||
+28401|Spare ribs, braised|Żeberka wieprzowe duszone|meat|portion:200||
+s10219|Pork mince, raw|Wieprzowina mielona surowa|meat|portion:125||ground
+s10220|Pork mince, cooked|Wieprzowina mielona smażona|meat|portion:100||ground
+6521|Veal escalope, raw|Sznycel cielęcy surowy|meat|portion:150||cielęcina
+6520+s17102|Veal escalope, cooked|Sznycel cielęcy smażony|meat|portion:120||cielęcina
+21502|Lamb leg, raw|Udziec jagnięcy surowy|meat|portion:150||jagnięcina
+21503|Lamb leg, roasted|Udziec jagnięcy pieczony|meat|portion:120||jagnięcina
+34001|Rabbit, raw|Królik surowy|meat|portion:150||
+34002|Rabbit, cooked|Królik duszony|meat|portion:120||
+14006|Venison, raw|Jeleń surowy|meat|portion:150||dziczyzna
+40111|Chicken liver, raw|Wątróbka drobiowa surowa|meat|portion:150||
+40116*|Chicken liver, cooked|Wątróbka drobiowa smażona|meat|portion:120||
+40113|Pork liver, cooked|Wątroba wieprzowa smażona|meat|portion:120||
+40054|Chicken hearts, raw|Serca drobiowe surowe|meat|portion:150||
+40700|Chicken gizzards, raw|Żołądki drobiowe surowe|meat|portion:150||
+40502|Beef tripe, raw|Flaki wołowe surowe|meat|portion:150||
+40203|Beef tongue, cooked|Ozór wołowy gotowany|meat|slice:30||
+#COLD CUTS
+28902+s07028*|Cooked ham|Szynka gotowana|cold|slice:20||wędlina
+28803+s07028|Smoked ham|Szynka wędzona|cold|slice:20||wędlina
+28963+36017*.8*|Chicken breast slices|Szynka z kurczaka|cold|slice:15||wędlina drobiowa
+28964+36304*.8|Turkey breast slices|Szynka z indyka|cold|slice:15||wędlina drobiowa
+Lsop|Sopocka pork loin|Polędwica sopocka|cold|slice:15||wędlina
+28844|Parma ham|Szynka parmeńska|cold|slice:15||prosciutto dojrzewająca
+28845|Serrano ham|Szynka serrano|cold|slice:15||jamon
+28503|Bresaola|Bresaola|cold|slice:10||
+28502+s10123|Smoked bacon, raw|Boczek wędzony|cold|slice:15||
+28727|Back bacon|Bekon|cold|slice:25||
+s07916*|Smoked sausage|Kiełbasa wędzona|cold|piece:100,slice:10||kielbasa śląska podwawelska
+s07968|Sausage, grilled|Kiełbasa z grilla|cold|piece:100||kielbasa
+30110+s07063|White sausage, raw|Kiełbasa biała surowa|cold|piece:100||kielbasa
+Lkab*|Kabanos sausages|Kabanosy|cold|piece:25,pack:120||
+30134*|Frankfurters|Parówki|cold|piece:50||hot dog wiener
+30131+s07024|Chicken frankfurters|Parówki drobiowe|cold|piece:50||hot dog
+30350|Salami|Salami|cold|slice:6||
+30315+s07019|Chorizo|Chorizo|cold|slice:6||
+30789|Mortadella|Mortadela|cold|slice:20||
+8703|Black pudding|Kaszanka|cold|piece:100||blood sausage krwista
+8211|Pâté|Pasztet|cold|slice:30,tbsp:20||pate terrine
+8305|Liver pâté|Pasztet z wątróbki|cold|slice:30,tbsp:20||pate
+30176|Liver sausage|Pasztetowa|cold|tbsp:20||wątrobianka leberka
+8400|Brawn|Salceson|cold|slice:30||head cheese
+28505|Corned beef|Konserwa wołowa|cold|slice:30||tinned
+s19002|Beef jerky|Suszona wołowina|cold|piece:10,pack:50||
+#FISH
+26036*|Salmon, raw|Łosoś surowy|fish|fillet:150||
+26230+s15237*|Salmon, baked|Łosoś pieczony|fish|fillet:130||
+26037|Smoked salmon|Łosoś wędzony|fish|slice:25,pack:100||
+26043|Cod, raw|Dorsz surowy|fish|fillet:150||
+26023|Cod, baked|Dorsz pieczony|fish|fillet:130||
+26006|Alaska pollock, raw|Mintaj surowy|fish|fillet:130||
+26044|Hake, raw|Morszczuk surowy|fish|fillet:150||
+26134|Saithe, raw|Czarniak surowy|fish|fillet:150||coley
+26051|Mackerel, raw|Makrela surowa|fish|fillet:150||
+26087*|Smoked mackerel|Makrela wędzona|fish|portion:100||
+26086|Mackerel in tomato sauce, tinned|Makrela w pomidorach|fish|can:170||puszka canned
+26011|Herring, raw|Śledź surowy|fish|fillet:100||
+Lher+26011*.55*|Herring in oil|Śledź w oleju|fish|fillet:60||matjas
+26010|Pickled herring|Śledź marynowany|fish|piece:60||rolmops ocet rollmops
+26232|Smoked herring in oil|Śledź wędzony w oleju|fish|fillet:50||
+27009|Trout, raw|Pstrąg surowy|fish|fillet:130||
+27014|Trout, baked|Pstrąg pieczony|fish|fillet:120||
+27003|Carp, raw|Karp surowy|fish|fillet:150||
+27004|Carp, baked|Karp pieczony|fish|fillet:130||
+27024|Pike-perch, raw|Sandacz surowy|fish|fillet:150||zander
+27011|Pike, raw|Szczupak surowy|fish|fillet:150||
+26053|Tuna, raw|Tuńczyk surowy|fish|portion:150||
+26039*|Tuna in brine, tinned|Tuńczyk w sosie własnym|fish|can:120||canned puszka
+26180|Tuna in oil, tinned, drained|Tuńczyk w oleju, odsączony|fish|can:120||canned puszka
+26040*|Sardines in olive oil, tinned|Sardynki w oliwie|fish|can:90||canned puszka
+26035|Sardines in tomato sauce, tinned|Sardynki w pomidorach|fish|can:110||canned puszka
+26173+26011|Sprats, raw|Szprotki surowe|fish|portion:100||
+26142|Cod liver, tinned|Wątróbka z dorsza|fish|tbsp:20||
+27019|Tilapia, raw|Tilapia surowa|fish|fillet:130||
+27018|Pangasius, cooked|Panga gotowana|fish|fillet:120||
+26088|Sea bream, raw|Dorada surowa|fish|fillet:120||
+26072|Sea bass, raw|Labraks surowy|fish|fillet:120||okoń morski
+26009|Halibut, raw|Halibut surowy|fish|fillet:150||
+26055|Plaice, raw|Flądra surowa|fish|fillet:120||gładzica
+10007*|Prawns, boiled|Krewetki gotowane|fish|portion:100,piece:10||shrimp
+10013|Mussels, boiled|Małże gotowane|fish|portion:100||mule
+10037|Squid, boiled|Kalmary gotowane|fish|portion:100||
+26046|Surimi sticks|Paluszki surimi|fish|piece:17||krabowe
+26030|Fish in breadcrumbs, fried|Ryba panierowana smażona|fish|piece:100||
+26028|Fish fingers|Paluszki rybne|fish|piece:25||nuggets
+#DAIRY AND EGGS
+22000*|Egg, raw|Jajko surowe|dairy|medium:50,large:60||jaja eggs
+22010*|Egg, hard-boiled|Jajko gotowane na twardo|dairy|medium:50,large:60||jaja eggs
+22014|Egg, soft-boiled|Jajko gotowane na miękko|dairy|medium:50,large:60||jaja eggs
+22505|Egg, fried without fat|Jajko sadzone bez tłuszczu|dairy|medium:45,large:55||jaja eggs smażone
+22502*|Scrambled eggs, with fat|Jajecznica na tłuszczu|dairy|portion:120||jaja
+22500|Omelette|Omlet|dairy|portion:120||jaja eggs
+22001|Egg white|Białko jaja|dairy|piece:33||
+22002|Egg yolk|Żółtko jaja|dairy|piece:17||
+22050|Quail egg|Jajko przepiórcze|dairy|piece:10||
+19023|Milk, full fat|Mleko 3,2%|dairy|glass:250,splash:30|ml1.03|pełne whole
+19041*|Milk, semi-skimmed|Mleko 1,5%|dairy|glass:250,splash:30|ml1.03|2% półtłuste
+19050|Milk, skimmed|Mleko 0%|dairy|glass:250,splash:30|ml1.03|chude 0,5%
+19060+19041|Milk, lactose-free|Mleko bez laktozy|dairy|glass:250,splash:30|ml1.03|
+19202|Goat's milk|Mleko kozie|dairy|glass:250|ml1.03|
+19054|Skimmed milk powder|Mleko w proszku odtłuszczone|dairy|tbsp:8||
+19027|Condensed milk, sweetened|Mleko skondensowane słodzone|dairy|tbsp:20||zagęszczone
+Lkef*|Kefir|Kefir|dairy|glass:250,bottle:400|ml1.03|2%
+s01088|Buttermilk|Maślanka|dairy|glass:250|ml1.03|
+19593*|Natural yoghurt|Jogurt naturalny|dairy|small tub:150,tbsp:20||yogurt plain
+19594|Natural yoghurt, 0% fat|Jogurt naturalny 0%|dairy|small tub:150,tbsp:20||yogurt plain
+19860*|Greek yoghurt|Jogurt grecki|dairy|small tub:150,tbsp:25||yogurt typu greckiego
+Lsky*|Skyr, natural|Skyr naturalny|dairy|tub:150,tbsp:25||yogurt high protein
+Lskf|Skyr with fruit|Skyr owocowy|dairy|tub:150||yogurt high protein
+19587|Fruit yoghurt|Jogurt owocowy|dairy|small tub:150||yogurt
+19535|Drinking yoghurt with fruit|Jogurt pitny owocowy|dairy|bottle:250|ml1.04|yogurt
+Ltwc*|Curd cheese, fat-free|Twaróg chudy|dairy|portion:100,pack:250,tbsp:25||quark cottage farmer white biały ser
+Ltwp*|Curd cheese, half-fat|Twaróg półtłusty|dairy|portion:100,pack:250,tbsp:25||quark cottage farmer white biały ser
+Ltwt|Curd cheese, full-fat|Twaróg tłusty|dairy|portion:100,pack:250,tbsp:25||quark cottage farmer white biały ser
+s01012*|Cottage cheese|Serek wiejski|dairy|tub:200,tbsp:25||grani
+s01016|Cottage cheese, light|Serek wiejski lekki|dairy|tub:200,tbsp:25||grani low fat
+19644|Quark, fat-free|Serek typu quark 0%|dairy|tbsp:25,tub:200||
+19715+19646*.9|Vanilla fromage frais|Serek waniliowy|dairy|tub:150||danio homogenizowany
+12068*|Cream cheese|Serek kanapkowy śmietankowy|dairy|tbsp:20||philadelphia almette
+12736*|Gouda|Ser gouda|dairy|slice:20||żółty yellow cheese
+12729|Edam|Ser edamski|dairy|slice:20||żółty yellow cheese
+12115|Emmental|Ser ementaler|dairy|slice:20||żółty swiss cheese
+12726|Cheddar|Ser cheddar|dairy|slice:20||żółty yellow cheese
+12120|Parmesan|Parmezan|dairy|tbsp:8,portion:20||ser
+19590*|Mozzarella|Mozzarella|dairy|ball:125,slice:20||ser
+12061+s01019*|Feta|Feta|dairy|slice:30,pack:200||ser
+12060+s01019|Salad cheese, feta style|Ser sałatkowy typu feta|dairy|slice:30,pack:270||favita
+Lhal|Halloumi|Halloumi|dairy|slice:30,pack:200||ser grilled
+Losc|Oscypek|Oscypek|dairy|slice:20,piece:60||smoked sheep cheese ser wędzony
+12001*|Camembert|Camembert|dairy|slice:20,whole:120||ser pleśniowy
+12020|Brie|Brie|dairy|slice:20||ser pleśniowy
+12520|Blue cheese|Ser pleśniowy niebieski|dairy|slice:20||lazur
+12805|Goat's cheese, fresh|Ser kozi świeży|dairy|tbsp:20||
+19585|Ricotta|Ricotta|dairy|tbsp:25,tub:250||
+19584|Mascarpone|Mascarpone|dairy|tbsp:25||
+12303|Processed cheese|Ser topiony|dairy|triangle:20||
+12300|Processed cheese slices|Ser topiony w plastrach|dairy|slice:18||
+Lcr18|Single cream, 18% fat|Śmietanka 18%|dairy|tbsp:15|ml1.01|
+19417|Whipping cream, 30% fat|Śmietanka 30%|dairy|tbsp:15|ml1.0|kremówka
+s01055*|Sour cream, 12% fat|Śmietana 12%|dairy|tbsp:20||
+Lsc18*|Sour cream, 18% fat|Śmietana 18%|dairy|tbsp:20||
+18901*|Soya drink with calcium|Napój sojowy z wapniem|dairy|glass:250,splash:30|ml1.03|mleko sojowe soy milk
+18899*|Oat drink|Napój owsiany|dairy|glass:250,splash:30|ml1.03|mleko owsiane oat milk
+Lalm|Almond drink, unsweetened|Napój migdałowy bez cukru|dairy|glass:250,splash:30|ml1.0|mleko migdałowe almond milk
+18907|Coconut drink|Napój kokosowy|dairy|glass:250,splash:30|ml1.0|mleko kokosowe
+18904|Rice drink|Napój ryżowy|dairy|glass:250,splash:30|ml1.03|mleko ryżowe rice milk
+19694|Soya yoghurt with calcium|Jogurt sojowy z wapniem|dairy|small tub:150||
+#SWEETS AND SNACKS
+31016*|Sugar|Cukier|sweet|tsp:5,tbsp:14||
+31008*|Honey|Miód|sweet|tsp:8,tbsp:22||
+31034|Maple syrup|Syrop klonowy|sweet|tbsp:20||
+31089|Agave syrup|Syrop z agawy|sweet|tbsp:20||
+Lxyl|Xylitol|Ksylitol|sweet|tsp:5,tbsp:14||birch sugar
+Lery|Erythritol|Erytrytol|sweet|tsp:5,tbsp:14||
+31024*|Strawberry jam|Dżem truskawkowy|sweet|tbsp:20,tsp:8||
+30995|Strawberry jam, less sugar|Dżem truskawkowy niskosłodzony|sweet|tbsp:20,tsp:8||
+31053+s19297|Plum jam|Powidła śliwkowe|sweet|tbsp:20,tsp:8||
+31032*|Hazelnut chocolate spread|Krem czekoladowo-orzechowy|sweet|tbsp:20,tsp:8||nutella
+31004*|Milk chocolate|Czekolada mleczna|sweet|square:5,bar:100||
+31074*|Dark chocolate, 70%|Czekolada gorzka 70%|sweet|square:5,bar:100||
+31005|Dark chocolate, 50%|Czekolada deserowa|sweet|square:5,bar:100||
+31010|White chocolate|Czekolada biała|sweet|square:5,bar:100||
+31000|Chocolate bar with biscuit|Baton czekoladowy z herbatnikiem|sweet|bar:50||twix snickers
+24312|Wafer with nut filling|Wafelek orzechowy|sweet|piece:35||prince polo grześki
+24001|Plain biscuits|Herbatniki|sweet|piece:6||cookies
+24655+s18178|Oat biscuits|Ciastka owsiane|sweet|piece:15||cookies
+24684|Chocolate biscuits|Ciastka z czekoladą|sweet|piece:15||cookies
+23200|Gingerbread|Piernik|sweet|slice:35||
+23001|Cheesecake|Sernik|sweet|slice:120||
+23490|Apple tart|Szarlotka|sweet|slice:130||apple pie jabłecznik
+23585|Chocolate cake|Ciasto czekoladowe|sweet|slice:80||
+23032|Brownie|Brownie|sweet|piece:50||
+23881|Doughnut with jam|Pączek z marmoladą|sweet|piece:70||donut
+23951|Muffin with fruit|Muffin z owocami|sweet|piece:75||
+23799|Crêpe, plain|Naleśnik bez nadzienia|sweet|piece:50||pancake nalesniki
+23850|Waffle|Gofr|sweet|piece:75||
+39515*|Ice cream|Lody|sweet|scoop:50||
+39503|Ice cream on a stick, chocolate|Lody na patyku w czekoladzie|sweet|piece:60||magnum
+39524|Sorbet|Sorbet|sweet|scoop:50||
+39200|Chocolate pudding|Pudding czekoladowy|sweet|tub:125||deser
+39229|Vanilla pudding|Budyń waniliowy|sweet|tub:125||deser custard
+39212|Rice pudding|Ryż na mleku|sweet|tub:150||
+19698|Tiramisu|Tiramisu|sweet|portion:100||
+31060|Jelly sweets|Żelki|sweet|handful:30||gummies haribo
+31059|Hard candy|Cukierki twarde|sweet|piece:5||landrynki
+s19117|Halva|Chałwa|sweet|piece:25||
+15201|Marzipan|Marcepan|sweet|piece:15||
+31106|Cereal bar with chocolate|Batonik zbożowy z czekoladą|sweet|bar:25||
+4004*|Crisps|Chipsy ziemniaczane|sweet|handful:30,pack:140||potato chips
+38417|Tortilla chips|Nachosy|sweet|handful:30||
+s19034|Popcorn, no fat|Popcorn bez tłuszczu|sweet|bowl:25||
+9230|Popcorn, salted|Popcorn solony|sweet|bowl:40||
+#DRINKS
+18066*|Water|Woda|drink|glass:250,bottle:500|ml1.0|
+18004*|Coffee, black|Kawa czarna|drink|cup:200|ml1.0|
+18071|Espresso|Espresso|drink|cup:40|ml1.0|kawa
+18151*|Coffee with milk|Kawa z mlekiem|drink|cup:250|ml1.0|latte cappuccino
+18154*|Black tea|Herbata czarna|drink|cup:250|ml1.0|
+18155|Green tea|Herbata zielona|drink|cup:250|ml1.0|
+18022|Herbal tea|Herbata ziołowa|drink|cup:250|ml1.0|
+18100*|Cocoa powder|Kakao w proszku|drink|tbsp:8,tsp:3||
+18104|Drinking chocolate with milk|Czekolada do picia na mleku|drink|cup:250|ml1.03|kakao
+2070*|Orange juice|Sok pomarańczowy|drink|glass:250|ml1.04|
+2074*|Apple juice|Sok jabłkowy|drink|glass:250|ml1.04|
+2053+s11886|Tomato juice|Sok pomidorowy|drink|glass:250|ml1.03|
+2006|Carrot juice|Sok marchwiowy|drink|glass:250|ml1.03|marchewkowy
+2016|Grape juice|Sok winogronowy|drink|glass:250|ml1.05|
+2071|Multivitamin juice|Sok wieloowocowy|drink|glass:250|ml1.04|
+2500|Fruit smoothie|Smoothie owocowe|drink|bottle:250|ml1.04|
+18011|Coconut water|Woda kokosowa|drink|glass:250|ml1.0|
+18018*|Cola|Cola|drink|glass:250,can:330,bottle:500|ml1.04|coke pepsi
+18060*|Cola, sugar-free|Cola bez cukru|drink|glass:250,can:330,bottle:500|ml1.0|coke zero pepsi max
+18010|Lemonade|Lemoniada|drink|glass:250|ml1.03|oranżada
+18075|Iced tea|Herbata mrożona|drink|glass:250,bottle:500|ml1.02|ice tea
+18352|Energy drink|Napój energetyczny|drink|can:250|ml1.04|red bull monster
+18353|Energy drink, sugar-free|Napój energetyczny bez cukru|drink|can:250|ml1.0|red bull monster
+18348*|Isotonic drink|Napój izotoniczny|drink|bottle:500|ml1.02|sports
+5001*|Beer|Piwo|drink|bottle:500,can:330|ml1.01|lager
+5030|Alcohol-free beer|Piwo bezalkoholowe|drink|bottle:500,can:330|ml1.01|0%
+5214*|Red wine|Wino czerwone|drink|glass:150|ml0.99|
+5215|White wine, dry|Wino białe wytrawne|drink|glass:150|ml0.99|
+5201|Sparkling wine|Wino musujące|drink|glass:120|ml0.99|prosecco szampan
+1008|Vodka|Wódka|drink|shot:50|ml0.95|
+1005|Whisky|Whisky|drink|shot:40|ml0.95|
+1002|Gin|Gin|drink|shot:40|ml0.95|
+1004|Rum|Rum|drink|shot:40|ml0.95|
+5003|Cider|Cydr|drink|glass:250|ml1.01|
+18025|Kombucha|Kombucha|drink|bottle:330|ml1.0|
+#SAUCES AND SPICES
+11008*|Ketchup|Ketchup|sauce|tbsp:18,tsp:6||
+11013*|Mustard|Musztarda|sauce|tsp:6||
+11104*|Soy sauce|Sos sojowy|sauce|tbsp:16,tsp:5||
+11100|Barbecue sauce|Sos barbecue|sauce|tbsp:18||bbq
+11179*|Pesto|Pesto zielone|sauce|tbsp:18||basil
+11107|Tomato sauce with onion|Sos pomidorowy z cebulą|sauce|portion:120||pasta
+11114|Bolognese sauce|Sos boloński|sauce|portion:150||
+11168|Garlic mayonnaise sauce|Sos czosnkowy majonezowy|sauce|tbsp:18||aioli
+19863|Tzatziki|Tzatziki|sauce|tbsp:25||
+25620|Guacamole|Guacamole|sauce|tbsp:25||
+s06169|Hot pepper sauce|Sos ostry|sauce|tsp:5||tabasco chili
+11163|Sweet and sour sauce|Sos słodko-kwaśny|sauce|tbsp:18||
+11301|Teriyaki sauce|Sos teriyaki|sauce|tbsp:18||
+11194+s06179|Fish sauce|Sos rybny|sauce|tsp:5||nam pla
+11110|Vinaigrette|Sos winegret|sauce|tbsp:12||dressing
+18041|Coconut milk, tinned|Mleczko kokosowe|sauce|can:400,tbsp:15||canned
+11018|Vinegar|Ocet|sauce|tbsp:14||
+11091|Balsamic vinegar|Ocet balsamiczny|sauce|tbsp:16||
+25947|Chicken stock|Bulion drobiowy|sauce|cup:250|ml1.0|broth rosół
+25948|Vegetable stock|Bulion warzywny|sauce|cup:250|ml1.0|broth
+11041|Vegetable stock cube|Kostka rosołowa warzywna|sauce|cube:10||bouillon
+11174|Chicken stock cube|Kostka rosołowa drobiowa|sauce|cube:10||bouillon
+20916|Miso|Miso|sauce|tbsp:18||
+11009|Nutritional yeast|Płatki drożdżowe|sauce|tbsp:5||
+11007|Gelatine|Żelatyna|sauce|tsp:4||
+11017*|Salt|Sól|sauce|pinch:0.4,tsp:6||
+11058|Iodised salt|Sól jodowana|sauce|pinch:0.4,tsp:6||
+11015*|Black pepper|Pieprz czarny|sauce|pinch:0.2,tsp:2||
+11049*|Paprika|Papryka mielona|sauce|tsp:2.5||
+11088|Cayenne pepper|Pieprz cayenne|sauce|pinch:0.2,tsp:2||chili
+11025*|Cinnamon|Cynamon|sauce|tsp:2.5||
+11089|Turmeric|Kurkuma|sauce|tsp:3||
+11005|Curry powder|Curry|sauce|tsp:2.5||
+11042|Cumin|Kmin rzymski|sauce|tsp:2||
+11035|Oregano, dried|Oregano|sauce|tsp:1||
+11032|Basil, dried|Bazylia suszona|sauce|tsp:1||
+11034|Marjoram, dried|Majeranek|sauce|tsp:1||
+11038|Thyme, dried|Tymianek|sauce|tsp:1||
+11053|Bay leaf|Liść laurowy|sauce|leaf:0.3||
+11023|Garlic powder|Czosnek granulowany|sauce|tsp:3||
+11006|Ginger, ground|Imbir mielony|sauce|tsp:2||
+11064|Caraway seeds|Kminek|sauce|tsp:2||
+11048|Nutmeg|Gałka muszkatołowa|sauce|pinch:0.2||
+11065|Vanilla extract|Ekstrakt waniliowy|sauce|tsp:4||
+#SUPPLEMENTS
+Lwpc*|Whey protein concentrate (WPC)|Białko serwatkowe WPC|supp|scoop:30||odżywka białkowa powder shake proszek
+Lwpi|Whey protein isolate (WPI)|Izolat białka serwatkowego WPI|supp|scoop:30||odżywka białkowa powder shake proszek
+Lcas|Micellar casein|Kazeina micelarna|supp|scoop:30||odżywka białkowa powder
+20903|Soy protein isolate|Białko sojowe|supp|scoop:30||odżywka białkowa powder vegan
+Lgai|Mass gainer|Gainer|supp|scoop:50||odżywka węglowodany
+Lbar*|Protein bar|Baton proteinowy|supp|bar:50||
+Lpud|High-protein pudding|Pudding wysokobiałkowy|supp|tub:200||deser proteinowy
+Lcre*|Creatine monohydrate|Kreatyna|supp|portion:5||
+Lglu|Dextrose|Glukoza|supp|tbsp:12||carbs węglowodany
+Pd3|Vitamin D3, 2000 IU|Witamina D3 2000 j.m.|supp|tablet:1|pc|capsule kapsułka
+Pom3|Omega-3 capsule, 1 g|Kapsułka omega-3 1 g|supp|capsule:1|pc|fish oil tran
+#DISHES
+25404*|Pizza margherita|Pizza margherita|dish|slice:110,whole:350||
+25435|Pizza with ham and cheese|Pizza z szynką i serem|dish|slice:110,whole:380||
+25462|Pizza with salami|Pizza z salami|dish|slice:110,whole:380||pepperoni
+25413|Hamburger|Hamburger|dish|piece:110||fast food
+25414*|Cheeseburger|Cheeseburger|dish|piece:120||fast food
+25415|Double cheeseburger|Podwójny cheeseburger|dish|piece:165||fast food
+25502|Chicken burger|Burger z kurczakiem|dish|piece:180||fast food
+25428*|Kebab in pita bread|Kebab w picie|dish|piece:350||doner
+25647|Chicken wrap|Tortilla z kurczakiem|dish|piece:200||
+25403|Hot dog|Hot dog|dish|piece:130||
+36027|Chicken nuggets|Nuggetsy z kurczaka|dish|piece:18||
+s05058*|Breaded chicken cutlet|Kotlet z kurczaka panierowany|dish|piece:130||schnitzel sznycel
+FPork, chop, coated, lean and fat eaten|Breaded pork cutlet|Kotlet schabowy panierowany|dish|piece:150||schnitzel sznycel
+25163|Beef meatballs|Klopsiki wołowe|dish|piece:30||pulpety
+25222|Pork and beef meatballs|Klopsiki wieprzowo-wołowe|dish|piece:25||pulpety mielone szwedzkie
+FPierogi*|Pierogi with potato and cheese|Pierogi z ziemniakami i serem|dish|piece:38,portion:300||ruskie dumplings
+FStuffed cabbage rolls with beef and rice|Cabbage rolls with meat and rice|Gołąbki z mięsem i ryżem|dish|piece:180||
+25003|Sauerkraut with sausage and meat|Kapusta kiszona z mięsem i kiełbasą|dish|portion:300||bigos choucroute
+25081|Lasagne with meat|Lasagne z mięsem|dish|portion:300||
+25085*|Spaghetti bolognese|Spaghetti bolognese|dish|portion:300||
+25135|Spaghetti carbonara|Spaghetti carbonara|dish|portion:300||
+25111|Chilli con carne|Chili con carne|dish|portion:300||
+25174|Chicken in coconut curry|Kurczak curry z mlekiem kokosowym|dish|portion:300||
+FBeef stroganoff|Beef stroganoff|Strogonow wołowy|dish|portion:300||gulasz
+25088|Fried rice|Ryż smażony po chińsku|dish|portion:250||cantonese
+25242|Paella|Paella|dish|portion:300||
+25456*|Sushi|Sushi|dish|piece:25||maki
+25674|Spring rolls|Sajgonki|dish|piece:50||nem
+25123|Moussaka|Musaka|dish|portion:300||
+25018|Ratatouille|Ratatouille|dish|portion:200||leczo
+25547|Ham and cheese toastie|Tost z szynką i serem|dish|piece:120||sandwich
+25606|Potato salad|Sałatka ziemniaczana|dish|portion:150||
+25626|Vegetable salad with mayonnaise|Sałatka jarzynowa|dish|portion:150||warzywna
+26259|Coleslaw|Surówka coleslaw|dish|portion:100||
+26262|Greek salad|Sałatka grecka|dish|portion:250||
+25628|Caesar salad with chicken|Sałatka cezar z kurczakiem|dish|portion:250||
+25908*|Chicken noodle soup|Rosół z makaronem|dish|bowl:300|ml1.0|
+25914*|Tomato soup|Zupa pomidorowa|dish|bowl:300|ml1.0|
+25903|Vegetable soup|Zupa jarzynowa|dish|bowl:300|ml1.0|
+25912|Mushroom soup|Zupa pieczarkowa|dish|bowl:300|ml1.0|grzybowa
+25965+FSoup, split pea|Split pea soup|Grochówka|dish|bowl:300|ml1.0|
+25900|Lentil soup|Zupa z soczewicy|dish|bowl:300|ml1.0|
+25945|Pumpkin soup|Zupa z dyni|dish|bowl:300|ml1.0|krem
+FSoup, borscht|Borscht|Barszcz czerwony|dish|bowl:300|ml1.0|beetroot soup buraki
+25243|Instant noodles, prepared|Zupka chińska|dish|bowl:300||ramen

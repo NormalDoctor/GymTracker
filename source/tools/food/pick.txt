@@ -1,0 +1,288 @@
+# brand in the source ~ name in the source (regular expressions) | name | brand | kind | unit | portions | other search words
+# Dairy
+^Almette$~jogurtowy|Almette jogurtowy|Hochland|c12068||tbsp:20,tub:150|cream cheese yoghurt
+^Hochland$~Almette z pomidorami|Almette z pomidorami|Hochland|c12068||tbsp:20,tub:150|cream cheese tomato
+^Hochland$~w plastrach Gouda$|Ser żółty Gouda plastry|Hochland|c12736||slice:25,pack:135|cheese slices
+^Go Active$~Kefir Proteinowy|Kefir proteinowy|Go Active|lkef||bottle:400,glass:250|protein high biedronka
+^Go Active$~proteinowy - wanilia|Napój proteinowy wanilia|Go Active|c19535||bottle:250|protein shake drink vanilla biedronka
+^Go Active$~słony karmel|Napój proteinowy słony karmel|Go Active|c19535||bottle:250|protein shake drink salted caramel biedronka
+^Go Active$~Protein Jogurt Truskawkowy|Jogurt proteinowy truskawkowy|Go Active|lskf||tub:200|protein yoghurt strawberry biedronka
+^Mlekovita$~Mleko WYPASIONE 3,2|Mleko Wypasione 3,2%|Mlekovita|c19023|m|glass:250,carton:1000|milk full fat
+^Mlekovita$~Półtłusty \(Bez Laktozy|Twaróg półtłusty bez laktozy|Mlekovita|ltwp||portion:100,pack:200|curd cheese lactose free
+^Mlekovita$~WYDOJONE|Mleko Wydojone bez laktozy|Mlekovita|c19060|m|glass:250,carton:1000|milk lactose free
+^Mlekovita$~Favita|Favita ser solankowy|Mlekovita|c12060||portion:50,pack:270|salad cheese feta
+^Mlekovita$~Shake Banan|SBA shake białkowy banan|Mlekovita|c19535||bottle:350|protein shake drink banana
+^Mlekovita$~Shake Czekolada|SBA shake białkowy czekolada|Mlekovita|c19535||bottle:350|protein shake drink chocolate
+^Mlekovita$~Shake Truskawka|SBA shake białkowy truskawka|Mlekovita|c19535||bottle:350|protein shake drink strawberry
+^Mlekovita SBA$~Homogenizowan|SBA serek wysokobiałkowy naturalny|Mlekovita|c19644||tub:200|protein cheese homogenizowany quark
+^Mlekpol$~łaciate 3\.2|Mleko UHT 3,2%|Łaciate|c19023|m|glass:250,carton:1000|milk full fat mlekpol
+^Łaciate$~Lait 0,5|Mleko UHT 0,5%|Łaciate|c19050|m|glass:250,carton:1000|milk skimmed mlekpol
+^Łaciate$~czekoladowym|Mleko czekoladowe|Łaciate|c18104|m|glass:250|chocolate milk mlekpol
+^Łaciata$~30%|Śmietanka 30%|Łaciata|c19417||tbsp:15,carton:500|whipping cream
+^Łaciate$~sosów 18|Śmietanka do zup i sosów 18%|Łaciata|lcr18||tbsp:15,carton:200|cream
+^Piątnica$~^Twaróg wiejski$|Twaróg wiejski chudy|Piątnica|ltwc||portion:100,pack:250|curd cheese lean
+^Piątnica$~Wiejski Półtłusty|Twaróg wiejski półtłusty|Piątnica|ltwp||portion:100,pack:250|curd cheese
+^Piątnica$~^Twój Smak Serek śmietankowy|Twój Smak serek śmietankowy|Piątnica|c12068||tbsp:20,tub:135|cream cheese
+^Piątnica$~^Śmietana 18|Śmietana 18%|Piątnica|lsc18||tbsp:20,tub:200|sour cream
+^Piątnica$~^Śmietanka 30|Śmietanka 30%|Piątnica|c19417||tbsp:15,carton:250|whipping cream
+^Piątnica$~czekoladowy z wiśnią|Skyr czekolada z wiśnią|Piątnica|lskf||tub:150|chocolate cherry
+^Piątnica$~pitny Naturalny|Skyr pitny naturalny|Piątnica|lsky||bottle:330|drinking yoghurt natural plain
+^Piątnica$~islandzkiego Jago|Skyr pitny jagoda|Piątnica|lskf||bottle:330|drinking yoghurt blueberry
+^Piątnica$~homogenizowany waniliowy|Serek homogenizowany waniliowy|Piątnica|c19715||tub:150|vanilla fromage frais
+^Piątnica$~homogenizowany truskawkowy|Serek homogenizowany truskawkowy|Piątnica|c19715||tub:150|strawberry fromage frais
+^Piątnica$~homogenizowany stracciatella|Serek homogenizowany stracciatella|Piątnica|c19715||tub:150|fromage frais
+^Piątnica$~Białkowy malina|Koktajl białkowy malina i granat|Piątnica|lskf||bottle:250|protein drink shake raspberry
+^Piątnica$~Serek wiejski z jagodami|Serek wiejski z jagodami|Piątnica|s01012||tub:150|cottage cheese blueberries
+^Piątnica$~Malinami|Serek wiejski z malinami i żurawiną|Piątnica|s01012||tub:150|cottage cheese raspberries cranberry
+^Piątnica$~^Jogurt naturalny|Jogurt naturalny|Piątnica|c19593||tub:180,tbsp:20|natural yoghurt
+^Piątnica$~wieskie świeże 2|Mleko wiejskie świeże 2%|Piątnica|c19041|m|glass:250,bottle:1000|milk
+^Pilos$~^Skyr$|Skyr naturalny|Pilos|lsky||tub:150,big tub:400|natural plain lidl
+^Pilos$~sałatkowo kanapkowy|Ser sałatkowo-kanapkowy półtłusty|Pilos|c12060||portion:50,pack:270|salad cheese feta light lidl
+^Delikate$~^Twaróg chudy$|Twaróg chudy|Delikate|ltwc||portion:100,pack:250|curd cheese lean biedronka
+^Delikate$~^Twaróg półtłusty$|Twaróg półtłusty|Delikate|ltwp||portion:100,pack:250|curd cheese biedronka
+^Delikate$~Wysokobiałkowy|Serek wiejski wysokobiałkowy|Delikate|s01016||tub:200|protein cottage cheese biedronka
+^Delikate$~Wiejski Klasyczny|Serek wiejski klasyczny|Delikate|s01012||tub:200|cottage cheese biedronka
+^Delikate$~Mozzarella Light|Mozzarella light|Delikate|c19590||ball:125|light cheese biedronka
+^Sierpc$~^Ser królewski$|Ser Królewski|Sierpc|c12736||slice:20|cheese
+^Sierpc$~Królewski Light|Ser Królewski light|Sierpc|c12729||slice:20|light cheese
+^Serenada$~gouda|Ser żółty Gouda|Serenada|c12736||slice:20|cheese
+^Serenada$~Radamer|Ser Radamer|Serenada|c12115||slice:20|cheese
+^Président$~^Camembert$|Camembert|Président|c12001||piece:120,portion:30|cheese
+^Bakoma$~Men Protein Shake|Men shake białkowy|Bakoma|c19535||bottle:300|protein drink
+^Bakoma$~typ grecki|Jogurt typ grecki|Bakoma|c19860||tub:180,tbsp:20|greek yoghurt
+^Bakoma$~Jogurt naturalny gęsty|Jogurt naturalny gęsty|Bakoma|c19593||tub:180,tbsp:20|natural yoghurt
+^Fruvita$~SKYR Naturalny|Skyr naturalny|FruVita|lsky||tub:150|natural plain biedronka
+^Fruvita$~Pitny Wanilia|Skyr pitny wanilia|FruVita|lskf||bottle:330|drinking vanilla biedronka
+^Fruvira$~Naturalny Pitny|Skyr pitny naturalny|FruVita|lsky||bottle:330|drinking natural biedronka
+^Danone$~banan-krem|YoPRO banan i krem orzechowy|Danone|lskf||tub:160|protein yoghurt banana
+^Danone$~Truskawka Malina|YoPRO truskawka i malina|Danone|lskf||tub:160|protein yoghurt strawberry raspberry
+^YoPRO$~mango|YoPRO pitny mango|Danone|lskf||bottle:270|protein drink
+^Danone$~Actimel|Actimel wieloowocowy|Danone|c19535||bottle:100|probiotic drink
+^Fantasia$~czekoladzie|Fantasia z płatkami w czekoladzie|Danone|c19587||tub:104|yoghurt chocolate
+^Activia$~truskawka kiwi|Activia truskawka i kiwi|Danone|c19587||tub:120|yoghurt strawberry
+^Jogobella$~wiśniowy|Jogobella wiśnia|Zott|c19587||tub:150|yoghurt cherry
+^Jogobella$~brzoskwiniowy|Jogobella brzoskwinia|Zott|c19587||tub:150|yoghurt peach
+^Zott Primo$~Jogurt Naturalny|Primo jogurt naturalny|Zott|c19593||tub:180,tbsp:20|natural yoghurt
+^Krasnystaw$~Kefir wysokobiałkowy|Kefir wysokobiałkowy|Krasnystaw|lkef||bottle:400,glass:250|protein
+^Gostyńskie$~zagęszczone słodzone|Mleko zagęszczone słodzone|Gostyńskie|c19027||tbsp:20|condensed milk
+^SM Gostyń$~Kajmak|Kajmak, masa krówkowa|Gostyńskie|c19027||tbsp:20|caramel fudge dulce de leche
+^Müller$~ciasteczkowym|Müllermilch ciasteczko|Müller|c19535||bottle:400|milk drink cookies
+# Meat
+^Kraina Mięs$~wieprzowej i wołowin|Mięso mielone z łopatki wieprzowej i wołowiny|Kraina Mięs|c6256||portion:125|mince pork beef biedronka
+^Kraina Mięs$~mielone z łopatki wieprzowej$|Mięso mielone z łopatki wieprzowej|Kraina Mięs|s10219||portion:125|mince pork biedronka
+^Kraina Mięs$~Mielone Z Kurczaka|Mięso mielone z kurczaka|Kraina Mięs|s05332||portion:125|mince chicken biedronka
+^Dolina Dobra$~Mielone z Szynki|Mięso mielone z szynki wieprzowej|Dolina Dobra|s10219||portion:125|mince pork lean
+^Sokołów$~^Tatar wołowy|Tatar wołowy|Sokołów|c6250||pack:200,portion:100|beef tartare raw
+^Sokołów$~śląska$|Kiełbasa śląska|Sokołów|s07916||piece:90|sausage
+^Sokołów$~Jerky|Beef Jerky klasyczne|Sokołów|s19002||pack:25|dried beef snack
+^Sokołów$~^Parówki Stówki|Parówki Stówki|Sokołów|c30134||piece:45|frankfurters sausages
+^Morliny$~Berlinki classic|Berlinki classic|Morliny|c30134||piece:50|frankfurters sausages parówki
+^Animex Foods$~Berlinki Kurczak|Berlinki z kurczaka|Morliny|c30131||piece:50|chicken frankfurters parówki
+^Berlinki$~Serem|Berlinki z serem|Morliny|c30134||piece:50|cheese frankfurters parówki
+^Krakus$~piersi kurczaka|Parówki z piersi kurczaka|Krakus|c30131||piece:40|chicken frankfurters
+^Krakus$~podwawelska|Kiełbasa podwawelska|Krakus|s07916||piece:100,portion:50|sausage
+^Krakus$~eksportowa|Szynka eksportowa|Krakus|c28902||slice:15|ham
+^Krakus$~indyka gotowany|Filet z indyka gotowany|Krakus|c28964||slice:15|turkey breast ham
+^Krakus$~Gulasz angielski|Gulasz angielski|Krakus|c28505||portion:50,can:300|tinned pork luncheon
+^Tarczyński$~Kurczaka PROTEIN|Parówki z kurczaka Protein|Tarczyński|c30131||piece:35|protein chicken frankfurters
+^Tarczyński$~100% z szynki|Naturalne parówki 100% z szynki|Tarczyński|c30134||piece:35|ham frankfurters
+^Tarczyński$~^Krakowska sucha z szynki|Krakowska sucha z szynki|Tarczyński|c28803||slice:5|dry sausage ham
+^Kraina Wędlin$~Pieczona Pierś|Pieczona pierś z kurczaka|Kraina Wędlin|c28963||slice:15|chicken breast slices biedronka
+^Kraina Wędlin$~^Parówki z szynki|Parówki z szynki|Kraina Wędlin|c30134||piece:40|ham frankfurters biedronka
+^Kraina Wędlin$~Kiełbasa Śląska|Kiełbasa śląska|Kraina Wędlin|s07916||piece:90|sausage biedronka
+^Drobimex$~Szynka delikatesowa|Szynka delikatesowa z kurcząt|Drobimex|c28963||slice:15|chicken ham
+^Drosed$~Podlaski pasztet|Podlaski pasztet drobiowy|Drosed|c8211||portion:30,tin:155|chicken pate
+# Fish
+^Graal$~^Tuńczyk kawałki w sosie własnym|Tuńczyk kawałki w sosie własnym|Graal|c26039||can:120|tuna in brine water
+^Graal$~^Tuńczyk kawałki w oleju|Tuńczyk kawałki w oleju|Graal|c26180||can:120|tuna in oil
+^King Oscar$~^Filety z makreli w sosie pomidorowym$|Filety z makreli w sosie pomidorowym|King Oscar|c26086||can:170|mackerel tomato sauce
+^Lisner$~Śledzik na raz Pikantny|Śledzik na raz pikantny|Lisner|lher||pack:100|herring snack
+^Lisner$~^Filety śledziowe a'la Matjas|Filety śledziowe a'la Matjas|Lisner|lher||portion:75|herring
+^Marinero$~^Łosoś wędzony na zimno|Łosoś wędzony na zimno|Marinero|c26037||slice:25,pack:100|smoked salmon biedronka
+^Marinero$~jednolity w sosie własnym|Tuńczyk jednolity w sosie własnym|Marinero|c26039||can:120|tuna in brine biedronka
+^Marinero$~^Makrela wędzona|Makrela wędzona|Marinero|c26087||portion:100|smoked mackerel biedronka
+^Frosta$~^Złote Paluszki Rybne$|Złote paluszki rybne|Frosta|c26028||piece:30|fish fingers
+^Vici$~surimi|Paluszki surimi|Vici|c26046||piece:15|crab sticks
+# Drinks
+^Coca-Cola$~^Original Taste|Coca-Cola|Coca-Cola|c18018|m|can:330,glass:250,bottle:500|coke cola
+^Pepsi$~puszka|Pepsi|Pepsi|c18018|m|can:330,glass:250,bottle:500|cola
+^Fanta$~Pomarańcz|Fanta pomarańczowa|Fanta|c18010|m|can:330,glass:250,bottle:500|orange
+^7up$~puszka|7UP|7UP|c18010|m|can:330,glass:250|lemon lime
+^Schweppes$~Tonic|Schweppes Indian Tonic|Schweppes|c18010|m|glass:250,can:330|tonic water
+^Zbyszko$~Polo|Polo Cockta|Zbyszko|c18018|m|glass:250,bottle:500|cola
+^Hellena$~czerwona|Oranżada czerwona|Hellena|c18010|m|glass:250,bottle:400|orangeade
+^WK Dzik$~Zero calorie|Dzik Energy Zero|WK Dzik|c18353|m|can:500|energy drink sugar free
+^4move$~sports|4Move Sports wiśnia|4Move|c18348|m|bottle:750|isotonic
+^Tymbark$~^Sok 100% jabłko|Sok 100% jabłko|Tymbark|c2074|m|glass:250|apple juice
+^Tymbark$~^Sok 100% Pomarańcza|Sok 100% pomarańcza|Tymbark|c2070|m|glass:250|orange juice
+^Hortex$~multiwitamina|Sok 100% multiwitamina|Hortex|c2071|m|glass:250|multivitamin juice
+^Hortex$~sok pomidorowy|Sok pomidorowy|Hortex|c2053|m|glass:250|tomato juice
+^Kubuś$~marchew jabłko pomarańcza|Kubuś marchew, jabłko, pomarańcza|Kubuś|c2500|m|bottle:300,glass:250|carrot apple juice
+^Lipton$~Green 1,5|Ice Tea zielona|Lipton|c18075|m|glass:250,bottle:500|green iced tea
+^Go Vege$~Owies Bio|Napój owsiany bio|Go Vege|c18899|m|glass:250|oat milk drink biedronka
+^Inka$~Mleko owsiane|Napój owsiany|Inka|c18899|m|glass:250|oat milk drink
+^Somersby$~Blueberry|Somersby Blueberry|Somersby|c5003|m|can:400,bottle:330,glass:250|cydr cider jagoda
+^Lech$~^Lech Premium|Lech Premium|Lech|c5001|m|bottle:500,can:500|beer piwo
+^Lech$~Free Lime Mint|Lech Free limonka i mięta|Lech|c5030|m|can:500|alcohol-free beer piwo bezalkoholowe
+^Kompania Piwowarska$~Lech free|Lech Free|Lech|c5030|m|can:500|alcohol-free beer piwo bezalkoholowe
+^Tyskie$~Gronie|Tyskie Gronie|Tyskie|c5001|m|bottle:500,can:500|beer piwo
+^Heineken$~Heineken Beer|Heineken|Heineken|c5001|m|bottle:500,can:500|beer piwo
+^Lomża$~jasne|Łomża jasne|Łomża|c5001|m|bottle:500,can:500|beer piwo
+^Harnaś$~jasne|Harnaś jasne pełne|Harnaś|c5001|m|bottle:500,can:500|beer piwo
+^Karmi$~żurawina|Karmi żurawina|Karmi|c5030|m|bottle:400|alcohol-free beer cranberry
+# Sweets and snacks
+^E\. Wedel$~klasyczna gorzka 64|Czekolada gorzka 64%|E. Wedel|c31005||square:4,row:20|dark chocolate
+^E\. Wedel$~mocno gorzka 80|Czekolada mocno gorzka 80%|E. Wedel|c31074||square:4,row:20|dark chocolate
+^E\. Wedel$~Mleczna Truskawkowa|Czekolada mleczna truskawkowa|E. Wedel|c31004||square:4,row:20|strawberry milk chocolate
+^E\. Wedel$~^WW$|WW wafelek|E. Wedel|c31000||piece:47|wafer chocolate bar
+^E\.Wedel$~^Torcik|Torcik Wedlowski|E. Wedel|c24312||piece:30|wafer cake
+^Goplana$~Mega Grześki$|Grześki mega|Goplana|c24312||piece:48|wafer chocolate bar
+^Goplana$~Jeżyki classic|Jeżyki Classic|Goplana|c24684||piece:14|biscuits caramel raisins
+^Mondelez$~Pomarańczowe|Delicje Szampańskie pomarańczowe|Delicje|c24684||piece:12|jaffa cakes orange
+^Milka$~^Pieguski|Pieguski|Milka|c24684||piece:17|cookies chocolate chip
+^7 Days$~Cocoa|7Days croissant z kakao|7Days|c7730||piece:60|croissant
+^Zott$~Monte Snack|Monte Snack|Zott|c24312||piece:29|milk slice
+^Nestlé$~Princessa longa kokosowa|Princessa Longa kokosowa|Nestlé|c24312||piece:44|wafer coconut
+^Lajkonik$~extra cienkie|Paluszki extra cienkie|Lajkonik|c38107||handful:30|salted sticks pretzel
+^Lajkonik$~Krakersy mini$|Krakersy mini|Lajkonik|c7351||handful:30|crackers
+^Beskidzkie$~sezamem|Paluchy z sezamem|Beskidzkie|c38107||handful:30|sesame sticks
+^Go Active$~z pistacjami|Baton wysokobiałkowy z pistacjami|Go Active|lbar||bar:35|protein bar pistachio biedronka
+^Go On Nutrition$~Caramel|Baton Protein 33% karmel|Go On|lbar||bar:50|protein bar caramel sante
+^Go On$~Kakaowy|Baton proteinowy kakaowy|Go On|lbar||bar:50|protein bar cocoa sante
+^Bakalland$~słonego karmelu|Baton proteinowy słony karmel|Bakalland|lbar||bar:40|protein bar salted caramel
+^Dobra Kaloria$~Kokos & Orzech|Baton kokos i orzech|Dobra Kaloria|c31106||bar:35|fruit nut bar coconut
+^Vitanella$~Protein 30% Nugat|Baton Protein 30% nugat i karmel|Vitanella|lbar||bar:50|protein bar biedronka
+^SFD$~Fking|F**king Delicious baton białkowy|Allnutrition|lbar||bar:55|protein bar sfd
+^Crunchips$~X-CUT, Papryka|Crunchips X-Cut papryka|Lorenz|c4004||handful:30,pack:140|crisps paprika
+^Crunchips$~zielona cebulka|Crunchips zielona cebulka|Lorenz|c4004||handful:30,pack:140|crisps spring onion
+^Doritos$~Hot Corn|Doritos Hot Corn|Doritos|c38417||handful:30,pack:100|tortilla chips nachos
+^Cheetos$~Flamin|Cheetos Flamin' Hot|Cheetos|c4004||handful:30|corn snacks
+^Lorenz$~Peppies|Peppies bekonowe|Lorenz|c4004||handful:30|bacon crisps
+^Felix$~^Orzeszki ziemne solone|Orzeszki ziemne solone|Felix|c15002||handful:30|peanuts salted
+^Felix$~prażone bez soli|Orzeszki ziemne prażone bez soli|Felix|c15001||handful:30|peanuts unsalted
+^Sonko$~czekoladzie mlecznej|Wafle ryżowe w czekoladzie mlecznej|Sonko|c7352||piece:15|rice cakes milk chocolate
+^Kupiec$~Wafle ryżowe naturalne|Wafle ryżowe naturalne|Kupiec|c7352||piece:10|rice cakes
+# Breakfast and spreads
+^Go On$~Peanut Butter Smooth|Masło orzechowe gładkie|Go On|c15202||tbsp:15|peanut butter smooth sante
+^Go On$~Peanut Butter Crunchy|Masło orzechowe z kawałkami|Go On|c15202||tbsp:15|peanut butter crunchy sante
+^Sante$~^Masło orzechowe|Masło orzechowe|Sante|c15202||tbsp:15|peanut butter
+^Go On$~^Protein Granola|Granola proteinowa|Go On|c32145||portion:50|protein granola sante
+^Sante$~Granola Nut|Granola orzechowa|Sante|c32145||portion:50|nut granola
+^One day more$~Protein|Musli Protein|OneDayMore|c32138||portion:50|protein muesli
+^Nestlé$~^Corn Flakes$|Corn Flakes|Nestlé|c32014||portion:30|cornflakes cereal
+^Nestlé$~^Chocapic|Chocapic|Nestlé|c32014||portion:30|chocolate cereal
+^Nestlé$~^Nesquik$|Nesquik płatki|Nestlé|c32014||portion:30|chocolate cereal
+^Unknown$~^Cini Minis|Cini Minis|Nestlé|c32014||portion:30|cinnamon cereal
+^Cheerios$~Honey|Cheerios miodowe|Nestlé|c32014||portion:30|honey cereal
+^Nestlé$~^Fitness$|Fitness|Nestlé|c32014||portion:30|wholegrain cereal
+^Dr\. Oetker$~Protein Pancakes|Protein Pancakes|Dr. Oetker|c23799||portion:100|pancakes high protein
+^Go Vege$~Hummus klasyczny|Hummus klasyczny|Go Vege|c25621||tbsp:20,tub:200|chickpea biedronka
+^Go Vege$~Tofu Naturalne|Tofu naturalne|Go Vege|c20904||portion:90,block:180|biedronka
+# Bread, pasta
+^Dan Cake$~^Toast bread|Tost pszenny|Dan Cake|c7200||slice:25|toast bread
+^Dan cake$~pełnoziarnisty|Tost pełnoziarnisty|Dan Cake|c7111||slice:25|wholegrain toast
+^Dan cake$~burger buns|Maxi bułki do burgerów|Dan Cake|c7259||piece:75|burger buns
+^Oskroba$~żytni razowy|Chleb żytni razowy|Oskroba|c7106||slice:40|rye bread
+^Oskroba$~Graham|Chleb graham|Oskroba|c7110||slice:35|graham bread
+^Mestemacher$~Pumpernikiel|Pumpernikiel|Mestemacher|c7106||slice:50|pumpernickel rye bread
+^Dijo$~high protein|Tortilla high protein|Dijo|c7815||piece:62|protein wrap
+^Sonko$~żytnie|Pieczywo lekkie żytnie|Sonko|c7410||slice:5|crispbread rye
+^Barilla$~spaghetti n|Spaghetti n.5|Barilla|c9810||portion:100|pasta
+^Lubella$~5-jajeczny|Makaron 5-jajeczny|Lubella|c9821||portion:100|egg pasta
+^Lubella$~Wholegrain pasta spaghetti|Spaghetti pełnoziarniste|Lubella|c9870||portion:100|wholegrain pasta
+^House Of Asia$~ryżowy|Makaron ryżowy|House of Asia|c9900||portion:80|rice noodles
+# Sauces
+^Heinz$~^Ketchup łagodny|Ketchup łagodny|Heinz|c11008||tbsp:15|tomato
+^Heinz$~^Ketchup pikantny|Ketchup pikantny zero|Heinz|c11008||tbsp:15|sugar free
+^Kotlin$~^Ketchup Łagodny$|Ketchup łagodny|Kotlin|c11008||tbsp:15|tomato
+^Roleski$~Premium Łagodny|Ketchup premium łagodny|Roleski|c11008||tbsp:15|low sugar
+^Develey$~sarepska$|Musztarda sarepska|Develey|c11013||tsp:5,tbsp:15|mustard
+^Kamis$~sarepska ostra|Musztarda sarepska ostra|Kamis|c11013||tsp:5,tbsp:15|mustard hot
+^Hellmann's$~Babuni|Majonez Babuni|Hellmann's|c11054||tbsp:15|mayonnaise
+^Hellmann's$~Original Mayo|Majonez Original|Hellmann's|c11054||tbsp:15|mayonnaise
+^Winiary$~^Majonez lekki|Majonez lekki|Winiary|c11079||tbsp:15|light mayonnaise
+^Develey$~^Sos Czosnkowy$|Sos czosnkowy|Develey|c11168||tbsp:15|garlic sauce
+^Hellmann's$~BBQ|Sos BBQ|Hellmann's|c11100||tbsp:15|barbecue sauce
+^House of Asia$~sojowy jasny|Sos sojowy jasny|House of Asia|c11104||tbsp:15|light soy sauce
+^House of Asia$~Hoisin|Sos hoisin|House of Asia|s06175||tbsp:15|
+^House of Asia$~Ostrygowy|Sos ostrygowy|House of Asia|c11223||tbsp:15|oyster sauce
+^House of asia$~Sriracha|Sos Sriracha|House of Asia|lsriracha||tsp:5,tbsp:15|hot chilli sauce
+^Asia Flavours$~Sambal Oelek|Sambal oelek|Asia Flavours|lsambal||tsp:5,tbsp:15|chilli paste biedronka
+^Asia Flavours$~Sos chilli słodki|Sos chilli słodki|Asia Flavours|lsweetchilli||tbsp:15|sweet chilli sauce biedronka
+^Cock Brand$~Curry|Czerwona pasta curry|Cock Brand|lredcurry||tbsp:15|red curry paste thai
+^Barilla$~Pesto alla Genovese|Pesto alla Genovese|Barilla|c11179||tbsp:15|basil
+^Podravka$~Ajvar|Ajvar ostry|Podravka|lajvar||tbsp:20|hot pepper spread
+^Mammita$~Worcester|Sos Worcester|Mammita|s06971||tsp:5,tbsp:15|worcestershire
+^Dawtona$~Passata rustica|Passata rustica|Dawtona|c20260||glass:250,bottle:690|tomato passata
+# Ready meals
+^Nasze Smaki$~Pierogi z mięsem|Pierogi z mięsem|Nasze Smaki|lpierogimeat||piece:28,pack:400|dumplings meat biedronka
+^Nasze Smaki$~Naleśniki z serem|Naleśniki z serem|Nasze Smaki|lcrepecheese||piece:75|crepes pancakes cheese biedronka
+^Swojska Chata$~kapustą|Pierogi z kapustą i grzybami|Swojska Chata|lpierogicabbage||piece:28,pack:400|dumplings cabbage mushroom biedronka
+^Pudliszki$~^Fasolka po Bretońsku|Fasolka po bretońsku|Pudliszki|c20194||portion:300,jar:500|baked beans
+^Łowicz$~Gołąbki|Gołąbki w sosie pomidorowym|Łowicz|fstuffedcab||portion:300,jar:580|cabbage rolls
+^Dr\. Oetker$~Guseppe z szynką|Pizza Guseppe z szynką i pieczarkami|Dr. Oetker|c25435||half:210,whole:425|frozen pizza ham mushroom
+^Dr\. Oetker$~4 sery|Pizza Guseppe 4 sery|Dr. Oetker|c25404||half:165,whole:330|frozen pizza cheese
+^Go Active$~Kurczak w Sosie Curry|Kurczak w sosie curry z ryżem i warzywami|Go Active|c25174||pack:400|chicken curry rice biedronka
+# Ice cream
+^Grycan$~^Lody śmietankowe$|Lody śmietankowe|Grycan|c39515||scoop:50|ice cream
+^Grycan$~^Lody czekoladowe$|Lody czekoladowe|Grycan|c39515||scoop:50|chocolate ice cream
+# Vegetables
+^Pudliszki$~^Kukurydza konserwowa|Kukurydza konserwowa|Pudliszki|c20066||tbsp:15,can:220|sweetcorn tinned
+^Dawtona$~^Pomidory krojone$|Pomidory krojone|Dawtona|c20137||can:400|chopped tomatoes tinned
+# Second look
+^Snickers$~^Snickers$|Snickers|Snickers|c31000||bar:50|chocolate peanuts
+^Dijo$~^Tortilla wraps|Tortilla pszenna|Dijo|c7815||piece:62|wheat wrap
+^Kraina wędlin$~Głodniaki|Głodniaki szyneczka z fileta kurczaka|Kraina Wędlin|c28963||slice:15|chicken ham biedronka
+^Pepsi$~Zero|Pepsi Zero|Pepsi|c18060|m|can:330,glass:250,bottle:500|cola max sugar free
+^Black$~Energy$|Black Energy|Black|c18352|m|can:250|energy drink
+^Black$~Zero Sugar$|Black Energy Zero Sugar|Black|c18353|m|can:250|energy drink sugar free
+^Oshee$~lemonade Malina|Lemoniada malina i grejpfrut|OSHEE|c18010|m|bottle:555|raspberry
+^Oshee$~Vitamin Water zero|Vitamin Water Zero|OSHEE|c18010|m|bottle:555|sugar free
+^Tymbark$~^(Tymbark )?Jablko Mięta 0|Jabłko-mięta|Tymbark|c18010|m|glass:250,bottle:500|apple mint
+^Lipton$~peach$|Ice Tea brzoskwinia|Lipton|c18075|m|glass:250,bottle:500|peach iced tea
+^Delicje$~Wiśniowe|Delicje Szampańskie wiśniowe|Delicje|c24684||piece:12|jaffa cakes cherry
+^Nasze Smaki$~ruskie z cebulką|Pierogi ruskie z cebulką|Nasze Smaki|fpierogi||piece:28,pack:400|dumplings potato cheese biedronka
+^Magnum$~Classic$|Magnum Classic|Algida|c39503||piece:79|ice cream lody
+^Łomża$~Radler|Łomża Radler 0,0%|Łomża|c5030|m|can:500|alcohol-free beer lemon piwo bezalkoholowe
+^Van Pur S.A.$~bezalkoholowe|Łomża jasne bezalkoholowe|Łomża|c5030|m|can:500,bottle:500|alcohol-free beer piwo
+^Żywiec$~Limon|Żywiec Limonż 0%|Żywiec|c5030|m|can:500|alcohol-free beer lemon piwo bezalkoholowe
+^Carlsberg$~Pilsner 0|Carlsberg Pilsner 0,0%|Carlsberg|c5030|m|can:500|alcohol-free beer piwo bezalkoholowe
+^Kompania Piwowarska$~Kozel|Kozel Černý|Kozel|c5001|m|can:500,bottle:500|dark beer piwo ciemne
+^Mlekovita$~Instant WPC 80|SBA Instant WPC 80 banan|Mlekovita|lwpc||scoop:30|whey protein banana
+^Ryki$~Active Protein|Ser Active Protein Plus|Ryki|c12729||slice:20|protein cheese
+^Krasnystaw$~Kefir|Kefir|Krasnystaw|lkef||bottle:400,glass:250|
+^Robico$~Kefir|Kefir Robcio|Robico|lkef||glass:250|
+^Pilos$~^Kefir naturalny|Kefir naturalny|Pilos|lkef||glass:250,bottle:400|lidl
+^Zott$~Smakija|Smakija kaszka śmietankowa|Zott|c39212||tub:130|semolina pudding
+^Turek$~Camembert|Camembert|Turek|c12001||piece:120,portion:30|cheese
+^Hortex$~^Sok 100% pomarańcza|Sok 100% pomarańcza|Hortex|c2070|m|glass:250|orange juice
+^Hortex$~Sok jabłkowy|Sok jabłkowy|Hortex|c2074|m|glass:250|apple juice
+^Frugo$~green|Frugo Ultragreen|Frugo|c18010|m|bottle:500|fruit drink
+^Dr. Pepper$~.|Dr Pepper|Dr Pepper|c18018|m|can:330|cola
+^Mirinda$~.|Mirinda|Mirinda|c18010|m|can:330,glass:250|orange
+^PepsiCo$~Mountain Dew|Mountain Dew|Mountain Dew|c18010|m|can:330,bottle:500|
+^Hoop cola$~.|Hoop Cola|Hoop|c18018|m|glass:250|cola
+^Red Bull$~.|Red Bull|Red Bull|c18352|m|can:250|energy drink
+^Lay's$~Karbowane|Lay's karbowane papryka|Lay's|c4004||handful:30,pack:120|crisps paprika
+^Lorenz$~Monster Munch|Monster Munch Mr Big|Lorenz|c4004||handful:30|crisps
+^Miami$~Chrupki kukurydziane|Chrupki kukurydziane|Miami|c4004||handful:15|corn puffs
+^Bakalland$~Musli chrupkie|Musli chrupkie z kokosem|Bakalland|c32145||portion:50|muesli coconut
+^Lubella$~Choco piegotaki|Choco Piegotaki|Lubella|c32014||portion:30|chocolate cereal
+^Crownfield$~Protein Pillow|Protein Pillow karmel|Crownfield|c32014||portion:30|protein cereal caramel lidl
+^Go Active$~granola wysoko|Granola wysokobiałkowa|Go Active|c32145||portion:50|protein granola biedronka
+^Go Active$~Almond butter|Masło migdałowe|Go Active|s12195||tbsp:15|almond butter biedronka
+^Go Active$~Cashew butter|Masło z nerkowców|Go Active|s12088||tbsp:15|cashew butter biedronka
+^Primavika$~Tahini|Tahini|Primavika|c15203||tbsp:15|sesame paste
+^Lisner$~Sałatka warzywna z jajkiem|Sałatka warzywna z jajkiem|Lisner|c25626||portion:150|vegetable salad mayonnaise
+^Suree$~Sambal|Sambal oelek|Suree|lsambal||tsp:5,tbsp:15|chilli paste
+^Kikkoman$~Soja|Sos sojowy|Kikkoman|c11104||tbsp:15|soy sauce
+^TaoTao$~Teriyaki|Sos teriyaki|Tao Tao|c11301||tbsp:15|
+^Flying Goose Brand$~^Sriracha Sauce$|Sriracha|Flying Goose|lsriracha||tsp:5,tbsp:15|hot chilli sauce
+^Pudliszki$~Oryginalny|Sos do spaghetti oryginalny|Pudliszki|c11114||portion:100|bolognese pasta sauce
+^Pudliszki$~^Koncentrat pomidorowy|Koncentrat pomidorowy|Pudliszki|c20268||tbsp:20|tomato paste
+^Vemondo$~Tofu wędzone|Tofu wędzone|Vemondo|c20912||portion:90|smoked tofu lidl
+^K-take it veggie$~Hummus Classic|Hummus klasyczny|K-take it veggie|c25621||tbsp:20,tub:200|chickpea kaufland
+^Heinz$~beanz|Beanz|Heinz|c20194||can:415|baked beans fasolka
+^Dr. Oetker$~salami i chorizo|Pizza z salami i chorizo|Dr. Oetker|c25462||half:190|frozen pizza
+^Swojska Chata$~Pierogi z serem|Pierogi z serem|Swojska Chata|lpierogisweet||piece:28,pack:400|dumplings sweet cheese biedronka
+^U Jędrusia$~Racuchy|Racuchy z jabłkami|U Jędrusia|c23799||piece:50|pancakes apple

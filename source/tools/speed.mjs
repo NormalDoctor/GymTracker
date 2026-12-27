@@ -1,0 +1,4 @@
+// How fast is this machine compared with a phone? The same small benchmark Lighthouse uses.
+import { open } from './lib.mjs'; const { p, c, close } = await open({}), cdp = await c.newCDPSession(p);
+const f = () => { const gc = () => { const s0 = Date.now(); let n = 0; while (Date.now() - s0 < 500) { let s = ''; for (let j = 0; j < 10000; j++) s += 'a'; if (s.length === 1) throw 1; n++; } return n / 10 / ((Date.now() - s0) / 1000); }, no = () => { const a = [], b = []; for (let i = 0; i < 1e5; i++) a[i] = b[i] = i; const s0 = Date.now(); let n = 0; while (n % 10 !== 0 || Date.now() - s0 < 500) { const x = n % 2 ? b : a, y = n % 2 ? a : b; for (let j = 0; j < x.length; j++) y[j] = x[j]; n++; } return n / 10 / ((Date.now() - s0) / 1000); }; return Math.round((gc() + no()) / 2); };
+for (const rate of [1, 2, 4, 6]) { await cdp.send('Emulation.setCPUThrottlingRate', { rate }); console.log(rate + '×', await p.evaluate(f)); } await close();

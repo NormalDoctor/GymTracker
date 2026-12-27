@@ -1,0 +1,67 @@
+# Copied from product pages on openfoodfacts.org (Open Database License). Values per 100 g or 100 ml.
+# codes | name | brand | pack | unit | kcal | p | c | sug | fib | f | sat | salt | remark (d = worked out from the other figures)
+5900531050015,5900531000010|Serek wiejski|Piątnica|200|g|97|11|2|1.5||5|3.5|0.7|
+5900531007019|Serek wiejski wysokobiałkowy|Piątnica|200|g|93|14|2.5|2||3|2||d: kcal from 390 kJ, fat and carbs fitted
+5900531000102,5900531000072|Serek wiejski lekki|Piątnica|150,500|g|81|11|2.4|2||3|||
+5900531004544,5900531004735|Skyr naturalny|Piątnica|150|g|64|12|4.1|4.1||0||0.1|d: protein fitted
+5900531004506|Skyr truskawka|Piątnica|150|g|80|9.6|10.3|10||0|0||d: carbs fitted
+#5900531004513 Skyr jagoda 150, 5900531004537 Skyr waniliowy 150, 5900531004704 Skyr mango i marakuja 150, 5901939103075 Skyr wanilia 350, 5901939103082 Skyr pitny truskawka 330, 5901939103402 Skyr pitny wiśnia 330, 5901939103334 Skyr pitny wanilia i stracciatella 350 : values still needed
+5900259071194,5900259099235,5900259099921|Zielona cebulka|Lay's|90,40,165|g|526|6.1|53|3.1|4.4|31|2.6|1.7|
+5900259136077|Papryka|Lay's||g|517|6.6|52|2.2|4.6|30|2.3|1.18|
+#5900259018519 Lay's Fromage 521 kcal, 5900259096517 Lay's Oven Baked solone 1863 kJ sug 7.6 sat 1.7, 5900073021283 Top Chips zielona cebulka 2268 kJ sat 2.9 salt 2.3 : values still needed
+5901947662038|Premium WPC 80|KFD||g|390|80|4|||6.7|3||
+5901947667422|Pure WPC 80 Instant|KFD|700|g|391|79|4|4||6.5|3|0.39|
+5900617013101|Baton białkowy waniliowy w czekoladzie|Go On|50|g|406|20|44||3|16|8.9||d: protein and fibre fitted
+#5900617047076 Go On Nutrition Protein 50 g 369 kcal f17 sat9.4 c19 sug2.2 : protein needed
+7622202325663|Prince Polo Milka|Prince Polo|45|g|537|5.2|63|40||28|15|0.23|
+7622210309792,7622202314698|Prince Polo Classic XXL|Prince Polo|50|g|526|5.6|58|39|3.8|29|16|0.32|d: fat fitted
+7622210607874|Prince Polo XXL kokosowe|Prince Polo|50|g|528||||||28|15||carbs, protein needed; sug 38
+5901588016016|Czekolada mleczna|E. Wedel|100|g|531|6|58|57|2.5|30|15.6|0.25|
+#7622210309990 Prince Polo XXL Mleczne 50 g 2206 kJ sug41 sat15 salt .23, 5900394006235 Grześki mleczna czekolada 36 g 2215 kJ p10 sug33 salt .35
+5901939103068|Skyr pitny mango i marakuja|Piątnica|350|g|80|6.5|10|10||1.5|1.1|0.08|
+5901939103082|Skyr pitny truskawka|Piątnica|330|g|78|6.5|9.5|9||1.5|1.1|0.08|
+5901939103075|Skyr pitny wanilia|Piątnica|350|g|78|6.5|9.5|9||1.5|1.1|0.08|
+5900531004537|Skyr waniliowy|Piątnica|150|g|84|9.6|11.4|11||0|0|0.06|d: carbs fitted
+5900197031311|Skyr pitny mango i marakuja|Bakoma|300|g|86|6.7|11.6|11.3||1.5|1.1||
+5900531004414|Skyr jagoda|FruVita|150|g|87|9.6|12.1|12||0|0|0.06|d: carbs fitted
+7613035303881,5900862212489,7613032493882,7613033554346|Majonez dekoracyjny|Winiary|250,300,400,500|g|704|1.5|2.9|2.3|0|76.3|5.3|0.6|
+5900242001566,5900242001610|Majonez Kielecki|Społem Kielce|310|g|631|1.9|2.3|2|0.1|68|5.3|1|
+5900242000385|Majonez Kielecki lekki|Społem Kielce|310|g|466|1.2|4.2|1.3||49|3.7|1.3|d: fat fitted
+5901044003604|Musztarda delikatesowa|Roleski|175|g|104|4.8|11|9.5|0|4.5|0.2|2.1|d: fat fitted
+5900820000042,5900820000158|Mleko UHT 2%|Łaciate|1000,500|ml|50|3.3|4.8|4.8||2|1.2|0.1|
+5900512320335|Mleko UHT 2%|Mlekovita|1000|ml|50|3.2|4.7|4.7||2|1.3|0.1|d: protein fitted
+5900512450070|Mleko 2% Wypasione|Mlekovita|500|ml|49|3|4.7|4.7||2|1.3|0.1|
+5902899101651|Almette z ziołami|Hochland|150|g|238|7|3|3||22|15|0.63|
+5900512501635|Twaróg polski chudy|Mlekovita|230|g|88|18|3.5|3.5||0.2|0.1|0.13|
+#5902899115771 Almette śmietankowy 1079 kJ sug3.3 sat17 : needs fat, protein
+5901783952669|Napój izotoniczny|OSHEE|750|ml|17|0|3.9|3.9||0||0.13|vitamin b6 0.105 mg
+5908260258467|Napój izotoniczny malina|OSHEE|750|ml|17|0|4|4||0|0|0.12|
+9002490287580|Red Bull Zero|Red Bull|250|ml|2|0|2|0||0|0|0.02|niacin 8 mg, b6 2 mg
+5000112651331,5000112617689,5000112620672,5000112615302|Coca-Cola Zero|Coca-Cola|1500,1000,250|ml|0|0|0|0|0|0|0|0.02|
+5000159563543|Twix|Twix|50|g|495|4.6|65|48||24|14|0.39|d: fat and carbs fitted
+4001686301555,4001686301326,4001686304211,4001686303245|Goldbären|Haribo|100,300,75,45|g|343|6.9|77|46|0.1|0.5|0.1|0.07|
+5908230522239|Kabanosy klasyczne|Tarczyński|130|g|428|23|1.4|0.5||37|14|3|d: fat and carbs fitted
+5908230535994,5908230537172|Kabanosy z kurczaka Protein|Tarczyński|80,50|g|309|40|4.9|1.6|0|14|4.2|3.44|
+5908230526909|Kabanosy wieprzowe pieczone|Tarczyński||g|469|23|7.8|2.2||38|15|3.35|
+5901664006030|Berlinki z indyka|Morliny|250|g|221|13|1.8|0.6||18|||d: carbs fitted
+5053990145690|Pringles Original|Pringles|165|g|521|4|51|1.2|2.7|33||1.3|d: fat fitted
+5900049812495|Makaron pełnoziarnisty z orkiszem|Lubella|400|g|344|15|62|4.9|7.5|2.3|0.5|0|
+5900049823033,5900049828922|Nitki cięte|Lubella|400|g|351|||4.2|||0.4|0.03|rest from generic dry pasta
+5900049003107|Spaghetti|Lubella|500|g||||||||values on the page are for cooked pasta, use generic dry pasta
+5900049003022|Świderki nr 19|Lubella|500|g||||||||same
+5900617000415|Płatki owsiane|Sante|500|g|375|||0.9||||rest from generic oat flakes
+#5900049826294 Lubella Makaron Protein 353 kcal f2 sat.4 sug3.8 p19 : carbs needed
+4014500520575|Protein Pudding|Zott|200|g|83|10.3|7.1|||1.5|1|0.12|d: carbs fitted
+4014500520179|Protein Pudding|Zott|200|g|75|10.4|5.2|4.6||1.4|1|0.23|d: protein fitted, other flavour
+5902409703726|Serek proteinowy ze skyrem|Go Active|200|g|70|12|4.5|3.1|0|0.4||0.1|d: fat fitted
+8595588200697|Pudding proteinowy waniliowy|Go Active|200|g|76|10|6|4.4|0.1|1.3|0.8|0.27|d: fat fitted
+8595588201175|Pudding proteinowy biała czekolada|Go Active|200|g|82|10|7.1|||1.5|1||d: protein fitted
+8595588201182|Pudding proteinowy caffè latte|Go Active|200|g|81|10|6.9|4.8|0.1|1.5|||d: fat fitted
+4056489968351|High Protein Pudding czekoladowy|Pilos|200|g|83|10.1|6.5|4.2|0.8|1.5|1|0.22|
+5900259018519|Fromage|Lay's||g|521|6.2|52|1.9|4.3|31||1.7|d: fat fitted
+5900259096517|Oven Baked solone|Lay's||g|443|5|71|7.6|4|14|1.7|1.4|
+5900259099778,5900259099686,5900259133366|Oven Baked papryka grillowana|Lay's|200,125|g|441|5.9|70|7.5|4.1|14|1.2||
++5900259133328 160 g is another code for Lay's Papryka (sat 3, salt 1.3)
+5900259128706,5900259097552|Solone|Lay's|200,180|g|526|6.6|51|0.7|4.5|32|2.4||salt on the page looks wrong, left out
+5900783000424,5900783008680,5900783003043|Ketchup łagodny|Pudliszki|480,480,700|g|116|1.6|27|20|1|0|0|2.6|
+# 18 web lookups used in this reply. No more product lookups needed.

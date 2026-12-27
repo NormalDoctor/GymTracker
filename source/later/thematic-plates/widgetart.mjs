@@ -1,0 +1,6 @@
+// The thematic plates as still pictures for the Android widget, which can't hold the moving ones. Run it after a change to js/lib/scenes.js.
+import { chromium } from './lib.mjs'; import fs from 'fs';
+const dir = '/home/claude/gymtracker/android/res/drawable-nodpi', src = fs.readFileSync('/home/claude/gryf/js/lib/scenes.js', 'utf8').replace(/export const rounded/, 'const rounded').replace(/export const FACES/, 'window.FACES').replace(/, SIDES = /, '; window.SIDES = ');
+const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); await p.setContent('<canvas id="c" width="144" height="144"></canvas>'); await p.addScriptTag({ content: src }); fs.mkdirSync(dir, { recursive: true });
+const art = await p.evaluate(() => Object.fromEntries(Object.keys(FACES).map(id => { const el = document.getElementById('c'), g = el.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 144, 144); g.scale(144 / 44, 144 / 44); g.save(); g.beginPath(); g.arc(22, 22, 20.6, 0, 7); g.clip(); FACES[id](g, 1.2); g.restore(); return [id, el.toDataURL('image/webp', 0.88)]; })));
+for (const [id, d] of Object.entries(art)) { const f = Buffer.from(d.split(',')[1], 'base64'); fs.writeFileSync(`${dir}/disc_${id}.webp`, f); console.log(id, f.length); } await b.close();
