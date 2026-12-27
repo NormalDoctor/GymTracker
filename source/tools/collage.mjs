@@ -1,7 +1,0 @@
-// One picture for the hand-over: the lock screen, training without unlocking, and the widgets.
-import { createRequire } from 'module'; const require=createRequire('/home/claude/.npm-global/lib/node_modules/playwright/'); export const { chromium }=require('playwright'); import fs from 'fs';
-const P = '/home/claude/out/pics/', b64 = f => 'data:image/png;base64,' + fs.readFileSync(P + f).toString('base64'), font = 'data:font/woff2;base64,' + fs.readFileSync('/home/claude/dist/app/archivo-latin.woff2').toString('base64');
-const items = JSON.parse(process.argv[2]);
-const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1500, height: 1080 }, deviceScaleFactor: 1 });
-await p.setContent(`<style>@font-face{font-family:A;src:url(${font});font-weight:100 900;font-stretch:62% 125%}body{margin:0;background:#fff;font-family:A;display:grid;grid-template-columns:repeat(${items.length},1fr);gap:48px;padding:40px 56px;box-sizing:border-box;height:1080px}figure{margin:0;display:flex;flex-direction:column}.s{border-radius:34px;overflow:hidden;border:3px solid #161616}.s img{width:100%;display:block}figcaption{font-size:27px;font-weight:650;line-height:1.25;margin-top:18px}</style>${items.map(([f, t, y = 0]) => `<figure><div class="s"><img src="${b64(f)}" style="margin-top:${-y}px"></div><figcaption>${t}</figcaption></figure>`).join('')}`);
-await p.waitForTimeout(400); await p.screenshot({ path: '/home/claude/out/gymtracker-android.png' }); await b.close();

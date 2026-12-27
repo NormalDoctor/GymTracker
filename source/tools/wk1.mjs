@@ -1,3 +1,0 @@
-import { safari } from './safari.mjs'; import { serve } from './lib2.mjs'; const s = await serve('/home/claude/dist/app'), t = await safari(); console.log(t.caps.browserName, t.caps.browserVersion);
-try { await t.go(s.url); await t.wait(4000); console.log(await t.run(async () => ({ ua: navigator.userAgent, title: document.title, h1: document.querySelector('h1')?.textContent, sw: !!navigator.serviceWorker?.controller, caches: await caches.keys(), gz: typeof CompressionStream, bc: typeof BroadcastChannel, persist: await navigator.storage?.persisted?.(), root: document.getElementById('root').innerText.slice(0, 200) }))); await t.shot('/tmp/wk-1.png'); } catch (e) { console.log('ERR', e.message, t.log().slice(-600)); }
-await t.close(); process.exit(0);
