@@ -1,18 +1,21 @@
-# Once only: the old commits were written again on 27 December 2026, and this puts the tag history/android-1.0 on the new ones. Start it on
-# GitHub under Actions, "Finish the clean-up", "Run workflow". After that this file can go.
+# Once only: the old commits were written again on 27 December 2026. This puts the tag history/android-1.0 on the new ones, and removes the
+# entries for the commits before from the list of deployments. Start it on GitHub under Actions, "Finish the clean-up", "Run workflow". After
+# that this file can go.
 name: Finish the clean-up
 on:
   workflow_dispatch:
 permissions:
   contents: write
+  deployments: write
 jobs:
-  tag:
+  finish:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
-      - run: |
+      - name: The tag
+        run: |
           set -euo pipefail; T=history/android-1.0
           NEW=$(git rev-parse --verify -q origin/android-history) || { echo "Already done."; exit 0; }
           git tag -d "$T" > /dev/null 2>&1 || true
@@ -20,3 +23,12 @@ jobs:
           git push -q --force origin "refs/tags/$T"
           git push -q origin --delete android-history
           echo "The tag $T is on ${NEW:0:7} now, and the helper branch is gone."
+      - name: The deployments
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -euo pipefail; D=repos/$GITHUB_REPOSITORY/deployments; gone=0
+          while read -r id sha; do
+            git merge-base --is-ancestor "$sha" origin/main 2>/dev/null && { echo "stays: ${sha:0:7}"; continue; }
+            gh api -X DELETE "$D/$id" --silent && gone=$((gone + 1))
+          done < <(gh api "$D?per_page=100" --paginate --jq '.[] | "\(.id) \(.sha)"')
+          echo "$gone old entries removed."
