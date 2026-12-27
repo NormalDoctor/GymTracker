@@ -35,6 +35,3 @@ number: 1.0 is 20000, 1.0.1 is 20001, 1.1 is 20100. It may only go up. The web v
 
 GitHub Pages serves the folder `docs/` on `main` (*Settings*, *Pages*, branch `main`, folder `/docs`). It takes about a minute after a push. Never
 rename the repository again: the address of the web version would change, and installed apps would stop finding updates.
-
-**As long as there is an `index.html` in the main folder, Pages still serves the main folder.** `tools/site.sh` keeps both the same. Once the owner
-has switched Pages over and the page has been looked at, remove the copies: `git rm .nojekyll $(tools/site.sh top)`.
