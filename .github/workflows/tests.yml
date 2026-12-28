@@ -39,9 +39,9 @@ jobs:
           - edit
           - food food2 meals
           - flows t8 t9 codes plan shop
-          - swidths plates active gyms prices supps recap
-          - stats weight suggest week setup chat guide data
-          - xchg upgrade idle offline update share
+          - swidths plates active gyms machine prices supps recap
+          - stats weight suggest reach sets week setup chat guide data
+          - xchg qr upgrade idle offline update share
           - android awidths setupwidths widths
           - nwidths
     steps:

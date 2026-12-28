@@ -16,6 +16,8 @@ supps 34 default
 supps 36 default
 extras 36 google_apis
 extras 37.0 google_apis
+qr 34 default
+qr 36 default
 cam 33 google_apis
 cam 36 default
 old 29 default

@@ -22,7 +22,7 @@ to the phone is worked out in `app/js/android.js`.
 | `Mirror` | The second copy of the log (`log.db`), because Android may clear the storage of a page |
 | `Rest` | The rest between sets: countdown, alarm, buttons |
 | `Notes` | The three kinds of notifications |
-| `Reminders` | Weigh-in, training, food, supplements |
+| `Reminders` | Weigh-in, training, food, supplements. A reminder can have a button. A tap on it is kept until the page asks for it (`ticked`) |
 | `Widget` | Five sizes. The page writes down the numbers |
 | `Folder` | The automatic backup, into a folder you pick |
 | `Inbox`, `Outbox`, `Outside`, `Chosen` | Files and taps from outside, files on their way out |

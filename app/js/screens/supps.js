@@ -73,7 +73,7 @@ function WeekPlan({ date, list }) {
 }
 function Reminder() {
   const r = remindOf('supps'), quiet = X.list().filter(s => X.quiet(s) && !X.pauseOn(s)).map(s => s.name);
-  return html`<${Row} cls="last" onClick=${() => nav.go('reminders')} title=${r.on ? `At ${clock(r.at)}` : 'Off'} sub=${r.on ? `Only if something is still open${quiet.length ? `. Without ${words(quiet)}` : ''}` : `Your phone can remind you at ${clock(r.at)} of what is still open`} chevron />`;
+  return html`<${Row} cls="last" onClick=${() => nav.go('reminders')} title=${r.on ? `At ${clock(r.at)}` : 'Off'} sub=${r.on && !phone.info.notify ? 'Your phone doesn\'t let GymTracker show notifications. Tap to allow it' : r.on ? `Only if something is still open${quiet.length ? `. Without ${words(quiet)}` : ''}` : `Your phone can remind you at ${clock(r.at)} of what is still open`} chevron />`;
 }
 
 // ---------- Adding and changing one ----------

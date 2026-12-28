@@ -25,7 +25,7 @@ export function pack(p) {
     name: p.name, workouts: list(p.workouts).map(w => row('workouts', w, { id, items: l => l.map(i => row('items', i, { ex: id, sets })) })),
     programs: list(p.programs).map(g => row('programs', g, { pattern: l => l.map(days) })), exercises: list(p.exercises).map(e => row('exercises', e, { id })),
     recipes: list(p.recipes).map(r => row('recipes', r, { id, items: l => l.map(i => row('parts', i, { f: id, name: (v, x) => (ids.has(x.f) ? '' : v) })) })), foods: list(p.foods).map(f => row('foods', f, { id, kind: id })),
-    week: p.week && { two: p.week.two, weeks: p.week.weeks.map(days) }, plan: p.plan && { days: p.plan.days, list: p.plan.list.map(({ f, r, ...e }) => ({ ...e, ...(f ? { f: id(f) } : {}), ...(r ? { r: id(r) } : {}) })) }, shopping: list(p.shopping).map(x => ({ ...x, id: undefined, ...(x.f ? { f: id(x.f) } : {}) })),
+    week: p.week && { two: p.week.two, weeks: p.week.weeks.map(days) }, plan: p.plan && { from: p.plan.from, days: p.plan.days, list: p.plan.list.map(({ f, r, ...e }) => ({ ...e, ...(f ? { f: id(f) } : {}), ...(r ? { r: id(r) } : {}) })) }, shopping: list(p.shopping).map(x => ({ ...x, id: undefined, ...(x.f ? { f: id(x.f) } : {}) })),
   };
   const l = TOP.map(k => (nothing(out[k]) ? '' : out[k])); while (l[l.length - 1] === '') l.pop(); return JSON.stringify(l);
 }

@@ -35,12 +35,16 @@ The first list comes from the owner and only changes with their word. The second
 - Export and import has a button that copies a prompt for a chatbot, which explains the exact format of the file.
 - The guide and "Restore default settings" are the last two things in Settings.
 - The estimate of burned calories under Weight stays, for information.
+- Supplements have a page of their own under Food, "Stack", with a daily checklist. As soon as something isn't daily, it shows the week. The reminder
+  comes at 20:00 unless somebody chooses another time, and its setting is in Settings.
+- Sets per muscle for a planned week, a record in reach before the set, machine settings for each exercise and gym, and sharing by QR code.
 - The web version and the Android app stay side by side.
 
 **Turned down**
 
 - An adaptive calorie target, progress photos.
-- For now: strength goals, interval timer, fridge and freezer, what still fits, body measurements, steps and sleep, plates to earn.
+- For now: strength goals, interval timer, fridge and freezer, what still fits, body measurements, steps and sleep, plates to earn. Offered on
+  28 December 2026 and not chosen: a shorter workout when time is short, and a lighter week on request.
 
 ## Worked out along the way
 
@@ -52,5 +56,10 @@ The first list comes from the owner and only changes with their word. The second
 - 1.0 comes after 1.2.1 beta, so Android's version codes started again at 20000.
 - The Android app has had its full name, `io.github.normaldoctor.gymtracker`, since 1.0.1 (27 December 2026). For Android it is another app than the one before, so people bring their log over with a backup once.
 - The Android shell has no third-party code. It keeps a second copy of the log, because Android may clear the storage of a web page.
+- What to tick off is on the Stack page and on Today, no longer at the bottom of the day under Food. Pausing a supplement keeps its record. Whatever
+  is wrong for the evening, such as caffeine, stays out of the reminder until somebody switches it on.
+- The most reps with one weight is announced and confirmed, but it is no record: no trophy, not in the summary. Otherwise nearly every workout had one.
+- A QR code holds the address of the web version and, behind the `#`, everything that is shared. So the app reads it offline, and any other phone can
+  open it. Photos and logs stay out. It ends at version 25 (117 fields), because more is hard to read from a phone.
 - Only the newest APK is in `download/`, and every release is one commit on `main`.
 - For US foods the energy is worked out from the parts. Values below the detection limit count half. Tomato passata uses the average of 19 labels.

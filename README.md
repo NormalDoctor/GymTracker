@@ -24,12 +24,13 @@ Your log stays when you update, in both of them.
 ## What it does
 
 - **Training**: workouts, a weekly plan or programs with an end, last time's values next to every set, suggestions for the next
-  weight, a rest timer, records, a muscle map, similar exercises for when a machine is taken, and several gyms.
+  weight, a rest timer, records and what it takes to set one, sets per muscle for the week you plan, similar exercises for when a
+  machine is taken, and several gyms, each with its own machine settings.
 - **Food**: 1,400 foods and brand products, a barcode scanner that works offline, recipes, a meal plan, a shopping list, about 40
-  nutrients, food prices and supplements to tick off.
+  nutrients, food prices, and your supplements as a daily checklist.
 - **Body weight**: the trend, weekly averages, pace and goal.
 - **Statistics** by day, week and month, and a monthly recap as a picture.
-- **Your data**: backups, export and import, spreadsheets, and a prompt for a chatbot that turns data from other apps, tables or notes
+- **Your data**: backups, export and import, sharing by QR code from phone to phone, spreadsheets, and a prompt for a chatbot that turns data from other apps, tables or notes
   into a file you can import.
 
 Most of it can be switched off. A guide to all of it is in the app, in the settings.

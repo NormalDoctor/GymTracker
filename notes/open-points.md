@@ -4,7 +4,8 @@
 
 **Not tried on a real device yet**
 
-- Android app: the rest alarm with the screen locked, through headphones and with Do not disturb. The four switches on Xiaomi phones, and whether their pages open directly. A real camera. The widget on HyperOS.
+- Android app: the rest alarm through headphones and with Do not disturb. With the screen locked it rings on the owner's phone (28 December 2026). The four switches on Xiaomi phones, and whether their pages open directly. A real camera. The widget on HyperOS. The button in the reminder for supplements.
+- A QR code from one real phone to another. In the tests the reader gets a tilted, blurred picture and a played-back camera.
 - iPhone: everything. Safari's engine passes the tests, but only on Linux.
 - The prompt for chatbots: only tried with answers written for the tests, never with a real chatbot.
 
