@@ -19,4 +19,9 @@
 
 **Coming up**
 
-- Google's developer verification for apps from outside the Play Store starts in steps from January 2027. As of December 2026 there was to be a free account for a small number of phones, or a permission on the phone itself. Look it up before the next release.
+- Google's developer verification for apps from outside the Play Store. Worldwide it starts in January 2027 and reaches one country after the other over
+  several months. Where it applies, an app that isn't registered can only be installed **or updated** after a setup on the phone that takes a day of
+  waiting once, or over a cable (ADB). Registering takes an account in the Android Developer Console, which only the owner can make. The free one needs no
+  ID and is for up to 50 phones, whose owners accept an invitation. The full one costs 25 US dollars, needs an ID and has no limit. The free one can
+  become the full one later. Google then wants an APK signed with the key, as proof that the package name is ours. Looked up on 28 December 2026 at
+  developer.android.com/developer-verification.

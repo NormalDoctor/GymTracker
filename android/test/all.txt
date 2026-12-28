@@ -6,6 +6,8 @@ rest 33 google_apis
 rest 34 default
 rest 36 default
 rest 37.0 google_apis
+late 29 default
+late 34 default
 keep 34 default
 keep 36 default
 files 34 default
