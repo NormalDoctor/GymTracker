@@ -116,7 +116,7 @@ export async function combine(b) {
   let added = 0;
   for (const n of LOG) {
     if (n === 'plans') continue;                                    // Not used any more
-    if (n === 'kv') { for (const o of b.data.kv) if (o.id === 'prices' && S.getKV('prices')) S.setKV('prices', { ...o.value, ...S.getKV('prices') }); else if (['targets', 'targetLog', 'body', 'weightGoal', 'activeProgram', 'myWeek', 'order', 'gyms', 'prices', 'supps'].includes(o.id) && S.getKV(o.id) == null) S.setKV(o.id, o.value); continue; }
+    if (n === 'kv') { for (const o of b.data.kv) if (['prices', 'machines'].includes(o.id) && S.getKV(o.id)) S.setKV(o.id, { ...o.value, ...S.getKV(o.id) }); else if (['targets', 'targetLog', 'body', 'weightGoal', 'activeProgram', 'myWeek', 'order', 'gyms', 'prices', 'supps', 'machines'].includes(o.id) && S.getKV(o.id) == null) S.setKV(o.id, o.value); continue; }
     const mine = new Map(S.rows(n).map(o => [o.id, o])), list = b.data[n].filter(o => { const x = mine.get(o.id); return !x || (o.updated || 0) > (x.updated || 0); });
     added += list.length; if (list.length) waits.push(S.saveMany(n, list));
   }

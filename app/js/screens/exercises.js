@@ -8,6 +8,7 @@ import { Bodies, Btn, Chip, Icon, IconBtn, Ink, LineChart, Photo, Row, SearchBox
 import { several } from '../lib/gyms.js';
 import { Where } from './gyms.js';
 import { SimilarList } from './similar.js';
+import { MachineSection } from './machines.js';
 import { EQUIPMENT, GROUPS, MUSCLES, TYPES } from '../data/exercises.js';
 import { ago, big, byName, cx, fmtFull, fmtKm, fmtShort, fmtTime, fmtW, find, trim, uid } from '../lib/util.js';
 
@@ -70,6 +71,7 @@ export function ExercisePage({ id, tab: first }) {
       ${(ex.img || ex.main?.length > 0 || ex.help?.length > 0) && html`<div class="stage">${ex.img ? html`<${Ink} img=${ex.img} mode="loop" cls=${still && 'still'} /><${IconBtn} n=${still ? 'play' : 'pause'} label=${still ? 'Play the movement' : 'Pause the movement'} onClick=${() => setStill(!still)} />` : html`<div class="bodies" style="grid-column:1/-1;width:100%"><${Bodies} h=${260} values=${levels(ex)} label="Muscles worked" /></div>`}</div>`}
       ${ex.main?.length > 0 && html`<div class="pad flex" style="gap:18px;align-items:center">${ex.img && html`<${Bodies} h=${118} values=${levels(ex)} />`}<dl class="grow"><dt class="soft small">Main muscles</dt><dd style="font-weight:660">${ex.main.map(m => MUSCLES[m]).join(', ')}</dd>${ex.help?.length > 0 && html`<dt class="soft small" style="margin-top:6px">Also works</dt><dd>${ex.help.map(m => MUSCLES[m]).join(', ')}</dd>`}</dl></div>`}
       ${ex.steps?.length > 0 && html`<${Sec} title="How to do it"><ol class="how">${ex.steps.map((s, i) => html`<li key=${i}><span>${s}</span></li>`)}</ol>${ex.cue && html`<p class="cue">${ex.cue}</p>`}<//>`}
+      <${MachineSection} ex=${ex} />
       ${several() && html`<${Sec} title="Your gyms"><p class="small soft" style="margin-bottom:8px">Where you can do it. Tap a gym that doesn't have it.</p><${Where} ex=${ex} /><//>`}
       ${S.feature('similar') && ex.main?.length > 0 && html`<${Sec} title="Similar exercises"><${SimilarList} ex=${ex} /><//>`}
       ${(ex.notes || ex.link) && html`<${Sec} title="Your notes">${ex.notes && html`<p style="white-space:pre-wrap;padding:4px 0">${ex.notes}</p>`}${ex.link && /^https?:/.test(ex.link) && html`<a class="link" href=${ex.link} target="_blank" rel="noopener">Open link <${Icon} n="external" s=${18} /></a>`}<//>`}
@@ -153,7 +155,7 @@ export function ExerciseEdit({ id }) {
       <fieldset class="f"><legend>Equipment</legend><div class="chips wrap" style="margin:0;padding:0">${Object.entries(EQUIPMENT).map(([k, t]) => html`<${Chip} key=${k} on=${d.eq === k} onClick=${() => up({ eq: d.eq === k ? null : k })}>${t}<//>`)}</div></fieldset>
       <fieldset class="f"><legend>Muscles</legend><p class="small soft" style="margin:-2px 0 8px">Tap once for a main muscle, twice for one that helps.</p><div class="chips wrap" style="margin:0;padding:0">${Object.entries(MUSCLES).map(([k, t]) => html`<button type="button" class=${cx('chip', 'help')} key=${k} aria-pressed=${d.main.includes(k) ? 'true' : d.help.includes(k) ? 'mixed' : 'false'} onClick=${() => cycle(k)}>${t}</button>`)}</div>${d.main.length + d.help.length > 0 && html`<div class="gap"><${Bodies} h=${170} values=${levels(d)} /></div>`}</fieldset>
       <label class="f"><span>How to do it</span><textarea id="ex-steps" value=${d.stepsText} rows="4" placeholder="One step per line" onInput=${e => up({ stepsText: e.target.value })}></textarea></label>
-      <label class="f"><span>Your notes</span><textarea id="ex-notes" value=${d.notes || ''} rows="3" placeholder="Seat height, grip, cues that work for you" onInput=${e => up({ notes: e.target.value })}></textarea></label>
+      <label class="f"><span>Your notes</span><textarea id="ex-notes" value=${d.notes || ''} rows="3" placeholder="Grip, cues that work for you" onInput=${e => up({ notes: e.target.value })}></textarea></label>
       <label class="f"><span>Link to a video or page</span><input type="url" id="ex-link" value=${d.link || ''} placeholder="https://" onInput=${e => up({ link: e.target.value })} /></label>
       ${hasReps && html`<div class="f"><span>Smallest weight step</span><${Stepper} label="Weight step" value=${d.step || T.stepFor({ ...d, main: d.main })} min=${0.5} max=${20} step=${0.5} unit="kg" onChange=${v => up({ step: v })} /><small>Used by the + and − keys and by weight suggestions.</small></div>`}
       ${T.usesPlates(d) && html`<div class="f"><span>Weight of the empty bar</span><${Stepper} label="Bar weight" value=${T.barWeight(d)} min=${0} max=${40} step=${2.5} unit="kg" onChange=${v => up({ bar: v })} /></div>`}

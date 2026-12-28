@@ -8,6 +8,8 @@ import { Btn, Handle, Icon, IconBtn, LoadedBar, Sheet, Stepper, Thumb, Toggle, T
 import { ago, clamp, clone, cx, digitsToSec, fmtKm, fmtShort, fmtTime, fmtW, parseNum, plural, secToDigits, toKg, toUnit, trim, uid } from '../lib/util.js';
 import { KINDS as KNOWN, byGym, gear, gym, gymName, gymOf, markMissing, missing, several } from '../lib/gyms.js';
 import { Place, what } from './gyms.js';
+import { MachineLine, editMachine } from './machines.js';
+import { settingsText, title as machineTitle } from '../lib/machines.js';
 import { swapFor } from './similar.js';
 import { keepAwake, restOver, unlockSound } from '../lib/alerts.js';
 import { phoneRings } from '../android.js';
@@ -79,7 +81,8 @@ export function Table({ sess, edit, past }) {
   const instead = it => swapFor(it.ex, e => swap(it, e), sess.items.map(q => q.ex));
   const menu = (it, i) => { const ex = S.exercise(it.ex), nx = sess.items[i + 1], joined = nx && it.group && it.group === nx.group; openMenu(it.name, [
     ['info', 'How to do it', () => nav.go('exercise', { id: it.ex })], ['history', 'History and records', () => nav.go('exercise', { id: it.ex, tab: 'history' })],
-    ['note', it.note ? 'Edit note' : 'Add a note', () => nav.sheet('text', { title: it.name, value: it.note, placeholder: 'Seat height, how it felt, what to try next', onSave: v => edit(x => { x.items.find(q => q.id === it.id).note = v; }) })],
+    !past && S.feature('machine') && ['filter', machineTitle(ex), () => editMachine(it.ex, sess.gym), false, settingsText(it.ex, sess.gym) || 'Seat, pads, pins: shown every time'],
+    ['note', it.note ? 'Edit note' : 'Add a note', () => nav.sheet('text', { title: it.name, value: it.note, placeholder: 'How it felt, what to try next', onSave: v => edit(x => { x.items.find(q => q.id === it.id).note = v; }) })],
     !past && ['timer', `Rest time: ${fmtTime(it.rest)}`, () => nav.sheet('rest-time', { it: it.id })],
     ['swap', 'Swap for another exercise', () => instead(it)], !past && several() && ['pin', missing(ex) ? `Is in ${gym().name} after all` : `Not in ${gym().name}`, () => (missing(ex) ? markMissing(gym().id, it.ex, false) : (markMissing(gym().id, it.ex, true), setTimeout(() => instead(it), 60)))],
     nx && ['link', joined ? 'Split the superset' : `Superset with ${nx.name}`, () => edit(x => { x.items = toggleJoin(x.items, i); })],
@@ -98,7 +101,7 @@ export function Table({ sess, edit, past }) {
   };
   return html`<div data-c=${C.c}>${grouped(sess.items).map((g, k) => (g.items.length > 1 ? html`<div class="linked" key=${'g' + k}><div class="lab">${groupName(g.items.length)}${!past && html`<span class="soft small" style="font-weight:500">, rest after each round</span>`}</div>${g.items.map(([it, i]) => block(it, i))}</div>` : block(...g.items[0])))}
     ${selSet && html`<${Keypad} it=${selItem} s=${selSet} f=${sel.f} buf=${buf} setBuf=${setBuf} write=${write} next=${next} close=${() => setSel(null)} unit=${unit} past=${past} sess=${sess} edit=${edit} last=${cols(selItem).indexOf(sel.f) === cols(selItem).length - 1} />`}
-    ${!selSet && !past && sess.rest && html`<${Rest} rest=${sess.rest} edit=${edit} next=${sess.items.find(i => i.id === focus)} />`}</div>`;
+    ${!selSet && !past && sess.rest && html`<${Rest} rest=${sess.rest} edit=${edit} next=${sess.items.find(i => i.id === focus)} gymId=${sess.gym} />`}</div>`;
 }
 const targetText = it => { const l = T.repsOf(it.sets.filter(T.isWork)); return l ? `${l} reps` : ''; };
 function summaryLine(it, ex, unit) { const d = it.sets.filter(s => s.done); return d.length ? d.filter(T.isWork).map(s => T.setText(ex, s, unit)).join(', ') || 'Warm-up done' : T.schemeText({ sets: it.sets.map(s => ({ ...s, w: null, t: s.t ?? s.tt ?? s.gt })) }); }
@@ -125,7 +128,7 @@ function Sets({ it, ex, type, sess, past, unit, sel, buf, choose, tick, edit, ad
   const kind = (s, n) => openMenu(`Set ${n + 1}`, [...Object.entries(KINDS).map(([k, [, t]]) => [s.k === k ? 'check' : 'plus', t, () => edit(x => { x.items.find(q => q.id === it.id).sets[n].k = k; })]).map(m => (m[0] === 'check' ? m : [null, ...m.slice(1)])), ['trash', 'Remove set', () => edit(x => { const i = x.items.find(q => q.id === it.id); if (i.sets.length > 1) i.sets.splice(n, 1); else x.items = tidyGroups(x.items.filter(q => q.id !== it.id)); }), true]]);
   let work = 0;
   const first = it.sets.find(T.isWork), aim = first && (first.w ?? first.gw), canWarm = !past && type === 'wr' && aim > 0 && !it.sets.some(s => s.done || s.k === 'warm') && T.warmups(ex, aim).length > 0;
-  return html`
+  return html`${!past && html`<${MachineLine} ex=${ex} at=${sess.gym} ask=${!it.sets.some(s => s.done)} />`}
     ${it.plan && html`<p class="small" style="margin:2px 0 6px">${it.plan}</p>`}${it.note && html`<p class="small" style="margin:2px 0 6px"><b>Note:</b> ${it.note}</p>`}
     ${it.hint && !past && !it.sets.every(s => s.done) && html`<div class="hint"><p class="grow"><b style="color:var(--ink)">${it.off ? 'Same as last time' : it.hint.title}</b><br />${it.off ? 'The suggestion is off for this exercise today.' : it.hint.why}</p><${Btn} kind="line" cls="sm" onClick=${useLast}>${it.off ? 'Suggest' : 'Use last'}<//></div>`}
     ${prev && !past && byGym(ex) && gymOf(prev.session) !== (sess.gym || gym().id) && gymName(gymOf(prev.session)) && html`<p class="small soft" style="margin-top:8px">“Last” is from ${gymName(gymOf(prev.session))}. The same number can feel different on this machine.</p>`}
@@ -178,12 +181,12 @@ function Keypad({ it, s, f, buf, setBuf, write, next, close, unit, last, past, s
 
 // ---------- Rest ----------
 const RestPill = ({ rest }) => { useTick(500); const left = rest.s - (Date.now() - rest.at) / 1000; return left > 0 ? html`<span class="num small" style="background:var(--mat);border-radius:8px;padding:5px 9px">Rest ${fmtTime(Math.ceil(left))}</span>` : null; };
-function Rest({ rest, edit, next }) {
+function Rest({ rest, edit, next, gymId }) {
   useTick(250);
   const left = rest.s - (Date.now() - rest.at) / 1000, over = left <= 0, rang = useRef(over && left < -2), add = d => edit(x => { if (x.rest) x.rest.s = Math.max(5, x.rest.s + d); });
   useEffect(() => { if (over && !rang.current) { rang.current = true; if (!phoneRings()) restOver(); } if (!over) rang.current = false; if (left < -90) edit(x => { x.rest = null; }); });
-  const s = next?.sets.find(z => !z.done), ex = next && S.exercise(next.ex), unit = S.settings().unit;
-  return html`<div class=${cx('dock rest', over && 'over')} role="timer"><div class="rail" aria-hidden="true"><i style=${{ transform: `scaleX(${clamp(left / rest.s, 0, 1)})` }}></i></div><span class="n">${over ? 'Go' : fmtTime(Math.ceil(left))}</span><span class="grow small" style="line-height:1.3">${next && s ? html`<span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${next.name}</span>${s.gw != null || s.gr != null || s.w != null ? html`<b>${T.setText(ex, { w: s.w ?? s.gw, r: s.r ?? s.gr, t: s.t ?? s.gt, d: s.d ?? s.gd }, unit, true)}</b>` : ''}` : 'Rest'}</span>
+  const s = next?.sets.find(z => !z.done), ex = next && S.exercise(next.ex), unit = S.settings().unit, machine = next && S.feature('machine') && !next.sets.some(z => z.done) && settingsText(next.ex, gymId);
+  return html`<div class=${cx('dock rest', over && 'over')} role="timer"><div class="rail" aria-hidden="true"><i style=${{ transform: `scaleX(${clamp(left / rest.s, 0, 1)})` }}></i></div><span class="n">${over ? 'Go' : fmtTime(Math.ceil(left))}</span><span class="grow small" style="line-height:1.3">${next && s ? html`<span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${next.name}</span>${s.gw != null || s.gr != null || s.w != null ? html`<b>${T.setText(ex, { w: s.w ?? s.gw, r: s.r ?? s.gr, t: s.t ?? s.gt, d: s.d ?? s.gd }, unit, true)}</b>` : ''}${machine && html`<span style="display:block">${machine}</span>`}` : 'Rest'}</span>
     ${over ? html`<${IconBtn} n="close" label="Close" onClick=${() => edit(x => { x.rest = null; })} />` : html`<button type="button" class="ib num" style="font-size:15px" aria-label="15 seconds less" onClick=${() => add(-15)}>−15</button><button type="button" class="ib num" style="font-size:15px" aria-label="15 seconds more" onClick=${() => add(15)}>+15</button><${Btn} kind="mat" cls="sm" onClick=${() => edit(x => { x.rest = null; })}>Skip<//>`}</div>`;
 }
 export function RestTime({ it }) {
