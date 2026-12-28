@@ -8,7 +8,7 @@ const through = async (bytes, stream) => new Uint8Array(await new Response(new B
 // Two bytes are five digits, one byte at the end is three
 const toDigits = b => { let t = ''; for (let i = 0; i < b.length; i += 2) t += i + 1 < b.length ? String(b[i] * 256 + b[i + 1]).padStart(5, '0') : String(b[i]).padStart(3, '0'); return t; };
 const toBytes = t => { const out = []; for (let i = 0; i < t.length; i += 5) { const d = t.slice(i, i + 5), n = +d; if (d.length === 5 && n < 65536) out.push(n >> 8, n & 255); else if (d.length === 3 && n < 256) out.push(n); else throw new Error('not whole'); } return new Uint8Array(out); };
-const CODE = /#1(\d{8,})\s*$/;                                                     // The 1 is the kind of code, in case there will be another
+const CODE = /#1(\d{8,7100})\s*$/;                                                 // The 1 is the kind of code, in case there will be another
 export const canCode = typeof CompressionStream === 'function';
 export const isCode = t => typeof t === 'string' && CODE.test(t);
 export const addressOf = async p => `${HOME}#1${toDigits(await through(new TextEncoder().encode(pack(p)), new CompressionStream('deflate')))}`;

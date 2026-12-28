@@ -34,7 +34,7 @@ export function pauses(s, on, until = '') {
 
 // ---------- The reminder ----------
 // Evening is the wrong time for these, so they stay out of it until you say otherwise.
-export const wakes = name => /ca?ff?ein|kofein|pre-?\s?workout|przedtrening/i.test(name || '');
+export const wakes = name => /(ca|co|ko)ff?e[iïí]n|guaran|pre-?\s?workout|przedtrening/i.test(name || '');
 export const quiet = s => s.quiet ?? wakes(s.name);
 export const openOn = date => dueOn(date).filter(s => !quiet(s) && !full(date, s));
 export const takeThese = (date, ids) => list().forEach(s => ids.includes(s.id) && !full(date, s) && take(date, s, s.times));

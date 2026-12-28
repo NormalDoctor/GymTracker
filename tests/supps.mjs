@@ -40,5 +40,7 @@ try {
   await edit('Zinc'); await sheet().locator('#supp-dose').fill('15 mg'); await p.keyboard.press('Escape'); await wait(400); ok(/discard changes/.test(await sheet().innerText()), 'asks before it throws something away'); await btn('Yes').click(); await wait(400);
   await edit('Zinc'); await btn('Remove from your stack').click(); await wait(400); ok((await kv()).length === 4, 'removed'); await btn('Undo').click(); await wait(300); ok((await kv()).map(s => s.name).join() === 'Creatine,Vitamin D,Magnesium,Caffeine,Zinc', 'undo, in its old place');
   await run(({ S }) => S.setSetting({ features: { ...S.settings().features, supps: false } })); await wait(250); ok(await words('Stack').count() === 0 && await words('Day').getAttribute('aria-selected') === 'true', 'switched off: no page, back on the day'); await tab('Today'); ok(!/Supplements/.test(await body()), 'nor on Today'); ok(await run(({ F, U }) => F.dayTotals(U.ymd()).n.vd) === 50, 'the vitamins you took still count');
+  // In any spelling these stay out of an evening reminder
+  const wakes = await run(async ({ m }) => { const X = await m('lib/supps.js'); return ['Caffeine', 'Koffein', 'Coffein', 'Cafeïne', 'Kofeina 200', 'Pre-workout', 'Preworkout', 'Casein', 'Magnesium', 'Coenzyme Q10'].map(n => +X.wakes(n)).join(''); }); ok(wakes === '1111111000', 'caffeine in other languages: ' + wakes);
 } catch (e) { await stop(e); }
 await end();
