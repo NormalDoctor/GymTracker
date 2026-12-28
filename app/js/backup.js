@@ -120,7 +120,7 @@ const JOIN = {
 // Their gyms are matched with the ones here first, because workouts and setups say which gym they belong to. One without it belongs to the first.
 function withGyms(kv, sessions) {
   const was = G.all()[0].id, to = G.merge(kv.find(o => o.id === 'gyms')?.value), home = G.all()[0].id, at = id => to[id || ''] || id, mine = S.getKV('machines');
-  const move = (m, to) => Object.fromEntries(Object.entries(m).map(([ex, l]) => [ex, Object.fromEntries(Object.entries(l).map(([id, v]) => [to(id), v]))]));
+  const move = (m, to) => Object.fromEntries(Object.entries(m).map(([ex, { '': old, ...l }]) => [ex, { ...(old ? { [to('')]: old } : {}), ...Object.fromEntries(Object.entries(l).map(([id, v]) => [to(id), v])) }]));
   if (mine) S.setKV('machines', move(mine, id => (!id || id === was ? home : id)));
   return { kv: kv.map(o => (o.id === 'machines' && o.value ? { ...o, value: move(o.value, at) } : o)), sessions: sessions.map(s => { const { gym, ...rest } = s, g = at(gym); return g === home ? rest : { ...rest, gym: g }; }) };
 }

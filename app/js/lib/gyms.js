@@ -82,7 +82,7 @@ function match(list, theirs, add) {
 const freshId = (t, list) => (list.some(g => g.id === t.id) || t.id === FIRST ? uid('g') : t.id);
 // From a backup of your own: everything about the gyms you don't have here, with their groups. Yours stay as they are.
 export function merge(k) {
-  const theirs = k?.list?.filter(g => g?.id && Array.isArray(g.eq) && Array.isArray(g.plates)) || []; if (!theirs.length) return { '': all()[0].id };
+  const theirs = k?.list?.filter(g => g?.id && Array.isArray(g.eq) && Array.isArray(g.plates)) || []; if (!theirs.length) return { '': all()[0].id, [FIRST]: all()[0].id };
   if (!S.getKV('gyms')) { put({ at: k.at, list: theirs, ...(k.groups?.length ? { groups: k.groups } : {}) }); return { '': theirs[0].id }; }
   let to; save(n => {
     to = match(n.list, theirs, t => { const g = { ...t, id: freshId(t, n.list), no: t.no || [] }; delete g.group; n.list.push(g); return g; });
