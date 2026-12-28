@@ -12,6 +12,8 @@
 **Known gaps in the tests**
 
 - Two reminders at the same minute, and the one for food staying quiet after something was logged, are only tried on Android 8 to 12 (`native`). Both had a fault once.
+- In the test `plates` the simulated phone with Android 14 often quits, the whole phone and not the app, with 1.0.1 just the same (28 December 2026).
+  `emulator.txt` then ends with "The simulated phone is gone." Run it again. Android 15 and 16 didn't do that so far.
 
 **Parked**
 
