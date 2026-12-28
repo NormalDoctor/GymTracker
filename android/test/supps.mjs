@@ -5,7 +5,7 @@ const taken = () => js(`Object.values([...document.querySelectorAll('.supps butt
 // The reminder in about a minute and a half, set where you would set it
 const soon = async () => { await tap('At '); await wait(700); const at = await js(`(() => { const d = new Date(Date.now() + 95000), t = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), i = document.querySelector('#at-supps'); i.value = t; i.dispatchEvent(new Event('input', { bubbles: true })); return t; })()`); await wait(1500); await js('history.back()'); await wait(700); return at; };
 run(async () => {
-  await start(); await stack(); ok(await has('What do you take?'), 'the page asks what you take', (await text()).slice(0, 200)); shot('empty');
+  await start(); await stack(); ok(await seen('What do you take?').catch(() => false), 'the page asks what you take', (await text()).slice(0, 200)); shot('empty');
   await tap('Creatine'); await tap('Save'); await seen('Remind you at 20:00?'); shot('offer'); await tap('Remind me'); await wait(1500); if (/Allow/i.test(screenText())) { await press(/^Allow$/i, 12000, /permission/); await wait(800); } ok(await has('At 20:00'), 'the reminder is on', (await text()).slice(-300));
   await tap('Add'); await tap('Vitamin D'); await tap('Save'); await wait(600); shot('stack');
   note('reminder at', await soon()); key('HOME'); ok(!!(await until(() => said() === 'Creatine, Vitamin D', 'the reminder', 130000).catch(() => null)), 'it names both', said()); sh('cmd statusbar expand-notifications'); await wait(1500); shot('reminder'); sh('cmd statusbar collapse');
