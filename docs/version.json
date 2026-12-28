@@ -3,24 +3,25 @@
  "version": "1.1",
  "name": "1.1 pre-release",
  "date": "2026-12-28",
- "build": "bc2136224f",
+ "build": "1d2c4a195c",
  "news": [
   "Your supplements have a page of their own under Food: put your stack together, tick it off, see the week, and pause what you don’t take right now.",
   "Sets per muscle for your whole week, while you plan it.",
   "Record in reach: before a set you see what it takes.",
-  "Machine settings, such as “Seat 4, pad 2”, for each exercise and each gym.",
+  "Setup: note once how you set things up for an exercise, such as “Seat 4, wide grip”, and see it every time.",
+  "More than one gym? Every start of a workout asks where you are, and on machines each gym has its own records. Branches of one chain can share them.",
   "Share a workout as a QR code. A friend scans it from your screen, without the internet.",
   "Android: the reminder for supplements comes at 20:00 and has a button, “Taken”. A reminder goes away by itself once you have taken care of it.",
   "Android 8 to 11: two reminders at the same time both come now. Sometimes one of them got lost."
  ],
  "files": {
   "app.css": [
-   "dfff53e6c21e65235cbe",
-   62747
+   "541109b6d125b5f8b0bd",
+   62897
   ],
   "app.js": [
-   "911f902966b4df51e375",
-   1060384
+   "0d2f5387282c1f8281a3",
+   1074328
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",

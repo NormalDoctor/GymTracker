@@ -11,7 +11,9 @@ open <http://127.0.0.1:8123/>.
 - `sw.js` runs the installed app from the device. `js/update.js` stores the app and brings in new versions on request.
 - `js/data/guide.js` is the guide in Settings. Every change to the app changes the guide too.
 - `js/lib/train.js` has the training maths: previous values, records, suggestions, plates, weekly sets, programs.
-- `js/lib/machines.js` keeps how a machine has to be set, `js/lib/supps.js` the stack of supplements. `js/screens/balance.js` adds up the sets per
+- `js/lib/gyms.js` knows your gyms and which of them have the same machines. Machines, cables and the Smith machine count by place (a gym or a
+  group), everything else counts everywhere: `placeOf` there, `itemsAt` and the parameter `at` in `js/lib/train.js`.
+- `js/lib/machines.js` keeps the setup of an exercise for each gym, `js/lib/supps.js` the stack of supplements. `js/screens/balance.js` adds up the sets per
   muscle, for a plan and for what was done.
 - `js/lib/food.js` has the food maths: amounts, totals, targets, goals per nutrient, best sources, search.
 - `js/lib/stats.js` works out averages, patterns and what stands out over days, weeks and months. `js/lib/weight.js` has the

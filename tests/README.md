@@ -9,8 +9,9 @@ Pictures land in `out/shots/`.
 | Sets | What they look at |
 | --- | --- |
 | `flows` `t8` `t9` | Exercises, workouts, logging, one-rep max, sharing |
-| `suggest` `week` `active` `gyms` | Suggested weights, weekly plan, active workouts, gyms and similar exercises |
-| `sets` `reach` `machine` | Sets per muscle for a plan, a record before the set, machine settings |
+| `suggest` `week` `active` | Suggested weights, weekly plan, active workouts |
+| `gyms` `groups` | The first gym, the question where you train, records by gym, similar exercises. Gyms with the same machines, and gyms in backups and files |
+| `sets` `reach` `machine` | Sets per muscle for a plan, a record before the set, the setup of an exercise |
 | `qr` | The QR code in all sizes, what goes in and comes out, a photo, a played-back camera, and the address in a browser |
 | `food` `food2` `meals` `plan` `shop` `prices` `supps` | Everything around food |
 | `codes` | The barcode scanner, with pictures and a played-back camera from `files/scan` (made by `codes_img.py`) |

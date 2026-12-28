@@ -29,15 +29,21 @@ The first list comes from the owner and only changes with their word. The second
 - Meal plan: a calendar with a sliding window for several days, one tap for one day. Meals can be moved, edited and deleted.
 - Weekly plan without an end, every week or every two weeks, separate from the programs, with optional workouts. "This week" follows the active plan.
 - Supersets, muscle map and plate calculator are always on. One-rep max is chosen for each exercise, on for bench press, squat and deadlift.
-- New people see a setup first, "Use defaults" skips it. With programs off, the Plan tab shows only the weekly plan.
+- New people first choose their features, "Use defaults" skips it. In Settings the same page is called "Choose features again", because "Setup" is
+  what you set for an exercise. With programs off, the Plan tab shows only the weekly plan.
 - Workouts can be sorted by hand after a tap on Edit. The ones of the active plan stand on top.
-- Similar exercises, several gyms, food prices, supplements and the monthly recap can be switched off. They are on at first.
+- Similar exercises, setups, food prices, supplements and the monthly recap can be switched off. They are on at first.
 - Export and import has a button that copies a prompt for a chatbot, which explains the exact format of the file.
 - The guide and "Restore default settings" are the last two things in Settings.
 - The estimate of burned calories under Weight stays, for information.
 - Supplements have a page of their own under Food, "Stack", with a daily checklist. As soon as something isn't daily, it shows the week. The reminder
   comes at 20:00 unless somebody chooses another time, and its setting is in Settings.
-- Sets per muscle for a planned week, a record in reach before the set, machine settings for each exercise and gym, and sharing by QR code.
+- Sets per muscle for a planned week, a record in reach before the set, and sharing by QR code.
+- "Setup" is what you set before an exercise, one word for machines, racks and benches. It starts empty. New entries come with suggested names,
+  without the ones already there.
+- Everybody has at least one gym, which can be named. With one, nobody has to deal with it. With more, every start of a workout asks where it is.
+  Each gym has its own setups, and on machines its own records.
+- Gyms can be put into groups, such as the branches of one chain. A group shares its records. A new gym is on its own at first.
 - The web version and the Android app stay side by side.
 
 **Turned down**
@@ -59,6 +65,9 @@ The first list comes from the owner and only changes with their word. The second
 - What to tick off is on the Stack page and on Today, no longer at the bottom of the day under Food. Pausing a supplement keeps its record. Whatever
   is wrong for the evening, such as caffeine, stays out of the reminder until somebody switches it on.
 - The most reps with one weight is announced and confirmed, but it is no record: no trophy, not in the summary. Otherwise nearly every workout had one.
+- Machines, cables and the Smith machine count by gym. Bars, dumbbells, body weight and cardio count everywhere. The question at the start names the
+  gyms, not the groups. A group is only a label on a gym ("Same machines as"): records are worked out from the workouts, so joining and leaving moves
+  nothing. A single exercise can be taken out of it ("Different machine here"). A gym with workouts is never deleted, only no longer offered.
 - A QR code holds the address of the web version and, behind the `#`, everything that is shared. So the app reads it offline, and any other phone can
   open it. Photos and logs stay out. It ends at version 25 (117 fields), because more is hard to read from a phone.
 - Only the newest APK is in `download/`, and every release is one commit on `main`.

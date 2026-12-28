@@ -1,6 +1,7 @@
 // The app itself: putting it on the home screen, working offline, updates, and the way into the guide.
 import { html, useEffect, useState } from '../vendor/preact-htm.js';
 import * as S from '../store.js';
+import * as G from '../lib/gyms.js';
 import * as U from '../update.js';
 import * as I from '../install.js';
 import { android } from '../phone.js';
@@ -73,10 +74,11 @@ export function TheApp() {
 // Puts every setting back to how it was at the start. Your log, plans, foods and targets are not settings, so they stay.
 export async function restoreDefaults() {
   if (!await nav.ask({ title: 'Restore the default settings?', body: 'Units, look, optional features, meal sections, rest times, plates and everything else on this page go back to how they were at the start. One-rep max estimates are on for the three big lifts again. Your log, workouts, recipes and daily targets stay.', ok: 'Restore defaults' })) return;
-  const was = S.getKV('settings'), marks = S.rows('exercises').filter(e => e.orm != null).map(e => [e.id, e.orm]), set = on => marks.forEach(([id, v]) => S.patch('exercises', id, { orm: on ? undefined : v }));
+  const was = S.getKV('settings'), gyms = S.getKV('gyms'), marks = S.rows('exercises').filter(e => e.orm != null).map(e => [e.id, e.orm]), set = on => marks.forEach(([id, v]) => S.patch('exercises', id, { orm: on ? undefined : v }));
   S.setKV('settings', null); set(true); window.scrollTo(0, 0);
-  nav.toast('Settings are back to the defaults.', ['Undo', () => { S.setKV('settings', was); set(false); }]);
+  if (gyms && G.gyms().length === 1) G.editGym(G.gym().id, { bar: S.DEFAULTS.bar, plates: [...S.DEFAULTS.plates] });
+  nav.toast('Settings are back to the defaults.', ['Undo', () => { S.setKV('settings', was); S.setKV('gyms', gyms); set(false); }]);
 }
-export const Help = () => html`<${Sec} title="Help"><${Row} onClick=${() => nav.go('setup')} left=${html`<${Icon} n="check" />`} title="Go through the setup again" sub="Choose the optional features, as on the first start" chevron />
+export const Help = () => html`<${Sec} title="Help"><${Row} onClick=${() => nav.go('setup')} left=${html`<${Icon} n="check" />`} title="Choose features again" sub="The same page as on the first start" chevron />
   <${Row} onClick=${() => nav.go('guide')} left=${html`<${Icon} n="book" />`} title="How GymTracker works" sub="A guide to every screen and every optional feature" chevron />
   <div class="gap2"><${Btn} kind="line" cls="full" icon="reset" onClick=${restoreDefaults}>Restore default settings<//></div><//>`;

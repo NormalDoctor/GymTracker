@@ -1,21 +1,22 @@
 // Things the app does from more than one screen.
 import * as S from './store.js';
 import * as T from './lib/train.js';
+import * as G from './lib/gyms.js';
 import * as nav from './nav.js';
 import { clone, uid } from './lib/util.js';
 import { nextColor } from './lib/plates.js';
 import { unlockSound } from './lib/alerts.js';
 import * as phone from './phone.js';
 
-// Starts a workout. If one is already running, asks first.
+// Starts a workout. If one is already running, asks first. With more than one gym, asks which one it is.
 export async function start(opts = {}) {
   unlockSound();
   if (S.active()) {
     const drop = await nav.ask({ title: 'A workout is already running', body: `“${S.active().name}” isn't finished yet. Go back to it, or throw it away and start the new one.`, ok: 'Throw it away', cancel: 'Go back to it', bad: true });
     if (!drop) { nav.go('log'); return; }
   }
-  S.setActive(T.startSession(opts));
-  nav.go('log');
+  const go = at => { if (at) G.useGym(at); S.setActive(T.startSession({ ...opts, ...(at ? { at } : {}) })); nav.go('log'); };
+  if (G.several()) nav.sheet('where', { name: opts.name || S.workout(opts.workoutId)?.name, onPick: go }); else go();
 }
 export const startPlanned = n => start({ workoutId: n.w, ref: T.refOf(n), deload: n.deload });
 export const startWorkout = id => {

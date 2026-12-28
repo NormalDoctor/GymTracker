@@ -25,7 +25,8 @@ Your log stays when you update, in both of them.
 
 - **Training**: workouts, a weekly plan or programs with an end, last time's values next to every set, suggestions for the next
   weight, a rest timer, records and what it takes to set one, sets per muscle for the week you plan, similar exercises for when a
-  machine is taken, and several gyms, each with its own machine settings.
+  machine is taken, how you set up each exercise ("Seat 4, wide grip"), and more than one gym, each with its own setups and its own
+  records on machines. Branches of one chain can share them.
 - **Food**: 1,400 foods and brand products, a barcode scanner that works offline, recipes, a meal plan, a shopping list, about 40
   nutrients, food prices, and your supplements as a daily checklist.
 - **Body weight**: the trend, weekly averages, pace and goal.

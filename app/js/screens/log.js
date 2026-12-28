@@ -6,10 +6,10 @@ import * as nav from '../nav.js';
 import { pickExercises } from '../actions.js';
 import { Btn, Handle, Icon, IconBtn, LoadedBar, Sheet, Stepper, Thumb, Toggle, Top, moved, openMenu, useSort, useTick } from '../ui.js';
 import { ago, clamp, clone, cx, digitsToSec, fmtKm, fmtShort, fmtTime, fmtW, parseNum, plural, secToDigits, toKg, toUnit, trim, uid } from '../lib/util.js';
-import { KINDS as KNOWN, byGym, gear, gym, gymName, gymOf, markMissing, missing, several } from '../lib/gyms.js';
-import { Place, what } from './gyms.js';
+import { KINDS as KNOWN, byGym, gear, groupOf, gym, gymName, gymOf, markMissing, markOwn, missing, placeName, placeOf, several } from '../lib/gyms.js';
+import { Place, renew, what } from './gyms.js';
 import { MachineLine, editMachine } from './machines.js';
-import { settingsText, title as machineTitle } from '../lib/machines.js';
+import { settingsText } from '../lib/machines.js';
 import { swapFor } from './similar.js';
 import { keepAwake, restOver, unlockSound } from '../lib/alerts.js';
 import { phoneRings } from '../android.js';
@@ -37,7 +37,7 @@ export function Log() {
     ${a.note && html`<p class="pad small soft" style="padding-bottom:8px">${a.note}</p>`}
     ${a.rest && html`<${NotifyNote} />`}
     <${Table} sess=${a} edit=${S.editActive} />
-    <div class="pad gap2" style="display:grid;gap:10px"><${Btn} kind=${a.items.length ? 'line' : 'main'} cls="full" icon="plus" onClick=${() => pickExercises(ids => S.editActive(x => { ids.forEach(id => x.items.push(T.makeItem(id))); x.focus = x.focus && x.items.find(i => i.id === x.focus)?.sets.some(s => !s.done) ? x.focus : x.items[x.items.length - ids.length].id; }))}>Add exercises<//>${done > 0 && html`<${Btn} cls="full" onClick=${() => nav.sheet('finish', { left })}>Finish workout<//>`}</div></div>`;
+    <div class="pad gap2" style="display:grid;gap:10px"><${Btn} kind=${a.items.length ? 'line' : 'main'} cls="full" icon="plus" onClick=${() => pickExercises(ids => S.editActive(x => { ids.forEach(id => x.items.push(T.makeItem(id, null, { at: gymOf(x) }))); x.focus = x.focus && x.items.find(i => i.id === x.focus)?.sets.some(s => !s.done) ? x.focus : x.items[x.items.length - ids.length].id; }))}>Add exercises<//>${done > 0 && html`<${Btn} cls="full" onClick=${() => nav.sheet('finish', { left })}>Finish workout<//>`}</div></div>`;
 }
 const Clock = ({ a }) => { useTick(1000); return html`<span class="num soft" style="font-size:15px;padding:0 4px;font-weight:620">${fmtTime(T.duration(a))}</span>`; };
 
@@ -75,16 +75,17 @@ export function Table({ sess, edit, past }) {
   // Another exercise in its place. Sets you have already done stay with the old one, and the new one takes over the rest.
   const swap = (it, e) => { const was = clone(sess); edit(x => {
     const k = x.items.findIndex(q => q.id === it.id), old = x.items[k], to = S.exercise(e), done = old.sets.filter(s => s.done), left = old.sets.filter(s => !s.done); if (past) { x.items[k] = { ...old, ex: e, name: to.name }; return; }
-    const tpl = { sets: (left.length ? left : old.sets).map(s => ({ k: s.k, min: s.min, max: s.max })) }, fresh = { ...T.makeItem(e, to?.type === S.exercise(old.ex)?.type ? tpl : null), group: old.group, rest: old.rest };
+    const tpl = { sets: (left.length ? left : old.sets).map(s => ({ k: s.k, min: s.min, max: s.max })) }, fresh = { ...T.makeItem(e, to?.type === S.exercise(old.ex)?.type ? tpl : null, { at: gymOf(x) }), group: old.group, rest: old.rest };
     x.items[k] = fresh; if (done.length) x.items.splice(old.group ? x.items.findIndex(q => q.group === old.group) : k, 0, { ...old, sets: done, group: null }); x.focus = fresh.id;
   }); nav.toast(`Now ${S.exercise(e).name}.`, past ? null : ['Undo', () => S.active()?.id === was.id && S.setActive(was)]); };
   const instead = it => swapFor(it.ex, e => swap(it, e), sess.items.map(q => q.ex));
-  const menu = (it, i) => { const ex = S.exercise(it.ex), nx = sess.items[i + 1], joined = nx && it.group && it.group === nx.group; openMenu(it.name, [
+  const menu = (it, i) => { const ex = S.exercise(it.ex), here = gym(), name = gymName(here.id), group = !past && byGym(ex) && groupOf(here), own = here.own?.includes(it.ex), nx = sess.items[i + 1], joined = nx && it.group && it.group === nx.group; openMenu(it.name, [
     ['info', 'How to do it', () => nav.go('exercise', { id: it.ex })], ['history', 'History and records', () => nav.go('exercise', { id: it.ex, tab: 'history' })],
-    !past && S.feature('machine') && ['filter', machineTitle(ex), () => editMachine(it.ex, sess.gym), false, settingsText(it.ex, sess.gym) || 'Seat, pads, pins: shown every time'],
+    !past && S.feature('machine') && ['filter', 'Setup', () => editMachine(it.ex, gymOf(sess)), false, settingsText(it.ex, gymOf(sess)) || 'Seat, pads, rack: noted once, shown every time'],
     ['note', it.note ? 'Edit note' : 'Add a note', () => nav.sheet('text', { title: it.name, value: it.note, placeholder: 'How it felt, what to try next', onSave: v => edit(x => { x.items.find(q => q.id === it.id).note = v; }) })],
     !past && ['timer', `Rest time: ${fmtTime(it.rest)}`, () => nav.sheet('rest-time', { it: it.id })],
-    ['swap', 'Swap for another exercise', () => instead(it)], !past && several() && ['pin', missing(ex) ? `Is in ${gym().name} after all` : `Not in ${gym().name}`, () => (missing(ex) ? markMissing(gym().id, it.ex, false) : (markMissing(gym().id, it.ex, true), setTimeout(() => instead(it), 60)))],
+    ['swap', 'Swap for another exercise', () => instead(it)], !past && several() && ['pin', missing(ex) ? `Is in ${name} after all` : `Not in ${name}`, () => (missing(ex) ? markMissing(here.id, it.ex, false) : (markMissing(here.id, it.ex, true), setTimeout(() => instead(it), 60)))],
+    group && ['trophy', own ? `Same machine as in ${group.name} after all` : 'Different machine here', () => { markOwn(here.id, it.ex, !own); renew(it.ex); nav.toast(own ? `Counts with ${group.name} again.` : `${name} has its own records for it now.`); }, false, own ? '' : `Not the one ${group.name} has elsewhere. Gets its own records`],
     nx && ['link', joined ? 'Split the superset' : `Superset with ${nx.name}`, () => edit(x => { x.items = toggleJoin(x.items, i); })],
     sess.items.length > 1 && ['grip', 'Change the order', () => nav.sheet('reorder', { items: sess.items, onDone: l => edit(x => { x.items = sorted(x.items, l); }) })],
     ['trash', 'Remove exercise', async () => { if (!it.sets.some(s => s.done) || await nav.ask({ title: `Remove “${it.name}”?`, body: 'The sets you logged for it here will be lost.', ok: 'Remove', bad: true })) edit(x => { x.items = tidyGroups(x.items.filter(q => q.id !== it.id)); x.focus = null; }); }, true]]); };
@@ -96,12 +97,12 @@ export function Table({ sess, edit, past }) {
   const block = (it, i) => {
     const ex = S.exercise(it.ex), type = typeOf(it), open = past || focus === it.id || (it.group && sess.items.find(q => q.id === focus)?.group === it.group), done = it.sets.filter(s => s.done).length, all = done === it.sets.length && done > 0;
     return html`<section class=${cx('ex', open && 'open', all && 'done')} key=${it.id}><div class="hd"><button type="button" class="go" aria-expanded=${open} onClick=${() => (past ? nav.go('exercise', { id: it.ex }) : setFocus(it.id))}><${Thumb} ex=${ex} small=${!open} /><span class="grow"><h3 style=${open ? 'font-size:18px;font-stretch:108%' : ''}>${it.name}</h3><span class="small soft">${!open ? summaryLine(it, ex, unit) : it.sets.some(s => T.isWork(s) && s.min) && !past ? `${done} of ${it.sets.length} sets done, target ${targetText(it)}` : `${done} of ${plural(it.sets.length, 'set')} done`}</span></span>${!open && all && html`<${Icon} n="check" />`}</button>${open && !past && !all && S.feature('similar') && html`<${IconBtn} n="swap" label="Machine taken? Similar exercises" onClick=${() => instead(it)} />`}<${IconBtn} n="more" label=${`Options for ${it.name}`} onClick=${() => menu(it, i)} /></div>
-      ${open && !past && missing(ex) && !all && html`<div class="hint"><p class="grow"><b style="color:var(--ink)">Not in ${gym().name}</b><br />${KNOWN.includes(ex.eq) && !gym().eq.includes(ex.eq) ? `${gym().name} has no ${what(ex.eq)}.` : 'You marked it as missing there.'}</p><${Btn} kind="line" cls="sm" onClick=${() => instead(it)}>Swap<//></div>`}
+      ${open && !past && missing(ex) && !all && html`<div class="hint"><p class="grow"><b style="color:var(--ink)">Not in ${gymName(gym().id)}</b><br />${KNOWN.includes(ex.eq) && !gym().eq.includes(ex.eq) ? `${gymName(gym().id)} has no ${what(ex.eq)}.` : 'You marked it as missing there.'}</p><${Btn} kind="line" cls="sm" onClick=${() => instead(it)}>Swap<//></div>`}
       ${open && html`<${Sets} it=${it} ex=${ex} type=${type} sess=${sess} past=${past} unit=${unit} sel=${sel} buf=${buf} choose=${choose} tick=${tick} edit=${edit} addSet=${addSet} />`}</section>`;
   };
   return html`<div data-c=${C.c}>${grouped(sess.items).map((g, k) => (g.items.length > 1 ? html`<div class="linked" key=${'g' + k}><div class="lab">${groupName(g.items.length)}${!past && html`<span class="soft small" style="font-weight:500">, rest after each round</span>`}</div>${g.items.map(([it, i]) => block(it, i))}</div>` : block(...g.items[0])))}
     ${selSet && html`<${Keypad} it=${selItem} s=${selSet} f=${sel.f} buf=${buf} setBuf=${setBuf} write=${write} next=${next} close=${() => setSel(null)} unit=${unit} past=${past} sess=${sess} edit=${edit} last=${cols(selItem).indexOf(sel.f) === cols(selItem).length - 1} />`}
-    ${!selSet && !past && sess.rest && html`<${Rest} rest=${sess.rest} edit=${edit} next=${sess.items.find(i => i.id === focus)} gymId=${sess.gym} />`}</div>`;
+    ${!selSet && !past && sess.rest && html`<${Rest} rest=${sess.rest} edit=${edit} next=${sess.items.find(i => i.id === focus)} gymId=${gymOf(sess)} />`}</div>`;
 }
 const targetText = it => { const l = T.repsOf(it.sets.filter(T.isWork)); return l ? `${l} reps` : ''; };
 function summaryLine(it, ex, unit) { const d = it.sets.filter(s => s.done); return d.length ? d.filter(T.isWork).map(s => T.setText(ex, s, unit)).join(', ') || 'Warm-up done' : T.schemeText({ sets: it.sets.map(s => ({ ...s, w: null, t: s.t ?? s.tt ?? s.gt })) }); }
@@ -120,18 +121,18 @@ function advance(x, i, s) {
 }
 
 function Sets({ it, ex, type, sess, past, unit, sel, buf, choose, tick, edit, addSet }) {
-  const set = S.settings(), [src, setSrc] = useState(set.prev), cols = T.typeOf(ex).cols, before = past ? sess.start : Infinity;
-  const nth = sess.items.filter(q => q.ex === it.ex).indexOf(it), plan = sess.workoutId && T.lastTime(it.ex, { workoutId: sess.workoutId, nth, before }), any = T.lastTime(it.ex, { nth, before }), prev = src === 'plan' && plan ? plan : any, both = plan && any && plan.session !== any.session;
+  const set = S.settings(), [src, setSrc] = useState(set.prev), cols = T.typeOf(ex).cols, before = past ? sess.start : Infinity, at = gymOf(sess);
+  const nth = sess.items.filter(q => q.ex === it.ex).indexOf(it), plan = sess.workoutId && T.lastTime(it.ex, { workoutId: sess.workoutId, nth, before, at }), any = T.lastTime(it.ex, { nth, before, at }), prev = src === 'plan' && plan ? plan : any, both = plan && any && plan.session !== any.session;
   // Before a set: what would make it a record. After it: whether it was one
-  const won = T.trail(it.ex, it.sets, before), hints = !past && S.feature('reach'), near = hints && !sess.deload ? T.inReach(it.ex, it.sets) : null, bests = hints ? T.repBests(it.ex, it.sets) : [];
+  const won = T.trail(it.ex, it.sets, before, at), hints = !past && S.feature('reach'), near = hints && !sess.deload ? T.inReach(it.ex, it.sets, at) : null, bests = hints ? T.repBests(it.ex, it.sets, at) : [], away = prev && T.elsewhere(it.ex, prev.session, at);
   const useLast = () => edit(x => { const i = x.items.find(q => q.id === it.id); i.off = !i.off; T.ghosts(i.sets, ex, prev?.item, i.off ? null : i.hint, false); });
   const kind = (s, n) => openMenu(`Set ${n + 1}`, [...Object.entries(KINDS).map(([k, [, t]]) => [s.k === k ? 'check' : 'plus', t, () => edit(x => { x.items.find(q => q.id === it.id).sets[n].k = k; })]).map(m => (m[0] === 'check' ? m : [null, ...m.slice(1)])), ['trash', 'Remove set', () => edit(x => { const i = x.items.find(q => q.id === it.id); if (i.sets.length > 1) i.sets.splice(n, 1); else x.items = tidyGroups(x.items.filter(q => q.id !== it.id)); }), true]]);
   let work = 0;
   const first = it.sets.find(T.isWork), aim = first && (first.w ?? first.gw), canWarm = !past && type === 'wr' && aim > 0 && !it.sets.some(s => s.done || s.k === 'warm') && T.warmups(ex, aim).length > 0;
-  return html`${!past && html`<${MachineLine} ex=${ex} at=${sess.gym} ask=${!it.sets.some(s => s.done)} />`}
+  return html`${!past && html`<${MachineLine} ex=${ex} at=${at} ask=${!it.sets.some(s => s.done)} />`}
     ${it.plan && html`<p class="small" style="margin:2px 0 6px">${it.plan}</p>`}${it.note && html`<p class="small" style="margin:2px 0 6px"><b>Note:</b> ${it.note}</p>`}
-    ${it.hint && !past && !it.sets.every(s => s.done) && html`<div class="hint"><p class="grow"><b style="color:var(--ink)">${it.off ? 'Same as last time' : it.hint.title}</b><br />${it.off ? 'The suggestion is off for this exercise today.' : it.hint.why}</p><${Btn} kind="line" cls="sm" onClick=${useLast}>${it.off ? 'Suggest' : 'Use last'}<//></div>`}
-    ${prev && !past && byGym(ex) && gymOf(prev.session) !== (sess.gym || gym().id) && gymName(gymOf(prev.session)) && html`<p class="small soft" style="margin-top:8px">“Last” is from ${gymName(gymOf(prev.session))}. The same number can feel different on this machine.</p>`}
+    ${it.hint && !past && !it.sets.every(s => s.done) && html`<div class="hint"><p class="grow"><b style="color:var(--ink)">${it.off ? 'Same as last time' : it.hint.title}</b><br />${it.off ? 'The suggestion is off for this exercise today.' : it.hint.why}</p>${!it.hint.far && html`<${Btn} kind="line" cls="sm" onClick=${useLast}>${it.off ? 'Suggest' : 'Use last'}<//>`}</div>`}
+    ${away && !past && !it.hint?.far && html`<p class="small soft" style="margin-top:8px">“Last” is from ${placeName(placeOf(gymOf(prev.session), it.ex))}. The same number can feel different on this machine.</p>`}
     ${prev && (both || prev !== plan) && html`<p class="small soft" style="margin-top:8px">“Last” is ${prev === plan ? 'from this workout' : `from ${prev.session.name}`}.${both ? html` <button type="button" class="link small" style="min-height:28px;color:var(--ink)" onClick=${() => setSrc(prev === plan ? 'any' : 'plan')}>${prev === plan ? `Show ${any.session.name}, ${fmtShort(any.session.start)}` : `Show this workout, ${fmtShort(plan.session.start)}`}</button>` : ''}</p>`}
     ${it.fresh && !past && prev && !it.sets.some(s => s.done) && html`<p class="small soft" style="margin-top:6px">The grey numbers are the ones in your plan.</p>`}
     ${!prev && !past && !it.fresh && type === 'wr' && !it.sets.some(s => s.done) && html`<p class="small soft" style="margin-top:6px">First time with this one. Pick a weight you could lift for two or three more reps than planned.</p>`}
@@ -145,12 +146,12 @@ function Sets({ it, ex, type, sess, past, unit, sel, buf, choose, tick, edit, ad
         ${w.length > 0 && html`<tr class="pr" key=${s.id + 'p'}><td colspan=${3 + cols.length}><span class="pr-tag"><${Icon} n="trophy" />${w.includes('w') ? 'Heaviest yet' : w.includes('e') ? `Best one-rep max: ${T.recordValue('e', T.e1rm(s.w, s.r), unit)}` : w.includes('r') ? 'Most reps yet' : w.includes('t') ? 'Longest yet' : w.includes('d') ? 'Furthest yet' : 'Least help yet'}</span></td></tr>`}
         ${near?.i === n && html`<tr class="pr" key=${s.id + 'n'}><td colspan=${3 + cols.length}><span class=${cx('pr-tag', 'near', near.record && 'gold')}><${Icon} n=${near.record ? 'trophy' : 'trendUp'} />${near.text}</span></td></tr>`}
         ${!w.length && bests[n] && html`<tr class="pr" key=${s.id + 'b'}><td colspan=${3 + cols.length}><span class="pr-tag near"><${Icon} n="trendUp" />${bests[n]}</span></td></tr>`}`; })}</tbody></table>
-    ${T.ormOn(ex) && html`<${MaxLine} it=${it} ex=${ex} unit=${unit} before=${before} />`}
+    ${T.ormOn(ex) && html`<${MaxLine} it=${it} ex=${ex} unit=${unit} before=${before} at=${at} />`}
     <div class="under"><${Btn} kind="mat" cls="sm" icon="plus" onClick=${() => addSet(it)}>Add set<//>${canWarm && html`<${Btn} kind="mat" cls="sm" onClick=${() => edit(x => { const i = x.items.find(q => q.id === it.id); i.sets.unshift(...T.warmups(ex, aim)); })}>Add warm-ups<//>`}</div>`;
 }
 // Today's estimated one-rep max next to your best so far, for exercises where you have it switched on.
-function MaxLine({ it, ex, unit, before }) {
-  const now = Math.max(0, ...T.workSets(it).map(s => T.e1rm(s.w, s.r))), best = T.records(ex.id, before).e?.v || 0, f = v => T.recordValue('e', v, unit);
+function MaxLine({ it, ex, unit, before, at }) {
+  const now = Math.max(0, ...T.workSets(it).map(s => T.e1rm(s.w, s.r))), best = T.records(ex.id, before, at).e?.v || 0, f = v => T.recordValue('e', v, unit);
   if (!now && !best) return null;
   return html`<p class="small" style="margin-top:10px"><b>One-rep max</b> ${now ? html`today about <b class="num">${f(now)}</b>${best ? `, best so far ${f(best)}` : ''}` : html`best so far <b class="num">${f(best)}</b>`}</p>`;
 }
@@ -160,7 +161,7 @@ const Watch = ({ at, goal }) => { useTick(250); const s = Math.floor((Date.now()
 function Keypad({ it, s, f, buf, setBuf, write, next, close, unit, last, past, sess, edit }) {
   const ex = S.exercise(it.ex), type = ex?.type || 'wr', dec = f === 'w' || (f === 'd' && type === 'dt'), val = s[f] ?? s[GHOST[f]], n = it.sets.indexOf(s), watching = sess.watch?.st === s.id;
   const step = f === 'w' ? T.unitStep(ex || {}, unit) : f === 't' ? (type === 'dt' ? 60 : 5) : f === 'd' ? (type === 'dt' ? 0.5 : 5) : 1;
-  const prev = T.prevSet((T.lastTime(it.ex, { workoutId: S.settings().prev === 'plan' ? sess.workoutId : null, before: past ? sess.start : Infinity }) || T.lastTime(it.ex, { before: past ? sess.start : Infinity }))?.item, it.sets, n)?.[f];
+  const at = gymOf(sess), prev = T.prevSet((T.lastTime(it.ex, { workoutId: S.settings().prev === 'plan' ? sess.workoutId : null, before: past ? sess.start : Infinity, at }) || T.lastTime(it.ex, { before: past ? sess.start : Infinity, at }))?.item, it.sets, n)?.[f];
   const toStore = str => { if (f === 't') return str ? digitsToSec(str) : null; const v = parseNum(str); return v == null ? null : f === 'w' ? toKg(v, unit) : f === 'd' && type === 'dt' ? Math.round(v * 1000) : Math.round(v); };
   const now = () => (s[f] == null ? '' : f === 't' ? secToDigits(s[f]) : show(type, f, s[f], unit));
   const type1 = k => { let b = buf ?? ''; if (k === '<') b = (buf ?? now()).slice(0, -1); else if (k === '.') { if (!dec || b.includes('.')) return; b = (b || '0') + '.'; } else { b = b === '0' ? k : b + k; if (f === 'r' && b.length > 3) return; if (f === 't' && b.length > 6) return; if (/\.\d{3}/.test(b) || (f === 'w' && parseNum(b) > 1500) || (f === 'd' && parseNum(b) > (dec ? 1000 : 9999))) return; } setBuf(b); write(f, toStore(b)); };

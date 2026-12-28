@@ -25,7 +25,7 @@ function make(m) {
   const p = period('month', m + '-01'), list = done(m), old = done(move(m, -1)), today = ymd(), now = m === thisMonth(), upTo = p.to < today ? p.to : today, days = p.days.filter(d => d <= upTo).length;
   const weeks = []; for (let a = p.from; a <= upTo; a = plus(a, 7 - dow(fromYmd(a)))) { const b = plus(a, 6 - dow(fromYmd(a))), to = b < p.to ? b : p.to; weeks.push({ from: a, to, list: list.filter(s => ymd(s.start) >= a && ymd(s.start) <= to) }); }
   // Records: the best of every exercise, your favourites and the big lifts first
-  const all = list.flatMap(s => T.sessionRecords(s)), best = new Map(); for (const r of all) if (r.k !== 'e' || !best.has(r.ex)) best.set(r.ex, r);
+  const all = list.flatMap(s => T.sessionRecords(s)), best = new Map(); for (const r of all) { const o = best.get(r.ex); if (!o || (r.k !== 'e' && !(o.k === r.k && (r.k === 'help' ? r.v > o.v : r.v < o.v)))) best.set(r.ex, r); }
   const rank = r => { const e = S.exercise(r.ex); return (e?.star ? 4 : 0) + (T.BIG3.includes(r.ex) ? 3 : 0) + (r.old ? Math.min(1, Math.abs(r.v / r.old - 1)) : 0); };
   const sets = T.muscleSets(list), per = Math.max(1, days / 7), muscles = Object.fromEntries(Object.entries(sets).map(([k, v]) => [k, v / per]));
   const eaten = counted(p.days), food = eaten.length >= 3 ? { days: eaten.length, ...average(eaten).n } : null;
