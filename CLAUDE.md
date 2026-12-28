@@ -58,6 +58,8 @@ There is no Android SDK in Claude's workspace, and no Safari engine. GitHub does
 - **Names that hold data:** the database `gryf` (stores and `VERSION = 1` in `app/js/db.js`), named after the first name of the app; the mark `io.github.normaldoctor.gymtracker` in `app`, and `kind`, `format`, `schema` in files; the package `io.github.normaldoctor.gymtracker`.
 - **What was stored or exported before 27 December 2026** has another name in front. The app goes by how names begin and end (`gym…-now`, `gym…-app-<build>`, `gym…-copies`, `gym…-log`, and files marked `gym…` or `gryf`), in `app/sw.js`, `app/start.js`, `app/js/update.js`, `app/js/backup.js` and `app/js/db.js`. Leave that as it is.
 - **Ids** of foods, products, exercises, workouts, programs, recipes and plates. Logs point to them. The build stops if one is missing (`tools/released-ids.json`). A product's id is `b` plus the first barcode in its line, so new barcodes go to the end.
+- **The first gym in the list** (`gyms` in the store `kv`). Workouts that don't say where they were belong to it, so nothing ever goes in front of it,
+  and a gym with workouts is only marked as `gone`.
 - **The two addresses.** `normaldoctor.github.io` for the web version: with another domain, logs stay behind, and with another path, installed apps stop finding updates. `https://appassets.androidplatform.net/` inside the Android app.
 - **What a QR code says**, because people keep pictures of them: the address, `#1`, and the order of the fields in `app/js/lib/packed.js`. New fields
   only go to the end of a list. Something entirely different would start with `#2`.

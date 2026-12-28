@@ -49,15 +49,15 @@ export function SessionGym({ id }) {
 // ---------- One gym ----------
 export function GymEdit({ id, fresh, onDone }) {
   S.useData();
-  const saved = G.all().find(x => x.id === id), group = G.groupOf(saved), [g, change, my] = nav.useDraft(() => ({ ...(saved ? clone(saved) : G.blankGym()), same: group?.id || null, label: group?.name || '', before: '' })), set = patch => change(x => { Object.assign(x, patch); }), n = G.gyms().length;
+  const saved = G.all().find(x => x.id === id), group = G.groupOf(saved), [g, change, my] = nav.useDraft(() => ({ ...(saved ? clone(saved) : G.blankGym()), same: group?.id || null, label: group?.name ?? null, before: '' })), set = patch => change(x => { Object.assign(x, patch); }), n = G.gyms().length;
   if (!fresh && !saved) return null;
   // Whom it can share its machines with: other groups, and gyms that aren't in one
   const home = fresh && n === 1 && !G.named(G.gyms()[0]) && G.gyms()[0], called = y => (y.id === home?.id && g.before.trim()) || G.gymName(y.id), rest = G.all().filter(x => x.id !== id && (!x.gone || x.group)), others = [...G.groups().filter(x => rest.some(y => y.group === x.id)).map(x => [x.id, x.name]), ...rest.filter(x => !x.group).map(x => [x.id, called(x)])];
-  const mate = g.same && rest.find(x => x.id === g.same), label = mate && g.name.trim() ? G.together(called(mate), g.name.trim()) : '', joined = g.same && html`<label class="f"><span>Name for them together</span><input type="text" id="group-name" value=${g.label || label} maxlength="40" autocomplete="off" onInput=${e => set({ label: e.target.value })} /></label>`;
+  const mate = g.same && rest.find(x => x.id === g.same), label = mate && g.name.trim() ? G.together(called(mate), g.name.trim()) : '', joined = g.same && html`<label class="f"><span>Name for them together</span><input type="text" id="group-name" value=${g.label ?? label} maxlength="40" autocomplete="off" onInput=${e => set({ label: e.target.value })} /></label>`;
   const done = () => {
-    const { same, label: joint, before, ...x } = my.get(); if (home && before.trim()) G.editGym(home.id, { name: before.trim() });
-    const changed = same !== (group?.id || null) || (same && joint.trim() && joint.trim() !== group?.name); x.name = x.name.trim() || (saved ? G.gymName(id) : `Gym ${n + 1}`);
-    let at = id; if (fresh) at = G.addGym(x); else if (my.dirty()) G.editGym(id, x); if (changed) G.join(at, same, joint.trim());
+    const { same, label: typed, before, ...x } = my.get(), joint = (same && typed?.trim()) || ''; if (home && before.trim()) G.editGym(home.id, { name: before.trim() });
+    const changed = same !== (group?.id || null) || (!!joint && joint !== group?.name); x.name = x.name.trim() || (saved ? G.gymName(id) : `Gym ${n + 1}`);
+    let at = id; if (fresh) at = G.addGym(x); else if (my.dirty()) G.editGym(id, x); if (changed) G.join(at, same, joint);
     const now = () => { if (S.active()) renew(); }; now();
     nav.back(async () => {
       const twin = !same && x.name !== saved?.name && G.alike(x.name, at), as = twin && G.placeOf(twin.id);
@@ -71,7 +71,7 @@ export function GymEdit({ id, fresh, onDone }) {
   return html`<${Sheet} title=${fresh ? 'A new gym' : 'Edit gym'} tall foot=${html`<${Btn} cls="full" onClick=${done}>Done<//>`}>
     <label class="f" style="margin-top:0"><span>Name</span><input type="text" id="gym-name" value=${g.name} maxlength="40" autocomplete="off" placeholder="City gym, Home, Hotel" onInput=${e => set({ name: e.target.value })} /></label>
     ${home && html`<label class="f"><span>And the one you have so far</span><input type="text" id="first-name" value=${g.before} maxlength="40" autocomplete="off" placeholder=${G.gymName(home.id)} onInput=${e => set({ before: e.target.value })} /></label>`}
-    ${others.length > 0 && html`<div class="f"><span>Same machines as</span><div class="chips wrap" role="group" aria-label="Same machines as" style="margin:0;padding:0"><${Chip} on=${!g.same} onClick=${() => set({ same: null, label: '' })}>None<//>${others.map(([k, t]) => html`<${Chip} key=${k} on=${g.same === k} onClick=${() => set({ same: k, label: G.groups().find(x => x.id === k)?.name || '' })}>${t}<//>`)}</div><small>For branches of one chain. They share records, “Last” and suggested weights on machines.</small></div>${joined}`}
+    ${others.length > 0 && html`<div class="f"><span>Same machines as</span><div class="chips wrap" role="group" aria-label="Same machines as" style="margin:0;padding:0"><${Chip} on=${!g.same} onClick=${() => set({ same: null, label: null })}>None<//>${others.map(([k, t]) => html`<${Chip} key=${k} on=${g.same === k} onClick=${() => set({ same: k, label: G.groups().find(x => x.id === k)?.name ?? null })}>${t}<//>`)}</div><small>For branches of one chain. They share records, “Last” and suggested weights on machines.</small></div>${joined}`}
     <div class="f"><span>What is there?</span><div class="chips wrap" style="margin:0;padding:0">${G.KINDS.map(k => html`<${Chip} key=${k} on=${g.eq.includes(k)} onClick=${() => set({ eq: flip(g.eq, k) })}>${EQUIPMENT[k]}<//>`)}</div><small>Similar exercises only shows what the gym has.</small></div>
     ${bars && html`<${Bar} g=${g} set=${set} />`}
     ${list('Missing there', gone, 'no', 'is there after all')}${list('Different machines there', own, 'own', 'is the same after all')}
