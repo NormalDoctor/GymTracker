@@ -69,5 +69,9 @@ If stored data needs a new form: raise `SCHEMA` and add a step to `STEPS` in `ap
 
 ## How the owner likes to work
 
-Short messages, read on a phone. Work in steps, with something to look at after each one. Ask before big extra features. During longer work, a
-short update in the chat every 10 minutes on the clock: what is done, what is next. Files with personal data go into the chat, never on GitHub.
+Short messages, read on a phone. Work in steps, with something to look at after each one. Ask before big extra features. Files with personal
+data go into the chat, never on GitHub.
+
+Progress goes on a page, not into the chat: a private Claude artifact called "GymTracker work status" that says what is being done, what was just
+done, what comes next and what waits for the owner. Bring it up to date after every step. Write in the chat only when there is something to try or
+to decide.

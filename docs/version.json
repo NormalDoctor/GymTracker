@@ -3,7 +3,7 @@
  "version": "1.1",
  "name": "1.1 pre-release",
  "date": "2026-12-28",
- "build": "57f22e6a27",
+ "build": "4586971dad",
  "news": [
   "Your supplements have a page of their own under Food: put your stack together, tick it off, see the week, and pause what you don’t take right now.",
   "Sets per muscle for your whole week, while you plan it.",
@@ -18,8 +18,8 @@
    62728
   ],
   "app.js": [
-   "497d90bbe767ffbf62dc",
-   1059597
+   "fff3d04c1dbd7b48a6a5",
+   1059915
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",
