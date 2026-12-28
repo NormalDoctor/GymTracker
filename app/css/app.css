@@ -175,7 +175,7 @@ input[type=search]::-webkit-search-cancel-button { display: none; }
 .ok { width: 46px; height: 46px; border-radius: 50%; display: inline-grid; place-items: center; box-shadow: inset 0 0 0 2px var(--faint); color: var(--faint); } .ok svg.i { stroke-width: 3; }
 tr.done .cell { background: transparent; } tr.done .ok { background: var(--shine, var(--c, var(--ink))); color: var(--on, var(--paper)); box-shadow: inset 0 0 0 2px var(--ink); animation: clunk .2s; } @keyframes clunk { 40% { transform: scale(1.14); } }
 tr.pr td { border-top: 0; padding: 0 3px 7px 43px; text-align: left; }
-.pr-tag { display: inline-flex; align-items: center; gap: 6px; background: #f5be0b; color: #000; font-weight: 700; font-size: 14px; border-radius: 6px; padding: 3px 9px 3px 7px; } .pr-tag svg.i { width: 16px; height: 16px; }
+.pr-tag { display: inline-flex; align-items: center; gap: 6px; background: #f5be0b; color: #000; font-weight: 700; font-size: 14px; border-radius: 6px; padding: 3px 9px 3px 7px; } .pr-tag svg.i { flex: none; width: 16px; height: 16px; } .pr-tag.near { background: none; color: var(--ink); font-weight: 620; padding-left: 0; line-height: 1.25; text-align: left; } .pr-tag.near.gold svg.i { width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: #f5be0b; color: #000; }
 .under { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
 .dock { position: fixed; z-index: 30; inset: auto 0 0; background: var(--paper); border-top: 1.6px solid var(--ink); } .dock > div { max-width: 640px; margin: 0 auto; }

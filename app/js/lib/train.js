@@ -98,6 +98,37 @@ export function trail(exId, sets, before = Infinity) {
     return won;
   });
 }
+// ---------- A record in reach ----------
+// The most reps you ever did with a weight or more, for weights you have used before. For assisted exercises: with that help or less.
+const bests = exId => S.fromHistory('bests ' + exId, () => {
+  const help = S.exercise(exId)?.type === 'as', all = itemsOf(exId).flatMap(h => workSets(h.item)).filter(s => s.r).map(s => [s.w || 0, s.r]).sort((a, b) => (help ? a[0] - b[0] : b[0] - a[0])), out = [];
+  for (const [w, r] of all) { const l = out[out.length - 1]; if (!l || r > l[1]) { if (l?.[0] === w) l[1] = r; else out.push([w, r]); } }
+  return { help, out, used: new Set(all.map(x => x[0])) };
+});
+const mostReps = (exId, w) => { const { help, out, used } = bests(exId); let r = 0; if (!used.has(w)) return 0; for (const [v, n] of out) if (help ? v <= w + 1e-6 : v >= w - 1e-6) r = n; return r; };
+const hasReps = ex => ['wr', 'bw', 'as'].includes(ex?.type || 'wr'), withWeight = (ex, w, unit) => (ex.type === 'as' ? (w ? `with ${fmtW(w, unit)} ${unit} of help` : 'without help') : ex.type === 'bw' ? (w ? `with +${fmtW(w, unit)} ${unit}` : '') : `with ${fmtW(w, unit)} ${unit}`);
+// What the next working set needs for a record, as long as that isn't far from what is planned: { i: its place, record, text }, or nothing.
+// record is true for what earns a trophy. Otherwise it is the most reps you have done with that weight, which is progress as well.
+export function inReach(exId, sets) {
+  const ex = S.exercise(exId), i = sets.findIndex(s => !s.done && isWork(s)), s = sets[i], old = records(exId); if (!ex || !s || s.k === 'drop' || !Object.keys(old).length) return null;
+  const type = ex.type || 'wr', unit = S.settings().unit, plan = k => s[k] ?? s['g' + k] ?? null, w = plan('w') || 0, r = plan('r') ?? s.min ?? 0, had = sets.slice(0, i).filter(x => x.done && isWork(x)), won = trail(exId, sets).flat(), kg = v => `${fmtW(v, unit)} ${unit}`, hit = (text, record = true) => ({ i, record, text });
+  if (type === 't') return plan('t') > (old.t?.v ?? Infinity) && !won.includes('t') ? hit(`Longer than ${fmtTime(old.t.v)} would be a record`) : null;
+  if (type === 'dt') return plan('d') > (old.d?.v ?? Infinity) && !won.includes('d') ? hit(`Further than ${recordValue('d', old.d.v)} would be a record`) : null;
+  if (type === 'as') { if (old.help && r && w < Math.min(old.help.v, ...had.filter(x => x.r).map(x => x.w || 0))) return hit(`${w ? `Only ${kg(w)} of help` : 'Doing it without help'} would be a record`); }
+  else if (w && old.w && w > Math.max(old.w.v, ...had.map(x => x.w || 0))) return hit(`${type === 'bw' ? '+' : ''}${kg(w)} would be your heaviest yet`);
+  if (!hasReps(ex) || (type === 'wr' && !w)) return null;
+  // One rep more than planned is still in reach for a record. The best with one weight has to fit into the plan.
+  if (type === 'wr' && old.e && !won.includes('e')) { const n = Array.from({ length: 12 }, (_, k) => k + 1).find(k => better.e(e1rm(w, k), old.e.v)); if (n && n <= r + 1) return hit(`${plural(n, 'rep')} would be a record: one-rep max ${recordValue('e', e1rm(w, n), unit)}`); }
+  if (type === 'bw' && old.r && !won.includes('r') && old.r.v + 1 <= r + 1) return hit(`${plural(old.r.v + 1, 'rep')} would be a record`);
+  const most = mostReps(exId, w); if (!most || most + 1 > (s.k === 'fail' ? r + 1 : Math.max(r, s.max || 0)) || had.some(x => atLeast(ex, x, w) && x.r > most)) return null;
+  return hit(`${plural(most + 1, 'rep')} would be your best ${withWeight(ex, w, unit)}`.trim(), false);
+}
+const atLeast = (ex, s, w) => (ex.type === 'as' ? (s.w || 0) <= w + 1e-6 : (s.w || 0) >= w - 1e-6);
+// For finished sets in order: the ones with more reps than ever before with that weight, in words. Whatever earns a trophy is in trail.
+export function repBests(exId, sets) {
+  const ex = S.exercise(exId), unit = S.settings().unit;
+  return sets.map((s, i) => { if (!ex || !hasReps(ex) || !s.done || !isWork(s) || !s.r || (ex.type !== 'bw' && !s.w && ex.type !== 'as')) return ''; const w = s.w || 0, most = mostReps(exId, w); return most && s.r > most && !sets.slice(0, i).some(x => x.done && isWork(x) && atLeast(ex, x, w) && x.r >= s.r) ? `Your best ${withWeight(ex, w, unit)}`.trim() : ''; });
+}
 export const sessionRecords = sess => (S.session(sess.id) === sess ? S.fromHistory('records ' + sess.id, () => findRecords(sess)) : findRecords(sess));
 function findRecords(sess) {
   const out = [];
