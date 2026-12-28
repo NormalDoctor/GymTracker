@@ -28,20 +28,28 @@ import java.time.ZoneId;
  */
 public final class Reminders extends BroadcastReceiver {
     private static final String REMIND = "io.github.normaldoctor.gymtracker.REMIND", TICK = "io.github.normaldoctor.gymtracker.TICK", ALL = "train weigh food supps";
+    private static final long LATE = 2 * 3600_000L;                         // After that it stays away until the next day
 
     static void set(Context c, String json) { Kept.of(c).edit().putString("reminders", json).apply(); schedule(c); tidy(c); }
     private static JSONArray list(Context c) { try { return new JSONArray(Kept.of(c).getString("reminders", "[]")); } catch (JSONException e) { return new JSONArray(); } }
+    private static JSONObject find(Context c, String id) { JSONArray l = list(c); for (int i = 0; i < l.length(); i++) { JSONObject r = l.optJSONObject(i); if (r != null && r.optString("id").equals(id)) return r; } return null; }
     private static int number(String id) { return 100 + ALL.indexOf(id); }
     private static PendingIntent alarm(Context c, String id) { return PendingIntent.getBroadcast(c, id.hashCode(), new Intent(c, Reminders.class).setAction(REMIND).putExtra("id", id), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE); }
 
-    static void schedule(Context c) {
-        AlarmManager a = c.getSystemService(AlarmManager.class); for (String id : ALL.split(" ")) a.cancel(alarm(c, id));
-        JSONArray l = list(c);
-        for (int i = 0; i < l.length(); i++) {
-            JSONObject r = l.optJSONObject(i); if (r == null) continue; long t = next(r, LocalDateTime.now()); if (t == 0) continue;
-            try { if (Build.VERSION.SDK_INT < 31 || a.canScheduleExactAlarms()) a.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, alarm(c, r.optString("id"))); else a.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, alarm(c, r.optString("id"))); } catch (SecurityException e) { Log.w(Main.TAG, e); }
-        }
+    static void schedule(Context c) { for (String id : ALL.split(" ")) schedule(c, id, false); }
+    /**
+     * Sets the alarm for the next time. Android can hold one back for minutes, above all when two are due at once, and the phone may have been off.
+     * Such a one still has to come when the list is written again meanwhile. So its time is kept until it is here ("came").
+     */
+    private static synchronized void schedule(Context c, String id, boolean came) {
+        AlarmManager a = c.getSystemService(AlarmManager.class); JSONObject r = find(c, id); String key = "next " + id; long now = System.currentTimeMillis(), due = Kept.of(c).getLong(key, 0);
+        boolean late = !came && r != null && due > 0 && due == today(r) && due <= now && now - due < LATE && needed(r); long t = r == null ? 0 : late ? now + 1000 : next(r, LocalDateTime.now());
+        if (t == 0) { a.cancel(alarm(c, id)); Kept.of(c).edit().remove(key).apply(); return; }
+        if (!late) Kept.of(c).edit().putLong(key, t).apply();
+        try { if (Build.VERSION.SDK_INT < 31 || a.canScheduleExactAlarms()) a.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, alarm(c, id)); else a.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, alarm(c, id)); } catch (SecurityException e) { Log.w(Main.TAG, e); }
     }
+    private static long at(LocalDateTime t) { return t.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(); }
+    private static long today(JSONObject r) { int at = r.optInt("at", -1); return at < 0 || at > 1439 ? 0 : at(LocalDate.now().atTime(LocalTime.of(at / 60, at % 60))); }
     private static boolean onDay(JSONObject r, LocalDate d) {
         JSONObject on = r.optJSONObject("on"); if (on != null) return on.has(d.toString());
         JSONArray days = r.optJSONArray("days"); if (days != null) for (int i = 0; i < days.length(); i++) if (days.optInt(i, -1) == d.getDayOfWeek().getValue() - 1) return true;
@@ -51,7 +59,7 @@ public final class Reminders extends BroadcastReceiver {
         int at = r.optInt("at", -1); if (at < 0 || at > 1439) return 0;
         for (int i = 0; i < 60; i++) {
             LocalDate d = now.toLocalDate().plusDays(i); LocalDateTime t = d.atTime(LocalTime.of(at / 60, at % 60));
-            if (t.isAfter(now) && onDay(r, d)) return t.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
+            if (t.isAfter(now) && onDay(r, d)) return at(t);
         }
         return 0;
     }
@@ -62,10 +70,10 @@ public final class Reminders extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent in) {
         if (TICK.equals(in.getAction())) { tick(c, in); return; }
         if (REMIND.equals(in.getAction())) {
-            JSONArray l = list(c);
-            for (int i = 0; i < l.length(); i++) { JSONObject r = l.optJSONObject(i); if (r != null && r.optString("id").equals(in.getStringExtra("id")) && needed(r)) { Notes.all(c).cancel(number(r.optString("id"))); show(c, r); } }          // Yesterday's may still be there, and then this one would be silent
-        } else Widget.refresh(c);                                           // The phone was restarted, the app updated, or the clock changed
-        schedule(c);
+            String id = in.getStringExtra("id"); JSONObject r = find(c, id); if (r != null && needed(r)) { Notes.all(c).cancel(number(id)); show(c, r); }          // Yesterday's may still be there, and then this one would be silent
+            schedule(c, id, true); return;                                  // Only this one. Another one may be due at the same minute
+        }
+        Widget.refresh(c); schedule(c);                                     // The phone was restarted, the app updated, or the clock changed
     }
     private static String text(JSONObject r) { JSONObject on = r.optJSONObject("on"); return on == null ? r.optString("text") : on.optString(LocalDate.now().toString(), r.optString("text")); }
     private static void show(Context c, JSONObject r) {
@@ -77,10 +85,9 @@ public final class Reminders extends BroadcastReceiver {
     }
     /** One that is still in the list of notifications goes away once it is taken care of, and names only what is left. */
     private static void tidy(Context c) {
-        JSONArray l = list(c);
         for (StatusBarNotification n : Notes.all(c).getActiveNotifications()) {
             Bundle x = n.getNotification().extras; if (n.getId() < 100 || !LocalDate.now().toString().equals(x.getString("day"))) continue;
-            JSONObject mine = null; for (int i = 0; i < l.length(); i++) { JSONObject r = l.optJSONObject(i); if (r != null && number(r.optString("id")) == n.getId()) mine = r; }
+            JSONObject mine = null; for (String id : ALL.split(" ")) if (number(id) == n.getId()) mine = find(c, id);
             if (mine == null || !needed(mine)) Notes.all(c).cancel(n.getId()); else if (!text(mine).equals(String.valueOf(x.getCharSequence(Notification.EXTRA_TEXT)))) show(c, mine);
         }
     }
