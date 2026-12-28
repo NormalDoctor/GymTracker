@@ -5,9 +5,10 @@ import * as T from '../lib/train.js';
 import * as nav from '../nav.js';
 import { quickExercise, start } from '../actions.js';
 import { Bodies, Btn, Chip, Icon, IconBtn, Ink, LineChart, Photo, Row, SearchBox, Sec, Seg, Sheet, Stepper, Thumb, Toggle, Top, Words, exSub, levels, openMenu, useGrow } from '../ui.js';
-import { several } from '../lib/gyms.js';
+import { gym, gymName, gymOf, placeName, placeOf, several } from '../lib/gyms.js';
 import { Where } from './gyms.js';
 import { SimilarList } from './similar.js';
+import { MachineSection, editMachine } from './machines.js';
 import { EQUIPMENT, GROUPS, MUSCLES, TYPES } from '../data/exercises.js';
 import { ago, big, byName, cx, fmtFull, fmtKm, fmtShort, fmtTime, fmtW, find, trim, uid } from '../lib/util.js';
 
@@ -51,14 +52,14 @@ export function PickSheet({ title, single, onPick }) {
 }
 
 // ---------- One exercise ----------
-export function ExercisePage({ id, tab: first }) {
+export function ExercisePage({ id, tab: first, at }) {
   S.useData();
   const ex = S.exercise(id), hist = T.itemsOf(id), [t, setT] = useState(first || 'guide'), [still, setStill] = useState(false), unit = S.settings().unit;
   if (!ex) return html`<div class="screen"><${Top} title="" /><p class="empty pad">This exercise has been deleted.</p></div>`;
   const star = () => mark(ex, { star: !ex.star });
   const more = () => openMenu(ex.name, [
     ['edit', ex.preset ? 'Add photos and notes, or edit' : 'Edit', () => nav.go('exercise-edit', { id })],
-    ['share', 'Share', () => nav.sheet('share', { kind: 'exercises', id })],
+    S.feature('machine') && ['filter', 'Setup', () => editMachine(id)], ['share', 'Share', () => nav.sheet('share', { kind: 'exercises', id })],
     ['copy', 'Copy as a new exercise', () => { const { preset, edited, created, updated, star: _, sample, ...r } = ex; const c = S.save('exercises', { ...r, id: uid('e'), name: `${ex.name} (copy)`, custom: true, photos: [] }); nav.go('exercise-edit', { id: c.id }); }],
     ex.edited && ['reset', 'Restore the original', () => { S.restore('exercises', id); nav.toast('Original restored.'); }],
     ['trash', ex.preset ? 'Hide from the library' : 'Delete', async () => { if (await nav.ask({ title: `${ex.preset ? 'Hide' : 'Delete'} “${ex.name}”?`, body: hist.length ? 'Workouts you logged with it stay in your history.' : 'You can bring hidden exercises back in Settings.', ok: ex.preset ? 'Hide' : 'Delete', bad: true })) { S.removeOrHide('exercises', id); nav.back(); } }, true]]);
@@ -70,11 +71,12 @@ export function ExercisePage({ id, tab: first }) {
       ${(ex.img || ex.main?.length > 0 || ex.help?.length > 0) && html`<div class="stage">${ex.img ? html`<${Ink} img=${ex.img} mode="loop" cls=${still && 'still'} /><${IconBtn} n=${still ? 'play' : 'pause'} label=${still ? 'Play the movement' : 'Pause the movement'} onClick=${() => setStill(!still)} />` : html`<div class="bodies" style="grid-column:1/-1;width:100%"><${Bodies} h=${260} values=${levels(ex)} label="Muscles worked" /></div>`}</div>`}
       ${ex.main?.length > 0 && html`<div class="pad flex" style="gap:18px;align-items:center">${ex.img && html`<${Bodies} h=${118} values=${levels(ex)} />`}<dl class="grow"><dt class="soft small">Main muscles</dt><dd style="font-weight:660">${ex.main.map(m => MUSCLES[m]).join(', ')}</dd>${ex.help?.length > 0 && html`<dt class="soft small" style="margin-top:6px">Also works</dt><dd>${ex.help.map(m => MUSCLES[m]).join(', ')}</dd>`}</dl></div>`}
       ${ex.steps?.length > 0 && html`<${Sec} title="How to do it"><ol class="how">${ex.steps.map((s, i) => html`<li key=${i}><span>${s}</span></li>`)}</ol>${ex.cue && html`<p class="cue">${ex.cue}</p>`}<//>`}
+      <${MachineSection} ex=${ex} />
       ${several() && html`<${Sec} title="Your gyms"><p class="small soft" style="margin-bottom:8px">Where you can do it. Tap a gym that doesn't have it.</p><${Where} ex=${ex} /><//>`}
       ${S.feature('similar') && ex.main?.length > 0 && html`<${Sec} title="Similar exercises"><${SimilarList} ex=${ex} /><//>`}
       ${(ex.notes || ex.link) && html`<${Sec} title="Your notes">${ex.notes && html`<p style="white-space:pre-wrap;padding:4px 0">${ex.notes}</p>`}${ex.link && /^https?:/.test(ex.link) && html`<a class="link" href=${ex.link} target="_blank" rel="noopener">Open link <${Icon} n="external" s=${18} /></a>`}<//>`}
       ${!ex.steps?.length && !ex.notes && !ex.photos?.length && html`<div class="pad"><p class="empty">Only the name so far. Add photos, muscles or instructions whenever you like.</p><${Btn} kind="line" icon="edit" onClick=${() => nav.go('exercise-edit', { id })}>Add details<//></div>`}`
-    : html`<${HistoryTab} ex=${ex} hist=${hist} unit=${unit} />`}
+    : html`<${HistoryTab} ex=${ex} hist=${hist} unit=${unit} from=${at} />`}
   </div>`;
 }
 // Sets a mark (favourite, one-rep max) without turning a ready-made exercise into a changed one.
@@ -87,8 +89,10 @@ const METRICS = {
   t: [['t', 'Longest', s => s.t || 0]], dt: [['d', 'Distance', s => s.d || 0], ['p', 'Pace', null]], wd: [['w', 'Heaviest', s => s.w || 0], ['d', 'Distance', s => s.d || 0]],
 };
 const ORM = ['e', 'One-rep max', s => T.e1rm(s.w, s.r)];
-function HistoryTab({ ex, hist, unit }) {
-  const orm = T.ormOn(ex), list = [...(orm ? [ORM] : []), ...(METRICS[ex.type] || METRICS.wr)], [pick, setM] = useState(null), m = list.some(x => x[0] === pick) ? pick : list[0][0], rec = T.records(ex.id);
+// On a machine each gym or group has a history of its own. The one you are in comes first.
+function HistoryTab({ ex, hist: every, unit, from }) {
+  const places = T.placesOf(ex.id), [chosen, setAt] = useState(from), near = placeOf(gym().id, ex.id), at = places.has(chosen) ? chosen : places.has(near) ? near : places.keys().next().value, hist = places.size ? T.itemsAt(ex.id, at) : every;
+  const orm = T.ormOn(ex), list = [...(orm ? [ORM] : []), ...(METRICS[ex.type] || METRICS.wr)], [pick, setM] = useState(null), m = list.some(x => x[0] === pick) ? pick : list[0][0], rec = T.records(ex.id, Infinity, at), mixed = places.size > 0 && new Set(hist.map(h => gymOf(h.session))).size > 1;
   const toggle = (ex.type || 'wr') === 'wr' && html`<div class="pad gap"><${Toggle} on=${orm} onChange=${v => mark(ex, { orm: v })} title="Show one-rep max" sub="An estimate of the most you could lift once, for this exercise only." /></div>`;
   if (!hist.length) return html`<div class="pad"><p class="empty">Nothing logged yet. After your first session you'll see your sets, records and progress here.</p><${Btn} kind="line" icon="play" onClick=${() => start({ name: 'Workout', items: [{ ex: ex.id }] })}>Start with this exercise<//></div>${toggle}`;
   const per = {};                                                        // One value per session: the best set, or the sum for volume
@@ -101,24 +105,24 @@ function HistoryTab({ ex, hist, unit }) {
   pts.forEach((p, i) => { if (m !== 'p' && ex.type !== 'as' && p.y > best + 0.01) { p.pr = i > 0; best = p.y; } });
   const F = { e: v => trim(Math.round((unit === 'lb' ? v / 0.45359237 : v) * 2) / 2, 1), w: v => fmtW(v, unit), v: v => big(unit === 'lb' ? v / 0.45359237 : v), r: v => trim(v, 0), t: fmtTime, d: v => (ex.type === 'dt' ? fmtKm(v) : trim(v, 0)), p: v => fmtTime(v) }[m];
   const U = { e: unit, w: unit, v: unit, r: 'reps', t: 'min:sec', d: ex.type === 'dt' ? 'km' : 'm', p: 'min per km' }[m];
-  return html`${orm && html`<${OneRep} ex=${ex} unit=${unit} />`}<div class=${orm ? 'sec' : 'pad'}>${orm && html`<header><h2>Records and progress</h2></header>`}<dl class="facts" style="margin-top:4px">${Object.entries(rec).filter(([k]) => T.recordLabel(k) && k !== 'e').map(([k, r]) => html`<div key=${k}><dt>${T.recordLabel(k)}</dt><dd>${T.recordValue(k, r.v, unit)}<small>${T.setText(ex, r.set, unit)}, ${fmtShort(r.at)}</small></dd></div>`)}</dl>
+  return html`${places.size > 1 ? html`<div class="pad" style="margin:4px 0 12px"><div class="chips wrap" role="group" aria-label="Gym" style="margin:0;padding:0">${[...places].sort((a, b) => (b[0] === near) - (a[0] === near) || b[1] - a[1]).map(([p, n]) => html`<${Chip} key=${p} on=${p === at} onClick=${() => setAt(p)}>${placeName(p)} (${n})<//>`)}</div><p class="small soft" style="margin-top:8px">Another gym is another machine, so each has its own records.</p></div>` : places.size === 1 && html`<p class="pad small soft" style="margin-bottom:8px">In ${placeName(at)}.</p>`}${orm && html`<${OneRep} ex=${ex} unit=${unit} at=${at} />`}<div class=${orm ? 'sec' : 'pad'}>${orm && html`<header><h2>Records and progress</h2></header>`}<dl class="facts" style="margin-top:4px">${Object.entries(rec).filter(([k]) => T.recordLabel(k) && k !== 'e').map(([k, r]) => html`<div key=${k}><dt>${T.recordLabel(k)}</dt><dd>${T.recordValue(k, r.v, unit)}<small>${T.setText(ex, r.set, unit)}, ${fmtShort(r.at)}</small></dd></div>`)}</dl>
     ${list.length > 1 && html`<div style="margin:8px 0 6px"><${Seg} label="What to chart" value=${m} onChange=${setM} options=${list.map(x => [x[0], x[1]])} /></div>`}
     <p class="small soft" style="margin:8px 0 2px">${U.charAt(0).toUpperCase() + U.slice(1)} per workout.${pts.some(p => p.pr) ? ' Red dots are records.' : ''}${m !== 'v' && hist.length > 3 && hist.some(h => h.session.deload) ? ' Lighter weeks are left out.' : ''}</p>
     <${LineChart} points=${pts} fmt=${F} dates=${fmtShort} label=${`${list.find(x => x[0] === m)[1]} over time`} /></div>${toggle}
-    <${Sec} title="Every session"><ul>${hist.slice(0, 60).map(({ session: s, item }) => html`<li key=${item.id}><${Row} onClick=${() => nav.go('session', { id: s.id })} title=${item.sets.filter(x => x.k !== 'warm').map(x => T.setText(ex, x, unit)).join(',  ') || 'Warm-up only'} sub=${`${ago(s.start)}, ${s.name}${item.note ? `. ${item.note}` : ''}`} chevron /></li>`)}</ul><//>`;
+    <${Sec} title="Every session"><ul>${hist.slice(0, 60).map(({ session: s, item }) => html`<li key=${item.id}><${Row} onClick=${() => nav.go('session', { id: s.id })} title=${item.sets.filter(x => x.k !== 'warm').map(x => T.setText(ex, x, unit)).join(',  ') || 'Warm-up only'} sub=${`${ago(s.start)}, ${s.name}${mixed ? `, ${gymName(gymOf(s))}` : ''}${item.note ? `. ${item.note}` : ''}`} chevron /></li>`)}</ul><//>`;
 }
 
 // The one-rep max panel: the estimate, where it comes from, and what it means for other rep counts.
 const REPS = [1, 3, 5, 8, 10, 12];
-function OneRep({ ex, unit }) {
-  const now = T.currentMax(ex.id), best = T.records(ex.id).e, show = v => trim(Math.round((unit === 'lb' ? v / 0.45359237 : v) * 2) / 2, 1);
-  return html`<div class="orm"><div class="flex" style="align-items:flex-end;gap:14px"><p class="grow"><span class="small">One-rep max, estimated</span><b class="huge">${now ? show(now.e) : '–'}<small> ${unit}</small></b></p><${Btn} kind="line" cls="sm" onClick=${() => nav.sheet('one-rep', { id: ex.id })}>Calculator<//></div>
+function OneRep({ ex, unit, at }) {
+  const now = T.currentMax(ex.id, at), best = T.records(ex.id, Infinity, at).e, show = v => trim(Math.round((unit === 'lb' ? v / 0.45359237 : v) * 2) / 2, 1);
+  return html`<div class="orm"><div class="flex" style="align-items:flex-end;gap:14px"><p class="grow"><span class="small">One-rep max, estimated</span><b class="huge">${now ? show(now.e) : '–'}<small> ${unit}</small></b></p><${Btn} kind="line" cls="sm" onClick=${() => nav.sheet('one-rep', { id: ex.id, at })}>Calculator<//></div>
     <p class="small">${now ? html`From ${T.setText(ex, now.set, unit, true)} on ${fmtShort(now.at)}, your best set in 12 weeks.${best && best.v > now.e + 0.5 ? ` All-time best: ${show(best.v)} ${unit}.` : ''}` : 'Log a set of 12 reps or fewer to get an estimate.'}</p>
     ${now && html`<${RepTable} max=${now.e} show=${show} />`}</div>`;
 }
 const RepTable = ({ max, show }) => html`<table class="reps"><tbody><tr><th scope="row">Reps</th>${REPS.map(r => html`<td key=${r}>${r}</td>`)}</tr><tr><th scope="row">Weight</th>${REPS.map(r => html`<td key=${r}><b>${show(T.repMax(max, r))}</b></td>`)}</tr></tbody></table>`;
-export function OneRepSheet({ id }) {
-  const ex = S.exercise(id), unit = S.settings().unit, now = T.currentMax(id), u = v => (unit === 'lb' ? v / 0.45359237 : v), [w, setW] = useState(now ? Math.round(u(now.set.w) * 2) / 2 : unit === 'lb' ? 135 : 60), [r, setR] = useState(now?.set.r || 5), max = T.e1rm(w, r), show = v => trim(Math.round(v * 2) / 2, 1);
+export function OneRepSheet({ id, at }) {
+  const ex = S.exercise(id), unit = S.settings().unit, now = T.currentMax(id, at), u = v => (unit === 'lb' ? v / 0.45359237 : v), [w, setW] = useState(now ? Math.round(u(now.set.w) * 2) / 2 : unit === 'lb' ? 135 : 60), [r, setR] = useState(now?.set.r || 5), max = T.e1rm(w, r), show = v => trim(Math.round(v * 2) / 2, 1);
   return html`<${Sheet} title="One-rep max calculator"><p class="soft">${ex?.name}. Enter a set you did, or one you have in mind.</p>
     <div class="quick" style="padding-top:14px"><div><span>Weight</span><${Stepper} label="Weight" value=${w} min=${1} max=${1500} step=${2.5} unit=${unit} onChange=${setW} /></div><div><span>Reps</span><${Stepper} label="Reps" value=${r} min=${1} max=${12} onChange=${setR} /></div></div>
     <div class="orm" style="margin:16px 0 0;border-radius:12px"><span class="small">You could lift once</span><b class="huge">${show(max)}<small> ${unit}</small></b><${RepTable} max=${max} show=${show} /></div>
@@ -153,7 +157,7 @@ export function ExerciseEdit({ id }) {
       <fieldset class="f"><legend>Equipment</legend><div class="chips wrap" style="margin:0;padding:0">${Object.entries(EQUIPMENT).map(([k, t]) => html`<${Chip} key=${k} on=${d.eq === k} onClick=${() => up({ eq: d.eq === k ? null : k })}>${t}<//>`)}</div></fieldset>
       <fieldset class="f"><legend>Muscles</legend><p class="small soft" style="margin:-2px 0 8px">Tap once for a main muscle, twice for one that helps.</p><div class="chips wrap" style="margin:0;padding:0">${Object.entries(MUSCLES).map(([k, t]) => html`<button type="button" class=${cx('chip', 'help')} key=${k} aria-pressed=${d.main.includes(k) ? 'true' : d.help.includes(k) ? 'mixed' : 'false'} onClick=${() => cycle(k)}>${t}</button>`)}</div>${d.main.length + d.help.length > 0 && html`<div class="gap"><${Bodies} h=${170} values=${levels(d)} /></div>`}</fieldset>
       <label class="f"><span>How to do it</span><textarea id="ex-steps" value=${d.stepsText} rows="4" placeholder="One step per line" onInput=${e => up({ stepsText: e.target.value })}></textarea></label>
-      <label class="f"><span>Your notes</span><textarea id="ex-notes" value=${d.notes || ''} rows="3" placeholder="Seat height, grip, cues that work for you" onInput=${e => up({ notes: e.target.value })}></textarea></label>
+      <label class="f"><span>Your notes</span><textarea id="ex-notes" value=${d.notes || ''} rows="3" placeholder="Grip, cues that work for you" onInput=${e => up({ notes: e.target.value })}></textarea></label>
       <label class="f"><span>Link to a video or page</span><input type="url" id="ex-link" value=${d.link || ''} placeholder="https://" onInput=${e => up({ link: e.target.value })} /></label>
       ${hasReps && html`<div class="f"><span>Smallest weight step</span><${Stepper} label="Weight step" value=${d.step || T.stepFor({ ...d, main: d.main })} min=${0.5} max=${20} step=${0.5} unit="kg" onChange=${v => up({ step: v })} /><small>Used by the + and − keys and by weight suggestions.</small></div>`}
       ${T.usesPlates(d) && html`<div class="f"><span>Weight of the empty bar</span><${Stepper} label="Bar weight" value=${T.barWeight(d)} min=${0} max=${40} step=${2.5} unit="kg" onChange=${v => up({ bar: v })} /></div>`}

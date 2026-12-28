@@ -16,7 +16,7 @@ export function similar(ex, { skip = [] } = {}) {
   if (!ex.main?.length) return out;
   for (const e of S.exercises().values()) {
     if (e.id === ex.id || skip.includes(e.id) || !e.main?.length || !e.main.some(m => ex.main.includes(m))) continue;
-    const last = T.itemsOf(e.id)[0] || null; if (!last && !S.isMine(e) && !S.showReady('exercises')) continue;
+    const last = T.lastTime(e.id); if (!last && !S.isMine(e) && !S.showReady('exercises')) continue;
     const at = alike(mine, load(e)) * (way(e.type) === way(ex.type) ? 1 : 0.7) + (e.main[0] === ex.main[0] ? 0.06 : 0) + (e.eq !== ex.eq ? 0.01 : 0) - bare(e, ex); if (at < 0.72) continue;
     (!hasGear(e) ? out.away : last ? out.known : out.more).push({ ex: e, at, last });
   }

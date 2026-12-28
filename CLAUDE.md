@@ -28,7 +28,7 @@ They work from any clone, in any folder.
 | `node tools/build.mjs` | Builds into `dist/` (not in Git): `dist/app` is the web version, `dist/preview` a preview for a Claude artifact |
 | `tools/site.sh` | Builds and replaces `docs/`. `tools/site.sh check` only compares |
 | `tools/check.sh` | Reads every script as a module. `node --check` alone overlooks mistakes |
-| `tests/all.sh` | Builds and runs the usual tests, about 17 minutes. With names only those: `tests/all.sh food food2` |
+| `tests/all.sh` | Builds and runs the usual tests, about 19 minutes. With names only those: `tests/all.sh food food2` |
 | `tools/phones.sh` | GitHub builds and signs the Android app of this branch and puts it into `out/phones/`. With `all` or a list it also runs the tests on simulated phones |
 
 They need Node 22, esbuild 0.28.2, Playwright 1.63.0 and Chrome. In Claude's workspace all of that is there; elsewhere run `npm ci` in `tools/`.
@@ -58,7 +58,11 @@ There is no Android SDK in Claude's workspace, and no Safari engine. GitHub does
 - **Names that hold data:** the database `gryf` (stores and `VERSION = 1` in `app/js/db.js`), named after the first name of the app; the mark `io.github.normaldoctor.gymtracker` in `app`, and `kind`, `format`, `schema` in files; the package `io.github.normaldoctor.gymtracker`.
 - **What was stored or exported before 27 December 2026** has another name in front. The app goes by how names begin and end (`gym…-now`, `gym…-app-<build>`, `gym…-copies`, `gym…-log`, and files marked `gym…` or `gryf`), in `app/sw.js`, `app/start.js`, `app/js/update.js`, `app/js/backup.js` and `app/js/db.js`. Leave that as it is.
 - **Ids** of foods, products, exercises, workouts, programs, recipes and plates. Logs point to them. The build stops if one is missing (`tools/released-ids.json`). A product's id is `b` plus the first barcode in its line, so new barcodes go to the end.
+- **The first gym in the list** (`gyms` in the store `kv`). Workouts that don't say where they were belong to it, so nothing ever goes in front of it,
+  and a gym with workouts is only marked as `gone`.
 - **The two addresses.** `normaldoctor.github.io` for the web version: with another domain, logs stay behind, and with another path, installed apps stop finding updates. `https://appassets.androidplatform.net/` inside the Android app.
+- **What a QR code says**, because people keep pictures of them: the address, `#1`, and the order of the fields in `app/js/lib/packed.js`. New fields
+  only go to the end of a list. Something entirely different would start with `#2`.
 - **`docs/` stays flat**, and `version.json` keeps its form: installed apps read `build`, `files`, `name` and `news`. `sw.js` stays as it is, to the byte.
 - **In the shell:** the class names of the widget, the notification channels, `log.db`, the settings file `app`, `io.github.normaldoctor.gymtracker.files`.
 - **Never make a new repository under an earlier name of this one.** Links in versions from before 27 December 2026 go there, and GitHub forwards them only as long as that name is free.
@@ -67,5 +71,9 @@ If stored data needs a new form: raise `SCHEMA` and add a step to `STEPS` in `ap
 
 ## How the owner likes to work
 
-Short messages, read on a phone. Work in steps, with something to look at after each one. Ask before big extra features. During longer work, a
-short update in the chat every 10 minutes on the clock: what is done, what is next. Files with personal data go into the chat, never on GitHub.
+Short messages, read on a phone. Work in steps, with something to look at after each one. Ask before big extra features. Files with personal
+data go into the chat, never on GitHub.
+
+Progress goes on a page, not into the chat: a private Claude artifact called "GymTracker work status" that says what is being done, what was just
+done, what comes next and what waits for the owner. Bring it up to date after every step. Write in the chat only when there is something to try or
+to decide.

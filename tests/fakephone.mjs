@@ -14,7 +14,7 @@ export const FAKE = () => {
     end: (id, how, title) => { log('end', id, how, title, files[id].name); Object.assign(files[id], { how }); say('file', state.folderFails && how === 'folder' ? { id, ok: false, error: state.folderFails } : { id, ok: how !== 'cancel' }); },
     sendText: (t, x) => log('sendText', t, x), copy: t => log('copy', t),
     mirror: (rows, how) => { if (how === 'all') { state.old = { ...copy }; for (const k of Object.keys(copy)) delete copy[k]; } for (const [s, i, m, t] of JSON.parse(rows)) { if (m) copy[s + ' ' + i] = [m, t]; else delete copy[s + ' ' + i]; } localStorage.setItem('fake-copy', JSON.stringify(copy)); log('mirror', how, JSON.parse(rows).length); },
-    mirrored: () => JSON.stringify(Object.fromEntries(Object.entries(copy).map(([k, v]) => [k, v[0]]))), remind: t => log('remind', t), widget: t => log('widget', t), addWidget: k => { log('addWidget', k); return true; }, widgets: () => state.widgets,
+    mirrored: () => JSON.stringify(Object.fromEntries(Object.entries(copy).map(([k, v]) => [k, v[0]]))), remind: t => log('remind', t), ticked: () => { const x = localStorage.getItem('fake-ticked') || '[]'; localStorage.removeItem('fake-ticked'); return x; }, widget: t => log('widget', t), addWidget: k => { log('addWidget', k); return true; }, widgets: () => state.widgets,
   };
   // Asking for the phone's own barcode reader ends the real app, so nothing may touch it
   Object.defineProperty(window, 'BarcodeDetector', { get() { log('BarcodeDetector'); return undefined; } });

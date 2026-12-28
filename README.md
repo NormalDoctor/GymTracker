@@ -3,8 +3,7 @@
 A log for workouts, meals and body weight, made for the phone. It works without a connection, and everything you enter stays
 on your phone. There is no account and no server.
 
-This is a **pre-release of version 1.0**: complete and made for every day, before the last polish. Your log
-comes along with every update.
+This is a **pre-release**: complete and made for every day, before the last polish. Your log comes along with every update.
 
 ## Two ways to get it
 
@@ -12,7 +11,7 @@ Both are the same app, made from the same files. A backup of one can be restored
 
 | | Android app | Web version |
 | --- | --- | --- |
-| **Get it** | **[Download version 1.0.1 (pre-release)](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.0.1.apk)** | **[Open the web version](https://normaldoctor.github.io/GymTracker/)** |
+| **Get it** | **[Download version 1.1 (pre-release)](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.1.apk)** | **[Open the web version](https://normaldoctor.github.io/GymTracker/)** |
 | Runs on | Android 8 or newer | iPhone, Android, computer |
 | Internet | Never. The app has no permission to use it, so Android blocks every connection | Once, to store the app on the device |
 | When the rest is over | Rings even with the phone locked | Rings while the app is on the screen |
@@ -24,21 +23,23 @@ Your log stays when you update, in both of them.
 ## What it does
 
 - **Training**: workouts, a weekly plan or programs with an end, last time's values next to every set, suggestions for the next
-  weight, a rest timer, records, a muscle map, similar exercises for when a machine is taken, and several gyms.
+  weight, a rest timer, records and what it takes to set one, sets per muscle for the week you plan, similar exercises for when a
+  machine is taken, how you set up each exercise ("Seat 4, wide grip"), and more than one gym, each with its own setups and its own
+  records on machines. Branches of one chain can share them.
 - **Food**: 1,400 foods and brand products, a barcode scanner that works offline, recipes, a meal plan, a shopping list, about 40
-  nutrients, food prices and supplements to tick off.
+  nutrients, food prices, and your supplements as a daily checklist.
 - **Body weight**: the trend, weekly averages, pace and goal.
 - **Statistics** by day, week and month, and a monthly recap as a picture.
-- **Your data**: backups, export and import, spreadsheets, and a prompt for a chatbot that turns data from other apps, tables or notes
-  into a file you can import.
+- **Your data**: backups, export and import, sharing by QR code from phone to phone, spreadsheets, and a prompt for a chatbot that
+  turns data from other apps, tables or notes into a file you can import.
 
 Most of it can be switched off. A guide to all of it is in the app, in the settings.
 
 ### Installing the Android app
 
-The newest version is **1.0.1**, a pre-release from 27 December 2026. The app shows yours in its settings, under *The app*.
+The newest version is **1.1**, a pre-release from 28 December 2026. The app shows yours in its settings, under *The app*.
 
-1. On your phone, download [GymTracker-1.0.1.apk](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.0.1.apk) (6 MB).
+1. On your phone, download [GymTracker-1.1.apk](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.1.apk) (6 MB).
 2. Open the file. Android asks once whether your browser may install apps. Allow it. If Google Play Protect wants to scan the
    app first, let it. On newer Samsung phones, Auto Blocker stops apps that don't come from a store. Switch it off in the
    phone's settings under *Security and privacy*, install GymTracker, and switch it on again.

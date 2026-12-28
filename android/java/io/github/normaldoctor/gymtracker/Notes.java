@@ -19,7 +19,7 @@ final class Notes {
     static boolean live(Context c) { return Build.VERSION.SDK_INT >= 36 && all(c).canPostPromotedNotifications(); }
     static void channels(Context c) {
         NotificationChannel count = new NotificationChannel(COUNT, "Rest countdown", NotificationManager.IMPORTANCE_DEFAULT), over = new NotificationChannel(OVER, "Rest is over", NotificationManager.IMPORTANCE_HIGH), remind = new NotificationChannel(REMIND, "Reminders", NotificationManager.IMPORTANCE_DEFAULT);
-        count.setDescription("Shows the time left, also on the lock screen."); over.setDescription("Appears when the rest is over. The app itself makes the sound."); remind.setDescription("Training, weigh-in and food log, at the times you chose.");
+        count.setDescription("Shows the time left, also on the lock screen."); over.setDescription("Appears when the rest is over. The app itself makes the sound."); remind.setDescription("Training, weigh-in, food log and supplements, at the times you chose.");
         // Both are silent. But Android only shows the important ones on the lock screen, so the countdown must not be marked as unimportant
         for (NotificationChannel n : new NotificationChannel[]{count, over}) { n.setSound(null, null); n.enableVibration(false); n.setShowBadge(false); n.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC); }
         for (NotificationChannel n : new NotificationChannel[]{count, over, remind}) all(c).createNotificationChannel(n);

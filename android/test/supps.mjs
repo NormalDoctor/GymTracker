@@ -1,0 +1,18 @@
+// The stack and its reminder on a real page: offered with the first supplement, names what is open, and "Taken" works with the app open and closed.
+import { connect, end, has, js, key, note, ok, press, run, screenText, seen, sh, shot, start, tap, text, until, wait } from './phone.mjs';
+const said = () => (sh('dumpsys notification --noredact').split('NotificationRecord(').slice(1).find(x => /android\.title=String \(Supplements\)/.test(x)) || '').match(/android\.text=String \((.*)\)/)?.[1] || '';
+const taken = () => js(`Object.values([...document.querySelectorAll('.supps button')].map(b => b.querySelector('b').textContent + (b.getAttribute('aria-pressed') === 'true' ? ' yes' : ' no'))).join(', ')`), stack = async () => { sh('am start -n io.github.normaldoctor.gymtracker/.Main --es go supps'); await wait(1800); };
+// The reminder in about a minute and a half, set where you would set it
+const soon = async () => { await tap('At '); await wait(700); const at = await js(`(() => { const d = new Date(Date.now() + 95000), t = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), i = document.querySelector('#at-supps'); i.value = t; i.dispatchEvent(new Event('input', { bubbles: true })); return t; })()`); await wait(1500); await js('history.back()'); await wait(700); return at; };
+run(async () => {
+  await start(); await stack(); ok(await seen('What do you take?').catch(() => false), 'the page asks what you take', (await text()).slice(0, 200)); shot('empty');
+  await tap('Creatine'); await tap('Save'); await seen('Remind you at 20:00?'); shot('offer'); await tap('Remind me'); await wait(1500); if (/Allow/i.test(screenText())) { await press(/^Allow$/i, 12000, /permission/); await wait(800); } ok(await has('At 20:00'), 'the reminder is on', (await text()).slice(-300));
+  await tap('Add'); await tap('Vitamin D'); await tap('Save'); await wait(600); shot('stack');
+  note('reminder at', await soon()); key('HOME'); ok(!!(await until(() => said() === 'Creatine, Vitamin D', 'the reminder', 130000).catch(() => null)), 'it names both', said()); sh('cmd statusbar expand-notifications'); await wait(1500); shot('reminder'); sh('cmd statusbar collapse');
+  // One is ticked in the app: the notification follows
+  await stack(); await connect(); await js(`[...document.querySelectorAll('.supps button')][0].click()`); await wait(1800); ok(said() === 'Vitamin D', 'only what is left is named', said());
+  key('HOME'); await wait(800); sh('cmd statusbar expand-notifications'); await wait(1500); await press(/^taken$/i, 12000); await wait(1500); ok(said() === '', '"Taken": the notification is gone', said()); sh('cmd statusbar collapse'); await start(); await wait(800); ok(await taken() === 'Creatine yes, Vitamin D yes', 'and both are ticked', await taken()); shot('taken');
+  // The same with the app closed
+  await js(`[...document.querySelectorAll('.supps button')].forEach(b => b.click())`); await wait(900); ok(await taken() === 'Creatine no, Vitamin D no', 'taken back', await taken()); note('reminder at', await soon()); key('HOME'); await wait(800); await end();
+  ok(!!(await until(() => said() === 'Creatine, Vitamin D', 'the reminder', 130000).catch(() => null)), 'it comes with the app closed', said()); sh('cmd statusbar expand-notifications'); await wait(1500); await press(/^taken$/i, 12000); await wait(1200); ok(said() === '', 'taken', said()); sh('cmd statusbar collapse'); await start(); await wait(1200); await stack(); await connect(); ok(await taken() === 'Creatine yes, Vitamin D yes', 'and the app knows at the next start', await taken()); shot('taken-closed');
+});

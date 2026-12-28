@@ -65,10 +65,12 @@ export function NutrientBar({ k, v, g }) {
 }
 export const pctText = (v, g) => (g ? `${Math.round((v / g.v) * 100)}%` : '');
 
-// ---------- The week: seven days, each with a small stack of what was eaten ----------
-export function WeekStrip({ date, onPick }) {
+// ---------- The week: seven days, each with a small column ----------
+// The column is what was eaten, or whatever "of" says about a day: { say, col }.
+const eaten = d => { const t = F.dayTotals(d), max = Math.max(F.targets(d).kcal || 2200, t.n.kcal, 1), p = F.energyParts(t.n); return { say: `${big(t.n.kcal)} kcal`, col: html`${PART.slice(0, 3).map(([k, , c]) => p[k] > 0 && html`<i key=${k} data-c=${c} style=${{ height: (p[k] / max) * 100 + '%' }}></i>`)}${t.planned.kcal > 0 && html`<i class="pl" style=${{ height: Math.min(100, (t.planned.kcal / max) * 100) + '%' }}></i>`}` }; };
+export function WeekStrip({ date, onPick, of = eaten }) {
   const today = ymd();
-  return html`<div class="week" role="group" aria-label="Days of this week">${F.weekDates(date).map(d => { const t = F.dayTotals(d), g = F.targets(d), max = Math.max(g.kcal || 2200, t.n.kcal, 1), p = F.energyParts(t.n), D = fromYmd(d), on = d === date;
-    return html`<button type="button" key=${d} aria-pressed=${on} aria-label=${`${D.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}, ${big(t.n.kcal)} kcal`} class=${cx(d === today && 'today')} onClick=${() => onPick(d)}><span class="wd">${'MTWTFSS'[(D.getDay() + 6) % 7]}</span><span class="col">${PART.slice(0, 3).map(([k, , c]) => p[k] > 0 && html`<i key=${k} data-c=${c} style=${{ height: (p[k] / max) * 100 + '%' }}></i>`)}${t.planned.kcal > 0 && html`<i class="pl" style=${{ height: Math.min(100, (t.planned.kcal / max) * 100) + '%' }}></i>`}</span><span class="dn">${D.getDate()}</span></button>`; })}</div>`;
+  return html`<div class="week" role="group" aria-label="Days of this week">${F.weekDates(date).map(d => { const D = fromYmd(d), { say, col } = of(d);
+    return html`<button type="button" key=${d} aria-pressed=${d === date} aria-label=${`${D.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}, ${say}`} class=${cx(d === today && 'today')} onClick=${() => onPick(d)}><span class="wd">${'MTWTFSS'[(D.getDay() + 6) % 7]}</span><span class="col">${col}</span><span class="dn">${D.getDate()}</span></button>`; })}</div>`;
 }
 export { useState };

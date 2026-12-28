@@ -11,12 +11,17 @@ open <http://127.0.0.1:8123/>.
 - `sw.js` runs the installed app from the device. `js/update.js` stores the app and brings in new versions on request.
 - `js/data/guide.js` is the guide in Settings. Every change to the app changes the guide too.
 - `js/lib/train.js` has the training maths: previous values, records, suggestions, plates, weekly sets, programs.
+- `js/lib/gyms.js` knows your gyms and which of them have the same machines. Machines, cables and the Smith machine count by place (a gym or a
+  group), everything else counts everywhere: `placeOf` there, `itemsAt` and the parameter `at` in `js/lib/train.js`.
+- `js/lib/machines.js` keeps the setup of an exercise for each gym, `js/lib/supps.js` the stack of supplements. `js/screens/balance.js` adds up the sets per
+  muscle, for a plan and for what was done.
 - `js/lib/food.js` has the food maths: amounts, totals, targets, goals per nutrient, best sources, search.
 - `js/lib/stats.js` works out averages, patterns and what stands out over days, weeks and months. `js/lib/weight.js` has the
   body weight trend, weekly averages and medians, pace and goal. `js/charts.js` draws both.
 - `js/lib/meals.js` knows how a day is split into meals, and which one is next.
 - `js/calendar.js` is the calendar with a sliding window, `js/drag.js` moves food around in the plan.
-- `js/scan.js` reads barcodes on the device, with the camera or from a photo. `js/lib/codes.js` checks the numbers.
+- `js/scan.js` reads barcodes and QR codes on the device, with the camera or from a photo. `js/lib/codes.js` checks the numbers.
+- `js/code.js` turns something shared into a QR code and back. `js/lib/packed.js` is its small form, `js/lib/qr.js` draws the code.
 - `js/data/` has the ready-made exercises, workouts, programs, foods, recipes and the sample data.
 - `js/nav.js` knows where you are. `useDraft` (pages) and `useAsk` (dialogs) keep unfinished changes and ask before they are lost, `back` and
   `leave` go away.

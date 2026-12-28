@@ -1,22 +1,27 @@
 {
  "app": "io.github.normaldoctor.gymtracker",
- "version": "1.0.1",
- "name": "1.0.1 pre-release",
- "date": "2026-12-27",
- "build": "7d73ae670e",
+ "version": "1.1",
+ "name": "1.1 pre-release",
+ "date": "2026-12-28",
+ "build": "d36c56c93e",
  "news": [
-  "Tidied up behind the scenes: everything goes by the name GymTracker now. Your log stays as it is, and every older backup and file still opens.",
-  "Backups and files you export from now on need this version or a newer one.",
-  "Android: your phone sees this version as a new app. Send a backup from the app you have to the new one, then uninstall the old one."
+  "Your supplements have a page of their own under Food: put your stack together, tick it off, see the week, and pause what you don’t take right now.",
+  "Sets per muscle for your whole week, while you plan it.",
+  "Record in reach: before a set you see what it takes.",
+  "Setup: note once how you set things up for an exercise, such as “Seat 4, wide grip”, and see it every time.",
+  "More than one gym? Every start of a workout asks where you are, and on machines each gym has its own records. Branches of one chain can share them.",
+  "Share a workout as a QR code. A friend scans it from your screen, without the internet.",
+  "Android: the reminder for supplements comes at 20:00 and has a button, “Taken”. A reminder goes away by itself once you have taken care of it.",
+  "Android 8 to 11: two reminders at the same time both come now. Sometimes one of them got lost."
  ],
  "files": {
   "app.css": [
-   "bdf27f686f06bbed8874",
-   59838
+   "541109b6d125b5f8b0bd",
+   62897
   ],
   "app.js": [
-   "4f63342f0bea534f7a4a",
-   1023528
+   "dc0e6136359367204b85",
+   1074382
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",

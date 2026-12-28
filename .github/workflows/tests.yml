@@ -39,9 +39,9 @@ jobs:
           - edit
           - food food2 meals
           - flows t8 t9 codes plan shop
-          - swidths plates active gyms prices supps recap
-          - stats weight suggest week setup chat guide data
-          - xchg upgrade idle offline update share
+          - swidths plates active gyms groups machine prices supps recap
+          - stats weight suggest reach sets week setup chat guide data
+          - xchg qr upgrade idle offline update share
           - android awidths setupwidths widths
           - nwidths
     steps:
@@ -66,7 +66,7 @@ jobs:
       - run: |
           sudo apt-get update -q > /dev/null && sudo apt-get install -y -q webkit2gtk-driver libwebkit2gtk-4.1-0 xvfb > /dev/null
           which WebKitWebDriver; ls /usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser; dpkg -s libwebkit2gtk-4.1-0 | grep ^Version
-      - run: tests/all.sh wk10 wk
+      - run: tests/all.sh wk10 wk11 wk
       - name: What the bad ones said
         if: failure()
-        run: for t in wk10 wk; do echo "=== $t"; tail -c 6000 /tmp/t-$t.log; done
+        run: for t in wk10 wk11 wk; do echo "=== $t"; tail -c 6000 /tmp/t-$t.log; done

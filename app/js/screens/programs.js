@@ -5,6 +5,7 @@ import * as T from '../lib/train.js';
 import * as nav from '../nav.js';
 import { startPlanned } from '../actions.js';
 import { ReadyMade } from './train.js';
+import { WeekCheck, setsButton } from './balance.js';
 import { Btn, Chip, Icon, IconBtn, Plate, Row, Sec, Seg, Sheet, Stepper, Top, openMenu } from '../ui.js';
 import { DOW, DOW_LONG, addDays, ago, byName, clone, dow, fmtShort, fmtLong, fromYmd, midnight, plural, uid, weekStart, ymd } from '../lib/util.js';
 
@@ -36,7 +37,7 @@ function YourWeek({ c }) {
     <div class="grid-prog" style="margin-top:10px"><span class="dh"></span>${DOW.map(d => html`<span class="dh" key=${d}>${d}</span>`)}
       ${rows.map((s, k) => { const mon = addDays(weekStart(), k * 7), real = !c && T.planOf(mon); return html`<div class=${`wk ${k || c ? '' : 'nowk'}`} key=${'w' + s}><span>${c ? (m.two ? `Week ${'AB'[s]}` : 'Week') : k ? 'Next' : 'Now'}${m.two && !c && html`<small>week ${'AB'[s]}</small>`}</span></div>${DOW.map((_, day) => { const d = m.weeks[s].find(x => x.day === day), w = d && S.workout(d.w), on = real && real.find(x => x.day === day), missed = on && !on.done && !d.opt && !on.early && on.date < midnight();
         return html`<div key=${s + '-' + day} class=${k || c ? '' : 'nowk'}>${w ? html`<${DayPlate} w=${w} opt=${d.opt} done=${on?.done} faint=${missed} label=${`${c ? 'Weekly plan' : k ? 'Next week' : 'This week'}, ${DOW_LONG[day]}: ${w.name}${d.opt ? ', optional' : ''}${on?.done ? ', done' : missed ? ', missed' : ''}`} onClick=${() => (on?.done ? nav.go('session', { id: on.done.id }) : nav.sheet('week-day', { date: ymd(addDays(mon, day)) }))} />` : html`<span class="off"></span>`}</div>`; })}`; })}</div>
-    <${Key} used=${used} opt=${opt} /><//>`;
+    <${Key} used=${used} opt=${opt} /><div class="under" style="margin-top:14px">${setsButton({})}</div><//>`;
 }
 const Key = ({ used, opt }) => html`<ul class="small" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px">${used.map(w => html`<li key=${w.id} class="flex" style="gap:7px"><${Plate} c=${w.color} s=${20} />${w.name}</li>`)}</ul>${opt && html`<p class="small soft gap">A dashed ring marks an optional workout. It isn't part of your weekly goal, and you can't miss it.</p>`}`;
 // One day of a plan as a plate: full, small in a lighter week, with a dashed ring when it's optional, with a tick when it's done.
@@ -58,7 +59,8 @@ export function WeekEdit() {
     <${Sec} title=${m.two ? `Week ${'AB'[cur]}` : 'Workouts'} right=${m.two && html`<span class="flex" style="gap:6px">${[0, 1].map(i => html`<${Chip} key=${i} on=${cur === i} onClick=${() => setWk(i)}>Week ${'AB'[i]}<//>`)}</span>`}>
       <${Days} list=${m.weeks[cur]} change=${f => change(x => { f(x.weeks[cur]); })} />
       ${m.two && html`<div class="under" style="align-items:center"><p class="small soft grow">This week is week ${'AB'[side]}.</p><${Btn} kind="mat" cls="sm" icon="swap" onClick=${() => change(x => { x.first = ymd(addDays(fromYmd(x.first), 7)); })}>Make it week ${'BA'[side]}<//></div>`}
-      <p class="small soft gap">Optional workouts are offered on their day, but they don't count towards your week.${S.feature('programs') ? ' While a program runs, the program counts instead.' : ''}</p><//></div>`;
+      <p class="small soft gap">Optional workouts are offered on their day, but they don't count towards your week.${S.feature('programs') ? ' While a program runs, the program counts instead.' : ''}</p><//>
+    <${WeekCheck} weeks=${m.weeks.slice(0, m.two ? 2 : 1)} /></div>`;
 }
 // The seven days with their workouts, for your week and for programs. change gets a function that edits the list of days.
 function Days({ list, change }) {
@@ -83,7 +85,7 @@ export function ProgramPage({ id }) {
       : html`<${Btn} cls="full" disabled=${empty} onClick=${() => nav.sheet('start-program', { id })}>Start this program<//>`}</div>
     ${!empty && html`<${Sec} title="Plan"><${Grid} p=${p} run=${run} />
       <${Key} used=${used} opt=${p.pattern.flat().some(d => d.opt)} />
-      ${p.deload?.length > 0 && html`<p class="small soft gap">Small plates mark lighter weeks: about 40% fewer sets with 15% less weight, so you recover and come back stronger.</p>`}<//>
+      ${p.deload?.length > 0 && html`<p class="small soft gap">Small plates mark lighter weeks: about 40% fewer sets with 15% less weight, so you recover and come back stronger.</p>`}<div class="under" style="margin-top:14px">${setsButton({ id })}</div><//>
     <${Sec} title="Workouts"><ul>${used.map(w => html`<li key=${w.id}><${Row} onClick=${() => nav.go('workout', { id: w.id })} left=${html`<${Plate} c=${w.color} />`} title=${w.name} sub=${w.items.map(i => S.exercise(i.ex)?.name).filter(Boolean).join(', ')} chevron /></li>`)}</ul><//>`}
     ${empty && html`<div class="pad"><p class="empty">No workouts on the calendar yet.</p><${Btn} kind="line" onClick=${() => nav.go('program-edit', { id })}>Plan the week<//></div>`}</div>`;
 }
@@ -128,7 +130,8 @@ export function ProgramEdit({ id, fresh }) {
       <div class="under"><${Btn} kind="mat" cls="sm" icon="repeat" disabled=${n >= 4} onClick=${() => { save(x => { x.pattern.push(clone(x.pattern[cur])); }); setWk(n); }}>${n > 1 ? 'Add another week' : 'Alternate with a different week'}<//>${n > 1 && html`<${Btn} kind="mat" cls="sm" icon="trash" onClick=${() => { save(x => { x.pattern.splice(cur, 1); }); setWk(0); }}>Remove week ${'ABCD'[cur]}<//>`}</div>
       ${n > 1 && html`<p class="small soft gap">The weeks repeat in turn: ${Array.from({ length: Math.min(p.weeks, 6) }, (_, i) => 'ABCD'[i % n]).join(', ')}${p.weeks > 6 ? ' and so on' : ''}.</p>`}<//>
     <${Sec} title="Lighter weeks"><p class="small soft" style="margin-bottom:10px">Every fourth to eighth week, most people do well with less weight and fewer sets. Tap the weeks you want lighter.</p>
-      <div class="chips wrap" style="margin:0;padding:0">${Array.from({ length: p.weeks }, (_, i) => i + 1).map(k => html`<${Chip} key=${k} on=${T.isDeload(p, k)} onClick=${() => save(x => { x.deload = T.isDeload(x, k) ? x.deload.filter(d => d !== k) : [...(x.deload || []), k].sort((a, b) => a - b); })}>Week ${k}<//>`)}</div><//></div>`;
+      <div class="chips wrap" style="margin:0;padding:0">${Array.from({ length: p.weeks }, (_, i) => i + 1).map(k => html`<${Chip} key=${k} on=${T.isDeload(p, k)} onClick=${() => save(x => { x.deload = T.isDeload(x, k) ? x.deload.filter(d => d !== k) : [...(x.deload || []), k].sort((a, b) => a - b); })}>Week ${k}<//>`)}</div><//>
+    <${WeekCheck} weeks=${p.pattern} /></div>`;
 }
 export function ChooseWorkout({ day, now, onPick }) {
   const all = [...S.workouts().values()].filter(w => w.items.length && (S.isMine(w) || S.showReady('workouts') || w.id === now)).sort((a, b) => (S.isMine(b) ? 1 : 0) - (S.isMine(a) ? 1 : 0) || (S.isMine(a) ? byName(a, b) : 0));

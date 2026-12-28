@@ -30,6 +30,7 @@ final class Bridge {
     // ---------- Training ----------
     @JavascriptInterface public void awake(boolean on) { m.runOnUiThread(() -> m.awake(on)); }
     @JavascriptInterface public void overLock(boolean on) { m.runOnUiThread(() -> m.overLock(on)); }
+    @JavascriptInterface public void bright(boolean on) { m.runOnUiThread(() -> m.bright(on)); }
     @JavascriptInterface public boolean rest(String json) { if (json == null || json.isEmpty()) { Rest.end(m.getApplicationContext()); return true; } return Rest.begin(m.getApplicationContext(), json); }
     @JavascriptInterface public void ring(boolean sound, boolean vibrate) { Rest.ringNow(m, sound, vibrate); }
 
@@ -60,6 +61,7 @@ final class Bridge {
 
     // ---------- Reminders and the widget ----------
     @JavascriptInterface public void remind(String json) { Reminders.set(m.getApplicationContext(), json); }
+    @JavascriptInterface public String ticked() { return Reminders.ticked(m.getApplicationContext()); }
     @JavascriptInterface public void widget(String json) { Widget.set(m.getApplicationContext(), json); }
     @JavascriptInterface public boolean addWidget(String kind) { return Widget.add(m.getApplicationContext(), kind); }
     @JavascriptInterface public int widgets() { return Widget.count(m); }

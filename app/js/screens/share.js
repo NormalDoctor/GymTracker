@@ -14,7 +14,9 @@ import { fixText, GROUPS, prompt } from '../lib/plain.js';
 import { Btn, Icon, Row, SearchBox, Sec, Sheet, Toggle, Top } from '../ui.js';
 import { big, byName, fmtFull, fold, fromYmd, plural, plus, ymd } from '../lib/util.js';
 import { Busy, HandOver } from './data.js';
+import { addressOf, canCode, drawn, isCode } from '../code.js';
 import * as phone from '../phone.js';
+import * as I from '../install.js';
 
 const copyIt = async text => { if (phone.android) phone.copyText(text); else await navigator.clipboard.writeText(text); };
 const WHAT = { workouts: 'workout', programs: 'program', exercises: 'exercise', recipes: 'recipe', foods: 'food' };
@@ -24,11 +26,14 @@ export function ShareSheet({ kind, id, pick, title }) {
   const [file, setFile] = useState(null), logs = p.sessions.length || p.meals.length || p.weights.length;
   useEffect(() => { let on = true; setFile(null); X.toFile(p, photos).then(t => on && setFile(t)); return () => { on = false; }; }, [photos]);
   const copy = async () => { const t = await X.toText(p, false); try { await copyIt(t); setCopied(true); } catch (e) { nav.toast("Couldn't copy here. Save the file instead."); } };
+  // As a code only what is small enough for one, and nothing from a log
+  const [code, setCode] = useState(null); useEffect(() => { if (canCode && !logs && !p.days.length) addressOf(p).then(a => setCode({ a, fits: !!drawn(a) })).catch(() => {}); }, []);
   return html`<${Sheet} title=${pick ? 'Your file' : `Share this ${WHAT[kind]}`}>
     ${pick ? html`<p>Anyone with GymTracker can add this to theirs${logs ? '. It holds parts of your own log, so think about who you give it to' : ''}.</p><ul class="bullets gap">${parts.map(x => html`<li key=${x.id}><b>${x.text}</b>${x.sub && x.id !== 'plan' ? `: ${x.sub}` : ''}</li>`)}</ul>`
       : html`<p>Anyone with this app can add “${p.name}” to theirs. ${kind === 'programs' ? `${plural(p.workouts.length, 'workout')} and ` : ''}${own > 0 ? `${plural(own, 'exercise')} you created ${own === 1 ? 'goes' : 'go'} along with it.` : kind === 'programs' ? 'every exercise in them come along.' : foods > 0 ? `${plural(foods, 'food')} you created or changed ${foods === 1 ? 'goes' : 'go'} along with it.` : eat ? 'What you eat stays private.' : 'Your logged sets stay private.'}</p>`}
     ${pics > 0 && html`<${Toggle} on=${photos} onChange=${setPhotos} title=${`Include ${plural(pics, 'photo')}`} sub="Makes the file larger. Copied text never includes photos." />`}
-    <div style="display:grid;gap:10px;margin-top:18px"><${HandOver} name=${X.fileName(p)} title=${p.name} file=${file} onDone=${() => nav.back(() => nav.toast('Done.'))} />${!logs && html`<${Btn} kind="line" cls="full" icon=${copied ? 'check' : 'copy'} onClick=${copy}>${copied ? 'Copied. Paste it into a message' : 'Copy as text'}<//>`}</div>
+    <div style="display:grid;gap:10px;margin-top:18px">${code?.fits && html`<${Btn} cls="full" icon="qr" onClick=${() => nav.sheet('qr', { address: code.a, name: p.name, photos: pics > 0 })}>Show a QR code<//>`}<${HandOver} second=${code?.fits} name=${X.fileName(p)} title=${p.name} file=${file} onDone=${() => nav.back(() => nav.toast('Done.'))} />${!logs && html`<${Btn} kind="line" cls="full" icon=${copied ? 'check' : 'copy'} onClick=${copy}>${copied ? 'Copied. Paste it into a message' : 'Copy as text'}<//>`}</div>
+    ${code && !code.fits && html`<p class="small soft gap">It is too much for a QR code. A file has room for all of it.</p>`}
     <p class="small soft gap">To open it, tap Import under ${pick ? 'Settings, Export and import' : eat ? 'Food, Recipes' : 'Train'}.</p><//>`;
 }
 
@@ -40,9 +45,10 @@ function Notes({ list = [], error, say }) {
   return html`<div class="cue" role=${error ? 'alert' : 'note'} style="background:var(--mat)"><b>${error || (list.length === 1 ? 'One thing to check' : `${list.length} things to check`)}</b>${list.length > 0 && html`<ul class="bullets" style="font-weight:460;margin-top:4px">${shown.map(n => html`<li key=${n}>${n}</li>`)}</ul>`}
     <div style="display:flex;flex-wrap:wrap;gap:0 18px">${list.length > 3 && html`<button type="button" class="link" aria-expanded=${all} onClick=${() => setAll(!all)}>${all ? 'Show fewer' : 'Show all'}</button>`}<button type="button" class="link" onClick=${copy}>${copied ? 'Copied. Paste it into the chatbot' : 'Copy this for the chatbot'}</button></div></div>`;
 }
-export function ImportSheet({ file: given }) {
+// file: what somebody opened, as a file or as text. link: it came with the address of the web version, from a phone's camera.
+export function ImportSheet({ file: given, link }) {
   const [text, setText] = useState(''), [err, setErr] = useState(''), [fix, setFix] = useState(null), [p, setP] = useState(null), [busy, setBusy] = useState(false), [off, setOff] = useState([]), [start, setStart] = useState(plus(ymd(), 1)), [clear, setClear] = useState(false);
-  const load = async t => { setErr(''); setFix(null); setP(null); setOff([]); if (typeof t === 'string') { setText(t); if (!t.trim()) return; } else setBusy(true); try { setP(await X.open(t)); } catch (e) { setErr(e.message); setFix(e.notes ? { list: e.notes } : e.fix ? { say: e.fix } : null); } setBusy(false); };
+  const load = async t => { setErr(''); setFix(null); setP(null); setOff([]); if (typeof t === 'string') { setText(isCode(t) ? '' : t); if (!t.trim()) return; } else setBusy(true); try { setP(await X.open(t)); } catch (e) { setErr(e.message); setFix(e.notes ? { list: e.notes } : e.fix ? { say: e.fix } : null); } setBusy(false); };
   useEffect(() => { if (given) load(given); }, []);
   const file = e => { const f = e.target.files[0]; e.target.value = ''; if (f) load(f); }, parts = useMemo(() => (p ? X.partsIn(p) : []), [p]), many = parts.length > 1 || parts[0]?.id === 'plan', on = parts.filter(x => x.fresh && !off.includes(x.id)).map(x => x.id);
   const add = async () => {
@@ -52,9 +58,11 @@ export function ImportSheet({ file: given }) {
   };
   const fresh = p && !many ? X.news(p) : [], needs = many && on.length === 0;
   return html`<${Sheet} title="Import" foot=${p && html`<${Btn} cls="full" disabled=${busy || needs} onClick=${add}>${!many && !parts[0].fresh ? 'Open it' : 'Add to my app'}<//>`}>
-    ${!p && html`<p class="soft">Add something that was exported from GymTracker: workouts, programs, recipes, foods, meal plans, lists or logs. A backup works too, if you only want some parts of it.</p><p class="soft" style="margin-top:8px">Is it in another app, a spreadsheet or your notes? <button type="button" class="link" style="min-height:0" onClick=${() => nav.sheet('prompt')}>Let a chatbot turn it into a file</button> first.</p>`}
-    <label class="btn line full" style="cursor:pointer;margin-top:14px"><${Icon} n="upload" s=${22} /><span>${p ? 'Choose another file' : 'Choose a file'}</span><input type="file" id="import-file" accept=".json,.txt,application/json,text/plain" class="sr" onChange=${file} /></label>
-    ${!p && html`<label class="f"><span>Or paste the text</span><textarea id="import-text" rows="3" value=${text} placeholder="Starts with {" onInput=${e => load(e.target.value)}></textarea></label>`}
+    ${!p && !link && html`<p class="soft">Add something that was exported from GymTracker: workouts, programs, recipes, foods, meal plans, lists or logs. A backup works too, if you only want some parts of it.</p><p class="soft" style="margin-top:8px">Is it in another app, a spreadsheet or your notes? <button type="button" class="link" style="min-height:0" onClick=${() => nav.sheet('prompt')}>Let a chatbot turn it into a file</button> first.</p>`}
+    ${link && html`<${InTheBrowser} />`}
+    ${!link && html`<${Btn} kind="line" cls="full" icon="qr" style="margin-top:14px" onClick=${() => nav.sheet('scan', { qr: true, title: 'Scan a QR code', onCode: load })}>${p ? 'Scan another code' : 'Scan a QR code'}<//>`}
+    ${!link && html`<label class="btn line full" style="cursor:pointer;margin-top:10px"><${Icon} n="upload" s=${22} /><span>${p ? 'Choose another file' : 'Choose a file'}</span><input type="file" id="import-file" accept=".json,.txt,application/json,text/plain" class="sr" onChange=${file} /></label>`}
+    ${!p && !link && html`<label class="f"><span>Or paste the text</span><textarea id="import-text" rows="3" value=${text} placeholder="Starts with {" onInput=${e => load(e.target.value)}></textarea></label>`}
     ${busy && !p && html`<${Busy} text="Reading the file" />`}
     ${err && (fix ? html`<${Notes} ...${fix} error=${err} />` : html`<p class="cue" role="alert" style="background:var(--mat)">${err}</p>`)}
     ${p && html`<div class="cue" role="status"><b style="font-size:18px;font-stretch:108%">${p.name}</b><p style="font-weight:460;margin-top:2px">${X.summary(p) || (many ? 'You already have everything in it.' : `Nothing new: you already have ${parts[0]?.n > 1 && WHAT[parts[0].id] ? `these ${plural(parts[0].n, WHAT[parts[0].id])}` : `this ${WHAT[parts[0]?.id] || 'one'}`}.`)}</p>${!many && p.workouts.map(w => html`<p class="small" style="font-weight:460;margin-top:6px"><b>${w.name}</b>: ${plural(w.items.length, 'exercise')}</p>`)}${!many && p.recipes.map(r => html`<p class="small" style="font-weight:460;margin-top:6px"><b>${r.name}</b>: ${plural(r.items.length, 'ingredient')}, ${plural(r.serves, 'portion')}</p>`)}${fresh.length > 0 && html`<p class="small" style="font-weight:460;margin-top:6px"><b>New for you</b>: ${fresh.join(', ')}</p>`}</div>`}
@@ -63,6 +71,9 @@ export function ImportSheet({ file: given }) {
     ${p?.notes?.length > 0 && html`<${Notes} list=${p.notes} />`}
     ${p?.backup && html`<p class="small soft gap">This only adds to what you have. To go back to everything as it was in the backup, use Restore in Settings.</p>`}<//>`;
 }
+
+// The camera of a phone opens these codes in the browser. Whoever has the app wants it there, and an iPhone keeps the two apart.
+const InTheBrowser = () => (I.installed() || phone.android ? null : html`<p class="cue"><b>Is GymTracker on this phone already?</b> Then open it there, tap Import and scan the code again. What you add here stays in this browser.</p>`);
 
 // ---------- Data from somewhere else, with the help of a chatbot ----------
 const parts = { on: GROUPS.map(g => g[0]) };                                     // What the prompt explains, until the app is closed

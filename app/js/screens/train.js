@@ -10,7 +10,6 @@ import { MUSCLES } from '../data/exercises.js';
 import { ExerciseBrowser } from './exercises.js';
 import { Plan } from './programs.js';
 import { SessionRow } from './today.js';
-import { Place } from './gyms.js';
 
 let lastTab = 'workouts';
 export const openTrain = t => { lastTab = t; S.changed(); nav.tab('train'); };                // Straight to one of its three parts
@@ -35,7 +34,7 @@ function lists(order) {
 }
 function Workouts() {
   const { plan, active, mine, ready } = lists();
-  return html`<div class="pad" style="padding-top:14px"><${Place} cls="top" /><${Btn} cls="full" icon="plus" onClick=${() => start({ name: 'Workout' })}>Start an empty workout<//><p class="small soft" style="margin-top:8px">Add exercises as you go, and save it as a plan at the end if you like it.</p>
+  return html`<div class="pad" style="padding-top:14px"><${Btn} cls="full" icon="plus" onClick=${() => start({ name: 'Workout' })}>Start an empty workout<//><p class="small soft" style="margin-top:8px">Add exercises as you go, and save it as a plan at the end if you like it.</p>
       <div class="btns" style="margin-top:14px"><${Btn} kind="mat" cls="sm" icon="edit" disabled=${!active.length && !mine.length} onClick=${() => nav.go('workouts-edit')}>Edit<//><${Btn} kind="mat" cls="sm" onClick=${() => nav.sheet('import')}>Import<//><${Btn} kind="line" cls="sm" icon="plus" onClick=${newWorkout}>New<//></div></div>
     ${active.length > 0 && html`<${Sec} title="Active workouts" right=${html`<button type="button" class="link small" onClick=${() => openTrain('plan')}>${plan}</button>`}><ul>${active.map(x => html`<li key=${x.w.id}><${WorkoutRow} ...${x} /></li>`)}</ul><//>`}
     ${(mine.length > 0 || !active.length) && html`<${Sec} title=${active.length ? 'Your other workouts' : 'Your workouts'}>

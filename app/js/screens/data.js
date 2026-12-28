@@ -13,12 +13,13 @@ export const sizeText = b => (b < 1e5 ? `${Math.max(1, Math.round(b / 1000))} kB
 export const when = t => `${fmtFull(t)}, ${fmtClock(t)}`;
 
 // Where a finished file goes. It is made before you get to choose, because phones only allow sharing right after a tap.
-export function HandOver({ name, title, file, onDone }) {
+// second: something else on the sheet is the main button
+export function HandOver({ name, title, file, onDone, second }) {
   const can = sendsAs(name), [failed, setFailed] = useState(false), done = how => () => how().then(ok => ok !== false && onDone?.()).catch(e => { setFailed(true); nav.toast(e.message); });
   const send = done(() => sendFile(name, file, title)), save = done(() => saveFile(name, file, file.type).catch(e => { throw new Error(saveProblem(e)); }));
   // An app on an iPhone's home screen has no downloads. There the share sheet does both, with "Save to Files".
-  if (can && isApple && !failed) return html`<${Btn} cls="full" icon="iosShare" disabled=${!file} onClick=${send}>Save or send<//>`;
-  return html`<div style="display:grid;gap:10px"><${Btn} cls="full" icon="download" disabled=${!file} onClick=${save}>Save to this device<//>${can && html`<${Btn} kind="line" cls="full" icon="upload" disabled=${!file} onClick=${send}>Send it<//>`}</div>`;
+  if (can && isApple && !failed) return html`<${Btn} kind=${second ? 'line' : 'main'} cls="full" icon="iosShare" disabled=${!file} onClick=${send}>Save or send<//>`;
+  return html`<div style="display:grid;gap:10px"><${Btn} kind=${second ? 'line' : 'main'} cls="full" icon="download" disabled=${!file} onClick=${save}>Save to this device<//>${can && html`<${Btn} kind="line" cls="full" icon="upload" disabled=${!file} onClick=${send}>Send it<//>`}</div>`;
 }
 // A finished file on a sheet of its own. make returns the content.
 export function FileSheet({ title, text, name, type, make }) {

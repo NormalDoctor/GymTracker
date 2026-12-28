@@ -1,4 +1,4 @@
-// The Food tab: the day's log, the week's plan, recipes and foods.
+// The Food tab: the day's log, your supplements, the week's plan, recipes and foods.
 import { html, useEffect, useRef, useState } from '../vendor/preact-htm.js';
 import * as S from '../store.js';
 import * as F from '../lib/food.js';
@@ -13,20 +13,20 @@ import { at as placed, mealMenu } from './move.js';
 import { openProgress } from './progress.js';
 import { showStats } from './stats.js';
 import { PriceOfDay } from './prices.js';
-import { Supps } from './supps.js';
+import { Stack, tookOn } from './supps.js';
 
 // Which part and which day is open. No date means today, so the page moves on at midnight.
 const at = { tab: 'day', date: null };
 export const theDay = () => at.date || ymd();
 const show = patch => { Object.assign(at, patch); if (at.date === ymd()) at.date = null; S.changed(); };
-export function openDay(date) { at.date = date === ymd() ? null : date; openFood('day'); }
+export function openDay(date, tab = 'day') { at.date = date === ymd() ? null : date; openFood(tab); }
 export function openFood(tab) { at.tab = tab; if (nav.currentTab() === 'meals' && nav.getStack().length === 2) { S.changed(); window.scrollTo(0, 0); } else nav.tab('meals'); }
 
 export function Food() {
   S.useData();
-  const tabs = [['day', 'Day'], S.feature('planner') && ['plan', 'Plan'], ['recipes', 'Recipes'], ['foods', 'Foods']].filter(Boolean), cur = tabs.some(t => t[0] === at.tab) ? at.tab : 'day';
+  const tabs = [['day', 'Day'], S.feature('supps') && ['stack', 'Stack'], S.feature('planner') && ['plan', 'Plan'], ['recipes', 'Recipes'], ['foods', 'Foods']].filter(Boolean), cur = tabs.some(t => t[0] === at.tab) ? at.tab : 'day';
   return html`<div class="screen"><div style="padding-top:calc(14px + env(safe-area-inset-top, 0px))"><${Words} label="Food" value=${cur} onChange=${v => { show({ tab: v }); window.scrollTo(0, 0); }} options=${tabs} /></div>
-    ${cur === 'day' ? html`<${Day} date=${theDay()} />` : cur === 'plan' ? html`<${Plan} />` : cur === 'recipes' ? html`<${Recipes} />` : html`<${Foods} />`}</div>`;
+    ${cur === 'day' ? html`<${Day} date=${theDay()} />` : cur === 'stack' ? html`<${Stack} date=${theDay()} head=${html`<${DayHead} date=${theDay()} of=${tookOn} />`} />` : cur === 'plan' ? html`<${Plan} />` : cur === 'recipes' ? html`<${Recipes} />` : html`<${Foods} />`}</div>`;
 }
 function Foods() {
   return html`<${FoodBrowser} browse onTap=${x => nav.go('food', { id: x.f })} onCreate=${(name, brand) => nav.go('food-edit', { name, brand })} />`;
@@ -37,22 +37,28 @@ export const dayTitle = date => { const n = Math.round((fromYmd(date) - fromYmd(
 export const add = (date, meal, plan) => nav.sheet('add-food', { date, meal, plan });
 const undoable = (list, text) => { S.removeMany('meals', list.map(e => e.id)); nav.toast(text, ['Undo', () => S.saveMany('meals', list)]); };
 
+// The week and the day you are looking at, with ways to another one
+function DayHead({ date, of, menu }) {
+  const title = dayTitle(date), step = d => show({ date: ymd(addDays(fromYmd(date), d)) });
+  return html`<${WeekStrip} date=${date} of=${of} onPick=${d => show({ date: d })} />
+    <div class="dayhead"><${IconBtn} n="left" label="Previous day" onClick=${() => step(-1)} /><label class="grow"><b>${title || fmtLong(fromYmd(date)).replace(/^\w+,? /, m => m)}</b>${title && html`<span class="soft small">${fmtLong(fromYmd(date))}</span>`}<input type="date" id="day-pick" aria-label="Choose a day" value=${date} onChange=${e => e.target.value && show({ date: e.target.value })} /></label><${IconBtn} n="right" label="Next day" onClick=${() => step(1)} />${menu && html`<${IconBtn} n="more" label="More" onClick=${menu} />`}</div>`;
+}
+
 function Day({ date }) {
-  const t = F.dayTotals(date), g = F.targets(date), future = F.isFuture(date), n = future ? t.planned : t.n, left = (g.kcal || 0) - n.kcal, yesterday = ymd(addDays(fromYmd(date), -1)), had = S.mealsOn(yesterday).filter(e => !e.plan), title = dayTitle(date), step = d => show({ date: ymd(addDays(fromYmd(date), d)) });
+  const t = F.dayTotals(date), g = F.targets(date), future = F.isFuture(date), n = future ? t.planned : t.n, left = (g.kcal || 0) - n.kcal, yesterday = ymd(addDays(fromYmd(date), -1)), had = S.mealsOn(yesterday).filter(e => !e.plan), title = dayTitle(date);
   const all = F.mealsList(date), late = m => m.id === 'snacks' || m.id === '*', main = all.filter(m => !late(m)), rest = all.filter(late), more = F.nextMeal(date), sec = m => html`<${Meal} key=${m.id} m=${m} date=${date} had=${had.filter(e => F.inMeal(e, m.id))} />`;
   const menu = () => openMenu(title || fmtLong(fromYmd(date)), [
     had.length > 0 && ['copy', `Copy everything from ${dayTitle(yesterday)?.toLowerCase() || fmtShort(fromYmd(yesterday))}`, () => copyAll(had, date)],
     t.list.length > 0 && ['calendar', 'Copy this day to other days', () => nav.sheet('copy-to', { date })], t.list.length > 0 && ['range', 'Move or swap this day', () => nav.sheet('move-day', { date })],
     !future && ['chart', 'Statistics', () => { showStats({ kind: 'week', date }); openProgress('food'); }, false, 'Averages, vitamins and what stands out'], ['target', 'Daily targets', () => nav.go('targets')], ['edit', 'Change your meals', () => nav.sheet('meal-setup'), false, 'Other names or numbers, snacks on or off'],
     t.list.length > 0 && ['trash', 'Clear this day', async () => { if (await nav.ask({ title: 'Clear this day?', body: `${plural(t.list.length, 'entry', 'entries')} will be removed.`, ok: 'Clear', bad: true })) undoable(t.list, 'Day cleared.'); }, true]]);
-  return html`<${WeekStrip} date=${date} onPick=${d => show({ date: d })} />
-    <div class="dayhead"><${IconBtn} n="left" label="Previous day" onClick=${() => step(-1)} /><label class="grow"><b>${title || fmtLong(fromYmd(date)).replace(/^\w+,? /, m => m)}</b>${title && html`<span class="soft small">${fmtLong(fromYmd(date))}</span>`}<input type="date" id="day-pick" aria-label="Choose a day" value=${date} onChange=${e => e.target.value && show({ date: e.target.value })} /></label><${IconBtn} n="right" label="Next day" onClick=${() => step(1)} /><${IconBtn} n="more" label="More" onClick=${menu} /></div>
+  return html`<${DayHead} date=${date} menu=${menu} />
     <div class="pad energy"><div class="flex" style="align-items:flex-end"><p class="grow"><b class="huge">${big(n.kcal)}<small> kcal${future ? ' planned' : ''}</small></b></p>${g.set ? html`<button type="button" class="right goalbtn" onClick=${() => nav.go('targets')}><b>${left >= 0 ? `${big(left)} left` : `${big(-left)} over`}</b><span class="soft small">of ${big(g.kcal)}</span></button>` : html`<${Btn} kind="line" cls="sm" onClick=${() => nav.go('targets')}>Set targets<//>`}</div>
       <button type="button" class="barbtn" aria-label="Open all nutrients" onClick=${() => nav.go('nutrients', { date })}><${EnergyBar} n=${n} target=${g.kcal} planned=${future ? null : t.planned} /></button>
       <${Macros} n=${n} t=${g} onPick=${k => nav.go('nutrient', { k, date })} />
       <div class="flex" style="margin-top:4px"><p class="small soft grow">${g.extra ? `Training day: ${g.extra} g more carbs.` : t.planned.kcal > 0 && !future ? `${big(t.planned.kcal)} kcal more planned.` : 'A full plate is 100 kcal.'}</p><button type="button" class="link small" onClick=${() => nav.go('nutrients', { date })}>Vitamins and more</button></div></div>
     ${main.map(sec)}${more && html`<section class="sec nextmeal"><button type="button" onClick=${() => add(date, more.id)}><${Icon} n="plus" s=${22} /><span>${more.name}</span></button></section>`}${rest.map(sec)}
-    ${S.feature('water') && !future && html`<${Water} date=${date} goal=${g.water} />`}${!future && html`<${Supps} date=${date} /><${PriceOfDay} date=${date} />`}`;
+    ${S.feature('water') && !future && html`<${Water} date=${date} goal=${g.water} />`}${!future && html`<${PriceOfDay} date=${date} />`}`;
 }
 export function copyAll(list, date, meal, plan) { const made = list.map(e => F.copyTo(e, date, meal, plan)); S.saveMany('meals', made); nav.toast(`${plural(made.length, 'item')} copied.`, ['Undo', () => S.removeMany('meals', made.map(e => e.id))]); }
 

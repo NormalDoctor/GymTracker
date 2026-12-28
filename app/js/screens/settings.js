@@ -3,7 +3,7 @@ import { html } from '../vendor/preact-htm.js';
 import * as S from '../store.js';
 import * as T from '../lib/train.js';
 import * as nav from '../nav.js';
-import { Btn, Chip, Row, Sec, Seg, Sheet, Stepper, Toggle, Top } from '../ui.js';
+import { Btn, Row, Sec, Seg, Sheet, Stepper, Toggle, Top } from '../ui.js';
 import { YourData, deleteEverything } from './data.js';
 import { Help, TheApp } from './about.js';
 import { Extras } from './android.js';
@@ -13,7 +13,7 @@ import { targets } from '../lib/food.js';
 import { SnackSwitch } from './meals.js';
 import { GymSettings } from './gyms.js';
 import { FEATURES } from './setup.js';
-import { big, plural, trim } from '../lib/util.js';
+import { big, plural } from '../lib/util.js';
 import { restOver, unlockSound } from '../lib/alerts.js';
 import { addFoodSample, addSample } from '../data/sample.js';
 import * as P from '../lib/prices.js';
@@ -35,8 +35,7 @@ export function Settings() {
     <${Sec} title="Food"><${Row} onClick=${() => nav.sheet('meal-setup')} title="Your meals" sub=${mealsText()} chevron /><${SnackSwitch} /><${Row} onClick=${() => nav.go('targets')} title="Daily targets" sub=${targets().set ? `${big(targets().kcal)} kcal, ${targets().p} g protein` : 'Not set yet'} chevron />${s.features.water && html`<div class="f side"><span>Size of a glass</span><${Stepper} label="Size of a glass" value=${s.glass} min=${50} max=${1000} step=${50} unit="ml" onChange=${v => set({ glass: v })} /></div>`}<//>
     <${Sec} title="Units and equipment">${s.features.prices && html`<${Row} onClick=${() => nav.sheet('currency')} title="Currency" sub=${`${P.currency()}, ${P.sign()}`} chevron />`}
       <div class="f" style="margin-top:8px"><span>Weights in</span><${Seg} label="Unit" value=${s.unit} onChange=${v => set({ unit: v })} options=${[['kg', 'Kilograms'], ['lb', 'Pounds']]} /></div>
-      <${GymSettings} single=${html`<div class="f side"><span>Empty barbell</span><${Stepper} label="Empty barbell" value=${s.bar} min=${5} max=${30} step=${2.5} unit="kg" onChange=${v => set({ bar: v })} /></div>
-      <div class="f"><span>Plates in your gym (kg)</span><div class="chips wrap" style="margin:0;padding:0">${[25, 20, 15, 10, 5, 2.5, 2, 1.25, 1, 0.5].map(p => html`<${Chip} key=${p} on=${s.plates.includes(p)} onClick=${() => set({ plates: s.plates.includes(p) ? s.plates.filter(x => x !== p) : [...s.plates, p] })}>${trim(p)}<//>`)}</div></div>`} /><//>
+      <${GymSettings} /><//>
     <${Sec} title="Look and language">
       <div class="f" style="margin-top:8px"><span>Appearance</span><${Seg} label="Appearance" value=${s.theme} onChange=${v => set({ theme: v })} options=${[['system', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']]} /></div>
       <div style="margin-top:8px"><${Toggle} on=${s.showPl} onChange=${v => set({ showPl: v })} title="Show Polish names" sub="Under the English name of exercises, foods and recipes. Search always understands both, with or without accents." /></div><//>

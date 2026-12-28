@@ -8,8 +8,9 @@
 //   last line    {"end":true}, which shows that nothing was cut off
 import * as S from './store.js';
 import * as db from './db.js';
+import * as G from './lib/gyms.js';
 import { BUILD, VERSION } from './version.js';
-import { big, plural, ymd } from './lib/util.js';
+import { big, fold, plural, ymd } from './lib/util.js';
 
 const LOG = db.STORES.filter(n => n !== 'photos');
 const asData = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
@@ -109,15 +110,29 @@ export async function restore(b) {
   if (b.at) S.setKV('lastBackup', b.at);
   return copy;
 }
+// Single values: taken over when there is none here, and put together where they are lists of their own. In those, what you have stays as it is.
+const TAKE = ['targets', 'targetLog', 'body', 'weightGoal', 'activeProgram', 'myWeek', 'order', 'prices', 'supps', 'machines'];
+const JOIN = {
+  prices: (theirs, mine) => ({ ...theirs, ...mine }),
+  machines: (theirs, mine) => { const out = { ...theirs, ...mine }; for (const ex in theirs) if (mine[ex]) out[ex] = { ...theirs[ex], ...mine[ex] }; return out; },
+  supps: (theirs, mine) => [...mine, ...theirs.filter(x => !mine.some(s => s.id === x.id || fold(s.name) === fold(x.name)))],
+};
+// Their gyms are matched with the ones here first, because workouts and setups say which gym they belong to. One without it belongs to the first.
+function withGyms(kv, sessions) {
+  const was = G.all()[0].id, to = G.merge(kv.find(o => o.id === 'gyms')?.value), home = G.all()[0].id, at = id => to[id || ''] || id, mine = S.getKV('machines');
+  const move = (m, to) => Object.fromEntries(Object.entries(m).map(([ex, { '': old, ...l }]) => [ex, { ...(old ? { [to('')]: old } : {}), ...Object.fromEntries(Object.entries(l).map(([id, v]) => [to(id), v])) }]));
+  if (mine) S.setKV('machines', move(mine, id => (!id || id === was ? home : id)));
+  return { kv: kv.map(o => (o.id === 'machines' && o.value ? { ...o, value: move(o.value, at) } : o)), sessions: sessions.map(s => { const { gym, ...rest } = s, g = at(gym); return g === home ? rest : { ...rest, gym: g }; }) };
+}
 // Adds what is missing here. Where both have the same thing, the one changed last wins. Your settings stay.
 export async function combine(b) {
   if (b.schema !== S.SCHEMA) throw new Error('This backup is from an older version, so it can only replace what is here.');
   const copy = await keepCopy('restore'), waits = [db.addPhotos(b.photos)];
-  let added = 0;
+  let added = 0; const their = { ...b.data, ...withGyms(b.data.kv, b.data.sessions) };
   for (const n of LOG) {
     if (n === 'plans') continue;                                    // Not used any more
-    if (n === 'kv') { for (const o of b.data.kv) if (o.id === 'prices' && S.getKV('prices')) S.setKV('prices', { ...o.value, ...S.getKV('prices') }); else if (['targets', 'targetLog', 'body', 'weightGoal', 'activeProgram', 'myWeek', 'order', 'gyms', 'prices', 'supps'].includes(o.id) && S.getKV(o.id) == null) S.setKV(o.id, o.value); continue; }
-    const mine = new Map(S.rows(n).map(o => [o.id, o])), list = b.data[n].filter(o => { const x = mine.get(o.id); return !x || (o.updated || 0) > (x.updated || 0); });
+    if (n === 'kv') { for (const { id, value } of their.kv) { const mine = S.getKV(id); if (mine == null ? TAKE.includes(id) : JOIN[id]) S.setKV(id, mine == null ? value : JOIN[id](value, mine)); } continue; }
+    const mine = new Map(S.rows(n).map(o => [o.id, o])), list = their[n].filter(o => { const x = mine.get(o.id); return !x || (o.updated || 0) > (x.updated || 0); });
     added += list.length; if (list.length) waits.push(S.saveMany(n, list));
   }
   await Promise.all(waits);

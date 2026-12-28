@@ -13,9 +13,9 @@ export const DEFAULTS = {
   remindBackup: true,
   // Only used by the Android app
   alarm: true, alarmLong: false, overLock: false, autoBackup: { every: 7, photos: true },
-  remind: { train: { on: false, at: 1080, days: [0, 2, 4], plan: true }, weigh: { on: false, at: 420, days: [0, 1, 2, 3, 4, 5, 6] }, food: { on: false, at: 1230, days: [0, 1, 2, 3, 4, 5, 6] }, supps: { on: false, at: 480, days: [0, 1, 2, 3, 4, 5, 6] } },
+  remind: { train: { on: false, at: 1080, days: [0, 2, 4], plan: true }, weigh: { on: false, at: 420, days: [0, 1, 2, 3, 4, 5, 6] }, food: { on: false, at: 1230, days: [0, 1, 2, 3, 4, 5, 6] }, supps: { on: false, at: 1200, days: [0, 1, 2, 3, 4, 5, 6] } },
   prev: 'plan', goal: 4, bar: 20, plates: [25, 20, 15, 10, 5, 2.5, 1.25], showPl: true,
-  features: { suggestions: true, programs: true, similar: true, gyms: true, rpe: false, planner: true, prices: true, water: true, supps: true, weight: true, bodybar: false, recap: true },
+  features: { suggestions: true, reach: true, programs: true, similar: true, machine: true, rpe: false, planner: true, prices: true, water: true, supps: true, weight: true, bodybar: false, recap: true },
   meals: [{ id: 'breakfast', name: 'Breakfast' }, { id: 'lunch', name: 'Lunch' }, { id: 'dinner', name: 'Dinner' }, { id: 'snacks', name: 'Snacks' }], glass: 250,
   ready: { workouts: true, programs: true, exercises: true, recipes: true, foods: true },             // Show the ready-made ones?
 };
@@ -30,14 +30,14 @@ let version = 0, queued = false;
 
 // ---------- Answers worked out from the data are kept until something they depend on changes ----------
 // Every store has a counter that goes up with each change. An answer is still good while the counters it depends on add up to the same.
-const rev = Object.fromEntries([...ALL, 'kv', 'settings'].map(n => [n, 0])), kept = new Map();
+const rev = Object.fromEntries([...ALL, 'kv', 'settings', 'gyms'].map(n => [n, 0])), kept = new Map();
 export function keep(key, on, make, at = 0) {
   for (const n of on) at += rev[n];
   const x = kept.get(key); if (x && x.at === at) return x.value;
   const value = make(); if (kept.size > 30000) kept.clear();
   kept.set(key, { at, value }); return value;
 }
-export const fromHistory = (key, make) => keep('h:' + key, ['sessions', 'exercises'], make);         // From finished workouts
+export const fromHistory = (key, make) => keep('h:' + key, ['sessions', 'exercises', 'gyms'], make); // From finished workouts, and where they were
 export const fromMeals = (key, make) => keep('m:' + key, ['meals', 'days', 'foods', 'recipes'], make); // From logged meals
 // From what is logged on one day. Changing today leaves the answers for all other days alone.
 export const fromDay = (date, key, make) => keep(`${key}:${date}`, ['foods', 'recipes'], make, dayRev.get(date) || 0);
@@ -104,17 +104,21 @@ export async function reload() {
   for (const n of ALL) for (const o of data[n]) maps[n].set(o.id, o);
   for (const e of maps.meals.values()) { let d = byDay.get(e.date); if (!d) byDay.set(e.date, d = new Map()); d.set(e.id, e); }
   for (const o of data.kv) kv.set(o.id, o.value);
-  changed(...ALL, 'kv', 'settings');
+  changed(...ALL, 'kv', 'settings', 'gyms');
 }
 
 // ---------- Settings and single values ----------
-export const settings = () => keep('settings', ['settings'], () => { const s = kv.get('settings') || {}; return { ...DEFAULTS, ...s, features: { ...DEFAULTS.features, ...(s.features || {}) }, ready: { ...DEFAULTS.ready, ...(s.ready || {}) }, remind: { ...DEFAULTS.remind, ...(s.remind || {}) } }; });
+// The reminder for supplements started with 8 in the morning up to 1.0.1. Whoever never switched it on gets the evening instead.
+const evening = r => (r.supps.at === 480 && !r.supps.on && !r.supps.own ? { ...r, supps: { ...r.supps, at: DEFAULTS.remind.supps.at } } : r);
+export const settings = () => keep('settings', ['settings'], () => { const s = kv.get('settings') || {}; return { ...DEFAULTS, ...s, features: { ...DEFAULTS.features, ...(s.features || {}) }, ready: { ...DEFAULTS.ready, ...(s.ready || {}) }, remind: evening({ ...DEFAULTS.remind, ...(s.remind || {}) }) }; });
 export const feature = name => settings().features[name];
 export function setSetting(patch) { setKV('settings', { ...settings(), ...patch }); }
 export const getKV = key => kv.get(key);
+const places = g => JSON.stringify([g?.list, g?.groups]);           // Which gym you are in right now changes nothing about your history
 export function setKV(key, value) {
+  const moved = key === 'gyms' && places(kv.get(key)) !== places(value);
   if (value == null) { kv.delete(key); db.del('kv', key).catch(quiet); } else { kv.set(key, value); db.put('kv', { id: key, value }).catch(quiet); }
-  changed('kv', ...(key === 'settings' ? ['settings'] : []));
+  changed('kv', ...(key === 'settings' ? ['settings'] : moved ? ['gyms'] : []));
 }
 
 // Set while your last changes could not be saved. The app shows it on every screen, with a button to try again.

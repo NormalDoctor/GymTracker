@@ -23,7 +23,9 @@ export function Row({ onClick, left, title, sub, right, chevron, cls, ...p }) {
 }
 export function Words({ value, options, onChange, small, label }) {
   const move = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = options.findIndex(o => o[0] === value), n = options[(i + d + options.length) % options.length][0]; onChange(n); const row = e.currentTarget; requestAnimationFrame(() => row.querySelector('[aria-selected=true]')?.focus()); };
-  return html`<div class=${cx('words', small && 'sm')} role="tablist" aria-label=${label} onKeyDown=${move}>${options.map(([v, t]) => html`<button type="button" role="tab" key=${v} aria-selected=${v === value} tabindex=${v === value ? 0 : -1} onClick=${() => onChange(v)}>${t}</button>`)}</div>`;
+  // With large letters they may need more than the width of the phone. Then the chosen one comes into view
+  const row = useRef(); useLayoutEffect(() => { const r = row.current, b = r.querySelector('[aria-selected=true]'); if (b && r.scrollWidth > r.clientWidth) r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; }, [value]);
+  return html`<div class=${cx('words', small && 'sm', options.length > 4 && 'five')} role="tablist" aria-label=${label} ref=${row} onKeyDown=${move}>${options.map(([v, t]) => html`<button type="button" role="tab" key=${v} aria-selected=${v === value} tabindex=${v === value ? 0 : -1} onClick=${() => onChange(v)}>${t}</button>`)}</div>`;
 }
 export function Seg({ value, options, onChange, label }) {
   return html`<div class="seg" role="radiogroup" aria-label=${label}>${options.map(([v, t]) => html`<button type="button" role="radio" key=${v} aria-checked=${v === value} onClick=${() => onChange(v)}>${t}</button>`)}</div>`;
@@ -81,7 +83,7 @@ export function Body({ side = 'front', values = {}, box, onPick, label, sel }) {
   const x = side === 'back' ? 724 : 0, vb = box ? box.replace(/^\S+/, v => +v + x) : `${x + 40} 82 644 1276`, id = side[0];
   return html`<svg viewBox=${vb} role=${label ? 'img' : null} aria-label=${label} aria-hidden=${label ? null : 'true'}>
     ${side === 'front' && html`<defs><clipPath id="dl-i"><path d="M252 290L214 410H300V290Z" /></clipPath><clipPath id="dl-o"><path d="M250 290L212 410H180V290Z" /></clipPath><clipPath id="dr-i"><path d="M477 290L515 410H430V290Z" /></clipPath><clipPath id="dr-o"><path d="M479 290L517 410H550V290Z" /></clipPath></defs>`}
-    ${BODY[side].map(([m, d, clip], i) => html`<path key=${id + i} d=${d} clip-path=${clip ? `url(#${clip})` : null} fill=${`var(--map${m ? Math.min(5, Math.round(values[m] || 0)) : 0})`} stroke=${m && sel === m ? 'var(--ink)' : 'none'} stroke-width="5" style=${onPick && m ? 'cursor:pointer' : null} onClick=${onPick && m ? () => onPick(m) : null} />`)}
+    ${BODY[side].map(([m, d, clip], i) => html`<path key=${id + i} data-m=${onPick && m ? m : null} d=${d} clip-path=${clip ? `url(#${clip})` : null} fill=${`var(--map${m ? Math.min(5, Math.round(values[m] || 0)) : 0})`} stroke=${m && sel === m ? 'var(--ink)' : 'none'} stroke-width="5" style=${onPick && m ? 'cursor:pointer' : null} onClick=${onPick && m ? () => onPick(m) : null} />`)}
   </svg>`;
 }
 export const Bodies = ({ values, h = 210, onPick, sel, label }) => html`<div class="bodies" style=${{ height: h + 'px' }}><${Body} side="front" values=${values} onPick=${onPick} sel=${sel} label=${label} /><${Body} side="back" values=${values} onPick=${onPick} sel=${sel} /></div>`;

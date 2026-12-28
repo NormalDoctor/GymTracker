@@ -89,10 +89,12 @@ jobs:
       - name: Try the app
         run: |
           case ${{ matrix.test }} in final) A=apk/GymTracker.apk ;; update) A=apk/before.apk ;; *) A=apk/test.apk ;; esac
-          adb install -r "$A"; adb logcat -c || true
+          adb install -r "$A"; adb logcat -c || true; (nohup adb logcat -v time '*:W' > "$OUT/warnings.txt" 2>&1 &)
           APK=$A NEW=apk/GymTracker.apk timeout 1200 node android/test/${{ matrix.test }}.mjs 2>&1 | tee "$OUT/test.txt" || true
       - if: always()
-        run: cp /tmp/emulator.txt "$OUT/" 2>/dev/null || true
+        run: |                                                       # Did the simulated phone itself give up? Then it says why
+          cp /tmp/emulator.txt "$OUT/" 2>/dev/null || true
+          pgrep -f 'avd phone' > /dev/null || { echo "The simulated phone is gone."; free -m; sudo dmesg | tail -25; } 2>&1 | tee -a "$OUT/emulator.txt"
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: "test-${{ matrix.test }}-${{ matrix.api }}-${{ matrix.kind }}", path: out }
