@@ -43,7 +43,7 @@ function StackBar({ date, list }) {
 }
 const words = l => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : l[0] || '');
 const whenText = s => { const often = s.times === 2 ? ', twice a day' : s.times > 2 ? `, ${s.times} times a day` : ''; return (s.when === 'train' ? 'On training days' : s.when === 'days' && s.days.length < 7 ? words(s.days.map(d => DOW[d])) : 'Every day') + often; };
-const pauseText = ([from, to]) => (to ? `Paused until ${fmtShort(fromYmd(to))}` : `Paused since ${fmtShort(fromYmd(from))}`);
+const pauseText = ([from, to]) => (to ? `Paused, starts again on ${fmtShort(fromYmd(plus(to, 1)))}` : `Paused since ${fmtShort(fromYmd(from))}`);
 const edit = p => nav.sheet('supp', p);
 
 export function Stack({ date, head }) {
@@ -73,7 +73,7 @@ function WeekPlan({ date, list }) {
 }
 function Reminder() {
   const r = remindOf('supps'), quiet = X.list().filter(s => X.quiet(s) && !X.pauseOn(s)).map(s => s.name);
-  return html`<${Row} cls="last" onClick=${() => nav.go('reminders')} title=${r.on ? `At ${clock(r.at)}` : 'Off'} sub=${r.on && !phone.info.notify ? 'Your phone doesn\'t let GymTracker show notifications. Tap to allow it' : r.on ? `Only if something is still open${quiet.length ? `. Without ${words(quiet)}` : ''}` : `Your phone can remind you at ${clock(r.at)} of what is still open`} chevron />`;
+  return html`<${Row} cls="last" onClick=${() => nav.go('reminders', { at: 'supps' })} title=${r.on ? `At ${clock(r.at)}` : 'Off'} sub=${r.on && !phone.info.notify ? 'Your phone doesn\'t let GymTracker show notifications. Tap to allow it' : r.on ? `Only if something is still open${quiet.length ? `. Without ${words(quiet)}` : ''}` : `Your phone can remind you at ${clock(r.at)} of what is still open`} chevron />`;
 }
 
 // ---------- Adding and changing one ----------
@@ -85,7 +85,7 @@ export function SuppEdit({ id, name }) {
   const pick = n => up({ name: n, n: d.n.length ? d.n : given(n) }), row = (i, p) => up({ n: d.n.map((x, k) => (k === i ? p(x) : x)) }), r = remindOf('supps');
   const save = () => {
     const { paused, until, ...x } = d;
-    nav.back(() => { const now = X.save({ ...(was || {}), ...x, name: d.name.trim(), dose: d.dose.trim(), n: Object.fromEntries(d.n.map(([k, v]) => [k, parseNum(v)]).filter(y => y[0] && y[1] > 0)), ...(was && (off || paused) ? { off: X.pauses(was, paused, until) } : {}) }); if (!X.quiet(now)) offerReminder(); });
+    nav.back(() => { const now = X.save({ ...(was || {}), ...x, name: d.name.trim(), dose: d.dose.trim(), n: Object.fromEntries(d.n.map(([k, v]) => [k, parseNum(v)]).filter(y => y[0] && y[1] > 0)), ...(was && (off || paused) ? { off: X.pauses(was, paused, until) } : {}) }); if (!X.quiet(now) && !X.pauseOn(now)) offerReminder(); });
   };
   const gone = () => nav.back(() => { const list = S.getKV('supps'); X.remove(id); nav.toast(`${was.name} removed.`, ['Undo', () => S.setKV('supps', list)]); });
   return html`<${Sheet} title=${was ? 'Edit' : 'Add a supplement'} tall foot=${html`<${Btn} cls="full" disabled=${!ok} onClick=${save}>Save<//>`}>
@@ -98,6 +98,6 @@ export function SuppEdit({ id, name }) {
     <div class="f"><span>Counts towards your vitamins and minerals</span>${d.n.map(([k, v], i) => html`<div class="flex snut" key=${i}><select aria-label="Vitamin or mineral" value=${k} onChange=${e => row(i, x => [e.target.value, x[1]])}>${St.MICROS.filter(m => m !== 'fib').map(m => html`<option key=${m} value=${m}>${NUTRIENTS[m].name}</option>`)}</select><div class="box"><input type="text" inputmode="decimal" aria-label="Amount in one dose" value=${v} placeholder="0" onInput=${e => row(i, x => [x[0], e.target.value])} /><small>${NUTRIENTS[k]?.unit}</small></div><${IconBtn} n="close" label="Remove" onClick=${() => up({ n: d.n.filter((_, j) => j !== i) })} /></div>`)}
       <div><${Btn} kind="mat" cls="sm" icon="plus" onClick=${() => up({ n: [...d.n, ['vd', '']] })}>Add a vitamin or mineral<//></div><small>Optional, for one dose, from the label.${d.n.some(x => x[0] === 'vd') ? ' For vitamin D, 1,000 IU are 25 µg.' : ''}</small></div>
     ${was && html`<div style="margin-top:14px"><${Toggle} on=${d.paused} onChange=${v => up({ paused: v })} title="Pause it" sub="Off your list for a while, such as vitamin D in summer. What you ticked so far stays." />
-      ${d.paused && html`<label class="f side" style="margin-top:6px"><span>Until (optional)</span><input type="date" id="supp-until" style="width:auto" value=${d.until} min=${plus(ymd(), 1)} onInput=${e => up({ until: e.target.value })} /></label>`}</div>
+      ${d.paused && html`<label class="f side" style="margin-top:6px"><span>Starts again on</span><input type="date" id="supp-until" style="width:auto" value=${d.until} min=${plus(ymd(), 1)} onInput=${e => up({ until: e.target.value })} /></label><p class="small soft" style="margin-top:6px">Leave the day empty if you don't know yet.</p>`}</div>
       <button type="button" class="link small gap2" onClick=${gone}>Remove from your stack</button>`}<//>`;
 }

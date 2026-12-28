@@ -64,13 +64,13 @@ export async function offerReminder() {
 }
 function One({ id, title, sub, extra }) {
   const r = remindOf(id), set = p => setRemind(id, p), plan = id === 'train' && A.hasPlan();
-  return html`<div class="remind"><${Toggle} on=${r.on} onChange=${v => (v ? turnOn(id) : set({ on: false }))} title=${title} sub=${sub} />${r.on && html`
+  return html`<div class="remind" id=${`remind-${id}`}><${Toggle} on=${r.on} onChange=${v => (v ? turnOn(id) : set({ on: false }))} title=${title} sub=${sub} />${r.on && html`
     <label class="f side" style="margin-top:4px"><span>Time</span><input type="time" id=${`at-${id}`} value=${clock(r.at)} onInput=${e => e.target.value && set({ at: minutes(e.target.value), own: true })} /></label>
     ${plan && html`<div class="f"><span>Days</span><${Seg} label="Days" value=${r.plan ? 'plan' : 'own'} onChange=${v => set({ plan: v === 'plan' })} options=${[['plan', 'From my plan'], ['own', 'I choose']]} /></div>`}
     ${!(plan && r.plan) && html`<div class="f"><span>${plan ? '' : 'Days'}</span><${Days} label=${`Days for ${title}`} value=${r.days} onChange=${d => set({ days: d })} /></div>`}<p class="small soft" style="margin:8px 0 14px">${extra}</p>`}</div>`;
 }
-export function Reminders() {
-  S.useData(); const any = Object.values(S.settings().remind).some(r => r.on), stack = X.list().filter(s => !X.pauseOn(s)), on = quiet => stack.filter(s => X.quiet(s) === quiet).map(s => s.name);
+export function Reminders({ at }) {
+  S.useData(); useEffect(() => { if (at) document.getElementById(`remind-${at}`)?.scrollIntoView({ block: 'center' }); }, []); const any = Object.values(S.settings().remind).some(r => r.on), stack = X.list().filter(s => !X.pauseOn(s)), on = quiet => stack.filter(s => X.quiet(s) === quiet).map(s => s.name);
   return html`<div class="screen"><${Top} title="" /><h1 class="title">Reminders</h1><div class="pad"><p class="soft">They come from the phone itself, without the internet, and also when GymTracker is closed.</p></div>
     ${any && !info.notify && html`<div class="note"><span class="grow">Android doesn't let GymTracker show notifications yet.</span><button type="button" class="link" onClick=${allow}>Allow</button></div>`}
     <${Sec} title="Remind me"><${One} id="train" title="To train" sub="With the name of your next workout." extra="Not on days you have already trained." /><${One} id="weigh" title="To weigh myself" sub="Mornings give the most even numbers." extra="Not on days you have already weighed yourself." /><${One} id="food" title="To log my food" sub="For whatever you haven't entered yet." extra="Not if you logged something in the three hours before." />${S.feature('supps') && html`<${One} id="supps" title="To take supplements" sub=${!stack.length ? 'Add them first, under Food, Stack.' : on(false).join(', ') || 'None of yours. Each one has a switch for it, under Food, Stack.'} extra=${`Only for what isn't ticked off by then. ${on(true).length ? `Left out: ${on(true).join(', ')}. ` : ''}Each supplement has a switch for it, under Food, Stack.`} />`}<//></div>`;
