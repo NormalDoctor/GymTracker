@@ -23,7 +23,9 @@ export function Row({ onClick, left, title, sub, right, chevron, cls, ...p }) {
 }
 export function Words({ value, options, onChange, small, label }) {
   const move = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = options.findIndex(o => o[0] === value), n = options[(i + d + options.length) % options.length][0]; onChange(n); const row = e.currentTarget; requestAnimationFrame(() => row.querySelector('[aria-selected=true]')?.focus()); };
-  return html`<div class=${cx('words', small && 'sm')} role="tablist" aria-label=${label} onKeyDown=${move}>${options.map(([v, t]) => html`<button type="button" role="tab" key=${v} aria-selected=${v === value} tabindex=${v === value ? 0 : -1} onClick=${() => onChange(v)}>${t}</button>`)}</div>`;
+  // With large letters they may need more than the width of the phone. Then the chosen one comes into view
+  const row = useRef(); useLayoutEffect(() => { const r = row.current, b = r.querySelector('[aria-selected=true]'); if (b && r.scrollWidth > r.clientWidth) r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; }, [value]);
+  return html`<div class=${cx('words', small && 'sm', options.length > 4 && 'five')} role="tablist" aria-label=${label} ref=${row} onKeyDown=${move}>${options.map(([v, t]) => html`<button type="button" role="tab" key=${v} aria-selected=${v === value} tabindex=${v === value ? 0 : -1} onClick=${() => onChange(v)}>${t}</button>`)}</div>`;
 }
 export function Seg({ value, options, onChange, label }) {
   return html`<div class="seg" role="radiogroup" aria-label=${label}>${options.map(([v, t]) => html`<button type="button" role="radio" key=${v} aria-checked=${v === value} onClick=${() => onChange(v)}>${t}</button>`)}</div>`;

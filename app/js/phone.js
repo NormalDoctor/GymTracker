@@ -74,6 +74,8 @@ export const mirrorPhoto = id => fetch('~photo/' + id).then(r => (r.ok ? r.array
 
 // ---------- Reminders and widget ----------
 export const remind = text => P.remind(text);
+// What you ticked off with the button of a reminder: [{ id, day, what }]. The phone hands each of them over once.
+export const ticked = () => (P?.ticked ? JSON.parse(P.ticked()) : []);
 export const widget = text => P.widget(text);
 export const addWidget = kind => P.addWidget(kind);
 export const widgets = () => P?.widgets() || 0;

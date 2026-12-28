@@ -73,7 +73,7 @@ export function Today() {
       <div style="padding:12px 0 2px"><${WeekBar} ...${barOf(week)} onPick=${p => (p.kind ? nav.sheet('week-day', { date: ymd(p.date) }) : nav.go('session', { id: p.id }))} /></div>
     <//>
     <${Eaten} />
-    <${Supps} date=${ymd()} small />
+    <${Supps} date=${ymd()} />
     ${S.feature('weight') && html`<${Weighed} />`}
     <${Sec} title="Recent workouts" right=${recent.length > 0 && html`<button type="button" class="link small" onClick=${() => nav.go('history')}>All workouts</button>`}>
       ${recent.length ? html`<ul>${recent.map(s => html`<li key=${s.id}><${SessionRow} s=${s} /></li>`)}</ul>` : html`<p class="empty">Workouts you finish show up here.</p>`}

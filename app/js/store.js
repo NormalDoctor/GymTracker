@@ -13,7 +13,7 @@ export const DEFAULTS = {
   remindBackup: true,
   // Only used by the Android app
   alarm: true, alarmLong: false, overLock: false, autoBackup: { every: 7, photos: true },
-  remind: { train: { on: false, at: 1080, days: [0, 2, 4], plan: true }, weigh: { on: false, at: 420, days: [0, 1, 2, 3, 4, 5, 6] }, food: { on: false, at: 1230, days: [0, 1, 2, 3, 4, 5, 6] }, supps: { on: false, at: 480, days: [0, 1, 2, 3, 4, 5, 6] } },
+  remind: { train: { on: false, at: 1080, days: [0, 2, 4], plan: true }, weigh: { on: false, at: 420, days: [0, 1, 2, 3, 4, 5, 6] }, food: { on: false, at: 1230, days: [0, 1, 2, 3, 4, 5, 6] }, supps: { on: false, at: 1200, days: [0, 1, 2, 3, 4, 5, 6] } },
   prev: 'plan', goal: 4, bar: 20, plates: [25, 20, 15, 10, 5, 2.5, 1.25], showPl: true,
   features: { suggestions: true, programs: true, similar: true, gyms: true, rpe: false, planner: true, prices: true, water: true, supps: true, weight: true, bodybar: false, recap: true },
   meals: [{ id: 'breakfast', name: 'Breakfast' }, { id: 'lunch', name: 'Lunch' }, { id: 'dinner', name: 'Dinner' }, { id: 'snacks', name: 'Snacks' }], glass: 250,
@@ -108,7 +108,9 @@ export async function reload() {
 }
 
 // ---------- Settings and single values ----------
-export const settings = () => keep('settings', ['settings'], () => { const s = kv.get('settings') || {}; return { ...DEFAULTS, ...s, features: { ...DEFAULTS.features, ...(s.features || {}) }, ready: { ...DEFAULTS.ready, ...(s.ready || {}) }, remind: { ...DEFAULTS.remind, ...(s.remind || {}) } }; });
+// The reminder for supplements started with 8 in the morning up to 1.0.1. Whoever never switched it on gets the evening instead.
+const evening = r => (r.supps.at === 480 && !r.supps.on && !r.supps.own ? { ...r, supps: { ...r.supps, at: DEFAULTS.remind.supps.at } } : r);
+export const settings = () => keep('settings', ['settings'], () => { const s = kv.get('settings') || {}; return { ...DEFAULTS, ...s, features: { ...DEFAULTS.features, ...(s.features || {}) }, ready: { ...DEFAULTS.ready, ...(s.ready || {}) }, remind: evening({ ...DEFAULTS.remind, ...(s.remind || {}) }) }; });
 export const feature = name => settings().features[name];
 export function setSetting(patch) { setKV('settings', { ...settings(), ...patch }); }
 export const getKV = key => kv.get(key);

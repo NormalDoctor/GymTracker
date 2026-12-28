@@ -60,6 +60,7 @@ final class Bridge {
 
     // ---------- Reminders and the widget ----------
     @JavascriptInterface public void remind(String json) { Reminders.set(m.getApplicationContext(), json); }
+    @JavascriptInterface public String ticked() { return Reminders.ticked(m.getApplicationContext()); }
     @JavascriptInterface public void widget(String json) { Widget.set(m.getApplicationContext(), json); }
     @JavascriptInterface public boolean addWidget(String kind) { return Widget.add(m.getApplicationContext(), kind); }
     @JavascriptInterface public int widgets() { return Widget.count(m); }

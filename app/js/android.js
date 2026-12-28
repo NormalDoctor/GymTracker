@@ -98,16 +98,19 @@ function widgetNow() {
 
 // ---------- Reminders ----------
 const plan = () => { const on = {}; for (let i = 0; i < 28; i++) { const p = T.plannedOn(addDays(new Date(), i)); if (p?.workout && !p.done && !p.opt) on[ymd(p.date)] = p.workout.name; } return on; };
-const supps = days => { const on = {}; for (let i = 0; i < 28; i++) { const d = addDays(new Date(), i), l = days.includes(dow(d)) ? X.dueOn(ymd(d)).filter(s => !X.full(ymd(d), s)) : []; if (l.length) on[ymd(d)] = l.map(s => s.name).join(', '); } return on; };
+// What is open on the days ahead: the names for the notification, and which ones its button ticks off
+const supps = days => { const on = {}, what = {}; for (let i = 0; i < 28; i++) { const d = addDays(new Date(), i), l = days.includes(dow(d)) ? X.openOn(ymd(d)) : []; if (l.length) { on[ymd(d)] = l.map(s => s.name).join(', '); what[ymd(d)] = l.map(s => s.id).join(' '); } } return { on, what }; };
 export const hasPlan = () => T.hasPlan();
 function remindNow() {
   const r = S.settings().remind, today = ymd(), out = [], trained = !!S.active() || S.sessions().some(s => ymd(s.start) === today), next = T.nextPlanned() || null, ate = S.mealsOn(today).filter(e => !e.plan).reduce((a, e) => Math.max(a, e.created || e.at || 0), 0);
   if (r.train.on) out.push({ id: 'train', at: r.train.at, ...(r.train.plan && hasPlan() ? { on: plan() } : { days: r.train.days }), title: 'Time to train', text: (next?.workout || T.rotation())?.name || 'Your workouts are waiting.', done: trained ? today : '', go: 'start' });
   if (r.weigh.on && S.feature('weight')) out.push({ id: 'weigh', at: r.weigh.at, days: r.weigh.days, title: 'Weigh-in', text: 'Best before breakfast.', done: S.weightOn(today) ? today : '', go: 'weigh' });
   if (r.food.on) out.push({ id: 'food', at: r.food.at, days: r.food.days, title: 'What did you eat?', text: 'Log it while you still remember.', last: ate, within: 3 * 36e5, go: 'meals' });
-  if (r.supps.on && X.list().length) out.push({ id: 'supps', at: r.supps.at, on: supps(r.supps.days), title: 'Supplements', text: '', done: '', go: 'supps' });
+  if (r.supps.on && X.list().length) out.push({ id: 'supps', at: r.supps.at, ...supps(r.supps.days), title: 'Supplements', text: '', done: '', go: 'supps', tick: 'Taken' });
   return JSON.stringify(out);
 }
+// "Taken" was tapped in a notification, maybe while the app was closed
+const tickNews = () => { for (const { id, day, what } of phone.ticked()) if (id === 'supps' && day <= ymd()) X.takeThese(day, String(what).split(' ')); };
 let shown = '', reminded = '';
 const later = debounce(() => { const w = widgetNow(), r = remindNow(); if (w !== shown) phone.widget(shown = w); if (r !== reminded) phone.remind(reminded = r); }, 700);
 
@@ -134,7 +137,7 @@ const GO = {
   food: () => out(() => add(ymd(), F.mealNow())),
   scan: () => out(() => scanFood(id => nav.sheet('amount', { f: id, date: ymd(), meal: F.mealNow(), onAdd: l => nav.toast(`Added to ${F.low(F.mealName(l[0].meal))}.`) }))),
   weigh: () => out(() => weigh()),
-  supps: () => out(() => { openDay(ymd()); setTimeout(() => document.querySelector('.supps')?.scrollIntoView({ block: 'center' }), 250); }),
+  supps: () => out(() => openDay(ymd(), 'stack')),
 };
 async function open() {
   const x = phone.received(); if (!x) return;
@@ -157,6 +160,7 @@ export function after() {
   try { restNews(JSON.parse(phone.info.rest || 'null')); } catch (e) { /* nothing happened meanwhile */ }
   S.follow(() => { rightNow(); later(); }); rightNow(); later();
   document.addEventListener('visibilitychange', () => { if (document.hidden) later.flush(); });      // The home screen comes next, and the widget is on it
+  tickNews(); phone.when('ticked', tickNews);
   phone.when('rest', restNews); phone.when('open', open);
   // The screen listens only after it was drawn once
   setTimeout(open, 80);

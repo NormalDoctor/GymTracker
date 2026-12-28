@@ -12,6 +12,8 @@ files 34 default
 files 36 google_apis
 photos 34 google_apis
 photos 36 google_apis
+supps 34 default
+supps 36 default
 extras 36 google_apis
 extras 37.0 google_apis
 cam 33 google_apis

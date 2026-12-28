@@ -6,10 +6,10 @@ import * as nav from '../nav.js';
 import * as phone from '../phone.js';
 import { Btn, Icon, Row, Sec, Seg, Sheet, Toggle, Top } from '../ui.js';
 import { DOW, DOW_LONG, ago } from '../lib/util.js';
-import { list as suppList } from '../lib/supps.js';
+import * as X from '../lib/supps.js';
 
 const { info } = phone;
-const clock = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, minutes = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+export const clock = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, minutes = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 // Notifications are your decision. The first time Android asks, later it opens its own settings.
 const allow = async () => { if (!info.notify) await phone.askNotify(); S.changed(); return info.notify; };
 
@@ -52,18 +52,28 @@ export function Extras() {
 
 // ---------- Reminders ----------
 const Days = ({ value, onChange, label }) => html`<div class="wdays" role="group" aria-label=${label}>${DOW.map((d, i) => html`<button type="button" key=${i} aria-label=${DOW_LONG[i]} aria-pressed=${value.includes(i)} onClick=${() => { const v = value.includes(i) ? value.filter(x => x !== i) : [...value, i].sort(); if (v.length) onChange(v); }}>${d[0]}</button>`)}</div>`;
+// One reminder as it is set, a change to it, and switching it on with whatever the phone has to allow first. own: the time is your choice.
+export const remindOf = id => S.settings().remind[id];
+const setRemind = (id, p) => S.setSetting({ remind: { ...S.settings().remind, [id]: { ...remindOf(id), ...p } } });
+const turnOn = async id => { setRemind(id, { on: true }); await allow(); mayNeed('start'); };
+// Asked once, with your first supplement
+export async function offerReminder() {
+  if (!phone.android || remindOf('supps').on || S.getKV('suppAsked')) return;
+  S.setKV('suppAsked', true);
+  if (await nav.ask({ title: `Remind you at ${clock(remindOf('supps').at)}?`, body: 'Only if something in your stack is still open by then. You can change the time in Settings, under Reminders.', ok: 'Remind me', cancel: 'No' })) turnOn('supps');
+}
 function One({ id, title, sub, extra }) {
-  const all = S.settings().remind, r = all[id], set = p => S.setSetting({ remind: { ...S.settings().remind, [id]: { ...S.settings().remind[id], ...p } } }), plan = id === 'train' && A.hasPlan();
-  return html`<div class="remind"><${Toggle} on=${r.on} onChange=${async v => { set({ on: v }); if (v) { await allow(); mayNeed('start'); } }} title=${title} sub=${sub} />${r.on && html`
-    <label class="f side" style="margin-top:4px"><span>Time</span><input type="time" id=${`at-${id}`} value=${clock(r.at)} onInput=${e => e.target.value && set({ at: minutes(e.target.value) })} /></label>
+  const r = remindOf(id), set = p => setRemind(id, p), plan = id === 'train' && A.hasPlan();
+  return html`<div class="remind"><${Toggle} on=${r.on} onChange=${v => (v ? turnOn(id) : set({ on: false }))} title=${title} sub=${sub} />${r.on && html`
+    <label class="f side" style="margin-top:4px"><span>Time</span><input type="time" id=${`at-${id}`} value=${clock(r.at)} onInput=${e => e.target.value && set({ at: minutes(e.target.value), own: true })} /></label>
     ${plan && html`<div class="f"><span>Days</span><${Seg} label="Days" value=${r.plan ? 'plan' : 'own'} onChange=${v => set({ plan: v === 'plan' })} options=${[['plan', 'From my plan'], ['own', 'I choose']]} /></div>`}
     ${!(plan && r.plan) && html`<div class="f"><span>${plan ? '' : 'Days'}</span><${Days} label=${`Days for ${title}`} value=${r.days} onChange=${d => set({ days: d })} /></div>`}<p class="small soft" style="margin:8px 0 14px">${extra}</p>`}</div>`;
 }
 export function Reminders() {
-  S.useData(); const on = Object.values(S.settings().remind).some(r => r.on);
+  S.useData(); const any = Object.values(S.settings().remind).some(r => r.on), stack = X.list().filter(s => !X.pauseOn(s)), on = quiet => stack.filter(s => X.quiet(s) === quiet).map(s => s.name);
   return html`<div class="screen"><${Top} title="" /><h1 class="title">Reminders</h1><div class="pad"><p class="soft">They come from the phone itself, without the internet, and also when GymTracker is closed.</p></div>
-    ${on && !info.notify && html`<div class="note"><span class="grow">Android doesn't let GymTracker show notifications yet.</span><button type="button" class="link" onClick=${allow}>Allow</button></div>`}
-    <${Sec} title="Remind me"><${One} id="train" title="To train" sub="With the name of your next workout." extra="Not on days you have already trained." /><${One} id="weigh" title="To weigh myself" sub="Mornings give the most even numbers." extra="Not on days you have already weighed yourself." /><${One} id="food" title="To log my food" sub="For whatever you haven't entered yet." extra="Not if you logged something in the three hours before." />${S.feature('supps') && html`<${One} id="supps" title="To take supplements" sub=${suppList().length ? suppList().map(s => s.name).join(', ') : 'Add them under Food first.'} extra="Not once you have ticked off everything for the day." />`}<//></div>`;
+    ${any && !info.notify && html`<div class="note"><span class="grow">Android doesn't let GymTracker show notifications yet.</span><button type="button" class="link" onClick=${allow}>Allow</button></div>`}
+    <${Sec} title="Remind me"><${One} id="train" title="To train" sub="With the name of your next workout." extra="Not on days you have already trained." /><${One} id="weigh" title="To weigh myself" sub="Mornings give the most even numbers." extra="Not on days you have already weighed yourself." /><${One} id="food" title="To log my food" sub="For whatever you haven't entered yet." extra="Not if you logged something in the three hours before." />${S.feature('supps') && html`<${One} id="supps" title="To take supplements" sub=${!stack.length ? 'Add them first, under Food, Stack.' : on(false).join(', ') || 'None of yours. Each one has a switch for it, under Food, Stack.'} extra=${`Only for what isn't ticked off by then. ${on(true).length ? `Left out: ${on(true).join(', ')}. ` : ''}Each supplement has a switch for it, under Food, Stack.`} />`}<//></div>`;
 }
 
 // ---------- Automatic backup ----------
