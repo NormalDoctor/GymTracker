@@ -277,11 +277,12 @@ export function toPlan(sess, old) {
 // ---------- Weekly numbers ----------
 export const inWeek = start => { const a = +start, b = +addDays(start, 7); return S.sessions().filter(s => s.start >= a && s.start < b); };
 // Hard sets per muscle: a full set for the main muscles, half a set for the helping ones.
+export const counts = i => { const ex = S.exercise(i.ex); return !!ex && ex.type !== 'dt' && ex.eq !== 'cardio'; };
 export function muscleSets(list) {
   const out = {};
   for (const s of list) for (const i of s.items) {
-    const ex = S.exercise(i.ex); if (!ex || ex.type === 'dt' || ex.eq === 'cardio') continue;
-    const n = workSets(i).length;
+    if (!counts(i)) continue;
+    const ex = S.exercise(i.ex), n = workSets(i).length;
     for (const m of ex.main || []) out[m] = (out[m] || 0) + n;
     for (const m of ex.help || []) out[m] = (out[m] || 0) + n / 2;
   }
@@ -289,6 +290,19 @@ export function muscleSets(list) {
 }
 export function planMuscles(items) {
   return muscleSets([{ items: items.map(i => ({ ex: i.ex, sets: i.sets.map(s => ({ ...s, done: true })) })) }]);
+}
+// The same for days with workouts on them: { muscle: [sets, sets from optional workouts] }. draft is a workout as it is being edited.
+export const workoutOf = (id, draft) => (draft?.id === id ? draft : S.workout(id));
+export function weekSets(days, draft) {
+  const out = {};
+  for (const d of days) for (const [m, v] of Object.entries(planMuscles(workoutOf(d.w, draft)?.items || []))) (out[m] ||= [0, 0])[d.opt ? 1 : 0] += v;
+  return out;
+}
+// Which exercises of those days train a muscle, and how much each of them adds, the most first
+export function weekSources(days, muscle, draft) {
+  const out = new Map();
+  for (const d of days) for (const i of workoutOf(d.w, draft)?.items || []) { const v = planMuscles([i])[muscle]; if (v) out.set(i.ex, (out.get(i.ex) || 0) + v); }
+  return [...out].sort((a, b) => b[1] - a[1]).map(([ex, v]) => [S.exercise(ex).name, v]);
 }
 export const lastDone = workoutId => S.sessions().find(s => s.workoutId === workoutId)?.start || null;
 

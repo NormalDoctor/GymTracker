@@ -6,6 +6,7 @@ import * as nav from '../nav.js';
 import { blankWorkout, deleteWorkout, pickExercises } from '../actions.js';
 import { Btn, Handle, Icon, IconBtn, PlateBtn, Sheet, Stepper, Thumb, Top, moved, openMenu, useSort } from '../ui.js';
 import { swapFor } from './similar.js';
+import { setsButton } from './balance.js';
 import { clone, fmtMin, fmtTime, fmtW, parseNum, toKg, uid } from '../lib/util.js';
 
 const letters = items => { const used = new Set(items.map(i => i.group)); return 'abcdefghijklmnop'.split('').find(l => !used.has(l)); };
@@ -45,7 +46,7 @@ export function WorkoutEdit({ id, fresh }) {
         ${sort.drag == null && open === it.id && html`<${Quick} it=${it} ex=${ex} edit=${f => edit(i, f)} last=${!joined} />`}${it.note && html`<p class="small" style="margin-top:8px">${it.note}</p>`}</div>
       ${next && sort.drag == null && html`<div class=${`join ${joined ? 'on' : ''}`}><button type="button" onClick=${() => setItems(a => toggleJoin(a, i))}><${Icon} n=${joined ? 'link' : 'unlink'} />${joined ? 'Superset. Tap to split' : 'Join as a superset'}</button></div>`}
       ${next && sort.drag != null && html`<div style="height:12px"></div>`}</div>`; })}</div>
-    <div class="pad gap2">${!items.length && html`<p class="empty" style="padding-top:0">Add the exercises you want to do, in order. You can change sets, reps and rest afterwards.</p>`}<${Btn} kind=${items.length ? 'line' : 'main'} cls="full" icon="plus" onClick=${add}>Add exercises<//>${items.length > 0 && html`<p class="small soft" style="margin-top:12px;text-align:center;text-wrap:balance">About ${fmtMin(T.estimate(items))} in all. Changes are saved as you make them.</p>`}</div></div>`;
+    <div class="pad gap2">${!items.length && html`<p class="empty" style="padding-top:0">Add the exercises you want to do, in order. You can change sets, reps and rest afterwards.</p>`}<${Btn} kind=${items.length ? 'line' : 'main'} cls="full" icon="plus" onClick=${add}>Add exercises<//>${items.length > 0 && html`<p class="small soft" style="margin-top:12px;text-align:center;text-wrap:balance">About ${fmtMin(T.estimate(items))} in all.</p><div style="display:grid;justify-items:center;margin-top:10px">${setsButton({ draft: w })}</div>`}</div></div>`;
 }
 
 // Steppers for the common case: every working set has the same target.

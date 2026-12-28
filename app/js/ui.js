@@ -83,7 +83,7 @@ export function Body({ side = 'front', values = {}, box, onPick, label, sel }) {
   const x = side === 'back' ? 724 : 0, vb = box ? box.replace(/^\S+/, v => +v + x) : `${x + 40} 82 644 1276`, id = side[0];
   return html`<svg viewBox=${vb} role=${label ? 'img' : null} aria-label=${label} aria-hidden=${label ? null : 'true'}>
     ${side === 'front' && html`<defs><clipPath id="dl-i"><path d="M252 290L214 410H300V290Z" /></clipPath><clipPath id="dl-o"><path d="M250 290L212 410H180V290Z" /></clipPath><clipPath id="dr-i"><path d="M477 290L515 410H430V290Z" /></clipPath><clipPath id="dr-o"><path d="M479 290L517 410H550V290Z" /></clipPath></defs>`}
-    ${BODY[side].map(([m, d, clip], i) => html`<path key=${id + i} d=${d} clip-path=${clip ? `url(#${clip})` : null} fill=${`var(--map${m ? Math.min(5, Math.round(values[m] || 0)) : 0})`} stroke=${m && sel === m ? 'var(--ink)' : 'none'} stroke-width="5" style=${onPick && m ? 'cursor:pointer' : null} onClick=${onPick && m ? () => onPick(m) : null} />`)}
+    ${BODY[side].map(([m, d, clip], i) => html`<path key=${id + i} data-m=${onPick && m ? m : null} d=${d} clip-path=${clip ? `url(#${clip})` : null} fill=${`var(--map${m ? Math.min(5, Math.round(values[m] || 0)) : 0})`} stroke=${m && sel === m ? 'var(--ink)' : 'none'} stroke-width="5" style=${onPick && m ? 'cursor:pointer' : null} onClick=${onPick && m ? () => onPick(m) : null} />`)}
   </svg>`;
 }
 export const Bodies = ({ values, h = 210, onPick, sel, label }) => html`<div class="bodies" style=${{ height: h + 'px' }}><${Body} side="front" values=${values} onPick=${onPick} sel=${sel} label=${label} /><${Body} side="back" values=${values} onPick=${onPick} sel=${sel} /></div>`;

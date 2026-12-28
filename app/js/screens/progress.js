@@ -9,6 +9,7 @@ import { WeightPage } from './weight.js';
 import { MUSCLES } from '../data/exercises.js';
 import { DAY, addDays, ago, big, cx, fmtMin, fmtShort, fmtW, plural, sum, toUnit, trim, weekStart, ymd } from '../lib/util.js';
 import { RecapRows } from './recap.js';
+import { Scale, SetBars, level } from './balance.js';
 
 const at = { tab: 'training' };
 export function openProgress(tab) { at.tab = tab; if (nav.currentTab() === 'progress' && nav.getStack().length === 2) { S.changed(); window.scrollTo(0, 0); } else nav.tab('progress'); }
@@ -34,14 +35,14 @@ function Weeks({ all }) {
 
 function Muscles() {
   const [span, setSpan] = useState('7'), [sel, setSel] = useState(null), days = +span, since = +addDays(new Date(new Date().setHours(0, 0, 0, 0)), -days + 1), list = S.sessions().filter(s => s.start >= since), per = days / 7;
-  const sets = Object.fromEntries(Object.entries(T.muscleSets(list)).map(([m, v]) => [m, v / per])), lvl = Object.fromEntries(Object.entries(sets).map(([m, v]) => [m, v >= 18 ? 5 : v >= 12 ? 4 : v >= 8 ? 3 : v >= 4 ? 2 : v > 0 ? 1 : 0]));
-  const rows = Object.keys(MUSCLES).filter(m => m !== 'neck' && (sets[m] || !['adductors', 'abductors'].includes(m))).sort((a, b) => (sets[b] || 0) - (sets[a] || 0)), max = Math.max(24, ...Object.values(sets)), who = sel && list.flatMap(s => s.items).filter(i => S.exercise(i.ex)?.main?.includes(sel) || S.exercise(i.ex)?.help?.includes(sel)), names = who ? [...new Set(who.map(i => i.name))] : [];
+  const sets = Object.fromEntries(Object.entries(T.muscleSets(list)).map(([m, v]) => [m, v / per])), lvl = Object.fromEntries(Object.entries(sets).map(([m, v]) => [m, level(v)]));
+  const who = sel && list.flatMap(s => s.items).filter(i => S.exercise(i.ex)?.main?.includes(sel) || S.exercise(i.ex)?.help?.includes(sel)), names = who ? [...new Set(who.map(i => i.name))] : [];
   return html`<${Sec} title="Muscle map"><p class="soft small" style="margin-bottom:12px">Working sets per muscle. Helping muscles count as half a set. Tap a muscle to see what trained it.</p>
     <${Seg} label="Period" value=${span} onChange=${setSpan} options=${[['7', 'Last 7 days'], ['28', '4-week average']]} />
     <div style="padding:16px 0 8px"><${Bodies} h=${300} values=${lvl} onPick=${m => setSel(sel === m ? null : m)} sel=${sel} label="Muscles trained" /></div>
-    <div class="flex small soft" style="justify-content:center;gap:4px" aria-hidden="true"><span style="margin-right:4px">0 sets</span>${[0, 1, 2, 3, 4, 5].map(i => html`<i key=${i} style=${{ width: '26px', height: '12px', background: `var(--map${i})` }}></i>`)}<span style="margin-left:4px">18 or more</span></div>
+    <${Scale} />
     ${sel && html`<p class="cue" role="status">${MUSCLES[sel]}: ${plural(+trim(sets[sel] || 0, 1), 'set')}${per > 1 ? ' a week' : ''}. ${names.length ? names.join(', ') + '.' : 'Nothing trained it in this period.'}</p>`}
-    <div class="hbars" style="margin-top:18px">${rows.map(m => html`<span key=${m + 1} style=${sel === m ? 'font-weight:720' : ''}>${MUSCLES[m]}</span><span class="track" key=${m + 2}><span class="zone" style=${{ left: `${(10 / max) * 100}%`, width: `${(10 / max) * 100}%` }}></span><i style=${{ width: `${((sets[m] || 0) / max) * 100}%`, display: sets[m] ? 'block' : 'none' }}></i></span><span class="num" key=${m + 3} style="justify-content:flex-end">${trim(sets[m] || 0, 1)}</span>`)}</div>
+    <div style="margin-top:18px"><${SetBars} sets=${sets} sel=${sel} /></div>
     <p class="small soft gap">The grey band marks 10 to 20 sets a week, the range most research on muscle growth points to. Small muscles also get work from big lifts.</p><//>`;
 }
 
