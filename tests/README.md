@@ -22,7 +22,7 @@ Pictures land in `out/shots/`.
 | `android` | What only the Android app has, with a pretend phone (`fakephone.mjs`) |
 | `idle` | Does the app rest when nobody touches it? |
 | `widths` `fwidths` `swidths` `awidths` `nwidths` `setupwidths` | Nothing cut off, nothing too small, on narrow and wide screens |
-| `wk10` `wk` | The same app in Safari's engine. They need WebKitWebDriver and only run on GitHub |
+| `wk10` `wk11` `wk` | The same app in Safari’s engine, also a QR code opened by the camera of an iPhone. They need WebKitWebDriver and only run on GitHub |
 | `ten…` `perf…` `fperf` `speed` | Not tests but measurements: ten years of use, on a machine slowed down to a phone |
 
 `real.mjs` goes from one released version to another and then into the (pretend) Android app. Before a release: `node tests/real.mjs`.

@@ -66,7 +66,7 @@ jobs:
       - run: |
           sudo apt-get update -q > /dev/null && sudo apt-get install -y -q webkit2gtk-driver libwebkit2gtk-4.1-0 xvfb > /dev/null
           which WebKitWebDriver; ls /usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser; dpkg -s libwebkit2gtk-4.1-0 | grep ^Version
-      - run: tests/all.sh wk10 wk
+      - run: tests/all.sh wk10 wk11 wk
       - name: What the bad ones said
         if: failure()
-        run: for t in wk10 wk; do echo "=== $t"; tail -c 6000 /tmp/t-$t.log; done
+        run: for t in wk10 wk11 wk; do echo "=== $t"; tail -c 6000 /tmp/t-$t.log; done
