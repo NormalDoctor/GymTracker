@@ -5,6 +5,7 @@ import * as F from '../lib/food.js';
 import * as nav from '../nav.js';
 import { openCamera, readPhoto, warmUp, watch } from '../scan.js';
 import { bars, cleanCode, codeKey, shopLabel, spaced } from '../lib/codes.js';
+import { isCode } from '../code.js';
 import { Btn, Icon, IconBtn, Sec, Sheet } from '../ui.js';
 import { cx } from '../lib/util.js';
 import { android, openSettings } from '../phone.js';
@@ -49,29 +50,31 @@ export function Barcodes({ f }) {
 
 // ---------- The scanner ----------
 const WHY = { NotAllowedError: "The camera isn't allowed here.", NotFoundError: 'There is no camera here.', NotReadableError: 'Another app is using the camera.', OverconstrainedError: 'This camera does not work with the scanner.' };
-export function ScanSheet({ title = 'Scan a barcode', onCode }) {
+// With qr it looks for something shared from another phone, and hands over the text of the code.
+export function ScanSheet({ title = 'Scan a barcode', onCode, qr }) {
+  const kind = qr ? 'qr' : 'food', NOT_OURS = "That code isn't from GymTracker. In GymTracker, Share shows the right one.";
   const video = useRef(), cam = useRef(), over = useRef(false), [state, set] = useState('wait'), [why, setWhy] = useState(''), [light, setLight] = useState(false), [typing, setTyping] = useState(false), [t, setT] = useState(''), [busy, setBusy] = useState(false), [got, setGot] = useState(null), [err, setErr] = useState('');
   const done = code => { if (over.current) return; over.current = true; navigator.vibrate?.(60); setGot(code); setTimeout(() => nav.back(() => onCode(code)), 480); };
   useEffect(() => {
     let off = () => {}, gone = false, starting = false;
     const start = async () => {
       if (starting || gone) return; starting = true;
-      try { const c = await openCamera(video.current); if (gone || document.hidden) { c.stop(); starting = false; return; } cam.current = c; set('live'); off = watch(video.current, (code, e) => { if (code) done(code); else if (e) setErr("The barcode reader didn't load. Type the number instead."); }); } catch (e) { if (!gone) { setWhy(WHY[e.name] || "The camera didn't start."); set('off'); } }
+      try { const c = await openCamera(video.current); if (gone || document.hidden) { c.stop(); starting = false; return; } cam.current = c; set('live'); off = watch(video.current, (code, e) => { if (code) done(code); else if (e) setErr(qr ? "The reader didn't load. Close the app and try again." : "The barcode reader didn't load. Type the number instead."); }, kind, () => setErr(NOT_OURS)); } catch (e) { if (!gone) { setWhy(WHY[e.name] || "The camera didn't start."); set('off'); } }
       starting = false;
     }, turn = () => { if (document.hidden) { off(); cam.current?.stop(); cam.current = null; } else if (!gone && !over.current && !cam.current && !starting) { set('wait'); setTimeout(start, 60); } };      // Maybe you allowed the camera meanwhile
     start(); warmUp(); document.addEventListener('visibilitychange', turn);
     return () => { gone = true; off(); cam.current?.stop(); document.removeEventListener('visibilitychange', turn); };
   }, []);
-  const photo = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; setErr(''); setBusy(true); try { const c = await readPhoto(f); if (c) done(c); else setErr('No barcode found in that picture. Fill the frame with it, hold the phone straight and avoid glare.'); } catch (x) { console.error('The picture could not be read', x); setErr("That picture couldn't be read. Try another one, or type the number."); } setBusy(false); };
-  const code = cleanCode(t), digits = t.replace(/\D/g, ''), pick = main => html`<label class=${cx('btn', !main && 'line')} style="cursor:pointer"><${Icon} n="camera" s=${22} /><span>${busy ? 'Reading' : main ? 'Take a photo of the barcode' : 'Use a photo'}</span><input type="file" id="scan-photo" accept="image/*" class="sr" disabled=${busy} onChange=${photo} /></label>`;
+  const photo = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; setErr(''); setBusy(true); try { const c = await readPhoto(f, kind); if (c && qr && !isCode(c)) setErr(NOT_OURS); else if (c) done(c); else setErr(`No ${qr ? 'code' : 'barcode'} found in that picture. Fill the frame with it, hold the phone straight and avoid glare.`); } catch (x) { console.error('The picture could not be read', x); setErr(`That picture couldn't be read. Try another one${qr ? '' : ', or type the number'}.`); } setBusy(false); };
+  const code = cleanCode(t), digits = t.replace(/\D/g, ''), pick = main => html`<label class=${cx('btn', !main && 'line')} style="cursor:pointer"><${Icon} n="camera" s=${22} /><span>${busy ? 'Reading' : main ? `Take a photo of the ${qr ? 'code' : 'barcode'}` : 'Use a photo'}</span><input type="file" id="scan-photo" accept="image/*" class="sr" disabled=${busy} onChange=${photo} /></label>`;
   const field = html`<form class="codein" onSubmit=${e => { e.preventDefault(); if (code) done(code); }}><label for="scan-digits">Number under the bars</label><div class="flex" style="gap:8px"><input type="text" id="scan-digits" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="18" value=${t} placeholder="5 900531 004544" onInput=${e => { setT(e.target.value.replace(/[^\d ]/g, '')); setErr(''); }} /><${Btn} disabled=${!code} onClick=${() => done(code)}>Use<//></div>
     ${digits.length >= 12 && !code && html`<p class="small soft" role="status">The last digit doesn't fit the others. Check for a typo.</p>`}</form>`;
   return html`<${Sheet} title=${title} tall=${state !== 'off'}>
-    ${state !== 'off' && html`<div class=${cx('cam', got && 'got')}><video ref=${video} playsinline muted autoplay aria-label="Camera"></video><div class="win"><i></i><i></i><i></i><i></i><span class="laser"></span></div>
+    ${state !== 'off' && html`<div class=${cx('cam', got && 'got', qr && 'forqr')}><video ref=${video} playsinline muted autoplay aria-label="Camera"></video><div class="win"><i></i><i></i><i></i><i></i><span class="laser"></span></div>
       ${state === 'live' && cam.current?.torch && html`<${IconBtn} n="torch" label="Light" aria-pressed=${light} onClick=${() => { cam.current?.torch(!light).then(() => setLight(!light)).catch(() => {}); }} />`}
-      <p role="status">${got ? html`<${Icon} n="check" /> ${spaced(got)}` : state === 'wait' ? 'Starting the camera' : 'Point it at the barcode, a hand’s width away'}</p></div>`}
-    ${state === 'off' && (got ? html`<p class="cue" role="status"><b>${spaced(got)}</b></p>` : html`<p class="soft">${why} A photo works too, and so does the number.</p>${android && why === WHY.NotAllowedError && html`<button type="button" class="link small gap" onClick=${openSettings}>Allow it in the phone's settings</button>`}`)}
+      <p role="status">${got ? html`<${Icon} n="check" /> ${qr ? 'Got it' : spaced(got)}` : state === 'wait' ? 'Starting the camera' : qr ? 'Point it at the code on the other phone' : 'Point it at the barcode, a hand’s width away'}</p></div>`}
+    ${state === 'off' && (got ? html`<p class="cue" role="status"><b>${qr ? 'Got it' : spaced(got)}</b></p>` : html`<p class="soft">${why} A photo works too${qr ? ', also a screenshot somebody sent you' : ', and so does the number'}.</p>${android && why === WHY.NotAllowedError && html`<button type="button" class="link small gap" onClick=${openSettings}>Allow it in the phone's settings</button>`}`)}
     ${err && html`<p class="cue" role="alert">${err}</p>`}
-    ${state === 'off' ? html`<div class="stack gap">${pick(true)}</div>${field}` : html`<div class="btns" style="margin-top:14px">${pick(false)}<${Btn} kind="line" icon="keyboard" onClick=${() => setTyping(!typing)} aria-expanded=${typing}>Type it<//></div>${typing && field}`}
-    <p class="small soft gap">Scanning happens on your phone. No picture or number leaves it.</p><//>`;
+    ${state === 'off' ? html`<div class="stack gap">${pick(true)}</div>${!qr && field}` : html`<div class="btns" style="margin-top:14px">${pick(false)}${!qr && html`<${Btn} kind="line" icon="keyboard" onClick=${() => setTyping(!typing)} aria-expanded=${typing}>Type it<//>`}</div>${typing && field}`}
+    <p class="small soft gap">Scanning happens on your phone. ${qr ? 'No picture leaves it.' : 'No picture or number leaves it.'}</p><//>`;
 }

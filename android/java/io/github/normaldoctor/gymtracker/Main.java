@@ -200,6 +200,8 @@ public final class Main extends Activity {
 
     // ---------- While you train ----------
     void awake(boolean on) { if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }
+    /** As bright as it gets while a QR code is on the screen, so that another phone can read it. */
+    void bright(boolean on) { WindowManager.LayoutParams p = getWindow().getAttributes(); p.screenBrightness = on ? WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_FULL : WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE; getWindow().setAttributes(p); }
     void overLock(boolean on) { if (Build.VERSION.SDK_INT >= 27) setShowWhenLocked(on); else if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED); }
     // A ringing alarm stops as soon as you touch the app
     @Override public boolean dispatchTouchEvent(MotionEvent e) { if (e.getActionMasked() == MotionEvent.ACTION_DOWN) Rest.touched(); return super.dispatchTouchEvent(e); }

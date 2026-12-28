@@ -30,6 +30,7 @@ export const remember = text => P?.remember(text);
 // ---------- Training ----------
 export const awake = on => P?.awake(on);
 export const overLock = on => P?.overLock(on);
+export const bright = on => P?.bright?.(on);                                     // The screen at its brightest, for a QR code
 export const ring = (sound, vibrate) => P?.ring(!!sound, !!vibrate);
 // The running rest, as text, or nothing when there is none. Returns whether the phone will ring by itself.
 export const rest = text => !!P?.rest(text);

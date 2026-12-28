@@ -30,6 +30,7 @@ final class Bridge {
     // ---------- Training ----------
     @JavascriptInterface public void awake(boolean on) { m.runOnUiThread(() -> m.awake(on)); }
     @JavascriptInterface public void overLock(boolean on) { m.runOnUiThread(() -> m.overLock(on)); }
+    @JavascriptInterface public void bright(boolean on) { m.runOnUiThread(() -> m.bright(on)); }
     @JavascriptInterface public boolean rest(String json) { if (json == null || json.isEmpty()) { Rest.end(m.getApplicationContext()); return true; } return Rest.begin(m.getApplicationContext(), json); }
     @JavascriptInterface public void ring(boolean sound, boolean vibrate) { Rest.ringNow(m, sound, vibrate); }
 

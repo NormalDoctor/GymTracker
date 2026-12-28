@@ -13,6 +13,7 @@ import { cleanCode } from './lib/codes.js';
 import { TAGS } from './data/recipes.js';
 import { convert, isPlain, objects } from './lib/plain.js';
 import { VERSION } from './version.js';
+import { fromCode, isCode } from './code.js';
 
 // ---------- Collecting ----------
 const strip = ({ created, updated, sample, star, orm, preset, edited, custom, draft, imp, ...o }) => clone(o);
@@ -72,8 +73,9 @@ const ate = e => ({ meal: str(e?.meal, 40) || 'dinner', q: num(e?.q, 0, 1e5), u:
 const real = e => e.f || e.r || e.name || Object.keys(e.n || {}).length > 0;
 const setOf = s => { const o = { id: str(s?.id, 60) || uid('s'), k: ['work', 'warm', 'drop', 'fail'].includes(s?.k) ? s.k : 'work', done: true }; for (const [k, max] of [['w', 2000], ['r', 10000], ['t', 86400], ['d', 1e6], ['rpe', 10]]) { const v = num(s?.[k], 0, max); if (v != null) o[k] = v; } if (o.w == null) o.w = null; return o; };
 const T0 = Date.UTC(1970, 0, 1), T1 = Date.UTC(2200, 0, 1);
-// Opens a file or a text: something exported, compressed or not, or a full backup, from which parts can be added as well.
+// Opens a file or a text: something exported, compressed or not, what a QR code says, or a full backup, from which parts can be added as well.
 export async function open(input) {
+  if (isCode(input)) return read({ app: B.MARK, kind: 'share', ...await fromCode(input) });
   const blob = typeof input === 'string' ? new Blob([input]) : input, start = await blob.slice(0, 400).text();
   if (/^\s*\{/.test(start) && (/"kind":"backup"/.test(start) || (/"app":"gryf"/.test(start) && !/"kind":"share"/.test(start)))) return fromBackup(await B.read(blob));
   const text = await blob.text(); let p; try { p = JSON.parse(text); } catch (e) { p = null; }
