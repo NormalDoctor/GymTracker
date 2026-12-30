@@ -14,6 +14,9 @@ Pictures land in `out/shots/`.
 | `sets` `reach` `machine` | Sets per muscle for a plan, a record before the set, the setup of an exercise |
 | `qr` | The QR code in all sizes, what goes in and comes out, a photo, a played-back camera, and the address in a browser |
 | `food` `food2` `meals` `plan` `shop` `prices` `supps` | Everything around food |
+| `shops` | The products of shops and restaurants, their switches, files with foods as a whole, and copies from before an update |
+| `protein` | How much of the calories is protein, sorting by it, amounts by protein or calories, swapping a food |
+| `search` `stretch` | Typing mistakes and what comes first, stretches |
 | `codes` | The barcode scanner, with pictures and a played-back camera from `files/scan` (made by `codes_img.py`) |
 | `stats` `weight` `recap` | Statistics, weight tracker and monthly recap, against numbers worked out by hand |
 | `data` `xchg` `share` `chat` | Backups, safety copies, export and import, data from a chatbot |

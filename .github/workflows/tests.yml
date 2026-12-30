@@ -38,6 +38,7 @@ jobs:
           - fwidths
           - edit
           - food food2 meals
+          - shops protein search stretch
           - flows t8 t9 codes plan shop
           - swidths plates active gyms groups machine prices supps recap
           - stats weight suggest reach sets week setup chat guide data

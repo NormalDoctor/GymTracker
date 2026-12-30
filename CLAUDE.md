@@ -28,7 +28,7 @@ They work from any clone, in any folder.
 | `node tools/build.mjs` | Builds into `dist/` (not in Git): `dist/app` is the web version, `dist/preview` a preview for a Claude artifact |
 | `tools/site.sh` | Builds and replaces `docs/`. `tools/site.sh check` only compares |
 | `tools/check.sh` | Reads every script as a module. `node --check` alone overlooks mistakes |
-| `tests/all.sh` | Builds and runs the usual tests, about 19 minutes. With names only those: `tests/all.sh food food2` |
+| `tests/all.sh` | Builds and runs the usual tests, about 21 minutes. With names only those: `tests/all.sh food food2` |
 | `tools/phones.sh` | GitHub builds and signs the Android app of this branch and puts it into `out/phones/`. With `all` or a list it also runs the tests on simulated phones |
 
 They need Node 22, esbuild 0.28.2, Playwright 1.63.0 and Chrome. In Claude's workspace all of that is there; elsewhere run `npm ci` in `tools/`.
