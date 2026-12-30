@@ -67,6 +67,8 @@ export function useDraft(start) {
   const change = f => { const x = clone(e.draft.now); e.draft.now = f(x) || x; again(k => k + 1); keepLater(); };
   return [e.draft.now, change, { undo: () => change(() => JSON.parse(e.draft.first)), dirty: e.guard, get: () => e.draft.now }];
 }
+// What belongs to a page without being a change: what you searched for, in which order. It is still there when you come back from a deeper page.
+export function useKept(name, start) { const e = useContext(Here), [v, set] = useState(e?.kept?.[name] ?? start); return [v, x => { if (e) (e.kept ||= {})[name] = x; set(x); }]; }
 addEventListener('popstate', e => {
   const depth = Math.max(0, Math.min(e.state?.n ?? 0, stack.length - 1)), g = changed(depth), f = after;
   after = null;

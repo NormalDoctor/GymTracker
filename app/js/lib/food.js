@@ -34,12 +34,17 @@ export const base = f => (f?.u === 'pc' ? f.por?.[0]?.[0] || 'portion' : f?.u ||
 export const units = f => (f?.u === 'pc' ? (f.por?.length ? f.por : [['portion', 1]]) : [[f?.u || 'g', 1], ...(f?.por || [])]);
 export const unitG = (f, u) => (units(f).find(x => x[0] === u) || [0, 1])[1];
 export const toG = (f, q, u) => (q || 0) * unitG(f, u);
-const SAME = ['g', 'ml', 'tbsp', 'tsp', 'medium', 'large', 'small'], ODD = { whole: 'whole', half: 'halves', leaf: 'leaves', bunch: 'bunches', splash: 'splashes', pinch: 'pinches', glass: 'glasses', pouch: 'pouches' };
-const KNOWN = 'slice piece can cup clove portion handful pack bar scoop bowl roll fillet bottle tub square tablet capsule stalk cube shot whole ball triangle bag bulb carton sheet jar block'.split(' ');
-export const unitName = (u, q) => (q <= 1 || SAME.includes(u) ? u : ODD[u] || (KNOWN.includes(u) ? u + 's' : /^(half can|small tub|big tub|big bottle|big carton|thin spread)$/.test(u) ? u + 's' : u));
-export const amount = (q, u) => (['g', 'ml'].includes(u) ? `${trim(q, q < 10 ? 1 : 0)} ${u}` : q === 1 ? `1 ${u}` : q === 0.5 && !SAME.includes(u) ? (u === 'half' ? '½ half' : `½ ${u}`) : `${trim(q, 2)} ${unitName(u, q)}`);
+const SAME = 'g ml cm tbsp tsp medium large small standard regular grande double'.split(' '), ODD = { whole: 'whole', half: 'halves', leaf: 'leaves', bunch: 'bunches', splash: 'splashes', pinch: 'pinches', glass: 'glasses', pouch: 'pouches' };
+const KNOWN = 'slice piece can cup clove portion handful pack bar scoop bowl roll fillet bottle tub square tablet capsule stalk cube shot ball triangle bag bulb carton sheet jar block row sachet tin biscuit bucket pizza spread'.split(' ');
+const sized = u => /^\d/.test(u);                                                 // "15 cm" of a sandwich: "15 cm", "2 × 15 cm"
+export const unitName = (u, q) => (sized(u) ? `× ${u}` : q <= 1 || SAME.includes(u) ? u : ODD[u] || (KNOWN.includes(u.split(' ').pop()) ? u + 's' : u.replace(/^portion of /, 'portions of ')));
+export const amount = (q, u) => (['g', 'ml'].includes(u) ? `${trim(q, q < 10 ? 1 : 0)} ${u}` : q === 1 ? (sized(u) ? u : `1 ${u}`) : q === 0.5 && !SAME.includes(u) && !sized(u) ? (u === 'half' ? '½ half' : `½ ${u}`) : `${trim(q, 2)} ${unitName(u, q)}`);
 // "2 slices (70 g)". Grams and millilitres don't need the second part.
 export const amountLong = (f, q, u) => { const a = amount(q, u), g = toG(f, q, u); return ['g', 'ml'].includes(u) || f?.u === 'pc' ? a : `${a} (${trim(g, g < 10 ? 1 : 0)} ${f?.u || 'g'})`; };
+
+// The amount a food is shown with where nobody chose one: one portion of what a restaurant sells, 100 g or ml of everything else.
+export const shownAs = (f, portion = f.src === 'r') => (f.recipe ? { q: 1, u: 'portion' } : f.u === 'pc' ? { q: 1, u: base(f) } : portion && f.por?.[0] ? { q: 1, u: f.por[0][0] } : { q: 100, u: f.u || 'g' });
+export const shownNut = (f, portion) => { const a = shownAs(f, portion); return nutOf(f, toG(f, a.q, a.u)); };
 
 // The amount that holds so much of a nutrient: 40 g of protein, or 500 kcal. In grams or millilitres, recipes in portions, and pieces of what only comes in pieces.
 export function amountFor(f, k, v) {

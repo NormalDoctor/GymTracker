@@ -4,7 +4,7 @@ set -eu
 API=${1:-36}; KIND=${2:-google_apis}; IMG="system-images;android-$API;$KIND;x86_64"; BIN=$ANDROID_HOME/cmdline-tools/latest/bin
 export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
-$BIN/sdkmanager "emulator" "platform-tools" "$IMG" > /tmp/sdk.txt 2>&1 || { tail -5 /tmp/sdk.txt; exit 1; }
+for i in 1 2 3; do $BIN/sdkmanager "emulator" "platform-tools" "$IMG" > /tmp/sdk.txt 2>&1 && break; tail -5 /tmp/sdk.txt; [ $i = 3 ] && exit 1; sleep 20; done      # Google breaks off a download now and then
 echo no | $BIN/avdmanager create avd -f -n phone -k "$IMG" -d pixel_7 > /dev/null 2>&1
 printf 'hw.ramSize=4096\ndisk.dataPartition.size=4G\nhw.keyboard=no\nhw.camera.back=emulated\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
 nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -cores 4 > /tmp/emulator.txt 2>&1 &
