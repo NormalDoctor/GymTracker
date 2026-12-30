@@ -44,13 +44,19 @@ The first list comes from the owner and only changes with their word. The second
 - Everybody has at least one gym, which can be named. With one, nobody has to deal with it. With more, every start of a workout asks where it is.
   Each gym has its own setups, and on machines its own records.
 - Gyms can be put into groups, such as the branches of one chain. A group shares its records. A new gym is on its own at first.
+- All products collected for the import files on 30 December 2026 belong into the app. Each shop and each restaurant can be switched off, and a
+  file of foods can be hidden or deleted as a whole.
+- Protein share: the part of the calories that is protein, for foods, recipes, meals, days and plans. A switch turns it off, it is on at first.
+- Amounts can be entered as grams of protein or as calories. The search forgives typing mistakes. A food can be swapped for a similar one with the
+  same calories or protein. The library has stretches.
 - The web version and the Android app stay side by side.
 
 **Turned down**
 
 - An adaptive calorie target, progress photos.
 - For now: strength goals, interval timer, fridge and freezer, what still fits, body measurements, steps and sleep, plates to earn. Offered on
-  28 December 2026 and not chosen: a shorter workout when time is short, and a lighter week on request.
+  28 December 2026 and not chosen: a shorter workout when time is short, and a lighter week on request. On 30 December 2026: a widget to log
+  what you often eat, your best at each number of reps, and calories for days on the bike at work.
 
 ## Worked out along the way
 
@@ -70,5 +76,12 @@ The first list comes from the owner and only changes with their word. The second
   nothing. A single exercise can be taken out of it ("Different machine here"). A gym with workouts is never deleted, only no longer offered.
 - A QR code holds the address of the web version and, behind the `#`, everything that is shared. So the app reads it offline, and any other phone can
   open it. Photos and logs stay out. It ends at version 25 (117 fields), because more is hard to read from a phone.
+- The share of protein counts 4 kcal for a gram, divided by the calories on the label, because anybody can check that. The coloured bars use the same
+  number for protein and fit the other parts to the rest.
+- Copies of foods that people had added from files are put together with the ready-made ones, after a safety copy. Only untouched ones: same name,
+  brand, values and portions, no photo and no note of their own. A changed copy stays and hides its ready-made twin.
+- A shop that is switched off leaves lists and search, but a barcode still finds its products, and what was eaten before stays.
+- When a search finds nothing, words with one wrong letter count, from seven letters on with two. The most common word wins.
+- Stretches are "Stretch" as equipment. That keeps them out of records, suggestions and sets per muscle without a new field anywhere.
 - Only the newest APK is in `download/`, and every release is one commit on `main`.
 - For US foods the energy is worked out from the parts. Values below the detection limit count half. Tomato passata uses the average of 19 labels.

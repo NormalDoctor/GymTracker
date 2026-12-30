@@ -1,12 +1,6 @@
 # Open points
 
-**Before the final version.** 1.1 is out as a pre-release since 28 December 2026. What the last polish is, hasn't been agreed yet. The final version needs a new number, such as 1.1.1 or 1.2, so that Android can tell the two apart.
-
-**With the next version.** The guide in the app still calls it "a pre-release of version 1.0" (`app/js/data/guide.js`, the first article). Leave the number out there.
-
-**With the next version, too.** Adding a file with many foods is slow: after each food the page of the import works out again what is new (`X.summary` and `X.news` in
-`app/js/screens/share.js`), so the time grows with the square of their number. On a computer 141 foods take 6 seconds and 338 take 28, on a slow phone about four times as
-long. Working it out once before adding is enough. Files made for the import hold about 150 foods at most until then.
+**Before the final version.** What the last polish is, hasn't been agreed yet. The final version needs a new number, so that Android can tell it from the pre-release before it.
 
 **Not tried on a real device yet**
 

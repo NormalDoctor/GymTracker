@@ -25,9 +25,10 @@ Your log stays when you update, in both of them.
 - **Training**: workouts, a weekly plan or programs with an end, last time's values next to every set, suggestions for the next
   weight, a rest timer, records and what it takes to set one, sets per muscle for the week you plan, similar exercises for when a
   machine is taken, how you set up each exercise ("Seat 4, wide grip"), and more than one gym, each with its own setups and its own
-  records on machines. Branches of one chain can share them.
-- **Food**: 1,400 foods and brand products, a barcode scanner that works offline, recipes, a meal plan, a shopping list, about 40
-  nutrients, food prices, and your supplements as a daily checklist.
+  records on machines. Branches of one chain can share them. 250 exercises, 32 stretches among them.
+- **Food**: 4,700 foods and products, among them what Albert Heijn, Jumbo, Lidl and five chains of restaurants sell, a barcode scanner
+  that works offline, recipes, a meal plan, a shopping list, about 40 nutrients, how much of the calories is protein, similar foods
+  to swap, food prices, and your supplements as a daily checklist.
 - **Body weight**: the trend, weekly averages, pace and goal.
 - **Statistics** by day, week and month, and a monthly recap as a picture.
 - **Your data**: backups, export and import, sharing by QR code from phone to phone, spreadsheets, and a prompt for a chatbot that
@@ -88,5 +89,7 @@ doesn't find updates any more. Open the new address, install it there, and remov
 
 `node tools/build.mjs` builds the web version and `android/build.sh` the Android app. `CLAUDE.md` explains how to work on it.
 
-The licences of everything that isn't ours are in `docs/licenses.txt`. The list of products in `app/js/data/brands-data.js` contains information from
-[Open Food Facts](https://openfoodfacts.org) and is offered under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+The licences of everything that isn't ours are in `docs/licenses.txt`. The lists of products in `app/js/data/brands-data.js` and, for shops and
+brands, in `app/js/data/shops-data.js` contain information from [Open Food Facts](https://openfoodfacts.org) and are offered under the
+[Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). The names of shops, brands and restaurants belong to their owners.
+GymTracker isn't connected with any of them.

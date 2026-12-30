@@ -6,12 +6,15 @@ Exercise drawings      Everkinetic, https://github.com/everkinetic/data
                        Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/
                        Changed: resized, recombined into one picture per exercise, converted to WebP. The changed drawings are
                        under the same licence.
-Brand products         Open Food Facts and its contributors, https://world.openfoodfacts.org
-and barcodes           Open Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+Products of shops      Open Food Facts and its contributors, https://world.openfoodfacts.org
+and brands, barcodes   Open Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/
                        Contents: Database Contents License 1.0, https://opendatacommons.org/licenses/dbcl/1-0/
-                       The selection of products in this app (js/data/brands-data.js in the source) is offered under the same licence.
-                       Most of them were found with the help of TryVit, https://github.com/ericsocrat/tryvit, which lists the Polish
-                       products of Open Food Facts.
+                       The selections of products in this app are offered under the same licence: js/data/brands-data.js in the
+                       source, and the shops and brands in js/data/shops-data.js.
+                       Most of the Polish ones were found with the help of TryVit, https://github.com/ericsocrat/tryvit. The others
+                       come from the table openfoodfacts/product-database on Hugging Face, as of December 2026.
+Food of restaurants    The nutrition tables of McDonald's, KFC, Burger King, Subway and FEBO, as the page of each food says.
+                       The names of shops, brands and restaurants belong to their owners. GymTracker isn't connected with them.
 Food values            Anses, Ciqual French food composition table 2025, https://ciqual.anses.fr
                        Etalab Open Licence 2.0, https://www.etalab.gouv.fr/licence-ouverte-open-licence
                        US Department of Agriculture, FoodData Central, https://fdc.nal.usda.gov, public domain (CC0 1.0)

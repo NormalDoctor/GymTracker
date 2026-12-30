@@ -53,9 +53,10 @@ How it is built and released: `CLAUDE.md` and `notes/releasing.md` in the main f
 - Foods and vitamins missing there come from the food composition tables of the US Department of Agriculture.
 - Polish staples such as twaróg, skyr, kefir, śmietana and kabanosy use typical label values for energy and macros, and
   the tables for vitamins and minerals.
-- Brand products and their barcodes (`js/data/brands-data.js`, also generated) contain information from
-  [Open Food Facts](https://openfoodfacts.org), made available under the Open Database License. The file is offered under
-  the same licence. Values a label doesn't list are estimated from the kind of food and shown with "about".
+- Products and their barcodes (`js/data/brands-data.js`, and the shops and brands in `js/data/shops-data.js`, both generated) contain
+  information from [Open Food Facts](https://openfoodfacts.org), made available under the Open Database License. They are offered
+  under the same licence. Values a label doesn't list are estimated from the kind of food and shown with "about".
+- What restaurants sell (also in `shops-data.js`) comes from their own nutrition tables. `ABOUT` in that file says where from, food by food.
 - Fifteen products such as protein powders, bars and supplements use typical label values only.
 
 Daily goals are the reference values of the European Food Safety Authority for adults. Resting energy needs use the
