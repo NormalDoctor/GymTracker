@@ -3,7 +3,7 @@
  "version": "1.2",
  "name": "1.2 pre-release",
  "date": "2026-12-30",
- "build": "d0b18dc53f",
+ "build": "03ceafaaf4",
  "news": [
   "3,300 more products: Albert Heijn, Jumbo, Lidl, the big brands in Dutch shops, and what McDonald’s, KFC, Burger King, Subway and FEBO sell. If you had added them from files, they are there once and not twice, and your log stays as it is.",
   "Shops and restaurants: switch off what you don’t need. Foods you add from a file can be hidden or deleted together.",
@@ -20,8 +20,8 @@
    63188
   ],
   "app.js": [
-   "d0c0e6f41893f23252f9",
-   1453032
+   "893c5305f2e54bf14c04",
+   1453511
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",

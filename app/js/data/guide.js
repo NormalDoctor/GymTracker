@@ -126,7 +126,7 @@ export const GUIDE = [
       'How much of the calories is protein: about 85% in chicken breast, 70% in skyr, 13% in bread. You see it next to foods, recipes, meals, days and your plan, with a small red mark, or in brackets behind the protein.',
       ['list', 'Your day also says what your [[targets|targets]] make. 170 g of protein in 2,700 kcal are 25%.', 'Looking for a lot of protein for few calories? Tap **Sort** above a list of foods and choose “Highest protein share”. That works for search results as well.', 'Progress, Food shows how it changes over time.', 'A gram of protein counts as 4 kcal, as on labels. Where the share says nothing, such as for cola without sugar, it is left out.'] ] },
     { id: 'swap-food', title: 'Swap a food', words: 'replace alternative instead similar same calories protein zamień zamiennik podobne', body: [
-      'Out of quark? Tap the food in your log or in your plan, then **Swap**. You see others like it, the ones you had before first, each with the amount that holds the same calories or the same protein. Choose at the top which of the two.',
+      'Out of quark? Tap the food in your log or in your plan, then **Swap**. You see others like it, the ones you had before first, each with the amount that holds the same calories or the same protein. Choose at the top which of the two. What a restaurant sells comes in whole portions, as close as it gets.',
       'Tap one, change the amount if you like, and save. **Something else** leads to all foods. In a recipe you swap an ingredient in the same way.',
       'On the page of a food, **Similar foods** shows what comes close.' ] },
     { id: 'sections', title: 'Your meals, your way', words: 'breakfast lunch dinner meal 1 snacks posiłki śniadanie przekąski', body: [

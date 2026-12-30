@@ -3,7 +3,7 @@ import { html, useMemo, useState } from '../vendor/preact-htm.js';
 import * as S from '../store.js';
 import * as F from '../lib/food.js';
 import * as nav from '../nav.js';
-import { matched, similarFoods } from '../lib/swaps.js';
+import { matched, similarFoods, whole } from '../lib/swaps.js';
 import { Btn, Row, Sec, Seg, Sheet } from '../ui.js';
 import { FoodThumb } from '../food-ui.js';
 import { big } from '../lib/util.js';
@@ -20,7 +20,7 @@ export function SwapSheet({ food, g, skip, recipes, onPick }) {
   // Anything else: with the amount matched in the same way, or the usual one where that makes no sense
   const other = () => nav.sheet('pick-food', { title: `Instead of ${F.label(food)}`, recipes, onPick: v => { const x = typeof v === 'string' ? { f: v } : v, o = x.r ? F.recipeFood(S.recipe(x.r)) : S.foodById(x.f), a = matched(o, food, g, by) || F.startAmount(o); nav.back(() => onPick(x, { q: a.q, u: a.u })); } });
   return html`<${Sheet} title=${`Swap ${F.label(food)}`} tall foot=${html`<${Btn} kind="line" cls="full" onClick=${other}>Something else<//>`}>
-    <p class="soft" style="margin-bottom:12px">${F.amountLong(food, g, food.u || 'g')}: ${big(n.kcal || 0)} kcal, ${Math.round(n.p || 0)} g protein${F.inShare(food.n)}. The amounts below hold the same ${by === 'p' ? 'protein' : 'calories'}.</p>
+    <p class="soft" style="margin-bottom:12px">${F.amountLong(food, g, food.u || 'g')}: ${big(n.kcal || 0)} kcal, ${Math.round(n.p || 0)} g protein${F.inShare(food.n)}. The amounts below hold the same ${by === 'p' ? 'protein' : 'calories'}${[...known, ...more].some(x => whole(x.f)) ? ', or come close where a restaurant sells whole portions' : ''}.</p>
     <${Seg} label="Match" value=${by} onChange=${v => { last = v; setBy(v); }} options=${[['kcal', 'Same calories'], ['p', 'Same protein']]} />
     ${known.length > 0 && html`<h3 class="lh">You had these before</h3><ul>${known.slice(0, all ? 60 : 8).map(line)}</ul>`}
     ${more.length > 0 && html`<h3 class="lh">${known.length ? 'New to you' : 'Similar'}</h3><ul>${more.slice(0, all ? 60 : 12).map(line)}</ul>`}

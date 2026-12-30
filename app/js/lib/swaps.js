@@ -21,9 +21,16 @@ export function similarFoods(f, { skip = [] } = {}) {
   for (const k in out) out[k].sort((a, b) => (b.o.star ? 0.04 : 0) - (a.o.star ? 0.04 : 0) + (b.at - a.at) || byName(a.o, b.o));
   return out;
 }
+// Nobody sells you 0.86 of a burger. So from a restaurant it's the size and the number that come closest, as long as that is close enough.
+export const whole = x => x.src === 'r' && x.u !== 'pc' && x.por?.length > 0;
+function portions(x, want, by) {
+  let best = null; for (const [u, g] of x.por) { const one = F.nutOf(x, g)[by] || 0, q = one > 0 && Math.max(1, Math.round(want / one)), off = q && Math.abs(Math.log((q * one) / want)) + q / 1000; if (q && q <= 4 && off < Math.log(1.5) && !(off >= best?.off)) best = { q, u, off }; }
+  return best && { q: best.q, u: best.u };
+}
 // As much of x as holds the same calories (by: kcal) or the same protein (by: p) as g of f. What has next to none of it is matched by weight.
 // Nothing when that would be an amount nobody eats, such as 200 g of chives.
 export function matched(x, f, g, by) {
-  const want = F.nutOf(f, g)[by] || 0, few = want < (by === 'p' ? 1 : 5), a = few ? { q: g, u: x.u || 'g' } : F.amountFor(x, by, want); if (!a || (few && (x.recipe || x.u === 'pc'))) return null;
+  const want = F.nutOf(f, g)[by] || 0, few = want < (by === 'p' ? 1 : 5); if (whole(x)) return few ? F.shownAs(x) : portions(x, want, by);
+  const a = few ? { q: g, u: x.u || 'g' } : F.amountFor(x, by, want); if (!a || (few && (x.recipe || x.u === 'pc'))) return null;
   const q = ['g', 'ml'].includes(a.u) ? (a.q >= 10 ? Math.round(a.q) : a.q) : Math.max(0.5, Math.round(a.q * 4) / 4), por = (x.por || []).map(y => y[1]), most = Math.min(f.u === 'pc' ? 1500 : Math.max(1200, g * 4), por.length && !x.recipe ? Math.max(12 * por[0], 2 * Math.max(...por)) : 1e9); return q > 0 && (x.u === 'pc' ? q <= 20 : F.toG(x, q, a.u) <= most) ? { q, u: a.u } : null;
 }
