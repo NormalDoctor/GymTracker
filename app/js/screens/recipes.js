@@ -4,7 +4,7 @@ import * as S from '../store.js';
 import * as F from '../lib/food.js';
 import * as nav from '../nav.js';
 import { Btn, Chip, Handle, Icon, IconBtn, Photo, PlateBtn, Row, SearchBox, Sec, Sheet, Stepper, Top, moved, openMenu, useGrow, useSort } from '../ui.js';
-import { AmountPick, EnergyBar, Facts4, FoodThumb } from '../food-ui.js';
+import { AmountPick, EnergyBar, Facts4, FoodThumb, Share } from '../food-ui.js';
 import { TAGS } from '../data/recipes.js';
 import { big, byName, clone, cx, parseNum, plural, trim, uid, ymd } from '../lib/util.js';
 import { FoodBrowser, NutritionTable } from './foods.js';
@@ -23,7 +23,7 @@ export function Recipes() {
 function RecipeRow({ r }) {
   const t = F.recipeInfo(r);
   return html`<${Row} onClick=${() => nav.go('recipe', { id: r.id })} left=${html`<${FoodThumb} f=${r} />`} title=${r.name || 'Untitled recipe'} sub=${[r.pl && S.settings().showPl ? r.pl : null, r.time ? `${r.time} min` : null].filter(Boolean).join(', ') || plural(r.items?.length || 0, 'ingredient')}
-    right=${html`${r.star && html`<${Icon} n="star" fill s=${15} />`}<span class="amt"><b>${big(t.per.kcal || 0)}<small> kcal</small></b><span>${Math.round(t.per.p || 0)} g protein</span></span>`} />`;
+    right=${html`${r.star && html`<${Icon} n="star" fill s=${15} />`}<span class="amt"><b>${big(t.per.kcal || 0)}<small> kcal</small></b><span>${Math.round(t.per.p || 0)} g protein<${Share} n=${t.per} /></span></span>`} />`;
 }
 const own = r => { const o = {}; for (const k of ['star', 'name', 'pl', 'color', 'serves', 'time', 'tags', 'items', 'steps', 'notes', 'link', 'photos', 'cooked', 'created', 'custom']) if (r[k] !== undefined && (!r.preset || r.edited || k === 'star')) o[k] = r[k]; return o; };
 export function copyRecipe(r) { const { preset, edited, created, updated, sample, star, ...x } = clone(r); const c = S.save('recipes', { ...x, id: uid('r'), name: `${r.name} (copy)`, photos: [], custom: true, items: x.items.map(i => ({ ...i, id: uid('i') })) }); nav.go('recipe-edit', { id: c.id }); nav.toast('Copied. Changes here leave the original alone.'); }
@@ -82,7 +82,7 @@ export function RecipeEdit({ id, from }) {
     <div class="pad"><label class="sr" for="r-name">Recipe name</label><input class="name-in" type="text" id="r-name" value=${d.name} placeholder="Recipe name" autocomplete="off" onInput=${e => up({ name: e.target.value })} />
       <${PlateBtn} value=${d.color} onPick=${color => up({ color })} />
       <div class="quick" style="padding-top:18px"><div><span>Portions</span><${Stepper} label="Portions" value=${d.serves} min=${1} max=${50} onChange=${v => up({ serves: v })} /></div><div><span>Time</span><${Stepper} label="Time" value=${d.time || 0} min=${0} max=${1440} step=${5} unit="min" onChange=${v => up({ time: v })} /></div></div></div>
-    <${Sec} title="Ingredients" right=${d.items.length > 0 && html`<span class="soft small">${big(t.per.kcal || 0)} kcal, ${Math.round(t.per.p || 0)} g protein a portion</span>`}><div ref=${sort.box}>${d.items.map((i, n) => { const f = i.f && S.foodById(i.f); return html`<div key=${i.id} data-sort class=${cx('ired', sort.drag?.i === n && 'drag')} style=${sort.style(n)}><${Handle} label=${`Move ${f?.name || i.text}. Use the up and down arrow keys.`} ...${sort.handle(n)} /><button type="button" class="go" onClick=${() => edit(i)}><span class="grow"><b>${i.f ? F.label(f) || 'Deleted food' : i.text}</b>${i.f && html`<span class="s">${F.amountLong(f, i.q, i.u)}${i.note ? `, ${i.note}` : ''}</span>`}</span>${i.f && html`<span class="num small">${big(F.nutOf(f, F.toG(f, i.q, i.u)).kcal || 0)}</span>`}</button><${IconBtn} n="more" label="Options" onClick=${() => menu(i)} /></div>`; })}</div>
+    <${Sec} title="Ingredients" right=${d.items.length > 0 && html`<span class="soft small">${big(t.per.kcal || 0)} kcal, ${Math.round(t.per.p || 0)} g protein${F.inShare(t.per)} a portion</span>`}><div ref=${sort.box}>${d.items.map((i, n) => { const f = i.f && S.foodById(i.f); return html`<div key=${i.id} data-sort class=${cx('ired', sort.drag?.i === n && 'drag')} style=${sort.style(n)}><${Handle} label=${`Move ${f?.name || i.text}. Use the up and down arrow keys.`} ...${sort.handle(n)} /><button type="button" class="go" onClick=${() => edit(i)}><span class="grow"><b>${i.f ? F.label(f) || 'Deleted food' : i.text}</b>${i.f && html`<span class="s">${F.amountLong(f, i.q, i.u)}${i.note ? `, ${i.note}` : ''}</span>`}</span>${i.f && html`<span class="num small">${big(F.nutOf(f, F.toG(f, i.q, i.u)).kcal || 0)}</span>`}</button><${IconBtn} n="more" label="Options" onClick=${() => menu(i)} /></div>`; })}</div>
       ${!d.items.length && html`<p class="empty">Add ingredients and the values per portion are worked out for you.</p>`}<div class="gap"><${Btn} kind="line" cls="full" icon="plus" onClick=${add}>Add an ingredient<//></div><//>
     <div class="pad"><label class="f"><span>Method</span><textarea id="r-steps" rows="5" value=${d.stepsText} placeholder="One step per line" onInput=${e => up({ stepsText: e.target.value })}></textarea></label>
       <fieldset class="f"><legend>Kind</legend><div class="chips wrap" style="margin:0;padding:0">${Object.entries(TAGS).map(([k, n]) => html`<${Chip} key=${k} on=${d.tags.includes(k)} onClick=${() => up({ tags: d.tags.includes(k) ? d.tags.filter(x => x !== k) : [...d.tags, k] })}>${n}<//>`)}</div></fieldset>

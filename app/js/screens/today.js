@@ -7,7 +7,7 @@ import * as nav from '../nav.js';
 import { start, startPlanned, startWorkout } from '../actions.js';
 import * as W from '../lib/weight.js';
 import { Btn, Icon, IconBtn, Ink, Plate, Row, Sec, Spark, WeekBar, useTick } from '../ui.js';
-import { EnergyBar } from '../food-ui.js';
+import { EnergyBar, ShareLine } from '../food-ui.js';
 import { DOW, DOW_LONG, ago, big, dow, fmtLong, fmtMin, fmtTime, plural, ymd } from '../lib/util.js';
 import { whiteOn } from '../lib/plates.js';
 import { InstallNote, OfflineNote, Welcome } from './about.js';
@@ -48,7 +48,7 @@ function Eaten() {
   const date = ymd(), t = F.dayTotals(date), g = F.targets(date), n = t.n, left = (g.kcal || 0) - n.kcal, now = F.mealNow(), order = F.mealsList(date), next = order.map(m => [m, t.plan.filter(e => F.inMeal(e, m.id))]).find(x => x[1].length), glass = S.settings().glass, drunk = F.water(date);
   const protein = g.set ? (n.p >= g.p ? `${Math.round(n.p)} g protein, target reached` : `${Math.round(g.p - n.p)} g protein to go`) : `${Math.round(n.p)} g protein`;
   return html`<${Sec} title="Food today" right=${g.set ? html`<span class="soft small">${big(n.kcal)} of ${big(g.kcal)} kcal</span>` : html`<button type="button" class="link small" onClick=${() => nav.go('targets')}>Set targets</button>`}>
-    <button type="button" class="eatcard" onClick=${() => openDay(date)}><span class="line"><b class="huge">${g.set ? big(Math.abs(left)) : big(n.kcal)}<small> kcal${g.set ? (left >= 0 ? ' left' : ' over') : ''}</small></b><span class="grow"></span><span class="soft">${protein}</span></span><${EnergyBar} n=${n} target=${g.kcal} planned=${t.planned} /></button>
+    <button type="button" class="eatcard" onClick=${() => openDay(date)}><span class="line"><b class="huge">${g.set ? big(Math.abs(left)) : big(n.kcal)}<small> kcal${g.set ? (left >= 0 ? ' left' : ' over') : ''}</small></b><span class="grow"></span><span class="soft">${protein}</span></span><${EnergyBar} n=${n} target=${g.kcal} planned=${t.planned} /></button><${ShareLine} n=${n} goal=${g} />
     ${next && html`<h3 class="lh">Planned for ${next[0].name.toLowerCase()}</h3><ul>${next[1].slice(0, 4).map(e => html`<li key=${e.id}><${Entry} e=${e} /></li>`)}</ul>`}
     <div class="btns gap"><${Btn} kind="line" icon="plus" onClick=${() => add(date, now)}>Add to ${F.low(F.mealName(now))}<//>${S.feature('water') && html`<${Btn} kind="line" style="flex:0 1 auto;padding:0 18px" icon="glass" aria-label=${`Add ${glass} ml of water`} onClick=${() => { setWater(date, drunk + glass); nav.toast(`Water: ${big(drunk + glass)} of ${big(g.water)} ml.`, ['Undo', () => setWater(date, drunk)]); }}>${glass} ml<//>`}</div><//>`;
 }

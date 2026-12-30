@@ -12,4 +12,5 @@ export const SOURCES = {
   m: 'the Ciqual (France) and USDA (US) food composition tables, partly with typical label values',
   l: 'typical labels of this kind of product. Vitamins and minerals are not known',
   o: 'Open Food Facts, a list kept by volunteers',
+  r: 'the nutrition tables of the restaurants',
 };

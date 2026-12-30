@@ -114,7 +114,7 @@ let toastState = null, toastTimer;
 const toastListeners = new Set();
 export function toast(text, action) {
   toastState = { text, action, key: Math.random() }; toastListeners.forEach(f => f(toastState));
-  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, action ? 6000 : 2600);
+  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, Math.max(action ? 6000 : 2600, text.length * 60));
 }
 export function hideToast() { toastState = null; toastListeners.forEach(f => f(null)); }
 export function useToast() { const [t, set] = useState(toastState); useEffect(() => { toastListeners.add(set); return () => toastListeners.delete(set); }, []); return t; }

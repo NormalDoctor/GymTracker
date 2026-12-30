@@ -37,7 +37,7 @@
 7622210309792,7622202314698,7622210310361|c24312||bar:50,mini:17.5|Prince Polo Classic|Prince Polo|wafer xxl|526 5.6 58 39 3.8 29 16 0.32
 7622202325663|c24312||bar:45|Prince Polo Milka|Prince Polo|wafer milk chocolate|537 5.2 63 40 - 28 15 0.23
 5901588016016,5901588400099|c31004||square:5,bar:100|Czekolada mleczna|E. Wedel|milk chocolate|531 6 58 57 2.5 30 15.6 0.25
-5000159563543|c31000||bar:50|Twix|Twix|chocolate bar caramel|495 4.6 65 48 - 24 14 0.39
+5000159563543,5000159557702|c31000||bar:50|Twix|Twix|chocolate bar caramel|495 4.6 65 48 - 24 14 0.39
 4001686301555,4001686301326,4001686304211,4001686303245|c31060||handful:30,bag:100|Goldbären|Haribo|gummy bears misie żelki złote|343 6.9 77 46 0.1 0.5 0.1 0.07
 7613035303881,5900862212489,7613032493882,7613033554346|c11054||tbsp:20,tsp:8|Majonez Dekoracyjny|Winiary|mayonnaise|704 1.5 2.9 2.3 0 76.3 5.3 0.6
 5900242001566,5900242001610|c11054||tbsp:20,tsp:8|Majonez Kielecki|Społem Kielce|mayonnaise|631 1.9 2.3 2 0.1 68 5.3 1
@@ -211,7 +211,7 @@
 5905187114685|c4004||handful:30,pack:140|Crunchips X-Cut papryka|Lorenz|crisps paprika|516 6 51 1 4.6 31 2.3 1.8
 5905187114753|c4004||handful:30,pack:140|Crunchips zielona cebulka|Lorenz|crisps spring onion|528 5.5 48 1.5 4.2 34 2.3 1.7
 5900259094728|c38417||handful:30,pack:100|Doritos Hot Corn|Doritos|tortilla chips nachos|496 6.2 58 4.4 5.9 25 2.7 1.3
-5900259135360|c4004||handful:30|Cheetos Flamin' Hot|Cheetos|corn snacks|467 6.6 66 4.7 2.1 19 1.7 1.1
+5900259135360,8710398530387|c4004||handful:30|Cheetos Flamin' Hot|Cheetos|corn snacks|467 6.6 66 4.7 2.1 19 1.7 1.1
 5905187001985|c4004||handful:30|Peppies bekonowe|Lorenz|bacon crisps|493 5.6 56 2.4 2 24 2.5 2.8
 5900571001176|c15002||handful:30|Orzeszki ziemne solone|Felix|peanuts salted|609 24 11 5.2 8.2 50 7.7 1.2
 5900571000070|c15001||handful:30|Orzeszki ziemne prażone bez soli|Felix|peanuts unsalted|609 26 12 5.6 8.6 49 7.8 0
@@ -278,7 +278,7 @@
 5907542665870|c39515||scoop:50|Lody czekoladowe|Grycan|chocolate ice cream|248 4.9 28.2 25.2 2.3 12.3 7.6 0.1
 5900783000073|c20066||tbsp:15,can:220|Kukurydza konserwowa|Pudliszki|sweetcorn tinned|52 1.6 8.1 5.2 2.1 1 0.2 0.8
 5901713003874|c20137||can:400|Pomidory krojone|Dawtona|chopped tomatoes tinned|19 1.1 3.2 3.1 1.1 0 0 0.4
-5900951310959|c31000||bar:50|Snickers|Snickers|chocolate peanuts|489 8.7 60 51 - 23 7.7 1.3
+5900951310959,5900951311123,5000159560498,5000159560061,5000159560863|c31000||bar:50|Snickers|Snickers|chocolate peanuts|489 8.7 60 51 - 23 7.7 1.3
 5900928002795|c7815||piece:62|Tortilla pszenna|Dijo|wheat wrap|326.7 8.2 56.7 3.5 - 7.7 1.5 1.6
 5900562466212|c28963||slice:15|Głodniaki szyneczka z fileta kurczaka|Kraina Wędlin|chicken ham biedronka|104 20 2.8 2 - 1.6 0.4 -
 5900497302005|c18060|m|can:330,glass:250,bottle:500|Pepsi Zero|Pepsi|cola max sugar free|1 0 0 0 - 0 0 0
@@ -305,7 +305,7 @@
 5900500031434|c2070|m|glass:250|Sok 100% pomarańcza|Hortex|orange juice|45 0.6 10.6 10.5 - 0 0 0
 5900500031397|c2074|m|glass:250|Sok jabłkowy|Hortex|apple juice|44 0.2 10.7 10.3 - 0 0 0
 5900552053156|c18010|m|bottle:500|Frugo Ultragreen|Frugo|fruit drink|21 0 4.9 4.9 - 0 0 0
-5902860410041|c18018|m|can:330|Dr Pepper|Dr Pepper|cola|17 0 4.3 4.2 - 0 0 0
+5902860410041,5410221166600|c18018|m|can:330|Dr Pepper|Dr Pepper|cola|17 0 4.3 4.2 - 0 0 0
 5900497330503|c18010|m|can:330,glass:250|Mirinda|Mirinda|orange|31 0 7.8 7.8 - 0 0 0
 5900497025737|c18010|m|can:330,bottle:500|Mountain Dew|Mountain Dew||52 0 13 13 - 0 0 0
 5901597860433|c18018|m|glass:250|Hoop Cola|Hoop|cola|44 0 11 11 0 0 0 0
@@ -322,7 +322,7 @@
 5900344016543|c25626||portion:150|Sałatka warzywna z jajkiem|Lisner|vegetable salad mayonnaise|214 2.5 8.1 1.9 2 18.6 1.5 1.1
 8850344060244|lsambal||tsp:5,tbsp:15|Sambal oelek|Suree|chilli paste|38 1.5 7.4 0 1 0 0 9
 5901882099975|c11301||tbsp:15|Sos teriyaki|Tao Tao||102 2.1 23 23 - 0 0 9.7
-8853662056012|lsriracha||tsp:5,tbsp:15|Sriracha|Flying Goose|hot chilli sauce|139 2.3 28 22 3.1 1.2 0.2 -
+8853662056012,8853662056005|lsriracha||tsp:5,tbsp:15|Sriracha|Flying Goose|hot chilli sauce|139 2.3 28 22 3.1 1.2 0.2 -
 5900783003609|c11114||portion:100|Sos do spaghetti oryginalny|Pudliszki|bolognese pasta sauce|59 1.7 9 7.1 - 1 0.1 1
 5900783003968,5900783008598|c20268||tbsp:20|Koncentrat pomidorowy|Pudliszki|tomato paste|105 4.7 19 15 3.6 0.5 0.1 0.1
 4056489717607|c20912||portion:90|Tofu wędzone|Vemondo|smoked tofu lidl|142 14.7 3 0.5 0.7 7.8 1.4 1.5
@@ -352,7 +352,7 @@ cydr-miloslawski|c5007|m|glass:250,bottle:500|Cydr Miłosławski półsłodki|Cy
 5900120072817|c12068||tbsp:20,tub:150|Serek śmietankowy|Pilos|cream cheese lidl|243 6 3 3 - 23 15 0.7
 20858049|s01088|m|glass:250,bottle:1000|Maślanka naturalna|Pilos|buttermilk lidl|46 3.6 4.5 3.9 - 1.5 1.2 0.3
 5900120064935|c12729||slice:25,pack:150|Ser Edam|Pilos|cheese lidl|334 25 0.1 0.1 0 26 16 1.3
-5900512987125,5901005006934|c12736||slice:25,pack:150|Ser Gouda|Pilos|cheese lidl|334 25 0 0 - 26 17 1.3
+5900512987125,5901005006934,20980405,20980498,20982218|c12736||slice:25,pack:150|Ser Gouda|Pilos|cheese lidl|334 25 0 0 - 26 17 1.3
 5901390005796|c12001||piece:120,portion:30|Camembert|Pilos|cheese lidl|288 18 0.5 0.5 - 24 17 1.7
 5900820024697|c19590||slice:25,portion:50|Mozzarella w kawałku|Pilos|cheese lidl|294 24 0 0 - 22 14 1
 5905477003743|c16401||tbsp:13,tsp:5|Masło klarowane|Pilos|clarified butter ghee lidl|898 0 0 0 - 99.8 66 0

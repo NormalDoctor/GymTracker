@@ -4,7 +4,7 @@ import * as S from '../store.js';
 import * as F from '../lib/food.js';
 import * as nav from '../nav.js';
 import { Btn, Icon, IconBtn, Sec, Seg, Sheet, Stepper, Words, openMenu } from '../ui.js';
-import { AmountPick, EnergyBar, Facts4, FoodThumb, Macros, WeekStrip } from '../food-ui.js';
+import { AmountPick, EnergyBar, Facts4, FoodThumb, Macros, ShareLine, WeekStrip } from '../food-ui.js';
 import { addDays, big, cx, fmtLong, fmtShort, fromYmd, parseNum, plural, uid, ymd } from '../lib/util.js';
 import { FoodBrowser } from './foods.js';
 import { Recipes } from './recipes.js';
@@ -55,7 +55,7 @@ function Day({ date }) {
   return html`<${DayHead} date=${date} menu=${menu} />
     <div class="pad energy"><div class="flex" style="align-items:flex-end"><p class="grow"><b class="huge">${big(n.kcal)}<small> kcal${future ? ' planned' : ''}</small></b></p>${g.set ? html`<button type="button" class="right goalbtn" onClick=${() => nav.go('targets')}><b>${left >= 0 ? `${big(left)} left` : `${big(-left)} over`}</b><span class="soft small">of ${big(g.kcal)}</span></button>` : html`<${Btn} kind="line" cls="sm" onClick=${() => nav.go('targets')}>Set targets<//>`}</div>
       <button type="button" class="barbtn" aria-label="Open all nutrients" onClick=${() => nav.go('nutrients', { date })}><${EnergyBar} n=${n} target=${g.kcal} planned=${future ? null : t.planned} /></button>
-      <${Macros} n=${n} t=${g} onPick=${k => nav.go('nutrient', { k, date })} />
+      <${Macros} n=${n} t=${g} onPick=${k => nav.go('nutrient', { k, date })} /><${ShareLine} n=${n} goal=${g} />
       <div class="flex" style="margin-top:4px"><p class="small soft grow">${g.extra ? `Training day: ${g.extra} g more carbs.` : t.planned.kcal > 0 && !future ? `${big(t.planned.kcal)} kcal more planned.` : 'A full plate is 100 kcal.'}</p><button type="button" class="link small" onClick=${() => nav.go('nutrients', { date })}>Vitamins and more</button></div></div>
     ${main.map(sec)}${more && html`<section class="sec nextmeal"><button type="button" onClick=${() => add(date, more.id)}><${Icon} n="plus" s=${22} /><span>${more.name}</span></button></section>`}${rest.map(sec)}
     ${S.feature('water') && !future && html`<${Water} date=${date} goal=${g.water} />`}${!future && html`<${PriceOfDay} date=${date} />`}`;
@@ -64,7 +64,7 @@ export function copyAll(list, date, meal, plan) { const made = list.map(e => F.c
 
 function Meal({ m, date, had }) {
   const list = S.mealsOn(date).filter(e => F.inMeal(e, m.id)), eaten = list.filter(e => !e.plan), future = F.isFuture(date), t = F.totals(future ? list : eaten).n;
-  return html`<section class="sec meal"><header><h2>${m.name}</h2>${t.kcal > 0 && html`<span class="soft small nowrap">${big(t.kcal)} kcal, ${Math.round(t.p)} g protein</span>`}<${IconBtn} n="more" label=${`More for ${m.name}`} onClick=${() => mealMenu(date, m)} /></header>
+  return html`<section class="sec meal"><header><h2>${m.name}</h2>${t.kcal > 0 && html`<span class="soft small nowrap">${big(t.kcal)} kcal, ${Math.round(t.p)} g protein${F.inShare(t)}</span>`}<${IconBtn} n="more" label=${`More for ${m.name}`} onClick=${() => mealMenu(date, m)} /></header>
     ${list.length > 0 && html`<ul>${list.map(e => html`<li key=${e.id}><${Entry} e=${e} future=${future} /></li>`)}</ul>`}
     <div class="addrow"><button type="button" onClick=${() => add(date, m.id === '*' ? S.settings().meals[0].id : m.id)} aria-label=${`Add to ${m.name}`}><${Icon} n="plus" s=${22} />${list.length ? 'Add more' : 'Add food'}</button>${!list.length && had.length > 0 && html`<button type="button" class="link small" onClick=${() => copyAll(had, date, m.id === '*' ? null : m.id)}>Same as ${dayTitle(date) === 'Today' ? 'yesterday' : 'the day before'}</button>`}</div></section>`;
 }
@@ -72,7 +72,7 @@ export function eat(list) { S.saveMany('meals', list.map(({ plan, ...e }) => ({ 
 
 export function Entry({ e, future }) {
   const n = F.entryN(e), f = F.entryFood(e) || (e.r && S.recipe(e.r)) || (e.n && { name: F.entryName(e), cat: 'dish', n: e.n }), known = n.kcal != null;
-  return html`<div class="rowx"><button type="button" class=${cx('row', 'entry', e.plan && 'plan')} onClick=${() => nav.sheet(e.q == null ? 'quick-entry' : 'amount', { id: e.id })}><${FoodThumb} f=${f} small /><span class="grow"><b>${F.entryName(e)}</b><span class="s">${[F.entryAmount(e), n.p >= 0.5 && `${Math.round(n.p)} g protein`].filter(Boolean).join(', ') || 'Energy only'}</span></span><span class="num">${known ? big(n.kcal) : '–'}</span></button>${e.plan && !future && html`<button type="button" class="ok" aria-label=${`Mark ${F.entryName(e)} as eaten`} title="Mark as eaten" onClick=${() => eat([e])}><${Icon} n="check" s=${20} /></button>`}</div>`;
+  return html`<div class="rowx"><button type="button" class=${cx('row', 'entry', e.plan && 'plan')} onClick=${() => nav.sheet(e.q == null ? 'quick-entry' : 'amount', { id: e.id })}><${FoodThumb} f=${f} small /><span class="grow"><b>${F.entryName(e)}</b><span class="s">${[F.entryAmount(e), n.p >= 0.5 && `${Math.round(n.p)} g protein${F.inShare(n)}`].filter(Boolean).join(', ') || 'Energy only'}</span></span><span class="num">${known ? big(n.kcal) : '–'}</span></button>${e.plan && !future && html`<button type="button" class="ok" aria-label=${`Mark ${F.entryName(e)} as eaten`} title="Mark as eaten" onClick=${() => eat([e])}><${Icon} n="check" s=${20} /></button>`}</div>`;
 }
 
 // All you drank that day. Water logged as a food already counts, so only the rest is kept with the day.

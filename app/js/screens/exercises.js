@@ -10,13 +10,13 @@ import { Where } from './gyms.js';
 import { SimilarList } from './similar.js';
 import { MachineSection, editMachine } from './machines.js';
 import { EQUIPMENT, GROUPS, MUSCLES, TYPES } from '../data/exercises.js';
-import { ago, big, byName, cx, fmtFull, fmtKm, fmtShort, fmtTime, fmtW, find, trim, uid } from '../lib/util.js';
+import { ago, big, byName, cx, fmtFull, fmtKm, fmtShort, fmtTime, fmtW, find, trim, uid, vocabulary } from '../lib/util.js';
 
 let remembered = { q: '', group: 'all', eq: [] };
 // The searchable list. Tapping a row calls onTap. In picking mode the chosen rows are ticked.
 export function ExerciseBrowser({ onTap, onCreate, picked, keep = true }) {
   const [f, setF] = useState(keep ? remembered : { q: '', group: 'all', eq: [] }), [showEq, setShowEq] = useState(f.eq.length > 0);
-  const all = S.visible('exercises', S.exercises()), idx = S.searchIndex(), found = f.q.trim() ? find(all, e => ' ' + idx.get(e.id), f.q) : null, g = GROUPS.find(x => x.id === f.group);
+  const all = S.visible('exercises', S.exercises()), idx = S.searchIndex(), found = f.q.trim() ? find(all, e => ' ' + idx.get(e.id), f.q, () => S.keep('exWords', ['exercises'], () => vocabulary(idx.values()))) : null, g = GROUPS.find(x => x.id === f.group);
   const inGroup = e => (f.group === 'all' ? true : f.group === 'star' ? e.star : f.group === 'mine' ? S.isMine(e) : f.group === 'cardio' ? e.eq === 'cardio' : e.main?.some(m => g.m.includes(m)));
   const list = all.filter(e => inGroup(e) && (!f.eq.length || f.eq.includes(e.eq)) && (!found || found.has(e)));
   const recent = useMemo(() => { const n = {}; S.sessions().slice(0, 24).forEach(s => s.items.forEach(i => { n[i.ex] = (n[i.ex] || 0) + 1; })); return n; }, []);

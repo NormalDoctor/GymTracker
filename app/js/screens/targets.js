@@ -4,7 +4,7 @@ import * as S from '../store.js';
 import * as F from '../lib/food.js';
 import * as nav from '../nav.js';
 import { Btn, Sec, Seg, Stepper, Toggle, Top } from '../ui.js';
-import { EnergyBar } from '../food-ui.js';
+import { EnergyBar, ShareLine } from '../food-ui.js';
 import { big, toKg, toUnit, trim } from '../lib/util.js';
 
 const GUESS = { sex: null, age: 30, height: 175, weight: 75, activity: 1.55, aim: 'keep', pkg: 1.8, fpct: 30 };
@@ -34,7 +34,7 @@ export function Targets() {
         ${S.feature('water') && N('water', 'Water', 'ml', 250, 8000)}<//>`}
     ${now ? html`<${Sec} title="Your day">${mode === 'calc' && html`<p style="margin-bottom:10px">You burn about <b>${big(r.burn)} kcal</b> a day${aim[2] ? `, and ${aim[1].toLowerCase()} means ${aim[2] < 0 ? 'eating a little less' : 'a little more'} than that` : ''}.${r.floored ? ` That would fall below what your body needs at rest, so the target stops at ${big(r.kcal)} kcal.` : ''}</p>`}
       <${EnergyBar} n=${{ kcal: now.kcal, p: now.p, c: now.c, f: now.f, fib: now.fib }} target=${now.kcal} />
-      <dl class="facts" style="margin-top:4px">${[['Energy', big(now.kcal), 'kcal'], ['Protein', now.p, 'g'], ['Carbs', now.c, 'g'], ['Fat', now.f, 'g'], ['Fibre', now.fib, 'g']].map(([a, v, u]) => html`<div key=${a}><dt>${a}</dt><dd>${v}<small style="display:inline"> ${u}</small></dd></div>`)}</dl>
+      <dl class="facts" style="margin-top:4px">${[['Energy', big(now.kcal), 'kcal'], ['Protein', now.p, 'g'], ['Carbs', now.c, 'g'], ['Fat', now.f, 'g'], ['Fibre', now.fib, 'g']].map(([a, v, u]) => html`<div key=${a}><dt>${a}</dt><dd>${v}<small style="display:inline"> ${u}</small></dd></div>`)}</dl><${ShareLine} n=${now} />
       <div style="margin-top:10px"><${Toggle} on=${extra > 0} onChange=${v => setExtra(v ? 50 : 0)} title="More carbs on training days" sub="Added on days when you log a workout." />${extra > 0 && html`<div class="f side" style="margin-top:8px"><span>Extra carbs</span><${Stepper} label="Extra carbs" value=${extra} min=${5} max=${300} step=${5} unit="g" onChange=${setExtra} /></div>`}</div>
       <div class="gap2"><${Btn} cls="full" onClick=${save}>Save targets<//></div>
       <p class="small soft gap">${mode === 'calc' ? `Resting needs by the Mifflin-St Jeor formula (${big(r.rest)} kcal), times activity.${r.ref !== Math.round(b.weight) ? ` Protein and fat are based on ${r.ref} kg, a reference weight for your height.` : ''} It can be off by a few hundred kcal, so watch your weight for two or three weeks and adjust.` : ''}</p><//>`

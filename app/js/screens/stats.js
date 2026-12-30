@@ -16,7 +16,7 @@ import { PriceStats } from './prices.js';
 const open = { kind: 'week', date: null, from: 'kcal', over: 'kcal' };
 export const showStats = patch => { Object.assign(open, patch); };
 const weekday = d => fromYmd(d).toLocaleDateString('en-GB', { weekday: 'short' });
-const METRICS = [['kcal', 'Calories'], ['p', 'Protein'], ['c', 'Carbs'], ['f', 'Fat'], ['fib', 'Fibre']];
+const METRICS = [['kcal', 'Calories'], ['p', 'Protein'], ['c', 'Carbs'], ['f', 'Fat'], ['fib', 'Fibre']], SHARE = ['share', 'Protein share'];
 const Chips = ({ list, value, onChange, label }) => html`<div class="chips" style="margin-top:2px" role="radiogroup" aria-label=${label}>${list.map(([k, t]) => html`<button type="button" class="chip" role="radio" key=${k} aria-checked=${value === k} onClick=${() => onChange(k)}>${t}</button>`)}</div>`;
 
 export function FoodStats() {
@@ -67,9 +67,9 @@ function Sources({ list, n, metric, onMetric }) {
 function Over({ p, metric, onMetric, onPick, first }) {
   const n = { day: 14, week: 12, month: 12 }[p.kind], now = St.period(p.kind), back = i => St.shift(now, -i); let count = 1; while (count < n && back(count - 1).from > first) count++;
   const last = p.from < back(count - 1).from ? St.shift(p, Math.min(count - 1, 3)) : now, l = St.series(p.kind, Math.max(count, 2), last); if (l.filter(x => x.count).length < 2) return null;
-  const k = metric, mine = l.find(x => x.p.from === p.from), goal = k === 'kcal' ? F.targets().kcal || 0 : F.targets().set || k === 'fib' ? F.goal(k)?.v || 0 : 0, unit = k === 'kcal' ? 'kcal' : 'g';
-  return html`<${Sec} title=${{ day: 'Day by day', week: 'Week by week', month: 'Month by month' }[p.kind]}><${Chips} label="What to compare" list=${METRICS} value=${k} onChange=${onMetric} /><p class="flex small" style="margin-top:6px"><span class="grow soft">${St.title(p)[0]}${p.kind === 'day' ? '' : ', a day on average'}</span><b class="num" style="font-size:17px">${mine?.count ? `${big(mine.n[k])} ${unit}` : '–'}</b></p>
-    <${PeriodBars} label="Over time" c=${k === 'kcal' ? 'ink' : NUTRIENTS[k].c} goal=${goal} unit=${unit} sel=${p.from} onPick=${onPick} list=${l.map(x => ({ id: x.p.from, v: x.count ? x.n[k] : 0, label: p.kind === 'day' ? fromYmd(x.p.from).getDate() : St.tick(x.p), text: St.title(x.p).filter(Boolean).join(', ') }))} /><//>`;
+  const on = S.feature('share'), k = metric === 'share' && !on ? 'kcal' : metric, mine = l.find(x => x.p.from === p.from), of = n => (k === 'share' ? F.share(n) || 0 : n[k]), goal = k === 'share' ? (F.targets().set && F.share(F.targets())) || 0 : k === 'kcal' ? F.targets().kcal || 0 : F.targets().set || k === 'fib' ? F.goal(k)?.v || 0 : 0, unit = k === 'share' ? '% of the calories' : k === 'kcal' ? 'kcal' : 'g', c = k === 'share' ? 'red' : k === 'kcal' ? 'ink' : NUTRIENTS[k].c;
+  return html`<${Sec} title=${{ day: 'Day by day', week: 'Week by week', month: 'Month by month' }[p.kind]}><${Chips} label="What to compare" list=${on ? [...METRICS.slice(0, 2), SHARE, ...METRICS.slice(2)] : METRICS} value=${k} onChange=${onMetric} /><p class="flex small" style="margin-top:6px"><span class="grow soft">${St.title(p)[0]}${p.kind === 'day' ? '' : ', a day on average'}</span><b class="num" style="font-size:17px">${mine?.count ? `${big(of(mine.n))}${k === 'share' ? '' : ' '}${unit}` : '–'}</b></p>
+    <${PeriodBars} label="Over time" c=${c} goal=${goal} unit=${k === 'share' ? '%' : unit} sel=${p.from} onPick=${onPick} list=${l.map(x => ({ id: x.p.from, v: x.count ? of(x.n) : 0, label: p.kind === 'day' ? fromYmd(x.p.from).getDate() : St.tick(x.p), text: St.title(x.p).filter(Boolean).join(', ') }))} /><//>`;
 }
 
 // ---------- As a table, and as a file ----------

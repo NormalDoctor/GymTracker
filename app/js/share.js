@@ -15,9 +15,10 @@ import { TAGS } from './data/recipes.js';
 import { convert, isPlain, objects } from './lib/plain.js';
 import { VERSION } from './version.js';
 import { fromCode, isCode } from './code.js';
+import { sameName } from './doubles.js';
 
 // ---------- Collecting ----------
-const strip = ({ created, updated, sample, star, orm, preset, edited, custom, draft, imp, ...o }) => clone(o);
+const strip = ({ created, updated, sample, star, orm, preset, edited, custom, draft, imp, set, shop, about, ...o }) => clone(o);
 // A food as it was entered, without the values the app fills in.
 const bareFood = f => { const { raw, est, kindName, alt, ...o } = f; return { ...strip(o), n: { ...(raw || f.n) } }; };
 const slug = s => (s || 'shared').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').replace(/[^\w ]+/g, ' ').trim().replace(/\s+/g, '-').toLowerCase().slice(0, 50) || 'shared';
@@ -123,7 +124,8 @@ export const known = e => (S.exercise(e.old) && S.exercise(e.old).name === e.nam
 // A food counts as the same when its name, brand and main values match.
 const near = (a, b) => ['kcal', 'p', 'c', 'f'].every(k => Math.abs((a?.[k] || 0) - (b?.[k] || 0)) <= Math.max(k === 'kcal' ? 3 : 0.5, (b?.[k] || 0) * 0.05));
 const sameFood = (f, x) => x && x.name.toLowerCase() === f.name.toLowerCase() && (x.brand || '').toLowerCase() === f.brand.toLowerCase() && (x.u || 'g') === f.u && near(f.n, x.raw || x.n);
-export const knownFood = f => (sameFood(f, S.foods().get(f.old)) ? S.foods().get(f.old) : [...S.foods().values()].find(x => sameFood(f, x)));
+const byLabel = () => S.keep('byLabel', ['foods'], () => { const m = new Map(); for (const x of S.foods().values()) { const k = sameName(x), l = m.get(k); if (l) l.push(x); else m.set(k, [x]); } return m; });      // So hundreds of foods are looked up quickly
+export const knownFood = f => { const o = S.foods().get(f.old); return sameFood(f, o) ? o : (byLabel().get(sameName(f)) || []).find(x => sameFood(f, x)); };
 // Workouts, programs and recipes with the same name and the same content are not added a second time.
 const scheme = items => JSON.stringify(items.map(i => [S.exercise(i.ex)?.name || i.ex, i.group || null, i.sets.map(s => [s.k, s.min ?? null, s.max ?? null, s.t ?? null, s.w ?? null, s.d ?? null])]));
 const named = (x, map) => { const n = x.name.toLowerCase(); return [...map.values()].filter(o => o.name.toLowerCase() === n); };
@@ -173,13 +175,20 @@ export async function add(p, { only, start, replace } = {}) {
     const have = knownWorkout(w, p), { old, ...rest } = w; if (!have && !has('workouts') && !(has('programs') && p.programs.some(g => g.pattern.flat().some(d => d.w === old))) && !(has('week') && p.week?.weeks.flat().some(d => d.w === old))) continue;
     wk[old] = have ? have.id : put('workouts', { ...rest, id: idFor('workouts', rest, 'w'), created: t0 - rank++, items: rest.items.map(i => ({ ...i, ex: ex[i.ex] || i.ex })).filter(i => S.exercise(i.ex)) }).id; out.workout = wk[old];
   }
-  // Kinds of food first, so products can point to them. A barcode that already belongs to a food of yours stays there.
+  // Kinds of food first, so products can point to them. A barcode that already belongs to a food of yours stays there. All of them are saved in one go
+  // at the end, and those of one file stay together as a set, so it can be hidden or taken out again as a whole.
+  const taken = new Set(), added = [], inFile = new Map(), set = uid('set');
   for (const f of [...p.foods].sort((a, b) => (a.kind ? 1 : 0) - (b.kind ? 1 : 0))) {
-    const have = knownFood(f), { old, kind, codes, ...rest } = f; if (!have && !has('foods') && !usedFd.has(old)) continue;
-    const free = codes.filter(c => !F.byCode(c)), k = fd[kind] || (S.foods().has(kind) ? kind : null);
-    fd[old] = have ? have.id : put('foods', { ...rest, ...(k ? { kind: k } : {}), codes: free, id: idFor('foods', rest, 'f'), photos: await photos(f.photos), custom: true }).id;
-    if (have && free.length) { before.push(['foods', have.id, S.raw('foods', have.id)]); S.patch('foods', have.id, { codes: [...(have.codes || []), ...free] }); }
+    const have = knownFood(f) || (inFile.get(sameName(f)) || []).find(x => sameFood(f, x)), { old, kind, codes, ...rest } = f; if (!have && !has('foods') && !usedFd.has(old)) continue;
+    const free = codes.filter(c => !taken.has(c) && (x => !x || (!have && !S.isMine(x)))(F.byCode(c))), k = fd[kind] || (S.foods().has(kind) ? kind : null); for (const c of free) taken.add(c);
+    if (have) { fd[old] = have.id; if (free.length) { const was = added.find(o => o.id === have.id); if (was) was.codes.push(...free); else { before.push(['foods', have.id, S.raw('foods', have.id)]); S.patch('foods', have.id, { codes: [...(have.codes || []), ...free] }); } } } else {
+      const o = { ...rest, ...(k ? { kind: k } : {}), codes: free, id: idFor('foods', rest, 'f'), photos: await photos(f.photos), custom: true, created: Date.now(), updated: Date.now(), ...mark }, n = sameName(o); fd[old] = o.id; added.push(o); inFile.set(n, [...(inFile.get(n) || []), o]);
+    }
     if (!out.food || !kind || p.foods[0] === f) out.food = fd[old];
+  }
+  if (added.length) {
+    if (added.length >= 5 && !p.backup) { S.setKV('sets', { ...S.getKV('sets'), [set]: { name: p.name, at: Date.now() } }); added.forEach(o => { o.set = set; }); }
+    added.forEach(o => before.push(['foods', o.id, S.raw('foods', o.id)])); out.added += added.length; await S.saveMany('foods', added);
   }
   // An ingredient this app doesn't know stays in the recipe as text.
   for (const r of wantRc) { const have = knownRecipe(r), { old, ...rest } = r; out.recipe = rc[old] = have ? have.id : put('recipes', { ...rest, id: idFor('recipes', rest, 'r'), photos: await photos(r.photos), custom: true, items: r.items.map(i => { if (!i.f) return { id: uid('i'), ...i }; const f = S.foodById(fd[i.f] || i.f), { name, ...x } = i; return f && F.units(f).some(u => u[0] === i.u) ? { ...x, id: uid('i'), f: f.id } : { id: uid('i'), text: [F.amount(i.q, i.u), name || 'unknown food'].join(' ') }; }) }).id; }

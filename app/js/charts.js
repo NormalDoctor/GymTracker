@@ -45,7 +45,7 @@ export function Matrix({ rows, cols, corner = '', onPick }) {
 // The same figure over many periods. The open one stands out, a tap opens another.
 export function PeriodBars({ list, c, goal, unit, sel, onPick, label }) {
   const top = Math.max(1, goal * 1.06, ...list.map(x => x.v)) * 1.05, n = list.length, step = n > 9 ? 3 : n > 6 ? 2 : 1;
-  return html`<div class=${sel == null ? 'pbars all' : 'pbars'} role="group" aria-label=${label} data-c=${c}>${goal > 0 && html`<em style=${{ bottom: `calc(24px + (100% - 24px) * ${goal / top})` }}><span>Target ${big(goal)}</span></em>`}${list.map((x, i) => html`<button type="button" key=${x.id} aria-pressed=${x.id === sel} aria-label=${`${x.text}: ${x.v ? `${big(x.v)} ${unit}` : 'nothing logged'}`} disabled=${!x.v && x.id !== sel} onClick=${() => onPick(x.id)}><span class="plot"><i style=${{ height: (x.v / top) * 100 + '%' }}></i></span><span class="xl1">${(n - 1 - i) % step === 0 || x.id === sel ? x.label : ''}</span></button>`)}</div>`;
+  return html`<div class=${sel == null ? 'pbars all' : 'pbars'} role="group" aria-label=${label} data-c=${c}>${goal > 0 && html`<em style=${{ bottom: `calc(24px + (100% - 24px) * ${goal / top})` }}><span>Target ${big(goal)}${unit === '%' ? '%' : ''}</span></em>`}${list.map((x, i) => html`<button type="button" key=${x.id} aria-pressed=${x.id === sel} aria-label=${`${x.text}: ${x.v ? `${big(x.v)} ${unit}` : 'nothing logged'}`} disabled=${!x.v && x.id !== sel} onClick=${() => onPick(x.id)}><span class="plot"><i style=${{ height: (x.v / top) * 100 + '%' }}></i></span><span class="xl1">${(n - 1 - i) % step === 0 || x.id === sel ? x.label : ''}</span></button>`)}</div>`;
 }
 
 // ---------- Body weight ----------
