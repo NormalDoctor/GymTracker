@@ -1,6 +1,7 @@
 // Turns the plain-text exercise lists into objects, and names the muscles, equipment and logging types.
 import { UPPER } from './exercises-upper.js';
 import { LOWER } from './exercises-lower.js';
+import { STRETCHES } from './exercises-stretches.js';
 import { DRAWINGS } from './drawings.js';
 import { fold } from '../lib/util.js';
 
@@ -21,7 +22,7 @@ export const GROUPS = [
 ];
 export const EQUIPMENT = {
   bar: 'Barbell', ez: 'EZ bar', trap: 'Trap bar', db: 'Dumbbells', kb: 'Kettlebell', cable: 'Cable', mach: 'Machine',
-  smith: 'Smith machine', body: 'Body weight', band: 'Band', ball: 'Ball', plate: 'Weight plate', cardio: 'Cardio', other: 'Other',
+  smith: 'Smith machine', body: 'Body weight', band: 'Band', ball: 'Ball', plate: 'Weight plate', cardio: 'Cardio', stretch: 'Stretch', other: 'Other',
 };
 // What you write down for each kind of exercise. w = weight (kg), r = reps, t = time (s), d = distance (m)
 export const TYPES = {
@@ -46,7 +47,9 @@ function parse(text) {
   });
 }
 
-export const PRESET_EXERCISES = [...parse(UPPER), ...parse(LOWER)];
+export const PRESET_EXERCISES = [...parse(UPPER), ...parse(LOWER), ...parse(STRETCHES)];
+// Something held to stay mobile. It isn't training for the muscle, so it doesn't count as a set for it, and a longer hold is no record.
+export const isStretch = ex => ex?.eq === 'stretch';
 
 // Text a search looks through: English name, Polish name, muscles and equipment.
-export const searchText = e => fold([e.name, e.pl, ...(e.main || []).map(m => MUSCLES[m]), EQUIPMENT[e.eq], e.eq === 'db' ? 'db hantle' : '', e.eq === 'bar' ? 'bb sztanga' : ''].join(' ')).replace(/-/g, ' ');
+export const searchText = e => fold([e.name, e.pl, ...(e.main || []).map(m => MUSCLES[m]), EQUIPMENT[e.eq], e.eq === 'db' ? 'db hantle' : '', e.eq === 'bar' ? 'bb sztanga' : '', e.eq === 'stretch' ? 'stretching mobility rozciaganie mobilnosc' : ''].join(' ')).replace(/-/g, ' ');
