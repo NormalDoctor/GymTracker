@@ -29,7 +29,7 @@ export function WorkoutEdit({ id, fresh }) {
   const done = () => { const { preset, edited, draft, ...x } = my.get(); if (my.dirty() && (saved || x.name.trim() || x.items.length)) S.save('workouts', x); nav.back(); };
   const sort = useSort(items.length, (a, b) => setItems(l => tidyGroups(moved(l, a, b))));
   if (id && !saved) return html`<div class="screen"><${Top} title="" /></div>`;
-  const add = () => pickExercises(ids => { const fresh = ids.map(ex => ({ id: uid('i'), ex, rest: S.settings().rest, group: null, note: '', sets: blankSets(S.exercise(ex), S.exercise(ex)?.eq === 'cardio' ? 1 : 3) })); setItems(a => [...a, ...fresh]); setOpen(fresh.length === 1 || !items.length ? fresh[0].id : null); });
+  const add = () => pickExercises(ids => { const fresh = ids.map(ex => ({ id: uid('i'), ex, rest: T.restOf(S.exercise(ex)), group: null, note: '', sets: blankSets(S.exercise(ex), T.setsOf(S.exercise(ex))) })); setItems(a => [...a, ...fresh]); setOpen(fresh.length === 1 || !items.length ? fresh[0].id : null); });
   const menu = i => { const it = items[i], ex = S.exercise(it.ex); openMenu(ex?.name || 'Exercise', [
     ['filter', 'Edit each set', () => nav.sheet('set-details', { item: it, onSave: x => setItems(a => a.map(y => (y.id === x.id ? x : y))) }), false, 'Different reps per set, warm-ups, drop sets, target weights'],
     ['swap', 'Swap for another exercise', () => swapFor(it.ex, e => edit(i, x => { if (S.exercise(e)?.type !== ex?.type) x.sets = blankSets(S.exercise(e), x.sets.length); x.ex = e; }), items.map(q => q.ex))],
