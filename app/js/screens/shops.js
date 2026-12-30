@@ -35,6 +35,6 @@ export function Shops() {
       <div class="chips wrap" style="margin:14px 0 0;padding:0" role="radiogroup" aria-label="Show">${[['all', 'All'], ...LANDS, ['none', 'None']].map(([k, t]) => html`<button type="button" class="chip" role="radio" key=${k} aria-checked=${is(k)} onClick=${() => turn(pick[k])}>${t}</button>`)}</div></div>
     <${Sec} title="Shops">${SHOPS.filter(s => !s.eat).map(line)}<//>
     <${Sec} title="Restaurants">${SHOPS.filter(s => s.eat).map(line)}<//>
-    ${files.length > 0 && html`<${Sec} title="Files you added">${files.map(s => html`<div class="rowx" key=${s.id}><${Toggle} on=${!(S.settings().setsOff || []).includes(s.id)} onChange=${v => hide(s.id, v)} title=${s.name} sub=${`${thousands(s.n, 'food')}${s.at ? `, added ${fmtFull(s.at)}` : ''}`} /><${IconBtn} n="trash" label=${`Delete ${s.name}`} onClick=${() => drop(s)} /></div>`)}<//>`}
+    ${files.length > 0 && html`<${Sec} title="Files you added"><ul>${files.map(s => html`<li key=${s.id}><div class="rowx"><${Toggle} on=${!(S.settings().setsOff || []).includes(s.id)} onChange=${v => hide(s.id, v)} title=${s.name} sub=${`${thousands(s.n, 'food')}${s.at ? `, added ${fmtFull(s.at)}` : ''}`} /><${IconBtn} n="trash" label=${`Delete ${s.name}`} onClick=${() => drop(s)} /></div></li>`)}</ul><//>`}
     <div class="pad gap2"><p class="small soft">The products of shops and brands are from Open Food Facts, a list kept by volunteers. Those of restaurants are from their own tables. Recipes and menus change, so have a look at the label now and then.</p></div></div>`;
 }

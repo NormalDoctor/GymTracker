@@ -1,5 +1,5 @@
 // Swapping a food: others of the same kind, each with the amount that holds the same calories or the same protein.
-import { html, useState } from '../vendor/preact-htm.js';
+import { html, useMemo, useState } from '../vendor/preact-htm.js';
 import * as S from '../store.js';
 import * as F from '../lib/food.js';
 import * as nav from '../nav.js';
@@ -15,7 +15,7 @@ const idOf = o => (o.serves ? { r: o.id } : { f: o.id });
 export function SwapSheet({ food, g, skip, recipes, onPick }) {
   S.useData();
   const [by, setBy] = useState(last), [all, setAll] = useState(false);
-  const n = F.nutOf(food, g), s = similarFoods(food, { skip }), fit = l => l.map(x => ({ ...x, a: matched(x.f, food, g, by) })).filter(x => x.a), known = fit(s.known), more = fit(s.more), take = (o, a) => nav.back(() => onPick(idOf(o), a));
+  const n = F.nutOf(food, g), s = useMemo(() => similarFoods(food, { skip }), [food]), fit = l => l.map(x => ({ ...x, a: matched(x.f, food, g, by) })).filter(x => x.a), known = fit(s.known), more = fit(s.more), take = (o, a) => nav.back(() => onPick(idOf(o), a));
   const line = x => { const m = F.nutOf(x.f, F.toG(x.f, x.a.q, x.a.u)); return html`<li key=${x.o.id}><${Row} onClick=${() => take(x.o, x.a)} left=${html`<${FoodThumb} f=${x.o} small />`} title=${x.o.name} sub=${html`${x.o.brand && html`<b class="brand">${x.o.brand}</b>, `}${Math.round(m.p || 0)} g protein${F.inShare(x.f.n)}`} right=${html`<span class="amt"><b>${F.amount(x.a.q, x.a.u)}</b><span>${big(m.kcal || 0)} kcal</span></span>`} /></li>`; };
   // Anything else: with the amount matched in the same way, or the usual one where that makes no sense
   const other = () => nav.sheet('pick-food', { title: `Instead of ${F.label(food)}`, recipes, onPick: v => { const x = typeof v === 'string' ? { f: v } : v, o = x.r ? F.recipeFood(S.recipe(x.r)) : S.foodById(x.f), a = matched(o, food, g, by) || F.startAmount(o); nav.back(() => onPick(x, { q: a.q, u: a.u })); } });
@@ -29,6 +29,6 @@ export function SwapSheet({ food, g, skip, recipes, onPick }) {
 }
 // On the page of a food: the closest ones, and all of them with matched amounts
 export function SimilarFoods({ f, g }) {
-  const s = similarFoods(f), l = [...s.known, ...s.more], open = x => nav.go(x.r ? 'recipe' : 'food', { id: x.r || x.f }); if (!l.length) return null;
+  const l = useMemo(() => { const s = similarFoods(f); return [...s.known, ...s.more]; }, [f]), open = x => nav.go(x.r ? 'recipe' : 'food', { id: x.r || x.f }); if (!l.length) return null;
   return html`<${Sec} title="Similar foods"><ul>${l.slice(0, 4).map(x => html`<li key=${x.o.id}><${ProductRow} o=${x.o} /></li>`)}</ul>${l.length > 4 && html`<button type="button" class="link small" onClick=${() => nav.sheet('swap', { food: f, g, onPick: open })}>All ${l.length}</button>`}<//>`;
 }

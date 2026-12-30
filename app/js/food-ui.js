@@ -49,7 +49,7 @@ export const stepOf = (u, q) => (['g', 'ml'].includes(u) ? (q < 20 ? 1 : q < 100
 // By weight, by portion, or by what is in it: "g protein" and "kcal" work out how much that is.
 const BY = [['kcal', 'kcal'], ['p', 'g protein']];
 export function AmountPick({ f, q, u, onChange, id = 'amount', auto }) {
-  const us = F.units(f), box = useRef(), [by, setBy] = useState(null), [val, setVal] = useState(0), one = F.nutOf(f, f.u === 'pc' ? 1 : 100), ways = BY.filter(([k]) => one[k] >= (k === 'p' ? 0.5 : 5)), way = ways.find(x => x[0] === by), por = way && !f.recipe && f.u !== 'pc' && f.por?.[0], n = por && F.toG(f, q, u) / por[1];
+  const us = F.units(f), box = useRef(), [by, setBy] = useState(null), [val, setVal] = useState(0), one = F.nutOf(f, f.u === 'pc' ? 1 : 100), ways = BY.filter(([k]) => one[k] >= (k === 'p' ? 0.5 : 5)), way = ways.find(x => x[0] === by), por = way && !f.recipe && f.u !== 'pc' && f.por?.[0], n = por && ['g', 'ml'].includes(u) && F.toG(f, q, u) / por[1];
   useEffect(() => { if (auto) setTimeout(() => box.current?.querySelector('input')?.focus({ preventScroll: true }), 260); }, []);
   // Changing the unit keeps the weight when that gives a sensible number, and starts at one otherwise.
   const pick = v => { setBy(null); if (v === u) return; const g = F.toG(f, q, u), n = g / F.unitG(f, v); onChange(['g', 'ml'].includes(v) ? Math.round(g) || 100 : Math.abs(n - Math.round(n * 2) / 2) < 0.02 && n >= 0.5 ? Math.round(n * 2) / 2 : 1, v); };
