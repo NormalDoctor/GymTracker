@@ -13,6 +13,7 @@ import { add, numField } from './food.js';
 import { Barcodes, addCode, scanFood } from './scan.js';
 import { PriceOfFood } from './prices.js';
 import { shopsText } from './shops.js';
+import { SimilarFoods } from './swap.js';
 
 // Whose product it is and how it's sold. The brand is left out when the name already starts with it.
 const BrandLine = ({ o }) => { const own = F.label(o) === o.name, pack = F.packText(o) || (own ? o.kindName : ''); return html`${!own && html`<b class="brand">${o.brand}</b>`}${!own && pack ? ', ' : ''}${pack || (own ? o.brand : '')}`; };
@@ -96,6 +97,7 @@ export function FoodPage({ id }) {
         ${good.length > 0 && html`<p style="margin-top:4px"><b>Rich in</b> ${good.join(', ')}.</p>`}
         <div class="btns gap"><${Btn} icon="plus" onClick=${() => log(f, q, u)}>Log it<//>${S.feature('planner') && html`<${Btn} kind="line" icon="calendar" onClick=${() => nav.sheet('plan-item', { f: id, q, u })}>Plan it<//>`}</div></div>
       ${kin.length > 0 && html`<${Sec} title="Products of this kind" right=${html`<${Btn} kind="mat" cls="sm" icon="plus" onClick=${product}>New<//>`}><ul>${kin.slice(0, allKin ? kin.length : 6).map(o => html`<li key=${o.id}><${ProductRow} o=${o} /></li>`)}</ul>${kin.length > 6 && !allKin && html`<button type="button" class="link small" onClick=${() => setAll(true)}>Show all ${kin.length}</button>`}<//>`}
+      <${SimilarFoods} f=${f} g=${F.toG(f, q, u)} />
       <${PriceOfFood} f=${f} />
       <${NutritionTable} n=${n} est=${f.est} />`}
     <${Barcodes} f=${f} />
