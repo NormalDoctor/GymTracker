@@ -4,6 +4,10 @@
 
 **With the next version.** The guide in the app still calls it "a pre-release of version 1.0" (`app/js/data/guide.js`, the first article). Leave the number out there.
 
+**With the next version, too.** Adding a file with many foods is slow: after each food the page of the import works out again what is new (`X.summary` and `X.news` in
+`app/js/screens/share.js`), so the time grows with the square of their number. On a computer 141 foods take 6 seconds and 338 take 28, on a slow phone about four times as
+long. Working it out once before adding is enough. Files made for the import hold about 150 foods at most until then.
+
 **Not tried on a real device yet**
 
 - Android app: the rest alarm through headphones and with Do not disturb. With the screen locked it rings on the owner's phone (28 December 2026). The four switches on Xiaomi phones, and whether their pages open directly. A real camera. The widget on HyperOS. The button in the reminder for supplements.
