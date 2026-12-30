@@ -56,12 +56,12 @@ export function ShopItem({ id }) {
   return html`<${Sheet} title="Change item" right=${html`<${IconBtn} n="trash" label="Remove" onClick=${() => nav.back(() => { S.remove('shopping', id); nav.toast(`${x.name} removed.`, ['Undo', () => S.save('shopping', x)]); })} />`} foot=${html`<${Btn} cls="full" onClick=${save}>Save<//>`}><label class="f" style="margin-top:0"><span>Item</span><input type="text" id="shop-name" value=${d.name} onInput=${e => set({ ...d, name: e.target.value })} /></label><label class="f"><span>Amount${food ? ` in ${S.foodById(x.f)?.u === 'ml' ? 'ml' : 'g'}` : ''}</span><input type="text" id="shop-amount" inputmode=${food ? 'decimal' : 'text'} value=${d.amount} onInput=${e => set({ ...d, amount: e.target.value })} /></label>${S.feature('prices') && x.f && S.foodById(x.f) && html`<div class="f side"><span>Price</span><${Btn} kind="mat" cls="sm" onClick=${() => nav.sheet('price', { id: x.f })}>${P.priceOf(x.f) ? `${P.money(P.priceOf(x.f)[0])} for ${P.forText(S.foodById(x.f), P.priceOf(x.f)[1], P.priceOf(x.f)[2])}` : 'Add a price'}<//></div>`}
     <fieldset class="f"><legend>Where in the shop</legend><div class="chips wrap" style="margin:0;padding:0" role="radiogroup" aria-label="Where in the shop">${AISLES.map(c => html`<button type="button" class="chip" role="radio" key=${c} aria-checked=${d.cat === c} onClick=${() => set({ ...d, cat: c })}>${CATS[c][0]}</button>`)}</div></fieldset><//>`;
 }
-// Everything the planned meals need, recipes taken apart into ingredients.
+// Everything the planned meals need, recipes taken apart into ingredients. Nobody buys the food of a restaurant in a shop.
 export function needs(dates) {
   const sum = new Map(), put = (id, grams) => { const [f, g] = F.toBuy(id, grams); sum.set(f, (sum.get(f) || 0) + g); };
   const texts = new Set();
   for (const d of dates) for (const e of S.mealsOn(d)) { if (!e.plan) continue; if (e.f) put(e.f, e.g); else if (e.r && S.recipe(e.r)) { const r = S.recipe(e.r), k = e.g / (F.recipeInfo(r).g || 1); for (const i of r.items) if (i.f) put(i.f, F.itemG(i) * k); else texts.add(i.text); } }
-  return [...[...sum].filter(([f]) => !F.isWater({ f })).map(([f, g]) => ({ f, g })), ...[...texts].map(t => ({ t }))];
+  return [...[...sum].filter(([f]) => !F.isWater({ f }) && S.foodById(f)?.src !== 'r').map(([f, g]) => ({ f, g })), ...[...texts].map(t => ({ t }))];
 }
 export function FillList({ span }) {
   S.useData();

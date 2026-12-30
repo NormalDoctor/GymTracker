@@ -12,6 +12,7 @@ import { ago, big, byName, cx, fold, fromYmd, parseNum, plural, trim, uid, ymd }
 import { add, numField } from './food.js';
 import { Barcodes, addCode, scanFood } from './scan.js';
 import { PriceOfFood } from './prices.js';
+import { SHOPS } from '../data/brands.js';
 import { shopsText } from './shops.js';
 import { SimilarFoods } from './swap.js';
 
@@ -44,7 +45,7 @@ export function FoodBrowser({ browse, recipes, meal, onTap, onQuick, onCreate, a
   // Without a search, everyday foods are easier to scan by category, and plain foods come before the many products.
   const calm = !q && !by && !names, grouped = calm && f.cat === 'all' && !browse, groups = (grouped ? Object.keys(CATS).map(c => [CATS[c][0], list.filter(o => !o.serves && o.cat === c)]) : calm && !['star', 'mine', 'brands', 'recipes'].includes(f.cat) ? [['', list.filter(o => !o.brand)], ['Products', list.filter(o => o.brand)]] : []).filter(x => x[1].length); let left = shown;
   // A brand whose name you typed
-  const typed = q.length > 1 && !plain && !by && !f.brand ? F.brands().filter(b => b.list.length > 2 && fold(b.name).startsWith(fold(q))).slice(0, 2) : [], toBrand = b => set({ q: '', cat: 'brands', brand: b.name });
+  const typed = q.length > 1 && !plain && !by && !f.brand ? F.brands().filter(b => b.list.length > 2 && (F.brandKey(b.name).startsWith(fold(q)) || fold(SHOPS.find(s => s.brand === b.name)?.name).startsWith(fold(q)))).slice(0, 2) : [], toBrand = b => set({ q: '', cat: 'brands', brand: b.name });
   const order = () => openMenu('Sort by', [[null, q ? 'Best match first' : grouped ? 'By category' : 'A to Z'], ...orders().map(k => [k, ORDERS[k][0]])].map(([k, t]) => [k === by ? 'check' : '', t, () => set({ by: k, brand: f.brand }), false, k && k !== 'share' ? 'In 100 g or 100 ml' : k ? 'How much of the calories is protein' : undefined]));
   return html`<div class="pad" style="padding-top:12px">
     <div class="flex" style="gap:8px"><div class="grow"><${SearchBox} value=${f.q} onInput=${v => set({ q: v, ...(f.brand ? { brand: f.brand } : {}) })} placeholder=${plain ? 'Search' : 'Name or brand'} label=${recipes ? 'Search foods and recipes' : 'Search foods'} /></div>${!plain && html`<${IconBtn} n="scan" cls="scanb" s=${26} label="Scan a barcode" onClick=${() => scanFood(id => onTap({ f: id }))} />`}</div>

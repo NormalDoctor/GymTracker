@@ -186,10 +186,14 @@ export const visible = (kind, map) => (kind === 'foods' ? shownFoods() : [...map
 // Foods have more than one reason to stay out of the lists: their shop is switched off, the file they came with is, or you have the same one of your
 // own. What you ate before stays. A barcode finds all of them.
 const mineToo = () => keep('mineToo', ['foods'], () => { const s = new Set(); for (const o of maps.foods.values()) if (!o.hidden && !ready('foods', o.id) && o.brand) { s.add(sameName(o)); for (const c of o.codes || []) s.add(c); } return s; });
-const shownFoods = () => keep('shownFoods', ['foods', 'settings', 'meals'], () => {
-  const { shopsOff = [], setsOff = [], ready: { foods: all } } = settings(), off = new Set(shopsOff), away = new Set(setsOff), mine = mineToo(), use = lastUse();
+const shownFoods = () => {
+  const { shopsOff = [], setsOff = [], ready: { foods: all } } = settings(), some = shopsOff.length || setsOff.length || !all || mineToo().size > 0;
+  return some ? keep('shown foods, some hidden', ['foods', 'settings', 'meals'], () => pickFoods(shopsOff, setsOff, all)) : keep('shown foods', ['foods', 'settings'], () => pickFoods(shopsOff, setsOff, all));      // With nothing hidden, what you eat changes nothing
+};
+const pickFoods = (shopsOff, setsOff, all) => {
+  const off = new Set(shopsOff), away = new Set(setsOff), mine = mineToo(), use = lastUse();
   return [...foods().values()].filter(o => o.star || (isMine(o) ? !o.set || !away.has(o.set) || use.has(o.id) : all && (use.has(o.id) || ((!o.shop || !off.has(o.shop)) && !(mine.size && o.brand && (mine.has(sameName(o)) || o.codes.some(c => mine.has(c))))))));
-});
+};
 export const exercise = id => exercises().get(id);
 export const workout = id => workouts().get(id);
 export const program = id => programs().get(id);
