@@ -5,10 +5,9 @@ import * as T from '../lib/train.js';
 import * as W from '../lib/weight.js';
 import * as F from '../lib/food.js';
 import * as nav from '../nav.js';
-import { Btn, Chip, Icon, IconBtn, LoadedBar, Sec, Seg, Sheet, Stepper, Thumb, Top, useGrow } from '../ui.js';
+import { Btn, Chip, Icon, IconBtn, Sec, Seg, Sheet, Stepper, Thumb, Top, useGrow } from '../ui.js';
 import { WeekRanges, WeightChart } from '../charts.js';
 import { LB, big, cx, fmtLong, fmtMonth, fmtShort, fromYmd, gap, plural, plus, toKg, trim, ymd } from '../lib/util.js';
-import { gear } from '../lib/gyms.js';
 
 const open = { span: '3m' };
 const unit = () => S.settings().unit, inU = kg => (unit() === 'lb' ? kg / LB : kg);
@@ -23,9 +22,7 @@ export function WeightPage() {
   const list = W.all(), l = W.latest(), today = S.weightOn(ymd()), [sel, setSel] = useState(null), [, draw] = useState(0);
   if (!l) return html`<div class="pad" style="padding-top:12px"><p class="lead" style="padding:0">Weigh yourself a few times a week and this page shows where it is going: the trend behind the daily ups and downs, weekly averages and medians, and your pace.</p><${Tips} /><div class="gap2"><${Btn} cls="full" icon="weight" onClick=${() => weigh()}>Log your weight<//></div></div>`;
   const last = list[list.length - 1], t = W.trend(), spans = [['1m', '1 month', 31], ['3m', '3 months', 92], ['6m', '6 months', 183], ['1y', '1 year', 366], ['all', 'All', 1e6]], age = gap(t[0].d, l.d), fit = spans.filter((s, i) => i === 0 || age > spans[i - 1][2] || (s[0] === 'all' && age > 366)).filter(s => s[0] !== 'all' || age > 366), cur = fit.find(s => s[0] === open.span) || fit[fit.length - 1], pts = t.filter(p => gap(p.d, l.d) < cur[2]).map(p => ({ d: p.d, x: p.x, y: inU(p.y), t: inU(p.t) })), week = W.change(7), goal = W.goal(), picked = sel && list.find(e => e.id === sel), pt = picked && t.find(p => p.d === sel);
-  const bar = gear().bar, side = asBar(l.t, bar);
   return html`<div class="pad energy"><div class="flex" style="align-items:flex-end"><p class="grow"><span class="soft">Trend</span><b class="huge">${kgText(l.t, false)}<small> ${unit()}</small></b></p>${week != null && html`<p class="right goalbtn"><b>${Math.abs(week) < 0.05 ? 'Steady' : `${signed(week)} ${unit()}`}</b><span class="soft small">in 7 days</span></p>`}</div>
-      ${S.feature('bodybar') && side?.plates.length > 0 && html`<div class="bodybar" role="img" aria-label=${`As heavy as a ${trim(bar)} kg bar with ${side.plates.map(p => trim(p)).join(', ')} on each side`}><${LoadedBar} plates=${side.plates} h=${76} /></div><p class="small soft">About as heavy as this bar: ${trim(bar)} kg, with ${side.plates.map(p => trim(p)).join(' + ')} on each side.</p>`}
       <div class="btns gap"><${Btn} icon=${today ? 'edit' : 'weight'} onClick=${() => weigh()}>${today ? `Today: ${kgText(today.kg)}` : 'Log your weight'}<//><${IconBtn} n="list" label="All weigh-ins" onClick=${() => nav.go('weights')} style="flex:0 0 50px;height:50px;background:var(--mat)" /></div>
       <p class="small soft" style="margin-top:8px">${today ? 'The scale shows today only, the trend is the better guide.' : `Last weigh-in: ${kgText(last.kg)}, ${near(last.id)}.`}</p></div>
     <${Sec} title="Your trend">${fit.length > 1 && html`<${Seg} label="Period" value=${cur[0]} onChange=${v => { open.span = v; setSel(null); draw(x => x + 1); }} options=${fit.map(s => [s[0], s[1]])} />`}
@@ -34,8 +31,6 @@ export function WeightPage() {
     <${Weeks} /><${Numbers} l=${l} t=${t} list=${list} />
     <${Goal} l=${l} t=${t} /><${WithFood} /><${Ratio} l=${l} />`;
 }
-// The loaded bar that comes closest to a weight, with the plates of your gym.
-function asBar(kg, bar) { const sizes = gear().plates; return [0, ...sizes].map(p => T.platesFor(kg + p, bar, sizes)).filter(x => x?.plates.length).map(x => ({ ...x, off: Math.abs(bar + 2 * x.plates.reduce((a, b) => a + b, 0) - kg) })).sort((a, b) => a.off - b.off || a.plates.length - b.plates.length)[0]; }
 const Tips = () => html`<ul class="tips2" style="margin-top:14px"><li><b>Same time each day.</b> In the morning, after the toilet and before breakfast, works best.</li><li><b>Don't mind single days.</b> A kilogram up or down overnight is water, not fat. That's what the trend is for.</li><li><b>Skip days if you like.</b> Three or four weigh-ins a week are plenty.</li></ul>`;
 
 // ---------- Weeks ----------

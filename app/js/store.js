@@ -16,7 +16,7 @@ export const DEFAULTS = {
   alarm: true, alarmLong: false, overLock: false, autoBackup: { every: 7, photos: true },
   remind: { train: { on: false, at: 1080, days: [0, 2, 4], plan: true }, weigh: { on: false, at: 420, days: [0, 1, 2, 3, 4, 5, 6] }, food: { on: false, at: 1230, days: [0, 1, 2, 3, 4, 5, 6] }, supps: { on: false, at: 1200, days: [0, 1, 2, 3, 4, 5, 6] } },
   prev: 'plan', goal: 4, bar: 20, plates: [25, 20, 15, 10, 5, 2.5, 1.25], showPl: true,
-  features: { suggestions: true, reach: true, programs: true, similar: true, machine: true, rpe: false, planner: true, prices: true, water: true, supps: true, share: true, weight: true, bodybar: false, recap: true },
+  features: { suggestions: true, reach: true, programs: true, similar: true, machine: true, rpe: false, planner: true, prices: true, water: true, supps: true, share: true, weight: true, recap: true },
   meals: [{ id: 'breakfast', name: 'Breakfast' }, { id: 'lunch', name: 'Lunch' }, { id: 'dinner', name: 'Dinner' }, { id: 'snacks', name: 'Snacks' }], glass: 250,
   ready: { workouts: true, programs: true, exercises: true, recipes: true, foods: true },             // Show the ready-made ones?
 };

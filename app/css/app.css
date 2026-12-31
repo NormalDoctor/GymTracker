@@ -326,7 +326,7 @@ tr.pr td { border-top: 0; padding: 0 3px 7px 43px; text-align: left; }
 
 /* ---------- Body weight ---------- */
 .tips2 li { padding: 11px 0; line-height: 1.45; } .tips2 li + li { border-top: 1px solid var(--line); } .tips2 b { font-weight: 700; }
-.bodybar { margin-top: 4px; } .bodybar .bar { width: 100%; } .wread { min-height: 58px; margin-top: 8px; } .wread .small { display: block; } .wnum { display: block; font-size: 25px; line-height: 1.15; font-weight: 780; font-stretch: 114%; white-space: nowrap; } .wfacts dd small[style] { font-size: 14px; }
+.wread { min-height: 58px; margin-top: 8px; } .wread .small { display: block; } .wnum { display: block; font-size: 25px; line-height: 1.15; font-weight: 780; font-stretch: 114%; white-space: nowrap; } .wfacts dd small[style] { font-size: 14px; }
 .chart .hits { position: absolute; top: 0; right: 4px; bottom: 0; display: flex; } .chart .hits button { flex: 1; border-radius: 6px; }
 
 @media (min-width: 900px) {
