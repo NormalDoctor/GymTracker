@@ -54,7 +54,8 @@ There is no Android SDK in Claude's workspace, and no Safari engine. GitHub does
 ## What must never change
 
 - **The signing key and its certificate.** Android refuses an update signed with another one. The key is in the secrets of this repository, the certificate is `android/certificate.pem`. See `notes/releasing.md`.
-- **Android's version code only goes up.** It is 10000 + the version: 1.0 is 20000, 1.0.1 is 20001, 1.1 is 20100.
+- **Android's version code only goes up.** It is 20000 + the version: 1.0 is 30000, 1.0.1 is 30001, 1.1 is 30100. The betas and
+  pre-releases before 1.0 went up to 20200.
 - **Names that hold data:** the database `gryf` (stores and `VERSION = 1` in `app/js/db.js`), named after the first name of the app; the mark `io.github.normaldoctor.gymtracker` in `app`, and `kind`, `format`, `schema` in files; the package `io.github.normaldoctor.gymtracker`.
 - **What was stored or exported before 27 December 2026** has another name in front. The app goes by how names begin and end (`gym…-now`, `gym…-app-<build>`, `gym…-copies`, `gym…-log`, and files marked `gym…` or `gryf`), in `app/sw.js`, `app/start.js`, `app/js/update.js`, `app/js/backup.js` and `app/js/db.js`. Leave that as it is.
 - **Ids** of foods, products, exercises, workouts, programs, recipes and plates. Logs point to them. The build stops if one is missing (`tools/released-ids.json`). A product's id is `b` plus the first barcode in its line, so new barcodes go to the end.

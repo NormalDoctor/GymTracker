@@ -1,7 +1,5 @@
 # Open points
 
-**Before the final version.** What the last polish is, hasn't been agreed yet. The final version needs a new number, so that Android can tell it from the pre-release before it.
-
 **Not tried on a real device yet**
 
 - Android app: the rest alarm through headphones and with Do not disturb. With the screen locked it rings on the owner's phone (28 December 2026). The four switches on Xiaomi phones, and whether their pages open directly. A real camera. The widget on HyperOS. The button in the reminder for supplements.

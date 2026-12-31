@@ -9,7 +9,8 @@ The first list comes from the owner and only changes with their word. The second
 - The colours of the first preview are approved.
 - Plates come in two groups, colour and metallic, all on one page under their headers. The metals: gold, silver, iron, copper, a green and a blue one.
 - The plates that move (`later/thematic-plates`) were finished, then left out of 1.0. They may come later.
-- The body weight drawn as a barbell is an option, off at first. The widget comes in several sizes, two columns wide among them.
+- Body weight is a number and a trend. Drawing it as a barbell was an option for a while and went away with 1.0. The widget comes in several sizes, two
+  columns wide among them.
 
 **Wording**
 
@@ -49,6 +50,9 @@ The first list comes from the owner and only changes with their word. The second
 - Protein share: the part of the calories that is protein, for foods, recipes, meals, days and plans. A switch turns it off, it is on at first.
 - Amounts can be entered as grams of protein or as calories. The search forgives typing mistakes. A food can be swapped for a similar one with the
   same calories or protein. The library has stretches.
+- Daily targets are for calories and macros, only for protein, or off. When they change or go off, past days keep the ones they had, and the numbers
+  come back when somebody switches them on again.
+- 1.0 of 31 December 2026 is the first full version, without "pre-release". What was built as 1.2 went out with it.
 - The web version and the Android app stay side by side.
 
 **Turned down**
@@ -65,7 +69,10 @@ The first list comes from the owner and only changes with their word. The second
 - No red for going over a target. Targets never fall below 1,200 kcal or the resting needs. Unknown nutrients count as "at least", never as zero.
 - Bronze is the seventh metal. The green and the blue one are called "Jade steel" and "Blue steel". New workouts take turns through eight colours and never get a metal.
 - The order you sort by hand is kept. Only the handles go away again.
-- 1.0 comes after 1.2.1 beta, so Android's version codes started again at 20000.
+- The numbers people see started again twice: the betas went up to 1.2.1, the pre-releases to 1.2, then came 1.0. Android's version codes went on: 10201,
+  20200, 30000. The guide has the news of the betas and pre-releases folded away.
+- A target for protein alone goes without carbs and fat, because those are worked out from the calories. The running week or month is measured against
+  what holds today, an earlier one against what held then. Without a target there is no bar, in the app and in the widget.
 - The Android app has had its full name, `io.github.normaldoctor.gymtracker`, since 1.0.1 (27 December 2026). For Android it is another app than the one before, so people bring their log over with a backup once.
 - The Android shell has no third-party code. It keeps a second copy of the log, because Android may clear the storage of a web page.
 - What to tick off is on the Stack page and on Today, no longer at the bottom of the day under Food. Pausing a supplement keeps its record. Whatever

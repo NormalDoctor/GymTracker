@@ -11,8 +11,7 @@ export const GUIDE = [
   { title: 'Start here', articles: [
     { id: 'what', title: 'What GymTracker is', words: 'offline private internet prywatność', body: [
       'A log for your workouts, your meals and your weight. You plan a workout, tick off your sets, and see what you lifted last time. You log what you eat, and see calories, protein and the rest. Everything is worked out on your phone.',
-      'There is no account, no server and no advertising. Nothing you enter leaves the phone, unless you save or send a file yourself.',
-      'This is a pre-release: complete and made for every day, before the last polish. Your log always comes along.' ] },
+      'There is no account, no server and no advertising. Nothing you enter leaves the phone, unless you save or send a file yourself. With every new version your log comes along.' ] },
     ...(android ? [] : [{ id: 'install', title: 'Put it on your phone', words: 'home screen icon iphone android safari chrome ekran', body: [
       'You need the internet once, to open the address of the app. Then put it on your home screen:',
       ['terms', ['iPhone', 'Open the page in Safari. Tap the button with three dots, then Share, then “Add to Home Screen”. Leave “Open as Web App” on. On older iPhones the Share button is right at the bottom. Then open GymTracker from the home screen once while you are still online.'], ['Android', 'Open the page in Chrome. Tap the three dots at the top right, then “Add to home screen”, then “Install”.']],
@@ -133,8 +132,10 @@ export const GUIDE = [
       'In Settings, under Food, choose how a day is split: breakfast, lunch and dinner, numbered meals, the five Polish meals, one list for the whole day, or names of your own. With numbered meals, a day can have more than usual: once the last one has something in it, the next number shows up.',
       'The snacks section has its own switch. Nothing is lost when you change any of this. What you logged moves along, and a section that no longer exists stays visible on the days you used it.',
       ['open', 'Choose your meals', 'meal-setup'] ] },
-    { id: 'targets', title: 'Daily targets', words: 'goal calories protein cel kalorie białko', body: [
-      'The app can work out calories, protein, carbs and fat from your body, your activity and your aim, or you type them in. You can also have more carbs on the days you train. When you change your targets, past days keep the ones they had.',
+    { id: 'targets', title: 'Daily targets', words: 'goal calories protein off none cel kalorie białko bez celu wyłącz', body: [
+      'Choose at the top what you want to aim for:',
+      ['terms', ['Calories and macros', 'The app works out calories, protein, carbs and fat from your body, your activity and your aim, or you type them in. You can also have more carbs on the days you train.'], ['Only protein', 'Calories are still counted, but there is no number to keep to. Carbs and fat have no target either.'], ['No targets', 'You just see what you ate, and the app stops asking for targets.']],
+      'When you change your targets or turn them off, past days keep the ones they had. Your numbers are still there when you come back to them.',
       'Going over a target is information, not a mistake, and the app won’t scold you for it. Targets never go below 1,200 kcal or what your body needs at rest.',
       ['tip', 'The formulas are for healthy adults. Under 18, pregnant or breastfeeding, or with a medical condition or an eating disorder, get your targets from a doctor or dietitian.'], ['open', 'Open daily targets', 'targets'] ] },
     { id: 'nutrients', title: 'Vitamins and the rest', words: 'micronutrients minerals witaminy minerały', body: [

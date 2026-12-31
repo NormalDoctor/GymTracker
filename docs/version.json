@@ -1,27 +1,30 @@
 {
  "app": "io.github.normaldoctor.gymtracker",
- "version": "1.2",
- "name": "1.2 pre-release",
- "date": "2026-12-30",
- "build": "03ceafaaf4",
+ "version": "1.0",
+ "name": "1.0",
+ "date": "2026-12-31",
+ "build": "0ff27af1c8",
  "news": [
-  "3,300 more products: Albert Heijn, Jumbo, Lidl, the big brands in Dutch shops, and what McDonald’s, KFC, Burger King, Subway and FEBO sell. If you had added them from files, they are there once and not twice, and your log stays as it is.",
+  "The first full version, and your log comes along. The numbers start again after the betas and pre-releases, so 1.0 is newer than 1.1.",
+  "3,300 more products: Albert Heijn, Jumbo, Lidl, the big brands in Dutch shops, and what McDonald’s, KFC, Burger King, Subway and FEBO sell. If you had added them from files, they are there once and not twice.",
   "Shops and restaurants: switch off what you don’t need. Foods you add from a file can be hidden or deleted together.",
+  "Daily targets can be for calories and macros, only for protein, or off.",
   "Protein share: how much of the calories is protein, for foods, recipes, meals, days and your plan. Lists can be sorted by it.",
   "Amounts by content: type 40 g of protein or 500 kcal, and the app works out how much that is.",
   "Swap a food for a similar one, with the same calories or the same protein.",
   "The search forgives typing mistakes: “chiken” finds chicken.",
   "32 stretches in the exercise library.",
-  "Adding a file with hundreds of foods takes a moment instead of minutes."
+  "Adding a file with hundreds of foods takes a moment instead of minutes.",
+  "Your weight is no longer drawn as a barbell."
  ],
  "files": {
   "app.css": [
-   "20df8f6632a6445354a4",
-   63188
+   "3e928064e1aea0a5e108",
+   63297
   ],
   "app.js": [
-   "893c5305f2e54bf14c04",
-   1453511
+   "74844b32792a0dcd4aeb",
+   1455851
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",
