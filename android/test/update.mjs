@@ -2,7 +2,8 @@
 // so this only uses what is on the screen. The workflow installs the version from download/ on main; NEW is the file to put over it.
 import fs from 'fs'; import { APP, adb, key, nodes, note, ok, press, run, screenText, sh, shot, until, wait } from './phone.mjs';
 const there = (t, what, ms = 25000) => until(() => t.test(screenText()), what, ms).then(() => true, () => false), version = () => (sh(`dumpsys package ${APP}`).match(/versionName=[^\n]+/) || [])[0]?.trim();
-const tab = async t => { const f = await until(() => nodes().filter(n => n.text === t || n.label === t).sort((a, b) => b.y - a.y)[0], `the tab ${t}`, 12000); sh(`input tap ${f.x} ${f.y}`); await wait(1000); };
+// A tab stays where it is, so it is only looked for once: with a workout running, Android sometimes can't read the screen for a while.
+const tabs = {}, tab = async t => { const f = tabs[t] ||= await until(() => nodes().filter(n => n.text === t || n.label === t).sort((a, b) => b.y - a.y)[0], `the tab ${t}`, 25000); sh(`input tap ${f.x} ${f.y}`); await wait(1000); };
 // The clock of a running workout sometimes keeps Android from reading the screen. Then the page is compared with how it looked before: the same
 // numbers in the same place, from below the clock at the top down to the chart.
 import { execFileSync } from 'child_process';

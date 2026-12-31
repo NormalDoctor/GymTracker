@@ -1,27 +1,30 @@
 {
  "app": "io.github.normaldoctor.gymtracker",
- "version": "1.1",
- "name": "1.1 pre-release",
- "date": "2026-12-28",
- "build": "d36c56c93e",
+ "version": "1.0",
+ "name": "1.0",
+ "date": "2026-12-31",
+ "build": "0ff27af1c8",
  "news": [
-  "Your supplements have a page of their own under Food: put your stack together, tick it off, see the week, and pause what you don’t take right now.",
-  "Sets per muscle for your whole week, while you plan it.",
-  "Record in reach: before a set you see what it takes.",
-  "Setup: note once how you set things up for an exercise, such as “Seat 4, wide grip”, and see it every time.",
-  "More than one gym? Every start of a workout asks where you are, and on machines each gym has its own records. Branches of one chain can share them.",
-  "Share a workout as a QR code. A friend scans it from your screen, without the internet.",
-  "Android: the reminder for supplements comes at 20:00 and has a button, “Taken”. A reminder goes away by itself once you have taken care of it.",
-  "Android 8 to 11: two reminders at the same time both come now. Sometimes one of them got lost."
+  "The first full version, and your log comes along. The numbers start again after the betas and pre-releases, so 1.0 is newer than 1.1.",
+  "3,300 more products: Albert Heijn, Jumbo, Lidl, the big brands in Dutch shops, and what McDonald’s, KFC, Burger King, Subway and FEBO sell. If you had added them from files, they are there once and not twice.",
+  "Shops and restaurants: switch off what you don’t need. Foods you add from a file can be hidden or deleted together.",
+  "Daily targets can be for calories and macros, only for protein, or off.",
+  "Protein share: how much of the calories is protein, for foods, recipes, meals, days and your plan. Lists can be sorted by it.",
+  "Amounts by content: type 40 g of protein or 500 kcal, and the app works out how much that is.",
+  "Swap a food for a similar one, with the same calories or the same protein.",
+  "The search forgives typing mistakes: “chiken” finds chicken.",
+  "32 stretches in the exercise library.",
+  "Adding a file with hundreds of foods takes a moment instead of minutes.",
+  "Your weight is no longer drawn as a barbell."
  ],
  "files": {
   "app.css": [
-   "541109b6d125b5f8b0bd",
-   62897
+   "3e928064e1aea0a5e108",
+   63297
   ],
   "app.js": [
-   "dc0e6136359367204b85",
-   1074382
+   "74844b32792a0dcd4aeb",
+   1455851
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",
@@ -56,8 +59,8 @@
    1114
   ],
   "licenses.txt": [
-   "d467dbd723cef65c85a6",
-   25159
+   "778a2f6447f460510426",
+   25546
   ],
   "manifest.webmanifest": [
    "d501ebd1dac23160e88a",

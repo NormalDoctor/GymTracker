@@ -4,7 +4,7 @@ import * as S from '../store.js';
 import * as F from '../lib/food.js';
 import * as nav from '../nav.js';
 import { Btn, Icon, IconBtn, Sec, Seg, Sheet, Stepper, Words, openMenu } from '../ui.js';
-import { AmountPick, EnergyBar, Facts4, FoodThumb, Macros, WeekStrip } from '../food-ui.js';
+import { AmountPick, EnergyBar, Facts4, FoodThumb, Macros, ShareLine, WeekStrip } from '../food-ui.js';
 import { addDays, big, cx, fmtLong, fmtShort, fromYmd, parseNum, plural, uid, ymd } from '../lib/util.js';
 import { FoodBrowser } from './foods.js';
 import { Recipes } from './recipes.js';
@@ -53,9 +53,9 @@ function Day({ date }) {
     !future && ['chart', 'Statistics', () => { showStats({ kind: 'week', date }); openProgress('food'); }, false, 'Averages, vitamins and what stands out'], ['target', 'Daily targets', () => nav.go('targets')], ['edit', 'Change your meals', () => nav.sheet('meal-setup'), false, 'Other names or numbers, snacks on or off'],
     t.list.length > 0 && ['trash', 'Clear this day', async () => { if (await nav.ask({ title: 'Clear this day?', body: `${plural(t.list.length, 'entry', 'entries')} will be removed.`, ok: 'Clear', bad: true })) undoable(t.list, 'Day cleared.'); }, true]]);
   return html`<${DayHead} date=${date} menu=${menu} />
-    <div class="pad energy"><div class="flex" style="align-items:flex-end"><p class="grow"><b class="huge">${big(n.kcal)}<small> kcal${future ? ' planned' : ''}</small></b></p>${g.set ? html`<button type="button" class="right goalbtn" onClick=${() => nav.go('targets')}><b>${left >= 0 ? `${big(left)} left` : `${big(-left)} over`}</b><span class="soft small">of ${big(g.kcal)}</span></button>` : html`<${Btn} kind="line" cls="sm" onClick=${() => nav.go('targets')}>Set targets<//>`}</div>
+    <div class="pad energy"><div class="flex" style="align-items:flex-end"><p class="grow"><b class="huge">${big(n.kcal)}<small> kcal${future ? ' planned' : ''}</small></b></p>${g.set ? html`<button type="button" class="right goalbtn" onClick=${() => nav.go('targets')}><b>${left >= 0 ? `${big(left)} left` : `${big(-left)} over`}</b><span class="soft small">of ${big(g.kcal)}</span></button>` : g.p ? html`<button type="button" class="right goalbtn" onClick=${() => nav.go('targets')}><b>${n.p >= g.p ? 'Reached' : `${big(g.p - n.p)} g to go`}</b><span class="soft small">of ${big(g.p)} g protein</span></button>` : !g.use && html`<${Btn} kind="line" cls="sm" onClick=${() => nav.go('targets')}>Set targets<//>`}</div>
       <button type="button" class="barbtn" aria-label="Open all nutrients" onClick=${() => nav.go('nutrients', { date })}><${EnergyBar} n=${n} target=${g.kcal} planned=${future ? null : t.planned} /></button>
-      <${Macros} n=${n} t=${g} onPick=${k => nav.go('nutrient', { k, date })} />
+      <${Macros} n=${n} t=${g} onPick=${k => nav.go('nutrient', { k, date })} /><${ShareLine} n=${n} goal=${g} />
       <div class="flex" style="margin-top:4px"><p class="small soft grow">${g.extra ? `Training day: ${g.extra} g more carbs.` : t.planned.kcal > 0 && !future ? `${big(t.planned.kcal)} kcal more planned.` : 'A full plate is 100 kcal.'}</p><button type="button" class="link small" onClick=${() => nav.go('nutrients', { date })}>Vitamins and more</button></div></div>
     ${main.map(sec)}${more && html`<section class="sec nextmeal"><button type="button" onClick=${() => add(date, more.id)}><${Icon} n="plus" s=${22} /><span>${more.name}</span></button></section>`}${rest.map(sec)}
     ${S.feature('water') && !future && html`<${Water} date=${date} goal=${g.water} />`}${!future && html`<${PriceOfDay} date=${date} />`}`;
@@ -64,7 +64,7 @@ export function copyAll(list, date, meal, plan) { const made = list.map(e => F.c
 
 function Meal({ m, date, had }) {
   const list = S.mealsOn(date).filter(e => F.inMeal(e, m.id)), eaten = list.filter(e => !e.plan), future = F.isFuture(date), t = F.totals(future ? list : eaten).n;
-  return html`<section class="sec meal"><header><h2>${m.name}</h2>${t.kcal > 0 && html`<span class="soft small nowrap">${big(t.kcal)} kcal, ${Math.round(t.p)} g protein</span>`}<${IconBtn} n="more" label=${`More for ${m.name}`} onClick=${() => mealMenu(date, m)} /></header>
+  return html`<section class="sec meal"><header><h2>${m.name}</h2>${t.kcal > 0 && html`<span class="soft small nowrap">${big(t.kcal)} kcal, ${Math.round(t.p)} g protein${F.inShare(t)}</span>`}<${IconBtn} n="more" label=${`More for ${m.name}`} onClick=${() => mealMenu(date, m)} /></header>
     ${list.length > 0 && html`<ul>${list.map(e => html`<li key=${e.id}><${Entry} e=${e} future=${future} /></li>`)}</ul>`}
     <div class="addrow"><button type="button" onClick=${() => add(date, m.id === '*' ? S.settings().meals[0].id : m.id)} aria-label=${`Add to ${m.name}`}><${Icon} n="plus" s=${22} />${list.length ? 'Add more' : 'Add food'}</button>${!list.length && had.length > 0 && html`<button type="button" class="link small" onClick=${() => copyAll(had, date, m.id === '*' ? null : m.id)}>Same as ${dayTitle(date) === 'Today' ? 'yesterday' : 'the day before'}</button>`}</div></section>`;
 }
@@ -72,7 +72,7 @@ export function eat(list) { S.saveMany('meals', list.map(({ plan, ...e }) => ({ 
 
 export function Entry({ e, future }) {
   const n = F.entryN(e), f = F.entryFood(e) || (e.r && S.recipe(e.r)) || (e.n && { name: F.entryName(e), cat: 'dish', n: e.n }), known = n.kcal != null;
-  return html`<div class="rowx"><button type="button" class=${cx('row', 'entry', e.plan && 'plan')} onClick=${() => nav.sheet(e.q == null ? 'quick-entry' : 'amount', { id: e.id })}><${FoodThumb} f=${f} small /><span class="grow"><b>${F.entryName(e)}</b><span class="s">${[F.entryAmount(e), n.p >= 0.5 && `${Math.round(n.p)} g protein`].filter(Boolean).join(', ') || 'Energy only'}</span></span><span class="num">${known ? big(n.kcal) : '–'}</span></button>${e.plan && !future && html`<button type="button" class="ok" aria-label=${`Mark ${F.entryName(e)} as eaten`} title="Mark as eaten" onClick=${() => eat([e])}><${Icon} n="check" s=${20} /></button>`}</div>`;
+  return html`<div class="rowx"><button type="button" class=${cx('row', 'entry', e.plan && 'plan')} onClick=${() => nav.sheet(e.q == null ? 'quick-entry' : 'amount', { id: e.id })}><${FoodThumb} f=${f} small /><span class="grow"><b>${F.entryName(e)}</b><span class="s">${[F.entryAmount(e), n.p >= 0.5 && `${Math.round(n.p)} g protein${F.inShare(n)}`].filter(Boolean).join(', ') || 'Energy only'}</span></span><span class="num">${known ? big(n.kcal) : '–'}</span></button>${e.plan && !future && html`<button type="button" class="ok" aria-label=${`Mark ${F.entryName(e)} as eaten`} title="Mark as eaten" onClick=${() => eat([e])}><${Icon} n="check" s=${20} /></button>`}</div>`;
 }
 
 // All you drank that day. Water logged as a food already counts, so only the rest is kept with the day.
@@ -98,17 +98,17 @@ export function AddFood({ date, dates, meal, plan }) {
 }
 
 // How much of it. Also used to change or remove something already logged, and to pick an ingredient's amount.
-export function AmountSheet({ f, r, id, date, dates, meal, plan, onAdd, pick, q: q0, u: u0 }) {
+export function AmountSheet({ f, r, id, date, dates, meal, plan, onAdd, pick, swaps, q: q0, u: u0 }) {
   S.useData();
   const e = id && S.meal(id), [other, setOther] = useState(null), x = other || (e ? { f: e.f, r: e.r } : { f, r }), food = x.f ? S.foodById(x.f) : S.recipe(x.r) ? F.recipeFood(S.recipe(x.r)) : e ? { id: e.r, name: e.name, u: 'g', n: F.scale(e.n, 100 / (e.g || 1)), por: [['portion', e.g / (e.u === 'portion' ? e.q || 1 : 1) || 1]], recipe: true, cat: 'dish' } : null;
   const a = e ? { q: e.q, u: e.u } : q0 ? { q: q0, u: u0 } : F.startAmount(food), [{ q, u }, set] = useState(a), [m, setM] = useState(e ? e.meal : meal), [p, setP] = useState(e ? !!e.plan : !!plan), days = dates || [date], [day, setDay] = useState(e ? e.date : days[0]), n = F.nutOf(food, F.toG(food, q, u)), last = !e && !q0 && a.last; nav.useAsk(e || (pick && q0) ? [q, u, m, p, day, other] : 0); const many = days.length > 1, later = F.isFuture(day);
   if (!food) return null;
   const save = () => {
-    if (pick) { nav.back(() => pick(q, u)); return; }
+    if (pick) { nav.back(() => pick(q, u, other?.f)); return; }
     if (e) { const base = other ? { ...F.entry({ date: e.date, meal: e.meal, ...other, q, u }), id: e.id, at: e.at, ...(e.o ? { o: e.o } : {}), ...(e.plan ? { plan: true } : {}) } : F.resize(e, q, u), moved = placed({ ...base, plan: day === ymd() ? p : e.plan }, day, m); S.save('meals', moved); nav.back(() => (day !== e.date || m !== e.meal) && nav.toast(`Moved to ${F.low(F.mealName(m))}${day !== e.date ? `, ${dayTitle(day)?.toLowerCase() || fmtShort(fromYmd(day))}` : ''}.`, ['Undo', () => S.save('meals', e)])); return; }
     const made = days.map(d => F.entry({ date: d, meal: m, f, r, q, u, plan: p })); S.saveMany('meals', made); nav.back(() => { onAdd?.(made); if (m !== meal) nav.toast(`Added to ${F.low(F.mealName(m))}.`); });
   };
-  const remove = () => nav.back(() => undoable([e], `${F.entryName(e)} removed.`)), swap = () => nav.sheet('pick-food', { title: `Instead of ${F.label(food)}`, recipes: true, onPick: v => { const o = v.f ? S.foodById(v.f) : F.recipeFood(S.recipe(v.r)), s = F.startAmount(o); setOther(v); set({ q: s.q, u: s.u }); } });
+  const remove = () => nav.back(() => undoable([e], `${F.entryName(e)} removed.`)), swap = () => nav.sheet('swap', { food, g: F.toG(food, q, u), recipes: !pick, onPick: (v, a) => { setOther(v); set(a); } });
   return html`<${Sheet} title=${F.label(food)} right=${e && html`<${IconBtn} n="trash" label="Remove" onClick=${remove} />`} foot=${html`<${Btn} cls="full" disabled=${!(q > 0)} onClick=${save}>${e ? 'Save' : pick ? (q0 ? 'Save' : 'Add ingredient') : many ? `Add to ${days.length} days` : p || later ? 'Add to the plan' : `Add to ${F.low(F.mealName(m))}`}<//>`}>
     ${food.pl && S.settings().showPl && html`<p class="soft" lang="pl" style="margin:-4px 0 10px">${food.pl}</p>`}
     <${AmountPick} key=${food.id} f=${food} q=${q} u=${u} onChange=${(q, u) => set({ q, u })} />
@@ -117,7 +117,7 @@ export function AmountSheet({ f, r, id, date, dates, meal, plan, onAdd, pick, q:
     ${!pick && html`<div class="chips wrap" style="margin-inline:0;padding:0" role="radiogroup" aria-label="Meal">${F.mealChoices(day, m).map(x => html`<button type="button" class="chip" role="radio" key=${x.id} aria-checked=${m === x.id} onClick=${() => setM(x.id)}>${x.name}</button>`)}</div>`}
     ${e && html`<div class="f side" style="margin-top:14px"><span>Day</span><label class="datebtn"><b>${dayTitle(day) || fmtLong(fromYmd(day))}</b><${Icon} n="calendar" s=${20} /><input type="date" id="entry-day" aria-label="Day" value=${day} onChange=${v => v.target.value && setDay(v.target.value)} /></label></div>`}
     ${!pick && !many && day === ymd() && S.feature('planner') && html`<div style="margin-top:14px"><${Seg} label="Eaten or planned" value=${p ? 'plan' : 'eaten'} onChange=${v => setP(v === 'plan')} options=${[['eaten', 'Eaten'], ['plan', 'Planned for later']]} /></div>`}
-    ${e && html`<div class="btns" style="margin-top:16px"><${Btn} kind="mat" cls="sm" icon="replace" onClick=${swap}>Replace<//>${S.feature('planner') && html`<${Btn} kind="mat" cls="sm" icon="calendar" onClick=${() => nav.leave(() => nav.sheet('copy-to', { date: e.date, id: e.id }))}>Copy to days<//>`}</div>`}
+    ${(e || swaps) && html`<div class="btns" style="margin-top:16px"><${Btn} kind="mat" cls="sm" icon="replace" onClick=${swap}>Swap<//>${e && S.feature('planner') && html`<${Btn} kind="mat" cls="sm" icon="calendar" onClick=${() => nav.leave(() => nav.sheet('copy-to', { date: e.date, id: e.id }))}>Copy to days<//>`}</div>`}
     <div class="gap"><button type="button" class="link small" onClick=${() => nav.closeSheets(() => nav.go(food.recipe ? 'recipe' : 'food', { id: food.id }), true)}>${food.recipe ? 'Open the recipe' : 'All its nutrition values'}</button></div><//>`;
 }
 

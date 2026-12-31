@@ -71,16 +71,42 @@ export const fold = s => String(s || '').toLowerCase().replace(/ł/g, 'l').repla
 // The items that hold every word you typed, as a map from item to { cut, q }: how many letters were left off the words,
 // and what was looked for then. Endings go only when little is found, so "jajka" finds "jajko" and "eggs" finds "egg".
 // The text of an item starts with a space.
-export function find(list, textOf, q) {
-  const words = fold(q).split(/[\s-]+/).filter(Boolean), out = new Map(); let last = '';
+// If nothing holds the words as they were typed, "words" gives all words there are, and the closest ones are looked for instead: "chiken" finds
+// "chicken". Those items carry slip: true, and their q is what was meant. Words typed as one count too: "bigmac", "benchpress".
+export function find(list, textOf, q, words) {
+  const typed = fold(q).split(/[\s-]+/).filter(Boolean), out = new Map(); let last = '', exact = 0;
   for (const cut of [0, 1, 2]) {
     if (cut && out.size > 2) break;
-    const long = out.size ? 5 : 4, ws = words.map(w => (!cut ? w : (/[aeiouy]$/.test(w) && w.length >= long) || (/s$/.test(w) && w.length >= 4) || (cut === 2 && w.length >= 6) ? w.slice(0, -cut) : w)), now = ws.join(' ');
+    const long = out.size ? 5 : 4, ws = typed.map(w => (!cut ? w : (/[aeiouy]$/.test(w) && w.length >= long) || (/s$/.test(w) && w.length >= 4) || (cut === 2 && w.length >= 6) ? w.slice(0, -cut) : w)), now = ws.join(' ');
     if (now === last) continue;
     last = now;
     for (const o of list) if (!out.has(o)) { const t = textOf(o); if (ws.every(w => t.includes(cut ? ' ' + w : w))) out.set(o, { cut, q: now }); }
+    if (!cut) exact = out.size;
   }
+  if (!words || exact || out.size > 12) return out;
+  if (!out.size && typed.length === 1 && q.trim().length > 4) for (const o of list) if (textOf(o).replace(/[^a-z0-9]+/g, '').includes(typed[0])) out.set(o, { cut: 0, q: typed[0] });
+  if (out.size && !out.values().next().value.cut) return out;
+  const near = typed.map(w => (list.some(o => textOf(o).includes(w)) ? [w] : closest(w, words()))); if (near.some(l => !l.length)) return out;
+  for (const o of list) { const t = textOf(o), hit = near.map(l => l.find(w => t.includes(w))); if (hit.every(Boolean)) out.set(o, { cut: 0, slip: true, q: hit.join(' ') }); }
   return out;
+}
+// All words in a list of texts and how often each is there, by their first letter
+export function vocabulary(texts) { const n = new Map(), by = new Map(); for (const t of texts) for (const w of t.split(/[^a-z0-9]+/)) if (w.length > 2) n.set(w, (n.get(w) || 0) + 1); for (const x of n) { const l = by.get(x[0][0]); if (l) l.push(x); else by.set(x[0][0], [x]); } return by; }
+// How many letters are wrong, missing, too many or swapped with their neighbour, up to max. b may go on: you may still be typing.
+function slips(a, b, max) {
+  let before = null, row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const now = [i]; let least = i;
+    for (let j = 1; j <= b.length; j++) { let v = Math.min(row[j] + 1, now[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, before[j - 2] + 1); now[j] = v; if (v < least) least = v; }
+    if (least > max) return 99; before = row; row = now;
+  }
+  return Math.min(...row);
+}
+// The words closest to a mistyped one, the most common first. Short words may have one slip, long ones two.
+function closest(w, by) {
+  if (w.length < 4 || /\d/.test(w)) return []; const max = w.length > 6 ? 2 : 1, out = [];
+  for (const c of new Set([w[0], w[1]])) for (const [x, n] of by.get(c) || []) { if (x.length < w.length - max || (c !== w[0] && x[1] !== w[0])) continue; const d = slips(w, x, max); if (d <= max) out.push({ x, d, n: n / (1 + Math.abs(x.length - w.length)) ** 2 }); }
+  const least = Math.min(...out.map(o => o.d)), l = out.filter(o => o.d === least).sort((a, b) => b.n - a.n); return l.filter(o => o.n >= l[0].n / 8).slice(0, 5).map(o => o.x);
 }
 const letters = new Intl.Collator('pl', { sensitivity: 'base' });                          // Much faster than comparing with localeCompare
 export const byName = (a, b) => letters.compare(a.name, b.name);

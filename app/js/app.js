@@ -4,7 +4,7 @@ import * as S from './store.js';
 import * as nav from './nav.js';
 import * as T from './lib/train.js';
 import { Btn, Icon, Menu, Photo, PlateParts, PlateSheet, Sheet, useTick } from './ui.js';
-import { fmtFull, fmtTime } from './lib/util.js';
+import { big, fmtFull, fmtTime } from './lib/util.js';
 import { hexOf } from './lib/plates.js';
 import { addFoodSample, addSample, addStatsSample } from './data/sample.js';
 import { Today } from './screens/today.js';
@@ -25,6 +25,8 @@ import { SampleSheet, Settings } from './screens/settings.js';
 import { Setup, beginSetup, needsSetup } from './screens/setup.js';
 import { AddFood, AmountSheet, Food, QuickEntry } from './screens/food.js';
 import { MealSetup } from './screens/meals.js';
+import { Shops } from './screens/shops.js';
+import { SwapSheet } from './screens/swap.js';
 import { BrandPage, FoodEdit, FoodPage, NewFood, PickFood } from './screens/foods.js';
 import { NewCode, ScanSheet } from './screens/scan.js';
 import { QrSheet } from './screens/qr.js';
@@ -52,8 +54,8 @@ const Confirm = ({ title, body, ok, cancel = 'Cancel', bad, answer }) => html`<$
 const MenuSheet = ({ title, items }) => html`<${Sheet} title=${title}><${Menu} items=${items} /><//>`;
 const PhotoSheet = ({ id, title }) => html`<${Sheet} title=${title}><div style="border-radius:10px;overflow:hidden"><${Photo} id=${id} alt=${title} /></div><//>`;
 
-const SCREENS = { recap: Recap, today: Today, train: Train, meals: Food, progress: Progress, workout: WorkoutPage, 'workout-edit': WorkoutEdit, 'session-edit': SessionEdit, 'workouts-edit': WorkoutsEdit, prices: Prices, exercise: ExercisePage, 'exercise-edit': ExerciseEdit, program: ProgramPage, 'program-edit': ProgramEdit, 'week-edit': WeekEdit, log: Log, summary: Summary, session: SessionPage, history: History, settings: Settings, setup: Setup, food: FoodPage, 'food-edit': FoodEdit, brand: BrandPage, recipe: RecipePage, 'recipe-edit': RecipeEdit, nutrients: Nutrients, nutrient: Nutrient, targets: Targets, shopping: Shopping, weights: Weights, copies: Copies, exchange: Exchange, guide: Guide, reminders: Reminders };
-const SHEETS = { prompt: PromptSheet, 'prompt-text': PromptText, supp: SuppEdit, price: PriceSheet, currency: CurrencySheet, plates: PlateSheet, gyms: GymSheet, 'gym-edit': GymEdit, where: WhereSheet, 'session-gym': SessionGym, similar: SimilarSheet, machine: MachineSheet, maker: MakerSheet, confirm: Confirm, menu: MenuSheet, photo: PhotoSheet, pick: PickSheet, text: TextSheet, 'set-details': SetDetails, 'start-program': StartProgram, 'program-day': ProgramDay, 'week-day': WeekDay, 'week-sets': WeekSetsSheet, 'choose-workout': ChooseWorkout, finish: FinishSheet, reorder: Reorder, 'rest-time': RestTime, when: WhenSheet, day: DaySheet, past: PastSheet, sample: SampleSheet, share: ShareSheet, import: ImportSheet, qr: QrSheet, 'one-rep': OneRepSheet, 'add-food': AddFood, amount: AmountSheet, 'quick-entry': QuickEntry, 'new-food': NewFood, 'pick-food': PickFood, scan: ScanSheet, 'new-code': NewCode, 'meal-setup': MealSetup, goal: GoalSheet, 'copy-to': CopyTo, 'copy-meal': CopyMeal, 'move-meal': MoveMeal, 'move-day': MoveDay, 'plan-item': PlanItem, 'fill-list': FillList, 'shop-item': ShopItem, 'stats-table': StatsTable, weigh: Weigh, 'weight-goal': WeightGoal, ingredient: Ingredient, backup: BackupSheet, restore: RestoreSheet, install: InstallSheet, update: UpdateSheet, 'choose-items': ChooseItems, 'choose-days': ChooseDays, 'choose-span': ChooseSpan, licences: Licences, file: FileSheet, 'auto-backup': AutoBackupSheet, widget: WidgetSheet };
+const SCREENS = { shops: Shops, recap: Recap, today: Today, train: Train, meals: Food, progress: Progress, workout: WorkoutPage, 'workout-edit': WorkoutEdit, 'session-edit': SessionEdit, 'workouts-edit': WorkoutsEdit, prices: Prices, exercise: ExercisePage, 'exercise-edit': ExerciseEdit, program: ProgramPage, 'program-edit': ProgramEdit, 'week-edit': WeekEdit, log: Log, summary: Summary, session: SessionPage, history: History, settings: Settings, setup: Setup, food: FoodPage, 'food-edit': FoodEdit, brand: BrandPage, recipe: RecipePage, 'recipe-edit': RecipeEdit, nutrients: Nutrients, nutrient: Nutrient, targets: Targets, shopping: Shopping, weights: Weights, copies: Copies, exchange: Exchange, guide: Guide, reminders: Reminders };
+const SHEETS = { swap: SwapSheet, prompt: PromptSheet, 'prompt-text': PromptText, supp: SuppEdit, price: PriceSheet, currency: CurrencySheet, plates: PlateSheet, gyms: GymSheet, 'gym-edit': GymEdit, where: WhereSheet, 'session-gym': SessionGym, similar: SimilarSheet, machine: MachineSheet, maker: MakerSheet, confirm: Confirm, menu: MenuSheet, photo: PhotoSheet, pick: PickSheet, text: TextSheet, 'set-details': SetDetails, 'start-program': StartProgram, 'program-day': ProgramDay, 'week-day': WeekDay, 'week-sets': WeekSetsSheet, 'choose-workout': ChooseWorkout, finish: FinishSheet, reorder: Reorder, 'rest-time': RestTime, when: WhenSheet, day: DaySheet, past: PastSheet, sample: SampleSheet, share: ShareSheet, import: ImportSheet, qr: QrSheet, 'one-rep': OneRepSheet, 'add-food': AddFood, amount: AmountSheet, 'quick-entry': QuickEntry, 'new-food': NewFood, 'pick-food': PickFood, scan: ScanSheet, 'new-code': NewCode, 'meal-setup': MealSetup, goal: GoalSheet, 'copy-to': CopyTo, 'copy-meal': CopyMeal, 'move-meal': MoveMeal, 'move-day': MoveDay, 'plan-item': PlanItem, 'fill-list': FillList, 'shop-item': ShopItem, 'stats-table': StatsTable, weigh: Weigh, 'weight-goal': WeightGoal, ingredient: Ingredient, backup: BackupSheet, restore: RestoreSheet, install: InstallSheet, update: UpdateSheet, 'choose-items': ChooseItems, 'choose-days': ChooseDays, 'choose-span': ChooseSpan, licences: Licences, file: FileSheet, 'auto-backup': AutoBackupSheet, widget: WidgetSheet };
 const NO_TABS = ['session-edit', 'setup', 'log', 'summary', 'workout-edit', 'workouts-edit', 'exercise-edit', 'program-edit', 'week-edit', 'food-edit', 'recipe-edit', 'targets'];
 
 // The colour behind the clock while a sheet covers the page: the same shade as the rest of it.
@@ -108,6 +110,7 @@ export async function boot() {
   const root = document.getElementById('root'); root.textContent = '';
   render(html`<${App} />`, root);
   own.started?.(); phone.ready();
+  if (S.joined) setTimeout(() => nav.toast(`${big(S.joined)} foods you had added from files come with the app now. They are there once, not twice.`), 900);
   if (phone.android) A.after(); else { offer(code); addEventListener('hashchange', () => offer(came())); }
   // Once the first screen is there: store the app for offline use if that hasn't happened yet, and keep the weekly copy.
   setTimeout(() => { store(() => nav.toast('GymTracker now works without a connection.')); }, 300); setTimeout(() => { B.weekly().catch(() => {}); }, 12000);

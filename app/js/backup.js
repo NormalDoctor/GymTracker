@@ -111,9 +111,9 @@ export async function restore(b) {
   return copy;
 }
 // Single values: taken over when there is none here, and put together where they are lists of their own. In those, what you have stays as it is.
-const TAKE = ['targets', 'targetLog', 'body', 'weightGoal', 'activeProgram', 'myWeek', 'order', 'prices', 'supps', 'machines'];
+const TAKE = ['targets', 'targetLog', 'body', 'weightGoal', 'activeProgram', 'myWeek', 'order', 'prices', 'supps', 'machines', 'sets'];
 const JOIN = {
-  prices: (theirs, mine) => ({ ...theirs, ...mine }),
+  prices: (theirs, mine) => ({ ...theirs, ...mine }), sets: (theirs, mine) => ({ ...theirs, ...mine }),
   machines: (theirs, mine) => { const out = { ...theirs, ...mine }; for (const ex in theirs) if (mine[ex]) out[ex] = { ...theirs[ex], ...mine[ex] }; return out; },
   supps: (theirs, mine) => [...mine, ...theirs.filter(x => !mine.some(s => s.id === x.id || fold(s.name) === fold(x.name)))],
 };
@@ -135,7 +135,7 @@ export async function combine(b) {
     const mine = new Map(S.rows(n).map(o => [o.id, o])), list = their[n].filter(o => { const x = mine.get(o.id); return !x || (o.updated || 0) > (x.updated || 0); });
     added += list.length; if (list.length) waits.push(S.saveMany(n, list));
   }
-  await Promise.all(waits);
+  S.joinCopies(); await Promise.all(waits);
   return { copy, added };
 }
 

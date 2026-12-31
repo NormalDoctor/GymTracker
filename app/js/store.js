@@ -7,6 +7,7 @@ import { PRESET_WORKOUTS, PRESET_PROGRAMS } from './data/workouts.js';
 import { PRESET_FOODS } from './data/foods.js';
 import { PRESET_BRANDS } from './data/brands.js';
 import { PRESET_RECIPES } from './data/recipes.js';
+import { copiesOf, sameName } from './doubles.js';
 
 export const DEFAULTS = {
   unit: 'kg', theme: 'system', rest: 120, autoRest: true, sound: true, vibrate: true, awake: true,
@@ -15,12 +16,13 @@ export const DEFAULTS = {
   alarm: true, alarmLong: false, overLock: false, autoBackup: { every: 7, photos: true },
   remind: { train: { on: false, at: 1080, days: [0, 2, 4], plan: true }, weigh: { on: false, at: 420, days: [0, 1, 2, 3, 4, 5, 6] }, food: { on: false, at: 1230, days: [0, 1, 2, 3, 4, 5, 6] }, supps: { on: false, at: 1200, days: [0, 1, 2, 3, 4, 5, 6] } },
   prev: 'plan', goal: 4, bar: 20, plates: [25, 20, 15, 10, 5, 2.5, 1.25], showPl: true,
-  features: { suggestions: true, reach: true, programs: true, similar: true, machine: true, rpe: false, planner: true, prices: true, water: true, supps: true, weight: true, bodybar: false, recap: true },
+  features: { suggestions: true, reach: true, programs: true, similar: true, machine: true, rpe: false, planner: true, prices: true, water: true, supps: true, share: true, weight: true, recap: true },
   meals: [{ id: 'breakfast', name: 'Breakfast' }, { id: 'lunch', name: 'Lunch' }, { id: 'dinner', name: 'Dinner' }, { id: 'snacks', name: 'Snacks' }], glass: 250,
   ready: { workouts: true, programs: true, exercises: true, recipes: true, foods: true },             // Show the ready-made ones?
 };
 // Marks that don't count as changing a ready-made item.
-const MARKS = ['id', 'star', 'orm', 'codes', 'created', 'updated'], ALL_FOODS = [...PRESET_FOODS, ...PRESET_BRANDS];
+const MARKS = ['id', 'star', 'orm', 'codes', 'created', 'updated'], READY = { exercises: PRESET_EXERCISES, workouts: PRESET_WORKOUTS, programs: PRESET_PROGRAMS, foods: [...PRESET_FOODS, ...PRESET_BRANDS], recipes: PRESET_RECIPES }, READY_BY_ID = {};
+const ready = (name, id) => (READY_BY_ID[name] ||= new Map((READY[name] || []).map(o => [o.id, o]))).get(id);
 
 const maps = Object.fromEntries(['exercises', 'workouts', 'programs', 'sessions', 'foods', 'recipes', 'meals', 'days', 'weights', 'shopping'].map(n => [n, new Map()]));
 const ALL = Object.keys(maps);
@@ -86,7 +88,7 @@ export async function load(beforeStep) {
   await reload();
   const have = kv.get('schema') || 1;
   if (have > SCHEMA) throw Object.assign(new Error('Your log was saved by a newer version of GymTracker.'), { code: 'newer' });
-  if (have < SCHEMA && hasOwnData()) await beforeStep?.();
+  if ((have < SCHEMA || (kv.get('joined') !== READY.foods.length && copies().size)) && hasOwnData()) await beforeStep?.();
   bringUp();
   // The same app open in a second window: read again what the other one saved, at the latest when this one is looked at.
   let stale = false; const again = () => { if (stale && !document.hidden && !trouble) { stale = false; reload(); } };
@@ -96,6 +98,19 @@ function bringUp() {
   const have = kv.get('schema') || (hasOwnData() ? 1 : SCHEMA);
   for (let v = have + 1; v <= SCHEMA; v++) STEPS[v]?.();
   if (kv.get('schema') !== SCHEMA) setKV('schema', SCHEMA);
+  if (kv.get('joined') !== READY.foods.length) { joined = joinCopies(); setKV('joined', READY.foods.length); }
+}
+// After an update that brought more foods: your untouched copies of them, added from a file before, give way to the ready-made ones. All in one go.
+export let joined = 0;
+const copies = () => copiesOf([...maps.foods.values()], READY.foods);
+export function joinCopies() {
+  const to = copies(); if (!to.size) return 0;
+  const id = x => to.get(x)?.id || x, turn = o => ({ ...o, f: id(o.f) }), swap = (name, has, make) => { const l = [...maps[name].values()].filter(has).map(make); if (l.length) saveMany(name, l); };
+  swap('meals', e => to.has(e.f), turn); swap('shopping', x => to.has(x.f), turn); swap('recipes', r => r.items?.some(i => to.has(i.f)), r => ({ ...r, items: r.items.map(i => (to.has(i.f) ? turn(i) : i)) }));
+  const prices = kv.get('prices'), draft = kv.get('unfinished'); if (prices && Object.keys(prices).some(x => to.has(x))) setKV('prices', Object.fromEntries(Object.entries(prices).map(([x, v]) => [id(x), v])));
+  if (draft) { let t = JSON.stringify(draft); for (const [x, p] of to) if (t.includes(`"${x}"`)) t = t.replaceAll(`"${x}"`, `"${p.id}"`); setKV('unfinished', JSON.parse(t)); }
+  for (const [x, p] of to) { const o = maps.foods.get(x), was = maps.foods.get(p.id), more = (o.codes || []).filter(c => !(was?.codes || p.codes).includes(c)); if (o.star || more.length) patch('foods', p.id, { ...(o.star ? { star: true } : {}), ...(more.length ? { codes: [...(was?.codes || p.codes), ...more] } : {}) }); }
+  removeMany('foods', [...to.keys()]); return to.size;
 }
 export async function reload() {
   flush(); await db.settled();                                      // What this window still has to save comes first
@@ -140,37 +155,52 @@ export async function removeMany(name, ids) { ids.forEach(id => unset(name, id))
 export async function saveMany(name, list) { list.forEach(o => set(name, o)); changed(name); await db.putMany(name, list).catch(quiet); }
 
 // Ready-made items live in the code. Your changes to them are stored under the same id and laid on top.
-const merged = (name, presets) => keep('all ' + name, [name], () => {
+const merged = name => keep('all ' + name, [name], () => {
   const out = new Map();
-  for (const p of presets) { const o = maps[name].get(p.id); if (!o?.hidden) out.set(p.id, o ? { ...p, ...o, preset: true, edited: Object.keys(o).some(k => !MARKS.includes(k)) } : p); }
+  for (const p of READY[name]) { const o = maps[name].get(p.id); if (!o?.hidden) out.set(p.id, o ? { ...p, ...o, preset: true, edited: Object.keys(o).some(k => !MARKS.includes(k)) } : p); }
   for (const o of maps[name].values()) if (!out.has(o.id) && !o.hidden) out.set(o.id, o);
   return out;
 });
-export const exercises = () => merged('exercises', PRESET_EXERCISES);
-export const workouts = () => merged('workouts', PRESET_WORKOUTS);
-export const programs = () => merged('programs', PRESET_PROGRAMS);
-export const foods = () => keep('foods', ['foods'], () => { const m = merged('foods', ALL_FOODS); for (const f of m.values()) if (f.kind) { const k = m.get(f.kind) || ALL_FOODS.find(x => x.id === f.kind) || maps.foods.get(f.kind); if (k && !k.kind) m.set(f.id, ofKind(f, k)); } return m; });
+export const exercises = () => merged('exercises');
+export const workouts = () => merged('workouts');
+export const programs = () => merged('programs');
+export const foods = () => keep('foods', ['foods'], () => { const m = merged('foods'); for (const f of m.values()) if (f.kind) { const k = m.get(f.kind) || ready('foods', f.kind) || maps.foods.get(f.kind); if (k && !k.kind) m.set(f.id, product(f, k)); } return m; });
 // A brand product knows what kind of food it is. What its label doesn't list is filled in from there, adjusted to its own fat
 // and carbs, and "est" says which values those are. "raw" is what the label says.
 const WITH_FAT = ['sat', 'mono', 'poly', 'ala', 'epa', 'la', 'chol', 'va', 'vd', 've', 'vk'], WITH_CARBS = ['sug', 'sta'];
 function ofKind(f, k) {
   const own = f.n || {}, n = { ...own }, a = k.n || {}, est = [], ratio = x => (own[x] != null && a[x] > 0.5 ? Math.min(3, own[x] / a[x]) : 1), fat = ratio('f'), carbs = ratio('c');
   if (f.u !== 'pc') for (const x of Object.keys(a)) if (n[x] == null) { n[x] = x === 'wat' ? Math.max(0, Math.min(a.wat, 100 - (n.p || 0) - (n.c || 0) - (n.f || 0) - (n.fib || 0))) : a[x] * (WITH_FAT.includes(x) ? fat : WITH_CARBS.includes(x) ? carbs : 1); est.push(x); }
-  return { ...f, n, raw: own, est, cat: f.cat || k.cat, kindName: k.name, alt: [f.alt, k.name, k.pl, k.alt].filter(Boolean).join(' ') };
+  return { ...f, n, raw: own, est, cat: f.cat || k.cat, kindName: k.name, alt: other(f, k) };
 }
-export const recipes = () => merged('recipes', PRESET_RECIPES);
+const other = (f, k) => [f.alt, k.name, k.pl, k.alt].filter(Boolean).join(' ');
+// There are thousands of ready-made products. What comes out for one is kept until it or its kind changes, and its values are only worked out when they are looked at.
+const products = new WeakMap(), later = (f, k) => { let x; const all = () => (x ||= ofKind(f, k)); return { id: f.id, name: f.name, brand: f.brand, kind: f.kind, kindName: k.name, cat: f.cat || k.cat, alt: other(f, k), u: f.u, codes: f.codes, src: f.src, about: f.about, shop: f.shop, preset: true, get por() { return f.por; }, get n() { return all().n; }, get raw() { return f.n; }, get est() { return all().est; } }; };
+const product = (f, k) => { const x = products.get(f); if (x?.k === k) return x.o; const o = (ready('foods', f.id) === f ? later : ofKind)(f, k); products.set(f, { k, o }); return o; };
+export const recipes = () => merged('recipes');
 // "Yours" is what you made, plus ready-made items you changed. The rest can be hidden in Settings.
 export const isMine = o => !o.preset || o.edited;
 export const showReady = kind => settings().ready[kind];
 export const setReady = (kind, on) => setSetting({ ready: { ...settings().ready, [kind]: on } });
-export const visible = (kind, map) => [...map.values()].filter(o => isMine(o) || o.star || showReady(kind));
+export const visible = (kind, map) => (kind === 'foods' ? shownFoods() : [...map.values()].filter(o => isMine(o) || o.star || showReady(kind)));
+// Foods have more than one reason to stay out of the lists: their shop is switched off, the file they came with is, or you have the same one of your
+// own. What you ate before stays. A barcode finds all of them.
+const mineToo = () => keep('mineToo', ['foods'], () => { const s = new Set(); for (const o of maps.foods.values()) if (!o.hidden && !ready('foods', o.id) && o.brand) { s.add(sameName(o)); for (const c of o.codes || []) s.add(c); } return s; });
+const shownFoods = () => {
+  const { shopsOff = [], setsOff = [], ready: { foods: all } } = settings(), some = shopsOff.length || setsOff.length || !all || mineToo().size > 0;
+  return some ? keep('shown foods, some hidden', ['foods', 'settings', 'meals'], () => pickFoods(shopsOff, setsOff, all)) : keep('shown foods', ['foods', 'settings'], () => pickFoods(shopsOff, setsOff, all));      // With nothing hidden, what you eat changes nothing
+};
+const pickFoods = (shopsOff, setsOff, all) => {
+  const off = new Set(shopsOff), away = new Set(setsOff), mine = mineToo(), use = lastUse();
+  return [...foods().values()].filter(o => o.star || (isMine(o) ? !o.set || !away.has(o.set) || use.has(o.id) : all && (use.has(o.id) || ((!o.shop || !off.has(o.shop)) && !(mine.size && o.brand && (mine.has(sameName(o)) || o.codes.some(c => mine.has(c))))))));
+};
 export const exercise = id => exercises().get(id);
 export const workout = id => workouts().get(id);
 export const program = id => programs().get(id);
 // A food you deleted keeps its record, marked as gone, so meals logged with it still add up.
-export const foodById = id => foods().get(id) || (h => (h?.gone ? h : h?.hidden ? ALL_FOODS.find(f => f.id === id) : null))(maps.foods.get(id));
+export const foodById = id => foods().get(id) || (h => (h?.gone ? h : h?.hidden ? ready('foods', id) : null))(maps.foods.get(id));
 export const recipe = id => recipes().get(id);
-export const isPreset = (name, id) => ({ exercises: PRESET_EXERCISES, workouts: PRESET_WORKOUTS, programs: PRESET_PROGRAMS, foods: ALL_FOODS, recipes: PRESET_RECIPES }[name] || []).some(p => p.id === id);
+export const isPreset = (name, id) => !!ready(name, id);
 export const searchIndex = () => keep('search', ['exercises'], () => new Map([...exercises().values()].map(e => [e.id, searchText(e)])));
 
 export const sessions = () => keep('sessions', ['sessions'], () => [...maps.sessions.values()].sort((a, b) => b.start - a.start));   // newest first

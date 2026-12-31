@@ -28,7 +28,7 @@ export function MiniBar({ n, target, faint }) {
 }
 
 export function Macros({ n, t, date, onPick }) {
-  return html`<div class="macros">${PART.slice(0, 4).map(([k, name, c]) => { const goal = t?.set ? t[k] : null, v = n[k] || 0; return html`<button type="button" key=${k} data-c=${c} onClick=${() => onPick(k)}><span class="t">${name}</span><b>${big(v)}</b><span class="of">${goal ? `of ${big(goal)} g` : 'g'}</span><span class="track"><i style=${{ width: Math.min(100, goal ? (v / goal) * 100 : 0) + '%' }}></i></span></button>`; })}</div>`;
+  return html`<div class="macros">${PART.slice(0, 4).map(([k, name, c]) => { const goal = t?.[k], v = n[k] || 0; return html`<button type="button" key=${k} data-c=${c} onClick=${() => onPick(k)}><span class="t">${name}</span><b>${big(v)}${!goal && html`<small> g</small>`}</b>${goal > 0 && html`<span class="of">of ${big(goal)} g</span><span class="track"><i style=${{ width: Math.min(100, (v / goal) * 100) + '%' }}></i></span>`}</button>`; })}</div>`;
 }
 
 // ---------- Pictures ----------
@@ -46,16 +46,22 @@ export function FoodThumb({ f, small }) {
 
 // ---------- Amounts ----------
 export const stepOf = (u, q) => (['g', 'ml'].includes(u) ? (q < 20 ? 1 : q < 100 ? 5 : q < 500 ? 10 : 50) : u === 'portion' || q < 3 ? 0.5 : 1);
+// By weight, by portion, or by what is in it: "g protein" and "kcal" work out how much that is.
+const BY = [['kcal', 'kcal'], ['p', 'g protein']];
 export function AmountPick({ f, q, u, onChange, id = 'amount', auto }) {
-  const us = F.units(f), box = useRef();
+  const us = F.units(f), box = useRef(), [by, setBy] = useState(null), [val, setVal] = useState(0), one = F.nutOf(f, f.u === 'pc' ? 1 : 100), ways = BY.filter(([k]) => one[k] >= (k === 'p' ? 0.5 : 5)), way = ways.find(x => x[0] === by), por = way && !f.recipe && f.u !== 'pc' && f.por?.[0], n = por && ['g', 'ml'].includes(u) && F.toG(f, q, u) / por[1];
   useEffect(() => { if (auto) setTimeout(() => box.current?.querySelector('input')?.focus({ preventScroll: true }), 260); }, []);
   // Changing the unit keeps the weight when that gives a sensible number, and starts at one otherwise.
-  const pick = v => { if (v === u) return; const g = F.toG(f, q, u), n = g / F.unitG(f, v); onChange(['g', 'ml'].includes(v) ? Math.round(g) || 100 : Math.abs(n - Math.round(n * 2) / 2) < 0.02 && n >= 0.5 ? Math.round(n * 2) / 2 : 1, v); };
-  return html`<div ref=${box}><${Stepper} cls="big" label="Amount" id=${id} value=${q} min=${0} max=${20000} step=${stepOf(u, q)} decimal live unit=${F.unitName(u, q)} onChange=${v => onChange(v, u)} />
-    ${us.length > 1 && html`<div class="chips wrap" style="margin-top:12px;padding:0;margin-inline:0" role="radiogroup" aria-label="Unit">${us.map(([n, g]) => html`<button type="button" class="chip" role="radio" key=${n} aria-checked=${n === u} onClick=${() => pick(n)}>${n}${g !== 1 && html`<small>${trim(g, g < 10 ? 1 : 0)} ${f.u === 'ml' ? 'ml' : 'g'}</small>`}</button>`)}</div>`}</div>`;
+  const pick = v => { setBy(null); if (v === u) return; const g = F.toG(f, q, u), n = g / F.unitG(f, v); onChange(['g', 'ml'].includes(v) ? Math.round(g) || 100 : Math.abs(n - Math.round(n * 2) / 2) < 0.02 && n >= 0.5 ? Math.round(n * 2) / 2 : 1, v); };
+  const start = k => { setBy(k); setVal(Math.round(F.nutOf(f, F.toG(f, q, u))[k] || 0)); setTimeout(() => box.current?.querySelector('input')?.focus({ preventScroll: true }), 30); }, fill = v => { setVal(v); const a = F.amountFor(f, by, v); onChange(a.q, a.u); };
+  return html`<div ref=${box}>${way ? html`<${Stepper} key=${by} cls="big" label=${`Amount by ${by === 'p' ? 'protein' : 'calories'}`} id=${id} value=${val} min=${0} max=${20000} step=${by === 'p' ? 5 : val < 200 ? 10 : 50} decimal live unit=${way[1]} onChange=${fill} /><p class="soft small" style="margin-top:8px" role="status">That is ${F.amountLong(f, q, u)}${n >= 0.3 ? `, about ${F.amount(n < 1 ? +n.toFixed(1) : Math.round(n * 2) / 2, por[0])}` : ''}.</p>` : html`<${Stepper} key="g" cls="big" label="Amount" id=${id} value=${q} min=${0} max=${20000} step=${stepOf(u, q)} decimal live unit=${F.unitName(u, q)} onChange=${v => onChange(v, u)} />`}
+    ${us.length + ways.length > 1 && html`<div class="chips wrap" style="margin-top:12px;padding:0;margin-inline:0" role="radiogroup" aria-label="Unit">${us.map(([n, g]) => html`<button type="button" class="chip" role="radio" key=${n} aria-checked=${!way && n === u} onClick=${() => pick(n)}>${n}${g !== 1 && html`<small>${trim(g, g < 10 ? 1 : 0)} ${f.u === 'ml' ? 'ml' : 'g'}</small>`}</button>`)}${ways.map(([k, t]) => html`<button type="button" class="chip" role="radio" key=${'by ' + k} aria-checked=${by === k} onClick=${() => start(k)}>${t}</button>`)}</div>`}</div>`;
 }
+// How much of the calories is protein: a red mark with a number for lists, and a sentence where there is room.
+export const Share = ({ n }) => { const v = F.share(n); return v == null ? null : html` <span class="pshare" role="img" aria-label=${`${v}% of the calories are protein`}><i></i>${v}%</span>`; };
+export function ShareLine({ n, goal }) { const v = F.share(n), g = goal?.set ? F.share(goal) : null; return v == null ? null : html`<p class="pline small soft"><i></i><span><b>${v}%</b> of the calories are protein${g == null ? '.' : html`. Your targets make <b>${g}%</b>.`}</span></p>`; }
 // Calories and macros of an amount, in one line of figures.
-export const Facts4 = ({ n }) => html`<dl class="facts4"><div><dt>kcal</dt><dd>${big(n.kcal || 0)}</dd></div>${PART.slice(0, 4).map(([k, name, c]) => html`<div key=${k}><dt><i data-c=${c}></i>${name}</dt><dd>${F.fmtN(k, n[k])}<small> g</small></dd></div>`)}</dl>`;
+export const Facts4 = ({ n }) => html`<dl class="facts4"><div><dt>kcal</dt><dd>${big(n.kcal || 0)}</dd></div>${PART.slice(0, 4).map(([k, name, c]) => html`<div key=${k}><dt><i data-c=${c}></i>${name}</dt><dd>${F.fmtN(k, n[k])}<small> g</small></dd></div>`)}</dl><${ShareLine} n=${n} />`;
 
 // ---------- One nutrient as a row with a bar ----------
 export function NutrientBar({ k, v, g }) {

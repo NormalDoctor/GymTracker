@@ -1,9 +1,5 @@
 # Open points
 
-**Before the final version.** 1.1 is out as a pre-release since 28 December 2026. What the last polish is, hasn't been agreed yet. The final version needs a new number, such as 1.1.1 or 1.2, so that Android can tell the two apart.
-
-**With the next version.** The guide in the app still calls it "a pre-release of version 1.0" (`app/js/data/guide.js`, the first article). Leave the number out there.
-
 **Not tried on a real device yet**
 
 - Android app: the rest alarm through headphones and with Do not disturb. With the screen locked it rings on the owner's phone (28 December 2026). The four switches on Xiaomi phones, and whether their pages open directly. A real camera. The widget on HyperOS. The button in the reminder for supplements.

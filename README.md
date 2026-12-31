@@ -3,15 +3,13 @@
 A log for workouts, meals and body weight, made for the phone. It works without a connection, and everything you enter stays
 on your phone. There is no account and no server.
 
-This is a **pre-release**: complete and made for every day, before the last polish. Your log comes along with every update.
-
 ## Two ways to get it
 
 Both are the same app, made from the same files. A backup of one can be restored in the other.
 
 | | Android app | Web version |
 | --- | --- | --- |
-| **Get it** | **[Download version 1.1 (pre-release)](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.1.apk)** | **[Open the web version](https://normaldoctor.github.io/GymTracker/)** |
+| **Get it** | **[Download version 1.0](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.0.apk)** | **[Open the web version](https://normaldoctor.github.io/GymTracker/)** |
 | Runs on | Android 8 or newer | iPhone, Android, computer |
 | Internet | Never. The app has no permission to use it, so Android blocks every connection | Once, to store the app on the device |
 | When the rest is over | Rings even with the phone locked | Rings while the app is on the screen |
@@ -25,9 +23,10 @@ Your log stays when you update, in both of them.
 - **Training**: workouts, a weekly plan or programs with an end, last time's values next to every set, suggestions for the next
   weight, a rest timer, records and what it takes to set one, sets per muscle for the week you plan, similar exercises for when a
   machine is taken, how you set up each exercise ("Seat 4, wide grip"), and more than one gym, each with its own setups and its own
-  records on machines. Branches of one chain can share them.
-- **Food**: 1,400 foods and brand products, a barcode scanner that works offline, recipes, a meal plan, a shopping list, about 40
-  nutrients, food prices, and your supplements as a daily checklist.
+  records on machines. Branches of one chain can share them. 250 exercises, 32 stretches among them.
+- **Food**: 4,700 foods and products, among them what Albert Heijn, Jumbo, Lidl and five chains of restaurants sell, a barcode scanner
+  that works offline, recipes, a meal plan, a shopping list, about 40 nutrients, daily targets for calories and macros or only for
+  protein, how much of the calories is protein, similar foods to swap, food prices, and your supplements as a daily checklist.
 - **Body weight**: the trend, weekly averages, pace and goal.
 - **Statistics** by day, week and month, and a monthly recap as a picture.
 - **Your data**: backups, export and import, sharing by QR code from phone to phone, spreadsheets, and a prompt for a chatbot that
@@ -37,9 +36,10 @@ Most of it can be switched off. A guide to all of it is in the app, in the setti
 
 ### Installing the Android app
 
-The newest version is **1.1**, a pre-release from 28 December 2026. The app shows yours in its settings, under *The app*.
+The newest version is **1.0** from 31 December 2026, the first full one. The app shows yours in its settings, under *The app*. If it says
+“pre-release” or “beta” there, 1.0 is newer, whatever the number.
 
-1. On your phone, download [GymTracker-1.1.apk](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.1.apk) (6 MB).
+1. On your phone, download [GymTracker-1.0.apk](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.0.apk) (6 MB).
 2. Open the file. Android asks once whether your browser may install apps. Allow it. If Google Play Protect wants to scan the
    app first, let it. On newer Samsung phones, Auto Blocker stops apps that don't come from a store. Switch it off in the
    phone's settings under *Security and privacy*, install GymTracker, and switch it on again.
@@ -88,5 +88,7 @@ doesn't find updates any more. Open the new address, install it there, and remov
 
 `node tools/build.mjs` builds the web version and `android/build.sh` the Android app. `CLAUDE.md` explains how to work on it.
 
-The licences of everything that isn't ours are in `docs/licenses.txt`. The list of products in `app/js/data/brands-data.js` contains information from
-[Open Food Facts](https://openfoodfacts.org) and is offered under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+The licences of everything that isn't ours are in `docs/licenses.txt`. The lists of products in `app/js/data/brands-data.js` and, for shops and
+brands, in `app/js/data/shops-data.js` contain information from [Open Food Facts](https://openfoodfacts.org) and are offered under the
+[Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). The names of shops, brands and restaurants belong to their owners.
+GymTracker isn't connected with any of them.

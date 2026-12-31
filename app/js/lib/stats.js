@@ -31,8 +31,10 @@ export function average(list) {
   return { n, miss, count: list.length };
 }
 export const goalOver = (list, k) => { const g = list.map(x => F.goal(k, x.d)?.v).filter(v => v > 0); return g.length ? sum(g) / g.length : F.goal(k)?.v || 0; };
-export const targetOver = list => (F.targets().set ? sum(list.map(x => F.targets(x.d).kcal)) / (list.length || 1) || F.targets().kcal : 0);
-export const hits = (list, k) => list.filter(x => x.n[k] >= (F.goal(k, x.d)?.v || Infinity) * 0.97).length;     // 97% counts as reached
+// Your own target for a period, as the average of its days. The running period goes by what holds today, an earlier one by what held then. 0 is none.
+export const targetOver = (p, list, k = 'kcal') => { const now = F.targets()[k] || 0; if (p.now && !now) return 0; const l = list.map(x => F.targets(x.d)[k]).filter(v => v > 0); return l.length ? sum(l) / l.length : p.now ? now : 0; };
+// On how many of the days that had a goal it was reached: [2, 6]. 97% counts as reached. Each day has its own goal, unless you name one for all.
+export const hits = (list, k, all) => { const l = list.map(x => [x.n[k], all || F.goal(k, x.d)?.v]).filter(x => x[1] > 0); return [l.filter(([v, g]) => v >= g * 0.97).length, l.length]; };
 export const firstDay = () => S.fromMeals('firstDay', () => { let a = null; for (const [date, day] of S.loggedDays()) if ((!a || date < a) && [...day.values()].some(e => !e.plan)) a = date; return a; });
 
 // ---------- Patterns ----------
@@ -57,10 +59,10 @@ export const share = (x, k) => { const g = F.goal(k, x.d)?.v; return g ? (x.n[k]
 
 // ---------- What stands out, in a few plain lines. Each has a figure, a text, and maybe something to open. ----------
 export function standouts(p, list, before) {
-  const out = [], n = list.length, a = average(list), t = F.targets(), per = sum(list.map(x => x.n.kcal)) / (n || 1), sign = v => (v > 0 ? '+' : '−') + big(Math.abs(v)); if (!n) return out;
+  const out = [], n = list.length, a = average(list), per = sum(list.map(x => x.n.kcal)) / (n || 1), sign = v => (v > 0 ? '+' : '−') + big(Math.abs(v)); if (!n) return out;
   const many = n > 1, add = (v, text, o = {}) => out.push({ v, text, ...o });
-  if (t.set && t.p) { const h = hits(list, 'p'); if (many) add(`${h} of ${n}`, h === n ? 'days reached the protein target. All of them.' : `days reached the protein target. The average is ${Math.round(a.n.p)} of ${Math.round(goalOver(list, 'p'))} g.`, { k: 'p' }); }
-  if (t.set && many) { const near = list.filter(x => Math.abs(x.n.kcal - F.targets(x.d).kcal) <= F.targets(x.d).kcal * 0.1).length; add(`${near} of ${n}`, 'days came within 10% of the calorie target.', { k: 'kcal' }); }
+  const pt = targetOver(p, list, 'p'); if (pt && many) { const [h, of] = hits(list, 'p'); if (of) add(`${h} of ${of}`, h === of ? 'days reached the protein target. All of them.' : `days reached the protein target. The average is ${Math.round(a.n.p)} of ${Math.round(pt)} g.`, { k: 'p' }); }
+  if (many && targetOver(p, list)) { const l = list.map(x => [x.n.kcal, F.targets(x.d).kcal]).filter(x => x[1] > 0); if (l.length) add(`${l.filter(([v, t]) => Math.abs(v - t) <= t * 0.1).length} of ${l.length}`, 'days came within 10% of the calorie target.', { k: 'kcal' }); }
   const split = (f, more, less) => { const x = list.filter(f), y = list.filter(z => !f(z)); if (x.length < 2 || y.length < 2) return; const d = average(x).n.kcal - average(y).n.kcal; if (Math.abs(d) >= per * 0.07 && Math.abs(d) >= 120) add(sign(d), `kcal on ${more}, compared with ${less}.`); };
   if (n >= 5) { split(x => dow(fromYmd(x.d)) >= 5, 'Saturdays and Sundays', 'other days'); split(x => F.trained(x.d), 'training days', 'rest days'); }
   if (many) { const s = [...list].sort((x, y) => y.n.kcal - x.n.kcal), hi = s[0], lo = s[n - 1]; if (hi.n.kcal - lo.n.kcal > per * 0.25) add(big(hi.n.kcal), `kcal on ${name(hi.d, p)}, the highest. The lowest was ${name(lo.d, p)} with ${big(lo.n.kcal)}.`, { d: hi.d }); if (lo.n.kcal < per * 0.45 && lo.n.kcal < 1100) add(big(lo.n.kcal), `kcal is all that is logged on ${name(lo.d, p)}. If something is missing there, the averages come out too low.`, { d: lo.d, skip: lo.d }); }

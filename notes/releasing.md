@@ -30,8 +30,12 @@ To try them: `tools/phones.sh`, or on GitHub under *Actions*, *Android*, *Run wo
 
 ## Version numbers
 
-`VERSION` in `app/js/version.js` is the number, `NAME` is what people see, such as "1.0 pre-release". Android's own version code is 10000 + the
-number: 1.0 is 20000, 1.0.1 is 20001, 1.1 is 20100. It may only go up. The web version goes by the build number, a fingerprint of all files.
+`VERSION` in `app/js/version.js` is the number, `NAME` is what people see. They only differ for something like "1.1 beta". Android's own version code
+is 20000 + the number: 1.0 is 30000, 1.0.1 is 30001, 1.1 is 30100. It may only go up. The web version goes by the build number, a fingerprint of all
+files.
+
+The numbers people see have started again twice. The betas went from 1.0 to 1.2.1 (codes 10000 to 10201), the pre-releases from 1.0 to 1.2 (20000 to
+20200; 1.2 was only tried by the owner and never released). 1.0 without anything behind it is the first full version.
 
 ## The website
 

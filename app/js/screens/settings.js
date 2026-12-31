@@ -11,6 +11,7 @@ import { android } from '../phone.js';
 import { mealsText } from '../lib/meals.js';
 import { targets } from '../lib/food.js';
 import { SnackSwitch } from './meals.js';
+import { shopsText } from './shops.js';
 import { GymSettings } from './gyms.js';
 import { FEATURES } from './setup.js';
 import { big, plural } from '../lib/util.js';
@@ -18,12 +19,15 @@ import { restOver, unlockSound } from '../lib/alerts.js';
 import { addFoodSample, addSample } from '../data/sample.js';
 import * as P from '../lib/prices.js';
 
+// What the row for the daily targets says
+const aims = () => { const g = targets(); return g.set ? `${big(g.kcal)} kcal, ${g.p} g protein` : g.p ? `${g.p} g protein, no target for calories` : g.use ? 'Off' : 'Not set yet'; };
+
 export function Settings() {
   S.useData();
   const s = S.settings(), set = S.setSetting, hidden = S.hiddenPresets();
   return html`<div class="screen"><${Top} title="" /><h1 class="title">Settings</h1>
     <${Sec} title="Optional features" right=${html`<button type="button" class="link small" onClick=${() => nav.go('guide', { at: 'optional' })}>Explained</button>`}><p class="soft small" style="margin-bottom:4px">Switch off what you don't use. Nothing you logged is lost.</p>
-      ${FEATURES.flatMap(g => g[1]).filter(([, , , , needs]) => !needs || s.features[needs]).map(([k, title, sub]) => html`<${Toggle} key=${k} on=${s.features[k]} onChange=${v => set({ features: { ...s.features, [k]: v } })} title=${title} sub=${sub} />`)}<//>
+      ${FEATURES.flatMap(g => g[1]).map(([k, title, sub]) => html`<${Toggle} key=${k} on=${s.features[k]} onChange=${v => set({ features: { ...s.features, [k]: v } })} title=${title} sub=${sub} />`)}<//>
     ${android && html`<${Extras} />`}
     <${Sec} title="Ready-made items"><p class="soft small" style="margin-bottom:4px">Switch these off to see only what you created. Ready-made items you changed count as yours, and favourites stay.</p>
       ${[['workouts', 'Show ready-made workouts'], s.features.programs && ['programs', 'Show ready-made programs'], ['exercises', 'Show ready-made exercises'], ['recipes', 'Show ready-made recipes'], ['foods', 'Show ready-made foods']].filter(Boolean).map(([k, t]) => html`<${Toggle} key=${k} on=${s.ready[k]} onChange=${v => S.setReady(k, v)} title=${t} />`)}<//>
@@ -32,7 +36,7 @@ export function Settings() {
       <div class="f side"><span>Usual rest</span><${Stepper} label="Usual rest" value=${s.rest} min=${0} max=${600} step=${15} time onChange=${v => set({ rest: v })} /></div>
       <div class="f side"><span>Workouts a week, your goal</span><${Stepper} label="Weekly goal" value=${s.goal} min=${1} max=${7} onChange=${v => set({ goal: v })} /></div><p class="small soft" style="margin:4px 0 0">${T.hasPlan() ? `Your plan has ${plural(T.goal(), 'workout')} this week, and that counts instead.` : 'It counts as long as you have no weekly plan.'}</p>
       <div style="margin-top:10px"><${Toggle} on=${s.autoRest} onChange=${v => set({ autoRest: v })} title="Start the rest timer after each set" /><${Toggle} on=${s.sound} onChange=${v => { set({ sound: v }); if (v) { unlockSound(); setTimeout(restOver, 60); } }} title="Sound when rest is over" /><${Toggle} on=${s.vibrate} onChange=${v => { set({ vibrate: v }); if (v) navigator.vibrate?.(120); }} title="Vibrate when rest is over" /><${Toggle} on=${s.awake} onChange=${v => set({ awake: v })} title="Keep the screen on while training" /></div><//>
-    <${Sec} title="Food"><${Row} onClick=${() => nav.sheet('meal-setup')} title="Your meals" sub=${mealsText()} chevron /><${SnackSwitch} /><${Row} onClick=${() => nav.go('targets')} title="Daily targets" sub=${targets().set ? `${big(targets().kcal)} kcal, ${targets().p} g protein` : 'Not set yet'} chevron />${s.features.water && html`<div class="f side"><span>Size of a glass</span><${Stepper} label="Size of a glass" value=${s.glass} min=${50} max=${1000} step=${50} unit="ml" onChange=${v => set({ glass: v })} /></div>`}<//>
+    <${Sec} title="Food"><${Row} onClick=${() => nav.sheet('meal-setup')} title="Your meals" sub=${mealsText()} chevron /><${SnackSwitch} /><${Row} onClick=${() => nav.go('shops')} title="Shops and restaurants" sub=${shopsText()} chevron /><${Row} onClick=${() => nav.go('targets')} title="Daily targets" sub=${aims()} chevron />${s.features.water && html`<div class="f side"><span>Size of a glass</span><${Stepper} label="Size of a glass" value=${s.glass} min=${50} max=${1000} step=${50} unit="ml" onChange=${v => set({ glass: v })} /></div>`}<//>
     <${Sec} title="Units and equipment">${s.features.prices && html`<${Row} onClick=${() => nav.sheet('currency')} title="Currency" sub=${`${P.currency()}, ${P.sign()}`} chevron />`}
       <div class="f" style="margin-top:8px"><span>Weights in</span><${Seg} label="Unit" value=${s.unit} onChange=${v => set({ unit: v })} options=${[['kg', 'Kilograms'], ['lb', 'Pounds']]} /></div>
       <${GymSettings} /><//>

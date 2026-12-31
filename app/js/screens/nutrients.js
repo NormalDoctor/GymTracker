@@ -18,7 +18,7 @@ function NRow({ k, t, date }) {
 
 export function Nutrients({ date = ymd() }) {
   S.useData();
-  const t = F.dayTotals(date), n = t.n, g = F.targets(date), e = F.energyParts(n), all = Object.values(e).reduce((a, b) => a + b, 0), kg = F.bodyKg(), per = kg ? Math.round(kg * 0.4) : 30, meals = F.mealsList(date).map(m => ({ m, p: F.totals(t.eaten.filter(x => F.inMeal(x, m.id))).n.p })).filter(x => x.p >= 1), max = Math.max(per * 1.25, ...meals.map(x => x.p)), sex = F.body().sex;
+  const t = F.dayTotals(date), n = t.n, g = F.targets(date), e = F.energyParts(n), all = n.kcal || 1, kg = F.bodyKg(), per = kg ? Math.round(kg * 0.4) : 30, meals = F.mealsList(date).map(m => ({ m, p: F.totals(t.eaten.filter(x => F.inMeal(x, m.id))).n.p })).filter(x => x.p >= 1), max = Math.max(per * 1.25, ...meals.map(x => x.p)), sex = F.body().sex;
   const blanks = new Set(Object.entries(t.miss).filter(([k]) => NUTRIENTS[k].g >= 4).flatMap(x => x[1]));
   if (!t.eaten.length) return html`<div class="screen"><${Top} title="" /><h1 class="title">Nutrients</h1><p class="lead">${what(date)}. Log something and the details show up here.</p></div>`;
   return html`<div class="screen"><${Top} title="" /><h1 class="title">Nutrients</h1><p class="lead">${what(date)}, ${plural(t.eaten.length, 'food')}, ${big(n.kcal)} kcal${g.set ? ` of ${big(g.kcal)}` : ''}.</p>

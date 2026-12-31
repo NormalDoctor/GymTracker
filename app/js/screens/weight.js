@@ -5,10 +5,9 @@ import * as T from '../lib/train.js';
 import * as W from '../lib/weight.js';
 import * as F from '../lib/food.js';
 import * as nav from '../nav.js';
-import { Btn, Chip, Icon, IconBtn, LoadedBar, Sec, Seg, Sheet, Stepper, Thumb, Top, useGrow } from '../ui.js';
+import { Btn, Chip, Icon, IconBtn, Sec, Seg, Sheet, Stepper, Thumb, Top, useGrow } from '../ui.js';
 import { WeekRanges, WeightChart } from '../charts.js';
 import { LB, big, cx, fmtLong, fmtMonth, fmtShort, fromYmd, gap, plural, plus, toKg, trim, ymd } from '../lib/util.js';
-import { gear } from '../lib/gyms.js';
 
 const open = { span: '3m' };
 const unit = () => S.settings().unit, inU = kg => (unit() === 'lb' ? kg / LB : kg);
@@ -23,9 +22,7 @@ export function WeightPage() {
   const list = W.all(), l = W.latest(), today = S.weightOn(ymd()), [sel, setSel] = useState(null), [, draw] = useState(0);
   if (!l) return html`<div class="pad" style="padding-top:12px"><p class="lead" style="padding:0">Weigh yourself a few times a week and this page shows where it is going: the trend behind the daily ups and downs, weekly averages and medians, and your pace.</p><${Tips} /><div class="gap2"><${Btn} cls="full" icon="weight" onClick=${() => weigh()}>Log your weight<//></div></div>`;
   const last = list[list.length - 1], t = W.trend(), spans = [['1m', '1 month', 31], ['3m', '3 months', 92], ['6m', '6 months', 183], ['1y', '1 year', 366], ['all', 'All', 1e6]], age = gap(t[0].d, l.d), fit = spans.filter((s, i) => i === 0 || age > spans[i - 1][2] || (s[0] === 'all' && age > 366)).filter(s => s[0] !== 'all' || age > 366), cur = fit.find(s => s[0] === open.span) || fit[fit.length - 1], pts = t.filter(p => gap(p.d, l.d) < cur[2]).map(p => ({ d: p.d, x: p.x, y: inU(p.y), t: inU(p.t) })), week = W.change(7), goal = W.goal(), picked = sel && list.find(e => e.id === sel), pt = picked && t.find(p => p.d === sel);
-  const bar = gear().bar, side = asBar(l.t, bar);
   return html`<div class="pad energy"><div class="flex" style="align-items:flex-end"><p class="grow"><span class="soft">Trend</span><b class="huge">${kgText(l.t, false)}<small> ${unit()}</small></b></p>${week != null && html`<p class="right goalbtn"><b>${Math.abs(week) < 0.05 ? 'Steady' : `${signed(week)} ${unit()}`}</b><span class="soft small">in 7 days</span></p>`}</div>
-      ${S.feature('bodybar') && side?.plates.length > 0 && html`<div class="bodybar" role="img" aria-label=${`As heavy as a ${trim(bar)} kg bar with ${side.plates.map(p => trim(p)).join(', ')} on each side`}><${LoadedBar} plates=${side.plates} h=${76} /></div><p class="small soft">About as heavy as this bar: ${trim(bar)} kg, with ${side.plates.map(p => trim(p)).join(' + ')} on each side.</p>`}
       <div class="btns gap"><${Btn} icon=${today ? 'edit' : 'weight'} onClick=${() => weigh()}>${today ? `Today: ${kgText(today.kg)}` : 'Log your weight'}<//><${IconBtn} n="list" label="All weigh-ins" onClick=${() => nav.go('weights')} style="flex:0 0 50px;height:50px;background:var(--mat)" /></div>
       <p class="small soft" style="margin-top:8px">${today ? 'The scale shows today only, the trend is the better guide.' : `Last weigh-in: ${kgText(last.kg)}, ${near(last.id)}.`}</p></div>
     <${Sec} title="Your trend">${fit.length > 1 && html`<${Seg} label="Period" value=${cur[0]} onChange=${v => { open.span = v; setSel(null); draw(x => x + 1); }} options=${fit.map(s => [s[0], s[1]])} />`}
@@ -34,8 +31,6 @@ export function WeightPage() {
     <${Weeks} /><${Numbers} l=${l} t=${t} list=${list} />
     <${Goal} l=${l} t=${t} /><${WithFood} /><${Ratio} l=${l} />`;
 }
-// The loaded bar that comes closest to a weight, with the plates of your gym.
-function asBar(kg, bar) { const sizes = gear().plates; return [0, ...sizes].map(p => T.platesFor(kg + p, bar, sizes)).filter(x => x?.plates.length).map(x => ({ ...x, off: Math.abs(bar + 2 * x.plates.reduce((a, b) => a + b, 0) - kg) })).sort((a, b) => a.off - b.off || a.plates.length - b.plates.length)[0]; }
 const Tips = () => html`<ul class="tips2" style="margin-top:14px"><li><b>Same time each day.</b> In the morning, after the toilet and before breakfast, works best.</li><li><b>Don't mind single days.</b> A kilogram up or down overnight is water, not fat. That's what the trend is for.</li><li><b>Skip days if you like.</b> Three or four weigh-ins a week are plenty.</li></ul>`;
 
 // ---------- Weeks ----------
@@ -60,18 +55,18 @@ function Goal({ l, t }) {
   const all = Math.abs(g.kg - g.start) || 1, done = Math.max(0, Math.min(1, 1 - Math.abs(g.kg - l.t) / all)), right = (g.kg - g.start) * (l.t - g.start) >= 0;
   return html`<${Sec} title="Goal" right=${html`<button type="button" class="link small" onClick=${() => nav.sheet('weight-goal')}>Change</button>`}><div class="flex" style="align-items:baseline"><b class="grow" style="font-size:23px;font-weight:760;font-stretch:112%">${kgText(g.kg)}</b><span class="soft small">${e?.there ? 'You are there' : `${kgText(Math.abs(e?.left ?? 0))} to go`}</span></div>
     <span class="track" style="height:14px;margin-top:8px"><i style=${{ width: (e?.there ? 100 : right ? done * 100 : 0) + '%' }}></i></span><div class="flex small soft" style="justify-content:space-between;margin-top:5px"><span>${kgText(g.start)} on ${fmtShort(fromYmd(g.from))}</span><span>${kgText(g.kg)}</span></div>
-    <p style="margin-top:10px">${e?.there ? 'The trend is within half a kilo of it. Set a new goal, or switch your daily targets to staying the same.' : e?.date ? html`At the pace of the last weeks, <b>around ${fromYmd(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(e.weeks > 26 ? { year: 'numeric' } : {}) })}</b>.` : e?.far ? 'At this pace it would take more than three years.' : e?.away ? 'Right now the trend goes the other way.' : e?.still ? 'Your weight is steady right now.' : 'After two weeks of weigh-ins you also see when you would get there.'}</p><//>`;
+    <p style="margin-top:10px">${e?.there ? 'The trend is within half a kilo of it. Set a new goal' + (F.targets().set ? ', or switch your daily targets to staying the same.' : '.') : e?.date ? html`At the pace of the last weeks, <b>around ${fromYmd(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(e.weeks > 26 ? { year: 'numeric' } : {}) })}</b>.` : e?.far ? 'At this pace it would take more than three years.' : e?.away ? 'Right now the trend goes the other way.' : e?.still ? 'Your weight is steady right now.' : 'After two weeks of weigh-ins you also see when you would get there.'}</p><//>`;
 }
 export function WeightGoal() {
   const g = W.goal(), l = W.latest(), low = W.floor(), u = unit(), [kg, set] = useState(g?.kg ?? Math.round(Math.max(low, l?.t ?? F.bodyKg() ?? 75))), lowest = Math.ceil(inU(low) * 10) / 10, now = l?.t ?? F.bodyKg(); nav.useAsk(kg);
   const save = () => { S.setKV('weightGoal', { kg, start: g && Math.abs(g.kg - kg) < 0.01 ? g.start : now ?? kg, from: g && Math.abs(g.kg - kg) < 0.01 ? g.from : ymd() }); nav.back(); };
   return html`<${Sheet} title="Weight goal" right=${g && html`<${IconBtn} n="trash" label="Remove the goal" onClick=${() => nav.back(() => { S.setKV('weightGoal', null); nav.toast('Goal removed.', ['Undo', () => S.setKV('weightGoal', g)]); })} />`} foot=${html`<${Btn} cls="full" onClick=${save}>Save<//>`}><${Stepper} cls="big" label="Weight goal" id="goal-kg" value=${+inU(kg).toFixed(1)} min=${lowest} max=${u === 'lb' ? 660 : 300} step=${0.5} decimal live unit=${u} onChange=${v => set(toKg(v, u))} />
-    <p class="soft small gap">${now ? `Your trend is ${kgText(now)} now, so that is ${signed(kg - now)} ${u}. ` : ''}${inU(kg) <= lowest + 0.01 && low > 40 ? `${kgText(low)} is the bottom of the healthy range for your height, so the goal stops there.` : ''}</p><p class="soft small gap">A goal here doesn't change your calories. Those come from Daily targets.</p><//>`;
+    <p class="soft small gap">${now ? `Your trend is ${kgText(now)} now, so that is ${signed(kg - now)} ${u}. ` : ''}${inU(kg) <= lowest + 0.01 && low > 40 ? `${kgText(low)} is the bottom of the healthy range for your height, so the goal stops there.` : ''}</p>${F.targets().set && html`<p class="soft small gap">A goal here doesn't change your calories. Those come from Daily targets.</p>`}<//>`;
 }
 
 // ---------- Weight next to food, and next to your lifts ----------
 function WithFood() {
-  const b = W.burn(), used = F.body().weight, now = W.latest()?.t, off = F.saved()?.mode === 'calc' && used && now && Math.abs(now - used) >= Math.max(2, used * 0.025); if (!b && !off) return null;
+  const b = W.burn(), used = F.body().weight, now = W.latest()?.t, off = F.targets().set && F.saved().mode === 'calc' && used && now && Math.abs(now - used) >= Math.max(2, used * 0.025); if (!b && !off) return null;
   return html`<${Sec} title="Weight and food">${b && html`<ul class="stand"><li><b class="num">${big(b.eaten)}</b><span>kcal a day is what you ate over the last four weeks, from ${b.days} logged days.</span></li><li><b class="num">${signed(b.week, 2)}</b><span>${unit()} a week is what the scale did in that time.</span></li><li><b class="num">${big(Math.round(b.burn / 10) * 10)}</b><span>kcal a day is what you burn, going by those two. It is an estimate: anything you forgot to log makes it too low.</span></li></ul>`}
     ${off && html`<p class="cue">Your daily targets were worked out for ${kgText(used)}. You're at ${kgText(now)} now. <button type="button" class="link small" onClick=${() => nav.go('targets')}>Work them out again</button></p>`}<//>`;
 }

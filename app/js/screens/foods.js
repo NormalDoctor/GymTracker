@@ -4,7 +4,7 @@ import * as S from '../store.js';
 import * as F from '../lib/food.js';
 import * as nav from '../nav.js';
 import { Btn, Chip, Icon, IconBtn, Photo, Row, SearchBox, Sec, Seg, Sheet, Top, openMenu, useGrow } from '../ui.js';
-import { AmountPick, EnergyBar, Facts4, FoodThumb, NutrientBar, pctText } from '../food-ui.js';
+import { AmountPick, EnergyBar, Facts4, FoodThumb, NutrientBar, Share, pctText } from '../food-ui.js';
 import { CATS, NUTRIENTS } from '../data/nutrients.js';
 import { SOURCES } from '../data/foods.js';
 import { codeKey, spaced } from '../lib/codes.js';
@@ -12,9 +12,18 @@ import { ago, big, byName, cx, fold, fromYmd, parseNum, plural, trim, uid, ymd }
 import { add, numField } from './food.js';
 import { Barcodes, addCode, scanFood } from './scan.js';
 import { PriceOfFood } from './prices.js';
+import { SHOPS } from '../data/brands.js';
+import { shopsText } from './shops.js';
+import { SimilarFoods } from './swap.js';
 
 // Whose product it is and how it's sold. The brand is left out when the name already starts with it.
 const BrandLine = ({ o }) => { const own = F.label(o) === o.name, pack = F.packText(o) || (own ? o.kindName : ''); return html`${!own && html`<b class="brand">${o.brand}</b>`}${!own && pack ? ', ' : ''}${pack || (own ? o.brand : '')}`; };
+
+// Other orders for a list of foods, by what is in 100 g: name, the figure to sort by, and what the row says about it
+const per = o => (o.serves ? F.recipeFood(o) : o), low = v => (v == null ? 1e9 : v);
+const ORDERS = { share: ['Highest protein share', o => -(F.share(per(o).n) ?? -1)], p: ['Most protein', o => -(per(o).n?.p ?? -1), o => `${F.fmtN('p', per(o).n?.p)} g protein in 100 ${per(o).u || 'g'}`], kcal: ['Fewest calories', o => low(per(o).n?.kcal), o => `${big(per(o).n?.kcal || 0)} kcal in 100 ${per(o).u || 'g'}`] };
+const orders = () => Object.keys(ORDERS).filter(k => k !== 'share' || S.feature('share'));
+const sorted = (list, by) => { const key = ORDERS[by][1], at = new Map(list.map(o => [o, o.u === 'pc' && by !== 'share' ? 1e9 : key(o)])); return [...list].sort((a, b) => at.get(a) - at.get(b) || byName(a, b)); };
 
 let kept = { q: '', cat: 'all' };
 // The list of foods, and recipes too when logging. onTap opens one, onQuick adds the shown amount straight away.
@@ -23,26 +32,31 @@ export function FoodBrowser({ browse, recipes, meal, onTap, onQuick, onCreate, a
   const [f, setF] = useState(browse ? kept : { q: '', cat: 'all' });
   const foods = S.visible('foods', S.foods()).filter(o => !plain || (!o.kind && !o.brand)), rec = recipes ? S.visible('recipes', S.recipes()).filter(r => r.items?.length) : [], q = f.q.trim(), pool = f.cat === 'recipes' ? rec : [...foods, ...(['all', 'star', 'mine'].includes(f.cat) ? rec : [])];
   const inCat = o => (f.cat === 'all' || f.cat === 'recipes' ? true : f.cat === 'star' ? o.star : f.cat === 'mine' ? S.isMine(o) : f.cat === 'brands' ? !!o.brand && (!f.brand || fold(o.brand) === fold(f.brand)) : o.cat === f.cat), here = pool.filter(inCat), use = useRef(F.lastUse()).current;              // The order stays put while you're adding things
-  const look = id => (id[0] === 'f' ? S.foods().get(id.slice(2)) : recipes ? S.recipe(id.slice(2)) : null), usual = useRef(browse || plain ? [] : F.often(meal, 8)).current, freq = !q && f.cat === 'all' && !browse ? usual.map(look).filter(Boolean) : [];
-  const list = q ? F.search(here, q, use) : f.cat === 'all' && !browse ? here.filter(o => o.top && !freq.includes(o)) : [...here].sort((a, b) => (browse ? 0 : (use.has(b.id) ? 1 : 0) - (use.has(a.id) ? 1 : 0)) || (b.star ? 1 : 0) - (a.star ? 1 : 0) || byName(a, b)), exact = q && pool.some(o => [o.name, o.pl, F.label(o)].some(n => n?.toLowerCase() === q.toLowerCase())), pl = S.settings().showPl;
-  const [shown, more, again] = useGrow(list.length, { from: browse && kept.shown, keep: browse && (n => { kept.shown = n; }) }), set = patch => { const n = { ...f, brand: null, ...patch, shown: 40 }; setF(n); again(); if (browse) kept = n; };
+  const look = id => (id[0] === 'f' ? S.foods().get(id.slice(2)) : recipes ? S.recipe(id.slice(2)) : null), usual = useRef(browse || plain ? [] : F.often(meal, 8)).current, by = !plain && orders().includes(f.by) ? f.by : null, freq = !q && !by && f.cat === 'all' && !browse ? usual.map(look).filter(Boolean) : [];
+  const hits = q ? F.search(here, q, use) : null, list = by ? sorted(hits || here, by) : hits ? hits : f.cat === 'all' && !browse ? here.filter(o => o.top && !freq.includes(o)) : [...here].sort((a, b) => (browse ? 0 : (use.has(b.id) ? 1 : 0) - (use.has(a.id) ? 1 : 0)) || (b.star ? 1 : 0) - (a.star ? 1 : 0) || byName(a, b)), exact = q && pool.some(o => [o.name, o.pl, F.label(o)].some(n => n?.toLowerCase() === q.toLowerCase())), pl = S.settings().showPl;
+  const names = f.cat === 'brands' && !f.brand && !q ? F.brands() : null, [shown, more, again] = useGrow(names ? names.length : list.length, { from: browse && kept.shown, keep: browse && (n => { kept.shown = n; }) }), set = patch => { const n = { ...f, brand: null, ...patch, shown: 40 }; setF(n); again(); if (browse) kept = n; };
   const line = o => {
-    const x = o.serves ? { r: o.id } : { f: o.id }, food = o.serves ? F.recipeFood(o) : o, a = browse || plain ? null : F.startAmount(food), n = a ? F.nutOf(food, F.toG(food, a.q, a.u)) : o.n, count = added.filter(e => (x.f ? e.f === x.f : e.r === x.r)).length;
-    return html`<li key=${o.id}><div class="rowx"><${Row} onClick=${() => onTap(x)} left=${html`<${FoodThumb} f=${o} small />`} title=${o.name} sub=${o.brand ? html`<${BrandLine} o=${o} />` : (pl && o.pl) || (o.serves ? 'Your recipe' : S.isMine(o) && !o.preset ? 'Your food' : CATS[o.cat]?.[0])}
-      right=${html`${o.star && html`<${Icon} n="star" fill s=${15} />`}<span class="amt"><b>${n?.kcal == null ? '–' : big(n.kcal)}<small> kcal</small></b><span>${a ? F.amount(a.q, a.u) : o.u === 'pc' ? `1 ${F.base(o)}` : `100 ${o.u || 'g'}`}</span></span>`} />${onQuick && html`<button type="button" class=${cx('ok', 'plus', count && 'on')} aria-label=${`Add ${F.amount(a.q, a.u)}, ${F.label(o)}`} onClick=${() => onQuick(x)}>${count ? (count > 1 ? html`<b>${count}</b>` : html`<${Icon} n="check" s=${20} />`) : html`<${Icon} n="plus" s=${20} />`}</button>`}</div></li>`;
+    const x = o.serves ? { r: o.id } : { f: o.id }, food = o.serves ? F.recipeFood(o) : o, a = browse || plain ? F.shownAs(food) : F.startAmount(food), n = F.nutOf(food, F.toG(food, a.q, a.u)), count = added.filter(e => (x.f ? e.f === x.f : e.r === x.r)).length;
+    return html`<li key=${o.id}><div class="rowx"><${Row} onClick=${() => onTap(x)} left=${html`<${FoodThumb} f=${o} small />`} title=${o.name} sub=${by && ORDERS[by][2] && o.u !== 'pc' ? html`${o.brand && html`<b class="brand">${o.brand}</b>, `}${ORDERS[by][2](o)}` : o.brand ? html`<${BrandLine} o=${o} />` : (pl && o.pl) || (o.serves ? 'Your recipe' : S.isMine(o) && !o.preset ? 'Your food' : CATS[o.cat]?.[0])}
+      right=${html`${o.star && html`<${Icon} n="star" fill s=${15} />`}<span class="amt"><b>${n?.kcal == null ? '–' : big(n.kcal)}<small> kcal</small></b><span>${F.amount(a.q, a.u)}<${Share} n=${food.n} /></span></span>`} />${onQuick && html`<button type="button" class=${cx('ok', 'plus', count && 'on')} aria-label=${`Add ${F.amount(a.q, a.u)}, ${F.label(o)}`} onClick=${() => onQuick(x)}>${count ? (count > 1 ? html`<b>${count}</b>` : html`<${Icon} n="check" s=${20} />`) : html`<${Icon} n="plus" s=${20} />`}</button>`}</div></li>`;
   };
   const create = html`<${Row} cls="last" onClick=${() => onCreate(q)} left=${html`<span class="fthumb sm"><${Icon} n="plus" /></span>`} title=${`Create “${q}”`} sub=${list.length ? 'If none of these is it. A name is enough.' : 'Nothing found. A name is enough, values can come later.'} />`;
-  const names = f.cat === 'brands' && !f.brand && !q ? F.brands() : null;
-  // Without a search, everyday foods are easier to scan by category.
-  const grouped = !q && f.cat === 'all' && !browse, groups = grouped ? Object.keys(CATS).map(c => [CATS[c][0], list.filter(o => !o.serves && o.cat === c)]).filter(x => x[1].length) : null; let left = shown;
+  const had = names ? names.filter(b => b.list.some(o => o.star || use.has(o.id))) : [], brandLine = b => html`<li key=${b.name}><${Row} onClick=${() => set({ cat: 'brands', brand: b.name })} left=${html`<${FoodThumb} f=${{ name: '', brand: b.name }} small />`} title=${b.name} sub=${b.list.length === 1 ? F.shortName(b.list[0]) : [...new Set(b.list.map(o => F.shortName(o).split(' ')[0].replace(/,$/, '')))].filter(w => w.length > 2).slice(0, 4).join(', ')} right=${html`<span class="soft small">${b.list.length}</span>`} chevron /></li>`;
+  // Without a search, everyday foods are easier to scan by category, and plain foods come before the many products.
+  const calm = !q && !by && !names, grouped = calm && f.cat === 'all' && !browse, groups = (grouped ? Object.keys(CATS).map(c => [CATS[c][0], list.filter(o => !o.serves && o.cat === c)]) : calm && !['star', 'mine', 'brands', 'recipes'].includes(f.cat) ? [['', list.filter(o => !o.brand)], ['Products', list.filter(o => o.brand)]] : []).filter(x => x[1].length); let left = shown;
+  // A brand whose name you typed
+  const typed = q.length > 1 && !plain && !by && !f.brand ? F.brands().filter(b => b.list.length > 2 && (F.brandKey(b.name).startsWith(fold(q)) || fold(SHOPS.find(s => s.brand === b.name)?.name).startsWith(fold(q)))).slice(0, 2) : [], toBrand = b => set({ q: '', cat: 'brands', brand: b.name });
+  const order = () => openMenu('Sort by', [[null, q ? 'Best match first' : grouped ? 'By category' : 'A to Z'], ...orders().map(k => [k, ORDERS[k][0]])].map(([k, t]) => [k === by ? 'check' : '', t, () => set({ by: k, brand: f.brand }), false, k && k !== 'share' ? 'In 100 g or 100 ml' : k ? 'How much of the calories is protein' : undefined]));
   return html`<div class="pad" style="padding-top:12px">
     <div class="flex" style="gap:8px"><div class="grow"><${SearchBox} value=${f.q} onInput=${v => set({ q: v, ...(f.brand ? { brand: f.brand } : {}) })} placeholder=${plain ? 'Search' : 'Name or brand'} label=${recipes ? 'Search foods and recipes' : 'Search foods'} /></div>${!plain && html`<${IconBtn} n="scan" cls="scanb" s=${26} label="Scan a barcode" onClick=${() => scanFood(id => onTap({ f: id }))} />`}</div>
     <div class="chips" role="group" aria-label="Category">${[['all', 'All'], ['star', 'Favourites'], recipes && ['recipes', 'Recipes'], !plain && ['brands', 'Brands'], ['mine', 'Your own'], ...Object.entries(CATS).map(([k, c]) => [k, c[0]])].filter(Boolean).map(([v, t]) => html`<${Chip} key=${v} on=${f.cat === v} onClick=${() => set({ cat: v })}>${t}<//>`)}</div>
     ${f.brand && html`<div class="flex" style="margin:14px 0 2px"><h3 class="grow" style="font-size:19px">${f.brand}</h3><button type="button" class="link small" onClick=${() => set({ cat: 'brands' })}>All brands</button></div>`}
-    ${names ? html`<ul>${names.map(b => html`<li key=${b.name}><${Row} onClick=${() => set({ cat: 'brands', brand: b.name })} left=${html`<${FoodThumb} f=${{ name: '', brand: b.name }} small />`} title=${b.name} sub=${b.list.length === 1 ? F.shortName(b.list[0]) : [...new Set(b.list.map(o => F.shortName(o).split(' ')[0].replace(/,$/, '')))].filter(w => w.length > 2).slice(0, 4).join(', ')} right=${html`<span class="soft small">${b.list.length}</span>`} chevron /></li>`)}</ul>` : html`
-    ${q && !list.length && create}
+    ${!plain && !names && html`<div class="flex orderl"><span class="grow soft small">${q || by || f.cat !== 'all' ? plural(list.length, f.cat === 'recipes' ? 'recipe' : 'food').replace(/^\d+/, x => big(+x)) : ''}${hits?.said ? ` for “${hits.said}”` : ''}</span><button type="button" class="link small" onClick=${order}>${by ? ORDERS[by][0] : 'Sort'}</button></div>`}
+    ${names && browse && html`<${Row} onClick=${() => nav.go('shops')} left=${html`<span class="fthumb sm"><${Icon} n="cart" /></span>`} title="Shops and restaurants" sub=${shopsText()} chevron />`}
+    ${names ? html`${had.length > 0 && html`<h3 class="lh">You had these before</h3><ul>${had.map(brandLine)}</ul><h3 class="lh">All brands</h3>`}<ul>${names.slice(0, shown).map(brandLine)}</ul><div ref=${more}></div>` : html`
+    ${typed.length > 0 && html`<ul>${typed.map(b => html`<li key=${b.name}><${Row} onClick=${() => toBrand(b)} left=${html`<${FoodThumb} f=${{ name: '', brand: b.name }} small />`} title=${b.name} sub="The whole brand" right=${html`<span class="soft small">${b.list.length}</span>`} chevron /></li>`)}</ul>`}${q && !list.length && create}
     ${freq.length > 0 && html`<h3 class="lh">${meal ? `Often at ${F.low(F.mealName(meal))}` : 'Used most'}</h3><ul>${freq.map(line)}</ul>`}
-    ${groups ? groups.map(([t, l]) => { if (left <= 0) return null; const part = l.slice(0, left); left -= l.length; return html`<h3 class="lh" key=${t}>${t}</h3><ul>${part.map(line)}</ul>`; }) : html`<ul>${list.slice(0, shown).map(line)}</ul>`}`}<div ref=${more}></div>${!names && q && list.length > 0 && !exact && create}
+    ${groups.length ? groups.map(([t, l]) => { if (left <= 0) return null; const part = l.slice(0, left); left -= l.length; return html`${t && html`<h3 class="lh" key=${t}>${t}</h3>`}<ul>${part.map(line)}</ul>`; }) : html`<ul>${list.slice(0, shown).map(line)}</ul>`}`}<div ref=${more}></div>${!names && q && list.length > 0 && !exact && create}
     ${!names && !list.length && !q && html`<p class="empty">${f.cat === 'star' ? 'Tap the star on a food or recipe to keep it here.' : f.cat === 'mine' ? 'Foods you create show up here.' : S.showReady('foods') ? 'Nothing here yet.' : 'Only your own foods are shown.'}</p>`}
     ${browse && !q && html`<div class="gap"><${Btn} kind="line" cls="full" icon="plus" onClick=${() => onCreate('', f.brand)}>${f.cat === 'brands' ? 'New product' : 'New food'}<//></div>`}
     ${!S.showReady('foods') && html`<button type="button" class="link small" style="margin-top:14px" onClick=${() => S.setReady('foods', true)}>Show the ready-made foods</button>`}</div>`;
@@ -69,9 +83,9 @@ export function NutritionTable({ n, miss = {}, est = [] }) {
 
 export function FoodPage({ id }) {
   S.useData();
-  const f = S.foodById(id), [{ q, u }, set] = useState(f?.u === 'pc' ? { q: 1, u: F.base(f) } : { q: 100, u: f?.u || 'g' });
+  const f = S.foodById(id), [{ q, u }, set] = useState(f ? F.shownAs(f) : {}), [allKin, setAll] = useState(false);
   if (!f) return html`<div class="screen"><${Top} title="" /><p class="empty pad">This food has been deleted.</p></div>`;
-  const n = F.nutOf(f, F.toG(f, q, u)), used = [...S.allMeals().values()].filter(e => e.f === id && !e.plan), inRecipes = [...S.recipes().values()].filter(r => r.items?.some(i => i.f === id)), good = F.claims(f).filter(x => !f.est?.length || ['protein', 'fibre'].includes(x)), last = used.sort((a, b) => b.at - a.at)[0], bare = f.n?.kcal == null, kin = f.brand ? [] : F.ofKind(id), kind = f.kind && S.foodById(f.kind);
+  const n = F.nutOf(f, F.toG(f, q, u)), used = [...S.allMeals().values()].filter(e => e.f === id && !e.plan), inRecipes = [...S.recipes().values()].filter(r => r.items?.some(i => i.f === id)), good = F.claims(f).filter(x => !f.est?.length || ['protein', 'fibre'].includes(x)), last = used.sort((a, b) => b.at - a.at)[0], bare = f.n?.kcal == null, kin = f.brand ? [] : F.ofKind(id).sort((a, b) => (F.lastUse().has(b.id) ? 1 : 0) - (F.lastUse().has(a.id) ? 1 : 0) || (b.star ? 1 : 0) - (a.star ? 1 : 0)), kind = f.kind && S.foodById(f.kind);
   const product = () => nav.go('food-edit', { kind: id, cat: f.cat, u: f.u });
   const more = () => openMenu(F.label(f), [
     ['edit', 'Edit', () => nav.go('food-edit', { id })], ['copy', 'Copy as a new food', () => { const c = S.save('foods', { ...ownFood({ ...f, preset: false }), id: uid('f'), name: `${f.name} (copy)`, codes: [], star: false, photos: [], custom: true, created: Date.now() }); nav.go('food-edit', { id: c.id }); }],
@@ -84,24 +98,30 @@ export function FoodPage({ id }) {
       <div class="pad" style="padding-top:12px"><${AmountPick} id="food-amount" f=${f} q=${q} u=${u} onChange=${(q, u) => set({ q, u })} /><${Facts4} n=${n} /><${EnergyBar} n=${n} plain h=${88} />
         ${good.length > 0 && html`<p style="margin-top:4px"><b>Rich in</b> ${good.join(', ')}.</p>`}
         <div class="btns gap"><${Btn} icon="plus" onClick=${() => log(f, q, u)}>Log it<//>${S.feature('planner') && html`<${Btn} kind="line" icon="calendar" onClick=${() => nav.sheet('plan-item', { f: id, q, u })}>Plan it<//>`}</div></div>
-      ${kin.length > 0 && html`<${Sec} title="Products of this kind" right=${html`<${Btn} kind="mat" cls="sm" icon="plus" onClick=${product}>New<//>`}><ul>${kin.map(o => html`<li key=${o.id}><${ProductRow} o=${o} /></li>`)}</ul><//>`}
+      ${kin.length > 0 && html`<${Sec} title="Products of this kind" right=${html`<${Btn} kind="mat" cls="sm" icon="plus" onClick=${product}>New<//>`}><ul>${kin.slice(0, allKin ? kin.length : 6).map(o => html`<li key=${o.id}><${ProductRow} o=${o} /></li>`)}</ul>${kin.length > 6 && !allKin && html`<button type="button" class="link small" onClick=${() => setAll(true)}>Show all ${kin.length}</button>`}<//>`}
+      <${SimilarFoods} f=${f} g=${F.toG(f, q, u)} />
       <${PriceOfFood} f=${f} />
       <${NutritionTable} n=${n} est=${f.est} />`}
     <${Barcodes} f=${f} />
     ${f.notes && html`<${Sec} title="Your notes"><p style="white-space:pre-wrap;padding:4px 0">${f.notes}</p><//>`}
     ${inRecipes.length > 0 && html`<${Sec} title="In recipes"><ul>${inRecipes.slice(0, 12).map(r => html`<li key=${r.id}><${Row} onClick=${() => nav.go('recipe', { id: r.id })} left=${html`<${FoodThumb} f=${r} small />`} title=${r.name} chevron /></li>`)}</ul><//>`}
-    <div class="pad gap2"><p class="small soft">${last ? `Last eaten ${ago(fromYmd(last.date), true)}, ${plural(used.length, 'time')} in all. ` : ''}${f.src && !f.edited ? `Values come from ${SOURCES[f.src]}. ${f.src === 'o' ? 'Recipes change, so compare them with the label on your pack.' : 'Foods vary, so treat them as good averages.'}` : f.preset ? 'You changed this ready-made food.' : ''}${f.est?.length && kind ? html` Values marked “about” are not on the label. They are estimated from <button type="button" class="link small" onClick=${() => nav.go('food', { id: kind.id })}>${kind.name}</button>.` : ''}</p></div></div>`;
+    <div class="pad gap2"><p class="small soft">${last ? `Last eaten ${ago(fromYmd(last.date), true)}, ${plural(used.length, 'time')} in all. ` : ''}${f.about && !f.edited ? f.about : f.src && !f.edited ? `Values come from ${SOURCES[f.src]}. ${f.src === 'o' ? 'Recipes change, so compare them with the label on your pack.' : 'Foods vary, so treat them as good averages.'}` : f.preset ? 'You changed this ready-made food.' : ''}${f.est?.length && kind ? html` Values marked “about” are not on the label. They are estimated from <button type="button" class="link small" onClick=${() => nav.go('food', { id: kind.id })}>${kind.name}</button>.` : ''}</p></div></div>`;
 }
-export const ProductRow = ({ o, onClick }) => html`<${Row} onClick=${onClick || (() => nav.go('food', { id: o.id }))} left=${html`<${FoodThumb} f=${o} small />`} title=${o.name} sub=${html`<${BrandLine} o=${o} />`} right=${html`<span class="amt"><b>${o.n?.kcal == null ? '–' : big(o.n.kcal)}<small> kcal</small></b><span>${Math.round(o.n?.p || 0)} g protein</span></span>`} />`;
-// Everything from one brand, side by side per 100 g, so two kinds of skyr are easy to compare.
+export const ProductRow = ({ o, onClick }) => html`<${Row} onClick=${onClick || (() => nav.go('food', { id: o.id }))} left=${html`<${FoodThumb} f=${o} small />`} title=${o.name} sub=${html`<${BrandLine} o=${o} />`} right=${html`<${Figures} n=${F.shownNut(o)} />`} />`;
+const Figures = ({ n }) => html`<span class="amt"><b>${n.kcal == null ? '–' : big(n.kcal)}<small> kcal</small></b><span>${Math.round(n.p || 0)} g protein<${Share} n=${n} /></span></span>`;
+// Everything from one brand side by side, so two kinds of skyr are easy to compare: per 100 g, and at a restaurant what you get for one order.
 export function BrandPage({ name }) {
   S.useData();
-  const [by, set] = useState('name'), list = [...F.brandList(name)], key = { p: o => -(o.n?.p || 0), kcal: o => o.n?.kcal || 0, sug: o => o.n?.sug || 0 }[by], groups = new Map();
-  if (key) list.sort((a, b) => key(a) - key(b)); else list.sort(byName);
-  for (const o of list) { const k = by === 'name' ? CATS[o.cat]?.[0] || 'Other' : 'Per 100 g'; groups.set(k, [...(groups.get(k) || []), o]); }
-  return html`<div class="screen"><${Top} title="" /><h1 class="title">${name}</h1><p class="lead">${plural(list.length, 'product')}, values per 100 g.</p>
-    <div class="chips" style="margin:6px 0 0" role="radiogroup" aria-label="Order">${[['name', 'By category'], ['p', 'Most protein'], ['kcal', 'Fewest calories'], ['sug', 'Least sugar']].map(([k, t]) => html`<button type="button" class="chip" role="radio" key=${k} aria-checked=${by === k} onClick=${() => set(k)}>${t}</button>`)}</div>
-    ${[...groups].map(([t, l]) => html`<${Sec} key=${t} title=${t}><ul>${l.map(o => html`<li key=${o.id}><${Row} onClick=${() => nav.go('food', { id: o.id })} left=${html`<${FoodThumb} f=${o} small />`} title=${F.shortName(o)} sub=${by === 'sug' ? `${F.fmtN('sug', o.n?.sug)} g sugar` : F.packText(o) || o.kindName} right=${html`<span class="amt"><b>${o.n?.kcal == null ? '–' : big(o.n.kcal)}<small> kcal</small></b><span>${Math.round(o.n?.p || 0)} g protein</span></span>`} /></li>`)}</ul><//>`)}
+  const [by, setBy] = nav.useKept('by', 'name'), [text, setText] = nav.useKept('text', ''), [was, keep] = nav.useKept('shown'), q = text.trim(), list = F.brandList(name), eat = list.some(o => o.src === 'r'), vals = new Map(), val = o => { let n = vals.get(o); if (!n) vals.set(o, n = F.shownNut(o, eat)); return n; };
+  const key = { share: o => -(F.share(o.n) ?? -1), p: o => -(val(o).p || 0), kcal: o => val(o).kcal || 0, sug: o => val(o).sug || 0 }[by], found = q ? F.search(list, q) : [...list], groups = new Map(), [shown, more, again] = useGrow(found.length, { from: was, keep });
+  if (key) { const at = new Map(found.map(o => [o, key(o)])); found.sort((a, b) => at.get(a) - at.get(b)); } else if (!q) found.sort(byName);
+  for (const o of found) { const k = by === 'name' && !q ? (eat && o.cat === 'dish' ? 'Meals' : CATS[o.cat]?.[0] || 'Other') : eat ? 'One portion' : 'Per 100 g'; groups.set(k, [...(groups.get(k) || []), o]); }
+  const what = o => { const p = o.por?.[0]; return by === 'sug' ? `${F.fmtN('sug', val(o).sug)} g sugar` : eat ? p && o.u !== 'pc' && `${p[0]} ${F.amount(p[1], o.u || 'g')}` : F.packText(o) || o.kindName; }; let left = shown;
+  return html`<div class="screen"><${Top} title="" /><h1 class="title">${name}</h1><p class="lead">${plural(list.length, 'product')}, values ${eat ? 'for one portion' : 'per 100 g'}.</p>
+    ${list.length > 30 && html`<div class="pad" style="padding-top:8px;padding-bottom:0"><${SearchBox} value=${text} onInput=${v => { setText(v); again(); }} placeholder="Name" label=${`Search ${name}`} /></div>`}
+    <div class="chips" style="margin:6px 0 0" role="radiogroup" aria-label="Order">${[['name', q ? 'Best match' : 'By category'], S.feature('share') && ['share', 'Highest protein share'], ['p', 'Most protein'], ['kcal', 'Fewest calories'], ['sug', 'Least sugar']].filter(Boolean).map(([k, t]) => html`<button type="button" class="chip" role="radio" key=${k} aria-checked=${by === k} onClick=${() => { setBy(k); again(); }}>${t}</button>`)}</div>
+    ${[...groups].sort((a, b) => b[1].length - a[1].length).map(([t, l]) => { if (left <= 0) return null; const part = l.slice(0, left); left -= l.length; return html`<${Sec} key=${t} title=${t}><ul>${part.map(o => html`<li key=${o.id}><${Row} onClick=${() => nav.go('food', { id: o.id })} left=${html`<${FoodThumb} f=${o} small />`} title=${F.shortName(o)} sub=${what(o)} right=${html`<${Figures} n=${val(o)} />`} /></li>`)}</ul><//>`; })}<div ref=${more}></div>
+    ${q && !found.length && html`<p class="empty pad">Nothing called that.</p>`}
     <div class="pad gap2"><${Btn} kind="line" cls="full" icon="plus" onClick=${() => nav.go('food-edit', { brand: name })}>New ${name} product<//></div></div>`;
 }
 const log = (f, q, u) => nav.sheet('amount', { f: f.id, date: ymd(), meal: F.mealNow(), ...(q ? { q, u } : {}) });

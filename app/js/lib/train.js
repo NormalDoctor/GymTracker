@@ -1,6 +1,6 @@
 // Training maths: previous values, records, suggested weights, plates, weekly sets, programs.
 import * as S from '../store.js';
-import { TYPES } from '../data/exercises.js';
+import { TYPES, isStretch } from '../data/exercises.js';
 import { DAY, addDays, clone, dow, fmtKm, fmtTime, fmtW, fromYmd, last, midnight, plural, sum, trim, uid, weekStart, ymd } from './util.js';
 import { all as allGyms, byGym, gear, gym, gymOf, placeName, placeOf } from './gyms.js';
 
@@ -77,6 +77,7 @@ export function records(exId, before = Infinity, at) {
   return out;
 }
 function metrics(ex, s) {
+  if (isStretch(ex)) return {};
   switch (ex?.type) {
     case 'bw': return { w: s.w || null, r: s.r || null };
     case 'as': return { help: s.r ? s.w || 0 : null, r: null };
@@ -164,7 +165,7 @@ const roundTo = (w, step) => Math.max(0, Math.round(w / step) * step);
 // reps with one weight, stay that way, and the sets move up together.
 // plan: today's working sets with their planned reps. Without one, min and max count for all of them.
 export function suggest(ex, { min = null, max = null, workoutId = null, deload = false, plan = null, nth = 0, at = null } = {}) {
-  if (!ex || !['wr', 'bw', 'as', 't'].includes(ex.type)) return null;
+  if (!ex || isStretch(ex) || !['wr', 'bw', 'as', 't'].includes(ex.type)) return null;
   const prev = (workoutId && lastTime(ex.id, { workoutId, nth, skipDeload: true, at })) || lastTime(ex.id, { nth, skipDeload: true, at });
   if (!prev) return null;
   const sets = workSets(prev.item).filter(s => s.k !== 'drop');
@@ -238,17 +239,19 @@ export function ownWeights(it, workoutId) {
   if (!it.sets?.some(s => s.w != null)) return false;
   const was = workoutId && itemsOf(it.ex).find(h => h.session.workoutId === workoutId); return !was || (it.set || 0) > was.session.start;
 }
+// What an exercise starts with when nothing says otherwise: how many sets, and how long to rest. A stretch has one for each side, with time to switch.
+export const setsOf = ex => (ex?.eq === 'cardio' ? 1 : isStretch(ex) ? 2 : 3), restOf = ex => ex?.rest ?? (isStretch(ex) ? 15 : S.settings().rest), HOLD = 30;
 export function makeItem(exId, tpl, { workoutId = null, deload = false, nth = 0, at = null } = {}) {
   const ex = S.exercise(exId), set = S.settings();
   let sets = tpl?.sets?.length ? tpl.sets.map(blank) : null;
   const prev = (workoutId && lastTime(exId, { workoutId, nth, at })) || lastTime(exId, { nth, at });
-  if (!sets) sets = (prev ? prev.item.sets.filter(s => s.done).slice(0, 8) : Array(ex?.eq === 'cardio' ? 1 : 3).fill(null)).map(s => blank(s && { k: s.k }));
+  if (!sets) sets = (prev ? prev.item.sets.filter(s => s.done).slice(0, 8) : Array(setsOf(ex)).fill(isStretch(ex) ? { t: HOLD, own: true } : null)).map(s => blank(s && { k: s.k, t: s.own ? s.t : null }));
   if (deload && sets.filter(isWork).length > 2) { let drop = Math.ceil(sets.filter(isWork).length * 0.4); sets = sets.reverse().filter(s => !(isWork(s) && drop-- > 0)).reverse(); }
   const fresh = !!tpl && ownWeights(tpl, workoutId);
   const hint = !fresh && (set.features.suggestions || deload) ? suggest(ex, { workoutId, deload, plan: sets.filter(s => isWork(s) && s.k !== 'drop'), nth, at }) : null;
   if (!fresh) ghosts(sets, ex, prev?.item, hint);
   else for (const s of sets) { if (deload && s.gw) s.gw = roundTo(s.gw * 0.85, stepFor(ex)); s.gr = s.min; s.gt = s.tt; }
-  return { id: uid('i'), ex: exId, name: ex?.name || 'Exercise', rest: tpl?.rest ?? ex?.rest ?? set.rest, group: tpl?.group || null, note: '', plan: tpl?.note || '', hint, sets, ...(fresh ? { fresh } : {}) };
+  return { id: uid('i'), ex: exId, name: ex?.name || 'Exercise', rest: tpl?.rest ?? restOf(ex), group: tpl?.group || null, note: '', plan: tpl?.note || '', hint, sets, ...(fresh ? { fresh } : {}) };
 }
 // The grey numbers in an empty set: the suggestion first, then last time, then the plan's own target.
 function fillGhost(s, ex, p, own, hint) {
@@ -269,7 +272,8 @@ export function startSession({ workoutId = null, ref = null, deload = false, nam
   };
 }
 export const duration = s => Math.max(0, ((s.end || Date.now()) - s.start) / 1000);
-export const setCount = s => sum(s.items.map(i => workSets(i).length));
+// Stretches count only when there is nothing else in it
+export const setCount = s => { const n = l => sum(l.map(i => workSets(i).length)); return n(s.items.filter(i => !isStretch(S.exercise(i.ex)))) || n(s.items); };
 export const volume = s => sum(s.items.flatMap(i => { const ex = S.exercise(i.ex), two = ex?.eq === 'db' && !/one-arm|goblet|pullover|plie|concentration|side-bend/.test(i.ex) ? 2 : 1; return (ex?.type || 'wr') === 'wr' ? workSets(i).map(x => (x.w || 0) * (x.r || 0) * two) : [0]; }));
 export function finish(a) {
   const s = clone(a);
@@ -317,7 +321,7 @@ export function toPlan(sess, old) {
 // ---------- Weekly numbers ----------
 export const inWeek = start => { const a = +start, b = +addDays(start, 7); return S.sessions().filter(s => s.start >= a && s.start < b); };
 // Hard sets per muscle: a full set for the main muscles, half a set for the helping ones.
-export const counts = i => { const ex = S.exercise(i.ex); return !!ex && ex.type !== 'dt' && ex.eq !== 'cardio'; };
+export const counts = i => { const ex = S.exercise(i.ex); return !!ex && ex.type !== 'dt' && ex.eq !== 'cardio' && !isStretch(ex); };
 export function muscleSets(list) {
   const out = {};
   for (const s of list) for (const i of s.items) {

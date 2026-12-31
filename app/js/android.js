@@ -91,7 +91,7 @@ function restNews(d) {
 
 // ---------- The widget ----------
 function widgetNow() {
-  const date = ymd(), n = F.dayTotals(date).n, g = F.targets(date), pair = k => [Math.round(n[k] || 0), g.set ? Math.round(g[k] || 0) : 0], a = S.active(), first = T.nextPlanned(), next = [];
+  const date = ymd(), n = F.dayTotals(date).n, g = F.targets(date), pair = k => [Math.round(n[k] || 0), Math.round(g[k] || 0)], a = S.active(), first = T.nextPlanned(), next = [];
   const put = (d, w) => w && next.push({ date: ymd(d), name: w.name, color: w.color });
   if (first) { const from = first.when === 'later' ? first.date : new Date(); put(from, first.workout); for (let i = 1; i < 21 && next.length < 8; i++) { const p = T.plannedOn(addDays(new Date(), i)); if (p && !p.done && ymd(p.date) > ymd(from)) put(p.date, p.workout); } }
   const turn = !first && T.rotation();
