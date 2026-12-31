@@ -113,10 +113,11 @@ public class Widget extends AppWidgetProvider {
         v.setOnClickPendingIntent(android.R.id.background, Notes.open(c, "meals"));
         return v;
     }
-    private static void bar(RemoteViews v, int id, double[] x) { v.setProgressBar(id, 1000, x[1] > 0 ? (int) Math.min(1000, Math.round(1000 * x[0] / x[1])) : 0, false); }
+    /** How far you are towards a target. Without a target there is no bar. */
+    private static void bar(RemoteViews v, int id, double[] x) { show(v, id, x[1] > 0); v.setProgressBar(id, 1000, x[1] > 0 ? (int) Math.min(1000, Math.round(1000 * x[0] / x[1])) : 0, false); }
     private static void show(RemoteViews v, int id, boolean on) { v.setViewVisibility(id, on ? View.VISIBLE : View.GONE); }
     private static void macro(Context c, RemoteViews v, String name, int row, int value, int bar, double[] x, float room, boolean on) {
-        show(v, row, on); show(v, bar, on); if (!on) return;
+        show(v, row, on); if (!on) { show(v, bar, false); return; }
         String eaten = Numbers.big(x[0]), of = eaten + " / " + Numbers.big(x[1]); float left = room - width(c, name, PLAIN, 13) - 6;
         v.setTextViewText(value, x[1] > 0 ? line(c, left, BOLD, of + " g", of, eaten + " g") : eaten + " g"); bar(v, bar, x);
     }
@@ -158,7 +159,10 @@ public class Widget extends AppWidgetProvider {
     }
     private static RemoteViews wide(Context c, Numbers n, float w, float h) {
         float room = (w - 112) / 2; RemoteViews v = page(c, R.layout.w_wide, n, room, 22, 18); String k = n.eatenLine(), p = n.proteinLeft(); boolean more = h >= 74 && width(c, k, PLAIN, 13) <= room && width(c, p, PLAIN, 13) <= room; show(v, R.id.k_sub, more); show(v, R.id.p_sub, more);
-        v.setTextViewText(R.id.k_sub, k); number(c, v, R.id.p_big, R.id.p_unit, Numbers.big(n.p[0]), new String[]{" g protein", " protein", " g"}, room, 22, 18); v.setTextViewText(R.id.p_sub, p); bar(v, R.id.p_bar, n.p); v.setOnClickPendingIntent(R.id.food, Notes.open(c, "food")); return v;
+        v.setTextViewText(R.id.k_sub, k); number(c, v, R.id.p_big, R.id.p_unit, Numbers.big(n.p[0]), new String[]{" g protein", " protein", " g"}, room, 22, 18); v.setTextViewText(R.id.p_sub, p); bar(v, R.id.p_bar, n.p);
+        // With a target for protein only, the space of the other bar stays, so that both numbers are on one line
+        if (n.kcal[1] <= 0 && n.p[1] > 0) v.setViewVisibility(R.id.k_bar, View.INVISIBLE);
+        v.setOnClickPendingIntent(R.id.food, Notes.open(c, "food")); return v;
     }
     private static RemoteViews large(Context c, Numbers n, float w, float h) {
         float room = (w - 52) / 2; RemoteViews v = page(c, R.layout.w_large, n, room, 32, 24); boolean all = h >= 186;

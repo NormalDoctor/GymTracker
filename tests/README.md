@@ -16,6 +16,7 @@ Pictures land in `out/shots/`.
 | `food` `food2` `meals` `plan` `shop` `prices` `supps` | Everything around food |
 | `shops` | The products of shops and restaurants, their switches, files with foods as a whole, and copies from before an update |
 | `protein` | How much of the calories is protein, sorting by it, amounts by protein or calories, swapping a food |
+| `targets` | Daily targets: calories and macros, only protein, or none, and what past days keep |
 | `search` `stretch` | Typing mistakes and what comes first, stretches |
 | `codes` | The barcode scanner, with pictures and a played-back camera from `files/scan` (made by `codes_img.py`) |
 | `stats` `weight` `recap` | Statistics, weight tracker and monthly recap, against numbers worked out by hand |

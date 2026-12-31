@@ -5,7 +5,7 @@
 #        tests/all.sh NAMES    only these, such as: tests/all.sh food food2
 # The whole output of a set is in /tmp/t-NAME.log. Some sets expect a certain day, so all of them run on 25 December 2026.
 cd "$(dirname "$0")"; export NOW=${NOW-2026-12-25T18:00:00}
-USUAL="flows t8 t9 food food2 codes meals plan shop stats weight suggest week setup plates active gyms groups machine sets reach prices supps recap qr shops protein search stretch chat guide data xchg upgrade idle offline update swidths fwidths"
+USUAL="flows t8 t9 food food2 codes meals plan shop stats weight suggest week setup plates active gyms groups machine sets reach prices supps recap qr shops protein targets search stretch chat guide data xchg upgrade idle offline update swidths fwidths"
 SETS=${*:-$USUAL}; [ "$SETS" = release ] && SETS="$USUAL share edit android awidths nwidths setupwidths"
 node ../tools/build.mjs > /tmp/build.log 2>&1 || { cat /tmp/build.log; exit 1; }
 all=0
