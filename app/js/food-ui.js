@@ -28,7 +28,7 @@ export function MiniBar({ n, target, faint }) {
 }
 
 export function Macros({ n, t, date, onPick }) {
-  return html`<div class="macros">${PART.slice(0, 4).map(([k, name, c]) => { const goal = t?.set ? t[k] : null, v = n[k] || 0; return html`<button type="button" key=${k} data-c=${c} onClick=${() => onPick(k)}><span class="t">${name}</span><b>${big(v)}</b><span class="of">${goal ? `of ${big(goal)} g` : 'g'}</span><span class="track"><i style=${{ width: Math.min(100, goal ? (v / goal) * 100 : 0) + '%' }}></i></span></button>`; })}</div>`;
+  return html`<div class="macros">${PART.slice(0, 4).map(([k, name, c]) => { const goal = t?.[k], v = n[k] || 0; return html`<button type="button" key=${k} data-c=${c} onClick=${() => onPick(k)}><span class="t">${name}</span><b>${big(v)}${!goal && html`<small> g</small>`}</b>${goal > 0 && html`<span class="of">of ${big(goal)} g</span><span class="track"><i style=${{ width: Math.min(100, (v / goal) * 100) + '%' }}></i></span>`}</button>`; })}</div>`;
 }
 
 // ---------- Pictures ----------

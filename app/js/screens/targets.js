@@ -1,4 +1,4 @@
-// Daily targets: worked out from your body and your aim, or typed in.
+// Daily targets: calories and macros, worked out from your body and your aim or typed in. Or only protein, or none at all.
 import { html, useState } from '../vendor/preact-htm.js';
 import * as S from '../store.js';
 import * as F from '../lib/food.js';
@@ -7,20 +7,30 @@ import { Btn, Sec, Seg, Stepper, Toggle, Top } from '../ui.js';
 import { EnergyBar, ShareLine } from '../food-ui.js';
 import { big, toKg, toUnit, trim } from '../lib/util.js';
 
+const USES = [['all', 'Calories and macros', 'Energy, protein, carbs, fat and fibre.'], ['p', 'Only protein', 'Calories are counted, without a target.'], ['none', 'No targets', 'You just see what you ate.']];
 const GUESS = { sex: null, age: 30, height: 175, weight: 75, activity: 1.55, aim: 'keep', pkg: 1.8, fpct: 30 };
 export function Targets() {
   S.useData();
-  const saved = F.saved(), has = saved?.kcal > 0, [mode, setMode] = useState(has ? (saved.mode || 'typed') : 'calc'), [b, setB] = useState(() => ({ ...GUESS, ...F.body(), ...(S.weights().length ? { weight: Math.round(F.bodyKg() * 10) / 10 } : {}) })), [t, setT] = useState(has ? { kcal: saved.kcal, p: saved.p, c: saved.c, f: saved.f, fib: saved.fib, water: saved.water || 2000 } : { ...F.TARGET0, water: 2000 }), [extra, setExtra] = useState(saved?.extra || 0), up = p => setB(x => ({ ...x, ...p })), unit = S.settings().unit;
-  nav.useAsk([mode, b, t, extra]);
+  const saved = F.saved(), has = saved?.kcal > 0, [mode, setMode] = useState(has ? (saved.mode || 'typed') : 'calc'), [b, setB] = useState(() => ({ ...GUESS, ...F.body(), ...(S.weights().length ? { weight: Math.round(F.bodyKg() * 10) / 10 } : {}) })), [t, setT] = useState(has ? { kcal: saved.kcal, p: saved.p, c: saved.c, f: saved.f, fib: saved.fib, water: saved.water || 2000 } : { ...F.TARGET0, water: saved?.water || 2000 }), [extra, setExtra] = useState(saved?.extra || 0), [use, setUse] = useState(F.targets().use || 'all'), [p, setP] = useState(() => saved?.p || F.proteinFor() || F.TARGET0.p), kg = F.bodyKg(), up = p => setB(x => ({ ...x, ...p })), unit = S.settings().unit;
+  nav.useAsk(use === 'all' ? [use, mode, b, t, extra] : [use, use === 'p' && p, t.water]);
   const r = b.sex ? F.calc(b) : null, now = mode === 'calc' ? r : t, sum = Math.round(4 * t.p + 4 * t.c + 9 * t.f + 2 * t.fib), aim = F.AIMS.find(a => a[0] === b.aim);
   const save = () => {
+    if (use !== 'all') { F.saveTargets({ ...(saved || {}), sample: undefined, use, ...(use === 'p' ? { p } : {}), water: t.water }); return nav.back(() => nav.toast(use === 'p' ? 'Target saved.' : 'Targets are off.')); }
     if (mode === 'calc') S.setKV('body', { ...b, sample: undefined });
-    F.saveTargets({ ...(saved || {}), sample: undefined, mode, kcal: now.kcal, p: now.p, c: now.c, f: now.f, fib: now.fib, water: mode === 'calc' ? (saved?.water && saved.mode === 'typed' ? saved.water : r.water) : t.water, extra });
+    F.saveTargets({ ...(saved || {}), sample: undefined, use: undefined, mode, kcal: now.kcal, p: now.p, c: now.c, f: now.f, fib: now.fib, water: mode === 'calc' ? (saved?.water && saved.mode === 'typed' ? saved.water : r.water) : t.water, extra });
     nav.back(() => nav.toast('Targets saved.'));
   };
   const N = (k, label, unit, step, max) => html`<div class="f side"><span>${label}</span><${Stepper} label=${label} value=${t[k]} min=${k === 'kcal' ? F.FLOOR : 0} max=${max} step=${step} unit=${unit} onChange=${v => setT(x => ({ ...x, [k]: v }))} /></div>`;
-  return html`<div class="screen"><${Top} title=""><${Btn} cls="sm" disabled=${!now} onClick=${save} style="margin-right:8px">Save<//><//><h1 class="title">Daily targets</h1>
-    <div class="pad" style="padding-top:8px"><${Seg} label="How to set them" value=${mode} onChange=${m => { if (m === 'typed' && r && !has) setT({ kcal: r.kcal, p: r.p, c: r.c, f: r.f, fib: r.fib, water: r.water }); setMode(m); }} options=${[['calc', 'Work them out'], ['typed', 'Type them in']]} /></div>
+  const head = html`<${Top} title=""><${Btn} cls="sm" disabled=${use === 'all' && !now} onClick=${save} style="margin-right:8px">Save<//><//><h1 class="title">Daily targets</h1>
+    <div class="pad" style="padding-top:8px"><div class="pick" role="radiogroup" aria-label="What to aim for">${USES.map(([k, n, sub]) => html`<button type="button" role="radio" key=${k} aria-checked=${use === k} onClick=${() => setUse(k)}><span class="grow">${n}<small class="soft">${sub}</small></span></button>`)}</div></div>`;
+  const water = S.feature('water') && html`<${Sec} title="Water">${N('water', 'A day', 'ml', 250, 8000)}<//>`;
+  if (use !== 'all') return html`<div class="screen">${head}
+    ${use === 'p' && html`<${Sec} title="Your protein"><div class="f side"><span>A day</span><${Stepper} label="Protein" value=${p} min=${10} max=${500} step=${5} unit="g" onChange=${setP} /></div>
+      <p class="small soft gap">${kg ? `That is ${trim(p / kg, 1)} g per kg of your body weight. ` : ''}For lifting, 1.4 to 2.2 g per kg a day covers almost everyone. If you have kidney disease, ask your doctor first.</p><//>`}
+    ${water}<div class="pad gap2"><${Btn} cls="full" onClick=${save}>${use === 'p' ? 'Save target' : 'Turn targets off'}<//>
+      <p class="small soft gap">${use === 'p' ? 'Carbs and fat have no target either, because they are worked out from the calories.' : 'The app stops asking for targets.'}${has ? ' Your numbers are kept in case you want them back, and past days keep the targets they had.' : ''}</p></div></div>`;
+  return html`<div class="screen">${head}
+    <div class="pad" style="padding-top:12px"><${Seg} label="How to set them" value=${mode} onChange=${m => { if (m === 'typed' && r && !has) setT({ kcal: r.kcal, p: r.p, c: r.c, f: r.f, fib: r.fib, water: r.water }); setMode(m); }} options=${[['calc', 'Work them out'], ['typed', 'Type them in']]} /></div>
     ${mode === 'calc' ? html`
       <${Sec} title="About you"><div class="f" style="margin-top:8px"><span>Sex</span><${Seg} label="Sex" value=${b.sex} onChange=${v => up({ sex: v })} options=${[['m', 'Male'], ['f', 'Female']]} /><small>The formula and the vitamin goals differ. Pick the one that fits your body best.</small></div>
         <div class="f side"><span>Age</span><${Stepper} label="Age" value=${b.age} min=${18} max=${100} onChange=${v => up({ age: v })} /></div>

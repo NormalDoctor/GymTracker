@@ -112,34 +112,41 @@ export const TARGET0 = { kcal: 2000, p: 100, c: 235, f: 67, fib: 25 };
 export const saved = () => S.getKV('targets');
 // Your weight for anything counted per kilogram: the latest weigh-ins if there are any, or else what you typed for the targets.
 export const bodyKg = () => { const l = S.weights().slice(-7).map(e => e.kg).sort((a, b) => a - b); return l.length ? l[l.length >> 1] : body().weight; };
+// What you measure your day against: calories and macros ('all'), only protein ('p'), or nothing ('none'). Without an answer yet it is ''.
+const useOf = t => t?.use || (t?.kcal > 0 ? 'all' : '');
 // Targets as they were on a date. Each change is kept with its first day, so last month is measured against last month's numbers.
-const PARTS = ['kcal', 'p', 'c', 'f', 'fib', 'water', 'extra'];
-const savedOn = date => { const now = saved(), log = S.getKV('targetLog'); if (!now || !log?.length) return now; const x = log.filter(y => y.from <= date).pop() || log[0]; return { ...now, ...x }; };
+const PARTS = ['kcal', 'p', 'c', 'f', 'fib', 'water', 'extra', 'use'];
+const savedOn = date => { const now = saved(), log = S.getKV('targetLog'); if (!now || !log?.length) return now; const x = log.filter(y => y.from <= date).pop() || log[0]; return { ...now, use: undefined, ...x }; };
 export function saveTargets(t) {
   const old = saved(), today = ymd(), only = (x, from) => ({ from, on: today, ...Object.fromEntries(PARTS.map(k => [k, x[k]])) }), first = '0000-01-01', log = S.getKV('targetLog') || (old?.kcal > 0 && !old.sample ? [{ ...only(old, first), on: null }] : []), kept = log.filter(x => x.from < today && x.on !== today);
   S.setKV('targetLog', [...kept, only(t, kept.length ? today : first)]); S.setKV('targets', t);
 }
 export const trained = date => S.keep('trained', ['sessions'], () => new Set(S.sessions().map(s => ymd(s.start)))).has(date) || (date === ymd() && !!S.active());
+// "set" says whether there is a target for calories. Whatever has none is left out, so the page of a day asks for each by itself.
 export function targets(date = ymd()) {
-  const t = savedOn(date), sex = body().sex, water = t?.water || (sex === 'f' ? 1600 : 2000);
-  if (!(t?.kcal > 0)) return { water, set: false };
+  const t = savedOn(date), sex = body().sex, water = t?.water || (sex === 'f' ? 1600 : 2000), use = useOf(t);
+  if (use === 'p' && t.p > 0) return { water, set: false, use, p: t.p };
+  if (use !== 'all' || !(t.kcal > 0)) return { water, set: false, use: use && 'none' };
   const extra = t.extra && trained(date) ? t.extra : 0;
-  return { ...t, water, set: true, extra, c: t.c + extra, kcal: t.kcal + extra * 4 };
+  return { ...t, use, water, set: true, extra, c: t.c + extra, kcal: t.kcal + extra * 4 };
 }
 export const FLOOR = 1200;
 export const ACTIVITY = [[1.2, 'Mostly sitting, little training'], [1.4, 'Sitting job, 2 to 3 workouts a week'], [1.55, 'Sitting job, 4 to 6 workouts a week'], [1.75, 'On your feet all day, and training'], [1.95, 'Physical job and hard training']];
 export const AIMS = [['lose', 'Lose fat', -0.5], ['slow', 'Lose fat slowly', -0.25], ['keep', 'Stay the same', 0], ['gain', 'Build muscle', 0.2], ['bulk', 'Build muscle faster', 0.35]];
+// Protein goes by your weight, or by a reference weight for your height once the BMI is over 30.
+const refKg = (kg, cm) => { const m2 = (cm / 100) ** 2; return m2 && kg / m2 > 30 ? 27 * m2 : kg; };
+export const proteinFor = (kg = bodyKg()) => (kg ? Math.round((refKg(kg, body().height || 0) * (body().pkg || 1.8)) / 5) * 5 : 0);
 // Mifflin-St Jeor for resting needs, times activity, plus or minus what your aim asks for: 1% of body weight a week is about 1,100 kcal a day per 100 kg.
 export function calc({ sex, age, height, weight, activity, aim, pkg, fpct }) {
   const rest = 10 * weight + 6.25 * height - 5 * age + (sex === 'f' ? -161 : 5), burn = rest * activity, rate = AIMS.find(a => a[0] === aim)[2], want = burn + (rate / 100) * weight * 1100, floor = Math.max(rest, FLOOR), kcal = Math.round(Math.max(want, floor) / 10) * 10;
-  const m2 = (height / 100) ** 2, ref = weight / m2 > 30 ? 27 * m2 : weight, r5 = x => Math.round(x / 5) * 5, p = r5(ref * pkg), fib = Math.min(35, Math.max(25, r5((kcal * 13) / 1000))), f = r5(Math.max((kcal * fpct) / 900, ref * 0.7)), c = Math.max(0, r5((kcal - 4 * p - 9 * f - 2 * fib) / 4));
+  const ref = refKg(weight, height), r5 = x => Math.round(x / 5) * 5, p = r5(ref * pkg), fib = Math.min(35, Math.max(25, r5((kcal * 13) / 1000))), f = r5(Math.max((kcal * fpct) / 900, ref * 0.7)), c = Math.max(0, r5((kcal - 4 * p - 9 * f - 2 * fib) / 4));
   return { kcal, p, c, f, fib, rest: Math.round(rest), burn: Math.round(burn), week: (rate / 100) * weight, floored: want < floor, ref: Math.round(ref), water: sex === 'f' ? 1600 : 2000 };
 }
 
 // ---------- Daily goals for every nutrient. Yours first, then the reference value for your sex. ----------
 export function goal(k, date) {
   const x = NUTRIENTS[k], t = targets(date), own = saved()?.own?.[k], sex = body().sex, kcal = t.kcal || (sex === 'f' ? 2000 : sex === 'm' ? 2500 : 2200);
-  if (['kcal', 'p', 'c', 'f', 'fib'].includes(k) && t.set && t[k]) return { v: t[k], own: true };
+  if (['kcal', 'p', 'c', 'f', 'fib'].includes(k) && t[k] > 0) return { v: t[k], own: true };
   if (own) return { v: own, own: true, limit: !!(x.limit || x.limitPct) };
   if (x.limitPct) return { v: (kcal * x.limitPct) / 900, limit: true };
   if (x.limit) return { v: x.limit, limit: true };
