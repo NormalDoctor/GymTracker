@@ -2,10 +2,7 @@
 
 **Not tried on a real device yet**
 
-- Android app: the rest alarm through headphones and with Do not disturb. With the screen locked it rings on the owner's phone (28 December 2026). The four switches on Xiaomi phones, and whether their pages open directly. The camera and the widget work on the owner's phone (31 December 2026).
-- The scanner for nutrition tables: with a real phone's camera, and how fast it is there. So far 65 photos of real packs, and played-back films.
-- "Taken" in the reminder for supplements on a Xiaomi phone. With 1.0 the reminder went away and nothing was ticked (the owner's phone, 2 January 2027). Since
-  then the shell keeps the tap until the page is on the screen. Nobody could watch the old fault happen, so only that phone can tell.
+- Android app: the rest alarm through headphones and with Do not disturb. With the screen locked it rings on the owner's phone (28 December 2026). The four switches on Xiaomi phones, and whether their pages open directly. The camera and the widget work on the owner's phone (31 December 2026). So do the scanner for nutrition tables and "Taken" in the reminder for supplements, on a Xiaomi phone (2 January 2027).
 - A QR code from one real phone to another. In the tests the reader gets a tilted, blurred picture and a played-back camera.
 - iPhone: everything. Safari's engine passes the tests, but only on Linux.
 - The prompt for chatbots: only tried with answers written for the tests, never with a real chatbot.
