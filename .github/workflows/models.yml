@@ -1,0 +1,27 @@
+# Temporary, approved by the owner on 2 January 2027: fetches the official text recognition models (PaddleOCR, Apache 2.0) from Hugging Face, so that
+# they can be measured for the scanner. Both branches go away afterwards.
+name: Models
+on:
+  push:
+    branches: [reader-models]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Fetch
+        run: |
+          mkdir -p out && cd out
+          for r in PP-OCRv6_tiny_det_onnx PP-OCRv6_tiny_rec_onnx PP-OCRv6_small_det_onnx PP-OCRv6_small_rec_onnx PP-OCRv5_mobile_det_onnx latin_PP-OCRv5_mobile_rec_onnx; do
+            echo "== $r" | tee -a list.txt
+            curl -sfL "https://huggingface.co/api/models/PaddlePaddle/$r" | jq -r '"revision \(.sha)  licence \(.cardData.license)"' | tee -a list.txt || { echo "not there" | tee -a list.txt; continue; }
+            mkdir -p "$r"
+            for f in $(curl -sfL "https://huggingface.co/api/models/PaddlePaddle/$r/tree/main?recursive=true" | jq -r '.[] | select(.type == "file") | .path' | grep -E '\.(onnx|yml|yaml|json|md)$'); do
+              mkdir -p "$r/$(dirname "$f")"; curl -sfL -o "$r/$f" "https://huggingface.co/PaddlePaddle/$r/resolve/main/$f" && sha256sum "$r/$f" | tee -a list.txt; ls -l "$r/$f" | awk '{print "   size", $5}' | tee -a list.txt
+            done
+          done
+      - name: Put them on a branch
+        run: |
+          cd out && git init -q -b reader-models-files . && git add -A && git -c user.name=build -c user.email=build@users.noreply.github.com commit -q -m "Models for measuring" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" reader-models-files
