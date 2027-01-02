@@ -11,7 +11,7 @@ const MILK = { kcal: 46, f: 1.5, sat: 1, c: 4.8, sug: 4.8, fib: '', p: 3.3, salt
 
 // ---------- From a picture ----------
 { const t = await kit('table', {}), { p, btn, wait, sheet, shot } = t; const pack = { chips: await draw(p, AH), milk: await draw(p, PL, { bag: '#bcd7ea', turn: -2 }), only: await draw(p, ONLY), side: await draw(p, AH, { turn: 91 }), none: await draw(p, [['Ingrediënten: tarwebloem, water,'], ['zout, suiker, gist.'], ['Koel en droog bewaren.']]) };
-  fs.mkdirSync(where.out + '/shots/table', { recursive: true }); fs.writeFileSync(film, Buffer.concat(Array(12).fill(pack.chips))); fs.writeFileSync(film.replace('.mjpeg', '-side.mjpeg'), Buffer.concat(Array(12).fill(pack.side))); fs.writeFileSync(where.out + '/shots/table/pack.jpg', pack.chips);
+  fs.mkdirSync(where.out + '/shots/table', { recursive: true }); fs.writeFileSync(film, Buffer.concat(Array(12).fill(pack.chips))); for (const k of ['side', 'none']) fs.writeFileSync(film.replace('.mjpeg', `-${k}.mjpeg`), Buffer.concat(Array(12).fill(pack[k]))); fs.writeFileSync(where.out + '/shots/table/pack.jpg', pack.chips);
   const scan = async (b, again) => { await btn(again ? 'Scan again' : 'Scan the table').click(); await wait(500); await p.locator('#table-photo').setInputFiles({ name: 'pack.jpg', mimeType: 'image/jpeg', buffer: b }); }, closed = () => p.waitForFunction(() => !document.querySelector('.sheet'), null, { timeout: 60000 }).then(() => wait(400)), note = () => p.locator('#table-said').innerText();
   try {
     const out = []; p.on('request', r => { if (!r.url().startsWith(new URL(p.url()).origin) && !/^(blob|data):/.test(r.url())) out.push(r.url()); });
@@ -40,6 +40,11 @@ const filmed = f => ({ args: ['--use-fake-ui-for-media-stream', '--use-fake-devi
   errs.push(...t.errs); await t.close(); }
 { const t = await kit('table', filmed(film.replace('.mjpeg', '-side.mjpeg'))), { p, btn, wait } = t; try {
     await t.tab('Food'); await t.go('food-edit'); await btn('Scan the table').click(); await p.waitForFunction(() => !document.querySelector('.sheet'), null, { timeout: 60000 }); await wait(400); ok(is(await form(p), CHIPS), 'the camera also reads a table that lies on its side: ' + JSON.stringify(await form(p)));
+  } catch (e) { ok(false, 'came to its end: ' + e.stack.slice(0, 500)); }
+  errs.push(...t.errs); await t.close(); }
+
+{ const t = await kit('table', filmed(film.replace('.mjpeg', '-none.mjpeg'))), { p, btn, wait, sheet, shot } = t; try {
+    await t.tab('Food'); await t.go('food-edit'); await btn('Scan the table').click(); await p.getByText('Fit the whole table into the frame').waitFor({ timeout: 15000 }); await p.getByText('Nothing yet. Go closer, or use the light').waitFor({ timeout: 15000 }); await shot('8-nothing'); ok(await btn('Use these').isDisabled(), 'no table in sight: says what helps, and there is nothing to take over');
   } catch (e) { ok(false, 'came to its end: ' + e.stack.slice(0, 500)); }
   errs.push(...t.errs); await t.close(); }
 
