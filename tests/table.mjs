@@ -10,8 +10,8 @@ const film = where.out + '/table-cam.mjpeg', form = async p => p.locator('.nfs.l
 const MILK = { kcal: 46, f: 1.5, sat: 1, c: 4.8, sug: 4.8, fib: '', p: 3.3, salt: 0.1 };
 
 // ---------- From a picture ----------
-{ const t = await kit('table', {}), { p, btn, wait, sheet, shot } = t; const pack = { chips: await draw(p, AH), milk: await draw(p, PL, { bag: '#bcd7ea', turn: -2 }), only: await draw(p, ONLY), none: await draw(p, [['Ingrediënten: tarwebloem, water,'], ['zout, suiker, gist.'], ['Koel en droog bewaren.']]) };
-  fs.writeFileSync(film, Buffer.concat(Array(12).fill(pack.chips))); fs.writeFileSync(where.out + '/shots/table/pack.jpg', pack.chips);
+{ const t = await kit('table', {}), { p, btn, wait, sheet, shot } = t; const pack = { chips: await draw(p, AH), milk: await draw(p, PL, { bag: '#bcd7ea', turn: -2 }), only: await draw(p, ONLY), side: await draw(p, AH, { turn: 91 }), none: await draw(p, [['Ingrediënten: tarwebloem, water,'], ['zout, suiker, gist.'], ['Koel en droog bewaren.']]) };
+  fs.mkdirSync(where.out + '/shots/table', { recursive: true }); fs.writeFileSync(film, Buffer.concat(Array(12).fill(pack.chips))); fs.writeFileSync(film.replace('.mjpeg', '-side.mjpeg'), Buffer.concat(Array(12).fill(pack.side))); fs.writeFileSync(where.out + '/shots/table/pack.jpg', pack.chips);
   const scan = async (b, again) => { await btn(again ? 'Scan again' : 'Scan the table').click(); await wait(500); await p.locator('#table-photo').setInputFiles({ name: 'pack.jpg', mimeType: 'image/jpeg', buffer: b }); }, closed = () => p.waitForFunction(() => !document.querySelector('.sheet'), null, { timeout: 60000 }).then(() => wait(400)), note = () => p.locator('#table-said').innerText();
   try {
     const out = []; p.on('request', r => { if (!r.url().startsWith(new URL(p.url()).origin) && !/^(blob|data):/.test(r.url())) out.push(r.url()); });
@@ -23,6 +23,7 @@ const MILK = { kcal: 46, f: 1.5, sat: 1, c: 4.8, sug: 4.8, fib: '', p: 3.3, salt
     // By hand first, then a scan, then another pack: only what was scanned is replaced
     await p.locator('#v-fib').fill('9'); await scan(pack.milk); await closed(); v = await form(p); ok(is(v, { ...MILK, fib: 9 }), 'a drink. What the pack doesn\'t say stays as you typed it: ' + JSON.stringify(v)); ok(await p.getByRole('radio', { name: '100 ml' }).getAttribute('aria-checked').catch(() => null) === 'true' || await p.locator('[aria-pressed=true],[aria-checked=true]', { hasText: '100 ml' }).count() > 0, 'and it counts per 100 ml'); ok(/Not found: fibre/.test(await note()), 'says what is missing: ' + await note());
     await scan(pack.chips, true); await closed(); v = await form(p); ok(is(v, CHIPS), 'scanned again: the new pack replaces the old one: ' + JSON.stringify(v));
+    await scan(pack.side, true); await closed(); v = await form(p); ok(is(v, CHIPS), 'a table that runs along the pack: ' + JSON.stringify(v));
     // Only a portion on the pack: filled in, but marked
     await scan(pack.only, true); await closed(); ok(await p.locator('.nf.doubt').count() >= 7 && /not for a portion/.test(await note()), 'only a portion on the pack: everything is to be checked. ' + await note()); await shot('5-portion'); await p.locator('#v-kcal').fill('523'); await wait(200); ok(await p.locator('.nf.doubt', { has: p.locator('#v-kcal') }).count() === 0, 'a value you correct loses its mark');
     ok(await t.run(({ S }) => ![...S.foods().values()].some(f => f.name === 'Chips uit de test')), 'nothing is saved by scanning'); await scan(pack.chips, true); await closed(); await btn('Save').first().click(); await wait(600); const f = await t.run(({ S }) => [...S.foods().values()].find(f => f.name === 'Chips uit de test')?.n); ok(f && f.kcal === 523 && f.p === 6.1 && f.salt === 1.2, 'Save keeps them: ' + JSON.stringify(f));
@@ -31,14 +32,19 @@ const MILK = { kcal: 46, f: 1.5, sat: 1, c: 4.8, sug: 4.8, fib: '', p: 3.3, salt
   errs.push(...t.errs.filter(e => !/could not be read/.test(e))); await t.close(); }
 
 // ---------- With the camera ----------
-const camera = { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${film}`], ctxOpts: { permissions: ['camera'] } };
-{ const t = await kit('table', camera), { p, btn, wait, shot } = t; try {
+const filmed = f => ({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${f}`], ctxOpts: { permissions: ['camera'] } });
+{ const t = await kit('table', filmed(film)), { p, btn, wait, shot } = t; try {
     await t.tab('Food'); await t.go('food-edit'); await btn('Scan the table').click(); await p.waitForSelector('.reads .on', { timeout: 30000 }); await shot('6-reading'); ok(/523 kcal/.test(await p.locator('.reads').innerText()), 'the values appear while it reads'); await p.waitForFunction(() => !document.querySelector('.sheet'), null, { timeout: 60000 }); await wait(400); ok(is(await form(p), CHIPS), 'the camera alone: all eight, and it closes by itself ' + JSON.stringify(await form(p))); await shot('7-filled');
     await btn('Scan again').click(); await wait(300); await p.keyboard.press('Escape'); await wait(1500); ok(await p.locator('.sheet').count() === 0 && is(await form(p), CHIPS), 'closed while it starts: nothing happens afterwards');
   } catch (e) { ok(false, 'came to its end: ' + e.stack.slice(0, 500)); }
   errs.push(...t.errs); await t.close(); }
+{ const t = await kit('table', filmed(film.replace('.mjpeg', '-side.mjpeg'))), { p, btn, wait } = t; try {
+    await t.tab('Food'); await t.go('food-edit'); await btn('Scan the table').click(); await p.waitForFunction(() => !document.querySelector('.sheet'), null, { timeout: 60000 }); await wait(400); ok(is(await form(p), CHIPS), 'the camera also reads a table that lies on its side: ' + JSON.stringify(await form(p)));
+  } catch (e) { ok(false, 'came to its end: ' + e.stack.slice(0, 500)); }
+  errs.push(...t.errs); await t.close(); }
+
 // ---------- A phone with many cores: two readers at the same time ----------
-{ const t = await kit('table', camera), { p, btn, wait } = t; try {
+{ const t = await kit('table', filmed(film)), { p, btn, wait } = t; try {
     await p.addInitScript(() => { for (const [k, v] of [['hardwareConcurrency', 8], ['deviceMemory', 8]]) Object.defineProperty(navigator, k, { get: () => v }); }); await p.reload(); await wait(1500); await t.tab('Food'); await t.go('food-edit'); await btn('Scan the table').click(); await p.waitForSelector('.reads .on', { timeout: 40000 }); ok(p.workers().length === 2, 'two readers at work: ' + p.workers().length); await p.waitForFunction(() => !document.querySelector('.sheet'), null, { timeout: 60000 }); await wait(400); ok(is(await form(p), CHIPS), 'and they come to the same numbers: ' + JSON.stringify(await form(p)));
     await btn('Scan again').click(); await wait(500); await p.locator('#table-photo').setInputFiles(where.out + '/shots/table/pack.jpg'); await p.waitForFunction(() => !document.querySelector('.sheet'), null, { timeout: 60000 }); await wait(400); ok(is(await form(p), CHIPS) && p.workers().length === 2, 'a photo is read by both as well');
   } catch (e) { ok(false, 'came to its end: ' + e.stack.slice(0, 500)); }

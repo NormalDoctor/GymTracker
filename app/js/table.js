@@ -33,14 +33,15 @@ function visible(video, c, x) {
 // Reads the camera's picture again and again. "step" gets what is known so far, and whether that is all: when the numbers fit and nothing is doubtful, or
 // when five more looks in a row changed nothing. Then what is doubtful stays so, and the form says which ones to check.
 export function watchTable(video, step) {
-  let on = true, reads = [], empty = 0, n = 0, same = 0, before = '';
+  let on = true, reads = [], empty = 0, n = 0, same = 0, before = '', turn = 0;
   const watch = async r => {
     const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
     while (on) {
       if (photos || video.readyState < 2 || !video.videoWidth) { await pause(80); continue; }
-      let one = null; try { one = await r.look(visible(video, c, x), WAYS[n++ % WAYS.length]); } catch (e) { if (!on) return; console.error('This picture could not be read', e); await pause(300); }
+      // Nothing so far? Then the table may run along the pack, and the picture is turned now and then
+      const q = empty < 3 ? turn : [0, 1, 0, 3][empty % 4]; let one = null; try { one = await r.look(visible(video, c, x), { ...WAYS[n++ % WAYS.length], turn: q }); } catch (e) { if (!on) return; console.error('This picture could not be read', e); await pause(300); }
       if (!on) return; if (known(one).length < 3) { if (++empty > 6 && reads.length) { reads = []; same = 0; step(null, false); } await pause(30); continue; }
-      empty = 0;
+      empty = 0; turn = q;
       // Another pack in front of the camera? Then the old numbers go.
       const last = reads.length && decide(reads).v; if (last && one.fits && FIELDS.filter(k => last[k] != null && last[k] === one.v[k]).length < 2) reads = [];
       reads = [...reads, one].slice(-8); const all = decide(reads), now = JSON.stringify(all.v); same = all.fits && now === before ? same + 1 : 0; before = now; step(all, reads.length > 1 && (whole(all) || same > 4)); await pause(10);
@@ -58,7 +59,11 @@ export async function readPicture(file) {
     const all = await readers();
     const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('not an image')); i.src = url; });
     const k = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), ways = [WAYS[1], WAYS[0], { side: 1280, clear: true }, { side: 1600 }, WAYS[3], WAYS[2]], reads = []; c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); x.drawImage(img, 0, 0, c.width, c.height);
-    for (let i = 0; i < ways.length; i += all.length) { const l = await Promise.all(all.map((r, j) => ways[i + j] && r.look(x.getImageData(0, 0, c.width, c.height), ways[i + j]))); reads.push(...l.filter(r => known(r).length > 2)); if (reads.length && whole(decide(reads))) break; }
+    const look = async (ways, turn) => { const l = await Promise.all(all.map((r, j) => ways[j] && r.look(x.getImageData(0, 0, c.width, c.height), { ...ways[j], turn }))), good = l.filter(r => known(r).length > 2); reads.push(...good); return good.length > 0; }; let turn = 0;
+    for (let i = 0; i < ways.length; i += all.length) {
+      await look(ways.slice(i, i + all.length), turn); if (reads.length && whole(decide(reads))) break;
+      if (!reads.length && !turn && i + all.length === 2) for (const q of [1, 3]) if (await look([WAYS[1]], q)) { turn = q; break; }                     // The table may run along the pack
+    }
     return reads.length ? decide(reads) : null;
   } finally { photos--; URL.revokeObjectURL(url); rest(); }
 }

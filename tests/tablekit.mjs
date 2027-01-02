@@ -43,6 +43,12 @@ export function pieces(d, t, o = {}) {
   const wrong = o.wrong ?? 0.02; for (const p of out) p.t = [...p.t].map(c => (/[a-zà-ž]/i.test(c) && !/\d/.test(p.t) && d.yes(wrong) ? d.of([...'abcdefghijklmnoprstuwyz', '']) : c)).join('') || p.t;
   // Two readers see every number, and now and then one of them takes a digit for another
   const slip = (t, part) => [...t].map(c => (/\d/.test(c) && d.yes(part) ? d.of([...'0123456789']) : c)).join(''); for (const p of out) if (/\d/.test(p.t) && p.t.length < 30) p.also = { t: slip(p.t, o.slip ?? 0.03), q: d.n(0.7, 1) };
+  // What a shaky picture does on top: commas get lost, mostly for both readers, numbers fall apart at their comma, and some are found twice
+  if (o.shaky) for (const p of [...out]) if (/\d[.,]\d/.test(p.t) && p.t.length < 10) {
+    const bare = t => t.replace(/(\d)[.,](?=\d)/, '$1'); if (d.yes(o.shaky)) { const both = d.yes(0.6); if (both || d.yes(0.5)) p.t = bare(p.t); if (both || p.t.match(/[.,]/)) p.also.t = bare(p.also.t); continue; }
+    if (d.yes(o.shaky)) { const i = p.t.search(/[.,]/) + 1, n = p.t.length, c = Math.cos(p.a), w = p.w, x = p.x, y = p.y, part = (a, b, t) => ({ ...p, t, x: x + ((a + b) / 2 / n - 0.5) * w * c, y: y + ((a + b) / 2 / n - 0.5) * w * Math.sin(p.a), w: (b - a) / n * w, also: { t, q: p.also.q } }); out.push(part(i, n, p.t.slice(i))); Object.assign(p, part(0, i, p.t.slice(0, i))); continue; }
+    if (d.yes(o.shaky)) { const t = p.t.replace(/^.*[.,]/, ''); out.push({ ...p, t, x: p.x + p.w * 0.2, y: p.y + h * 0.35, w: p.w * 0.6, h: p.h * 0.8, q: d.n(0.6, 1), also: { t, q: d.n(0.6, 1) } }); }
+  }
   return out.sort(() => d.n(-1, 1));
 }
 // Pieces from lines as you would type them, for a pack that gave trouble. Two or more spaces divide the columns, and every letter is ten wide.
