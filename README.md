@@ -25,7 +25,7 @@ Your log stays when you update, in both of them.
   machine is taken, how you set up each exercise ("Seat 4, wide grip"), and more than one gym, each with its own setups and its own
   records on machines. Branches of one chain can share them. 250 exercises, 32 stretches among them.
 - **Food**: 4,700 foods and products, among them what Albert Heijn, Jumbo, Lidl and five chains of restaurants sell, a barcode scanner
-  that works offline, recipes, a meal plan, a shopping list, about 40 nutrients, daily targets for calories and macros or only for
+  and a scanner for the nutrition table on a pack that both work offline, recipes, a meal plan, a shopping list, about 40 nutrients, daily targets for calories and macros or only for
   protein, how much of the calories is protein, similar foods to swap, food prices, and your supplements as a daily checklist.
 - **Body weight**: the trend, weekly averages, pace and goal.
 - **Statistics** by day, week and month, and a monthly recap as a picture.

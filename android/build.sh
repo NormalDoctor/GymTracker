@@ -11,7 +11,7 @@ VERSION=$(node -p "JSON.parse(require('fs').readFileSync('$WEB/version.json')).v
 # at 30000.
 CODE=$(node -p "20000 + '$VERSION'.split('.').concat(0, 0).slice(0, 3).reduce((a, n) => a * 100 + +n, 0)")
 # Everything the app needs. What only a website needs stays out.
-for f in index.html app.js app.css start.js pictures.bin reader.wasm archivo-latin.woff2 archivo-latin-ext.woff2 icon.svg licenses.txt; do cp $WEB/$f $OUT/assets/www/; done
+for f in index.html app.js app.css start.js pictures.bin reader.wasm letters.js letters.wasm letters.bin archivo-latin.woff2 archivo-latin-ext.woff2 icon.svg licenses.txt; do cp $WEB/$f $OUT/assets/www/; done
 $TOOLS/aapt2 compile --dir res -o $OUT/res.zip
 $TOOLS/aapt2 link -I "$LIB" --manifest AndroidManifest.xml -A $OUT/assets --java $OUT/gen --min-sdk-version 26 --target-sdk-version 36 --version-code "$CODE" --version-name "$NAME" -0 bin -0 woff2 -0 wasm -0 ogg $([ "${1:-}" = debug ] && echo --debug-mode) -o $OUT/plain.apk $OUT/res.zip
 javac --release 17 -Xlint:all,-options,-deprecation,-serial,-this-escape,-classfile -encoding UTF-8 -cp "$LIB" -d $OUT/classes $(find java $OUT/gen -name '*.java')

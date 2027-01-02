@@ -54,6 +54,10 @@ The first list comes from the owner and only changes with their word. The second
   come back when somebody switches them on again.
 - 1.0 of 31 December 2026 is the first full version, without "pre-release". What was built as 1.2 went out with it.
 - The web version and the Android app stay side by side.
+- Nutrition tables can be scanned, with the camera or from a photo, without the internet. Nothing is saved before somebody taps Save.
+- A recipe can be logged or planned as a batch with other amounts: change, leave out or add ingredients. The recipe stays as it is, the batch is offered
+  again the next time, and it can be saved into the recipe or as a new one.
+- The brand field shows the brand that was typed in full as well, so that it is clear that it exists.
 
 **Turned down**
 
@@ -89,6 +93,11 @@ The first list comes from the owner and only changes with their word. The second
   brand, values and portions, no photo and no note of their own. A changed copy stays and hides its ready-made twin.
 - A shop that is switched off leaves lists and search, but a barcode still finds its products, and what was eaten before stays.
 - When a search finds nothing, words with one wrong letter count, from seven letters on with two. The most common word wins.
+- A scanned value is marked "check" unless a second witness confirms it: the other reader, the column for a portion, or another look, and only when the
+  energy fits. Tried on 65 photos of real packs, no wrong value may pass as certain after two looks. A comma that got lost in the salt would go
+  unnoticed, so more than 6 g of salt is always marked.
+- What goes into a batch is for the whole pot, not for a portion, because that is what somebody weighs when cooking. The number of portions can change too.
+- A reminder is for its day and goes by itself at four in the morning. Otherwise "Taken" on an old one ticks off yesterday.
 - Stretches are "Stretch" as equipment. That keeps them out of records, suggestions and sets per muscle without a new field anywhere.
 - Only the newest APK is in `download/`, and every release is one commit on `main`.
 - For US foods the energy is worked out from the parts. Values below the detection limit count half. Tomato passata uses the average of 19 labels.

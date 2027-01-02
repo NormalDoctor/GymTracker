@@ -27,6 +27,8 @@ const mine = (l, of) => uniq(l).map(of).filter(o => o && S.isMine(o));
 const LISTS = ['workouts', 'programs', 'exercises', 'recipes', 'foods', 'shopping', 'sessions', 'meals', 'days', 'weights'];
 // pick: ids for workouts, programs, exercises, recipes and foods. A span of days for plan, sessions, meals and weights. shopping: true.
 // Everything they need comes along: your own exercises, the workouts in a program, your own recipes and foods.
+// The foods something logged needs: itself, or what went into the batch it came from
+const inEntry = e => (e.f ? [e.f] : (e.mix?.items || []).map(i => i[0]));
 export function collect(pick, name = '') {
   const out = { app: B.MARK, kind: 'share', format: 2, version: VERSION, name, plan: null, ...Object.fromEntries(LISTS.map(k => [k, []])) }, by = (k, of) => uniq(pick[k] || []).map(of).filter(Boolean);
   const my = pick.week ? T.myWeek() : null, week = my && { two: my.two, weeks: my.weeks.slice(0, my.two ? 2 : 1).map(l => l.filter(d => S.workout(d.w)).map(({ day, w, opt }) => ({ day, w, ...(opt ? { opt } : {}) }))) };
@@ -35,14 +37,14 @@ export function collect(pick, name = '') {
   const eaten = pick.meals ? days(pick.meals).flatMap(d => S.mealsOn(d).filter(e => !e.plan)) : [], planned = pick.plan ? days(pick.plan).flatMap(d => S.mealsOn(d)) : [];
   const picked = by('exercises', S.exercise), exercises = uniq([...picked, ...mine([...workouts, ...sessions].flatMap(w => w.items.map(i => i.ex)), S.exercise)]);
   const recipes = uniq([...by('recipes', S.recipe), ...mine([...planned, ...eaten].map(e => e.r), S.recipe)]), shopping = pick.shopping ? S.shopping().filter(x => !x.done) : [];
-  const foods = uniq([...by('foods', S.foodById), ...mine([...recipes.flatMap(r => r.items.map(i => i.f)), ...planned.map(e => e.f), ...eaten.map(e => e.f), ...shopping.map(x => x.f)], S.foodById)]);
+  const foods = uniq([...by('foods', S.foodById), ...mine([...recipes.flatMap(r => r.items.map(i => i.f)), ...[...planned, ...eaten].flatMap(inEntry), ...shopping.map(x => x.f)], S.foodById)]);
   for (const f of [...foods]) if (f.kind) for (const k of mine([f.kind], S.foodById)) if (!foods.includes(k)) foods.push(k);                                // The kind of food a product belongs to, if you made that too
   if (week?.weeks.flat().length) out.week = week;
   Object.assign(out, { programs: programs.map(strip), workouts: workouts.map(strip), exercises: exercises.map(strip), foods: foods.map(bareFood), shopping: shopping.map(strip),
     recipes: recipes.map(r => ({ ...strip(r), items: r.items.map(i => (i.f ? { ...i, name: S.foodById(i.f)?.name } : i)) })),
     sessions: atGyms(sessions.map(({ created, updated, sample, ref, imp, ...s }) => s), G.all()), meals: eaten.map(({ created, updated, sample, imp, ...e }) => e), days: pick.meals ? S.rows('days').filter(d => within(d.id, pick.meals)).map(({ created, updated, sample, ...d }) => d) : [], weights: pick.weights ? S.weights().filter(w => within(w.id, pick.weights)).map(({ created, updated, sample, ...w }) => w) : [] });
   // A plan is kept as day 1, day 2 and so on. The other person chooses when it starts.
-  if (planned.length) out.plan = { from: pick.plan.from, days: gap(pick.plan.from, pick.plan.to) + 1, list: planned.map(e => ({ d: gap(pick.plan.from, e.date), meal: e.meal, section: F.mealName(e.meal), q: e.q, u: e.u, g: e.g, ...(e.f ? { f: e.f, name: F.entryName(e) } : { ...(e.r ? { r: e.r } : {}), name: e.name, n: e.n }) })) };
+  if (planned.length) out.plan = { from: pick.plan.from, days: gap(pick.plan.from, pick.plan.to) + 1, list: planned.map(e => ({ d: gap(pick.plan.from, e.date), meal: e.meal, section: F.mealName(e.meal), q: e.q, u: e.u, g: e.g, ...(e.f ? { f: e.f, name: F.entryName(e) } : { ...(e.r ? { r: e.r } : {}), name: e.name, n: e.n, ...(e.mix ? { mix: e.mix } : {}) }) })) };
   if (sessions.length) out.gyms = gymsIn(out.sessions, G.all()); if (!out.gyms?.length) delete out.gyms;
   if (eaten.length) out.sections = Object.fromEntries(uniq(eaten.map(e => e.meal)).map(m => [m, F.mealName(m)]));
   return out;
@@ -74,7 +76,8 @@ const fromApp = p => B.ours(p) && ['share', 'backup'].includes(p.kind), ODD = "G
 const cleanN = n => (n && typeof n === 'object' ? Object.fromEntries(NUTRIENT_LIST.map(x => [x.id, num(n[x.id], 0, 1e6)]).filter(x => x[1] != null)) : null);
 const dayOf = d => ({ day: Math.round(num(d?.day, 0, 6) ?? 0), w: str(d?.w, 60), ...(d?.opt ? { opt: true } : {}) });
 const isDay = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(+fromYmd(v));
-const ate = e => ({ meal: str(e?.meal, 40) || 'dinner', q: num(e?.q, 0, 1e5), u: str(e?.u, 40), g: num(e?.g, 0, 1e6) ?? 0, name: str(e?.name, 160), ...(str(e?.f, 60) ? { f: str(e.f, 60) } : { ...(str(e?.r, 60) ? { r: str(e.r, 60) } : {}), n: cleanN(e?.n) || {} }) });
+const cleanMix = m => ({ items: m.items.slice(0, 100).map(i => [str(i?.[0], 60), num(i?.[1], 0, 1e5) ?? 0, str(i?.[2], 40)]).filter(i => i[0] && i[1] > 0), serves: num(m.serves, 0.5, 100) ?? 1 });
+const ate = e => ({ meal: str(e?.meal, 40) || 'dinner', q: num(e?.q, 0, 1e5), u: str(e?.u, 40), g: num(e?.g, 0, 1e6) ?? 0, name: str(e?.name, 160), ...(str(e?.f, 60) ? { f: str(e.f, 60) } : { ...(str(e?.r, 60) ? { r: str(e.r, 60) } : {}), n: cleanN(e?.n) || {}, ...(e?.r && arr(e?.mix?.items).length ? { mix: cleanMix(e.mix) } : {}) }) });
 const real = e => e.f || e.r || e.name || Object.keys(e.n || {}).length > 0;
 const setOf = s => { const o = { id: str(s?.id, 60) || uid('s'), k: ['work', 'warm', 'drop', 'fail'].includes(s?.k) ? s.k : 'work', done: true }; for (const [k, max] of [['w', 2000], ['r', 10000], ['t', 86400], ['d', 1e6], ['rpe', 10]]) { const v = num(s?.[k], 0, max); if (v != null) o[k] = v; } if (o.w == null) o.w = null; return o; };
 const T0 = Date.UTC(1970, 0, 1), T1 = Date.UTC(2200, 0, 1);
@@ -165,7 +168,7 @@ export async function add(p, { only, start, replace } = {}) {
   const photos = async list => { const ids = []; for (const x of list) { try { const v = p.photos[x]; ids.push(await S.addPhoto(v instanceof Blob ? v : S.fromData(v))); } catch (err) { /* skip a broken picture */ } } return ids; };
   // Parts that others need come along even when their own switch is off.
   const usedEx = new Set([...(has('workouts') || has('programs') || has('week') ? p.workouts : []), ...(has('sessions') ? p.sessions : [])].flatMap(w => w.items.map(i => i.ex))), usedRc = new Set([...(has('plan') ? p.plan?.list || [] : []), ...(has('meals') ? p.meals : [])].map(e => e.r).filter(Boolean));
-  const wantRc = p.recipes.filter(r => has('recipes') || usedRc.has(r.old)), usedFd = new Set([...wantRc.flatMap(r => r.items.map(i => i.f)), ...(has('plan') ? p.plan?.list || [] : []).map(e => e.f), ...(has('meals') ? p.meals : []).map(e => e.f), ...(has('shopping') ? p.shopping : []).map(x => x.f)].filter(Boolean)); for (const f of p.foods) if (usedFd.has(f.old) && f.kind) usedFd.add(f.kind);
+  const wantRc = p.recipes.filter(r => has('recipes') || usedRc.has(r.old)), usedFd = new Set([...wantRc.flatMap(r => r.items.map(i => i.f)), ...[...(has('plan') ? p.plan?.list || [] : []), ...(has('meals') ? p.meals : [])].flatMap(inEntry), ...(has('shopping') ? p.shopping : []).map(x => x.f)].filter(Boolean)); for (const f of p.foods) if (usedFd.has(f.old) && f.kind) usedFd.add(f.kind);
   for (const e of p.exercises) {
     const have = known(e); if (have) { ex[e.old] = have.id; continue; } if (!has('exercises') && !usedEx.has(e.old)) continue;
     const { old, ...rest } = e; ex[old] = put('exercises', { ...rest, id: idFor('exercises', rest, 'e'), photos: await photos(e.photos), custom: true }).id; out.exercise = ex[old];
@@ -194,7 +197,7 @@ export async function add(p, { only, start, replace } = {}) {
   for (const r of wantRc) { const have = knownRecipe(r), { old, ...rest } = r; out.recipe = rc[old] = have ? have.id : put('recipes', { ...rest, id: idFor('recipes', rest, 'r'), photos: await photos(r.photos), custom: true, items: r.items.map(i => { if (!i.f) return { id: uid('i'), ...i }; const f = S.foodById(fd[i.f] || i.f), { name, ...x } = i; return f && F.units(f).some(u => u[0] === i.u) ? { ...x, id: uid('i'), f: f.id } : { id: uid('i'), text: [F.amount(i.q, i.u), name || 'unknown food'].join(' ') }; }) }).id; }
   if (has('programs')) for (const g of p.programs) { const have = knownProgram(g); out.program = have ? have.id : put('programs', { ...g, id: idFor('programs', g, 'p'), pattern: g.pattern.map(w => w.map(d => ({ ...d, w: wk[d.w] || d.w })).filter(d => S.workout(d.w))) }).id; }
   // Something eaten or planned. A food nobody here knows keeps its name, a recipe its values.
-  const link = e => { const { section, d, ...x } = e, r = rc[x.r] || x.r; if (x.f) { const f = S.foodById(fd[x.f] || x.f); if (f) return { ...x, f: f.id, name: undefined }; const { f: _, ...y } = x; return { ...y, n: {} }; } return S.recipe(r) ? { ...x, r } : (({ r: _, ...y }) => y)(x); };
+  const link = e => { const { section, d, ...x } = e, r = rc[x.r] || x.r; if (x.f) { const f = S.foodById(fd[x.f] || x.f); if (f) return { ...x, f: f.id, name: undefined }; const { f: _, ...y } = x; return { ...y, n: {} }; } if (!S.recipe(r)) return (({ r: _, mix: __, ...y }) => y)(x); if (!x.mix) return { ...x, r }; const items = x.mix.items.map(([f, q, u]) => [S.foodById(fd[f] || f)?.id, q, u]), { mix, ...y } = x; return { ...y, r, ...(items.every(i => i[0]) ? { mix: { ...mix, items } } : {}) }; };
   if (has('plan') && p.plan?.list.length) {
     const from = start || p.plan.from || ymd(), dates = Array.from({ length: p.plan.days }, (_, i) => plus(from, i)), seen = [...new Set(p.plan.list.map(e => e.meal))], main = S.settings().meals.filter(m => m.id !== 'snacks'), theirs = seen.filter(m => m !== 'snacks');
     // Their sections go into yours: the same one if you have it, otherwise by position in the day.

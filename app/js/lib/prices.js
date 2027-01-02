@@ -34,12 +34,13 @@ export const rate = id => S.keep('rate:' + id, ['kv', 'foods'], () => {
 });
 export const cost = (id, g) => { if (F.isWater({ f: id })) return 0; const r = rate(id); return r ? r.v * g : null; };
 // A recipe: { v: all of it, per: one portion, miss: ids without a price }
-export const recipeCost = r => S.keep('rcost:' + r.id, ['kv', 'foods', 'recipes'], () => { let v = 0; const miss = []; for (const i of r.items || []) { if (!i.f || !S.foodById(i.f)) continue; const c = cost(i.f, F.itemG(i)); if (c == null) miss.push(i.f); else v += c; } return { v, per: v / (r.serves || 1), miss }; });
+const costOf = r => { let v = 0; const miss = []; for (const i of r.items || []) { if (!i.f || !S.foodById(i.f)) continue; const c = cost(i.f, F.itemG(i)); if (c == null) miss.push(i.f); else v += c; } return { v, per: v / (r.serves || 1), miss }; };
+export const recipeCost = r => S.keep('rcost:' + r.id, ['kv', 'foods', 'recipes'], () => costOf(r));
 // Something logged: { v, miss }. Quick entries have no price.
 export function entryCost(e) {
   if (e.f) { const v = cost(e.f, e.g); return { v: v || 0, miss: v == null ? [e.f] : [] }; }
   const r = e.r && S.recipe(e.r); if (!r) return { v: 0, miss: [null] };
-  const c = recipeCost(r), g = F.recipeInfo(r).g; return { v: g ? (c.v * e.g) / g : 0, miss: c.miss };
+  const c = e.mix ? costOf(F.dishOf(e)) : recipeCost(r), g = F.dishInfo(e).g; return { v: g ? (c.v * e.g) / g : 0, miss: c.miss };
 }
 export const total = list => { let v = 0; const miss = new Set(); for (const e of list) { const c = entryCost(e); v += c.v; c.miss.forEach(x => miss.add(x)); } return { v, miss: [...miss] }; };
 export const dayCost = date => S.keep('dcost:' + date, ['kv', 'foods', 'recipes', 'meals'], () => total(S.mealsOn(date).filter(e => !e.plan)));
@@ -48,7 +49,7 @@ export const proteinCost = f => { const r = rate(f.id), p = F.nutOf(f, f.u === '
 // The foods worth a price: what you ate lately, what your recipes need, what is on the list. As you buy them, the most used first.
 export function wanted(days = 90) {
   const n = new Map(), since = Date.now() - days * 864e5, put = (id, k) => { if (!S.foodById(id) || F.isWater({ f: id })) return; const b = F.toBuy(id, 100)[0]; n.set(b, (n.get(b) || 0) + k); }, dish = (r, k) => (r?.items || []).forEach(i => i.f && put(i.f, k));
-  for (const e of S.allMeals().values()) if (!e.plan && (e.at || 0) > since) { if (e.f) put(e.f, 1); else if (e.r) dish(S.recipe(e.r), 1); }
+  for (const e of S.allMeals().values()) if (!e.plan && (e.at || 0) > since) { if (e.f) put(e.f, 1); else if (e.r) dish(F.dishOf(e), 1); }
   for (const r of S.recipes().values()) if (S.isMine(r) || r.star) dish(r, 0.5); for (const x of S.shopping()) if (x.f) put(x.f, 0.5);
   return [...n].sort((a, b) => b[1] - a[1]).map(x => S.foodById(x[0]));
 }

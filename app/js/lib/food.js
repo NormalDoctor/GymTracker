@@ -74,7 +74,27 @@ export function recipeTotals(r) {
 }
 export const recipeInfo = r => S.fromFoods('recipe:' + r.id, () => recipeTotals(r));
 // A recipe seen as a food, so it can be logged and shown the same way: by the portion, or by weight once it's cooked.
-export const recipeFood = r => { const t = recipeInfo(r); return { id: r.id, name: r.name, pl: r.pl, u: 'g', n: scale(t.n, t.g ? 100 / t.g : 0), por: [['portion', t.perG || 1]], recipe: true, cat: 'dish' }; };
+export const recipeFood = (r, mix) => { const t = mix ? recipeTotals(dish(r, mix)) : recipeInfo(r); return { id: r.id, name: r.name, pl: r.pl, u: 'g', n: scale(t.n, t.g ? 100 / t.g : 0), por: [['portion', t.perG || 1]], recipe: true, cat: 'dish' }; };
+
+// ---------- A batch with other amounts ----------
+// You may cook a recipe with more meat or less rice this time. What went into that batch stays with what you log from it: mix = { items: [[food, how much,
+// unit]], serves }, for the whole batch. The recipe itself doesn't change. Ingredients without values, such as "salt to taste", come from the recipe.
+export function dish(r, mix) {
+  if (!r || !mix) return r;
+  const d = { ...r, serves: mix.serves || r.serves || 1, cooked: null, items: [...mix.items.map(([f, q, u]) => ({ f, q, u })), ...(r.items || []).filter(i => !i.f)] };
+  if (r.cooked) { const a = recipeTotals({ ...r, cooked: null }).raw; if (a) d.cooked = r.cooked * recipeTotals(d).raw / a; }              // More in the pot weighs more when cooked
+  return d;
+}
+export const dishOf = e => dish(S.recipe(e.r), e.mix);
+export const dishInfo = e => (e.mix ? recipeTotals(dishOf(e)) : recipeInfo(S.recipe(e.r)));
+// What is different from the recipe: [food, [how much, unit] in the recipe, the same now], with null where it isn't in there
+export function changes(r, mix) {
+  const left = (r.items || []).filter(i => i.f), out = [];
+  for (const [f, q, u] of mix.items) { const k = left.findIndex(i => i.f === f), was = k < 0 ? null : left.splice(k, 1)[0]; if (!was || was.q !== q || was.u !== u) out.push([f, was && [was.q, was.u], [q, u]]); }
+  return [...out, ...left.map(i => [i.f, [i.q, i.u], null])];
+}
+// Nothing, if it is just what the recipe says
+export const mixOf = (r, items, serves) => { const mix = { items, serves }; return serves !== (r.serves || 1) || changes(r, mix).length ? mix : null; };
 
 export const entryFood = e => (e.f ? S.foodById(e.f) : null);
 export const entryName = e => (e.f ? label(entryFood(e)) || e.name || 'Deleted food' : e.name || 'Quick entry');
@@ -93,17 +113,17 @@ export const { lastUse } = S;
 export function often(mealId, max = 8) {                                            // Weighted towards this meal and the last weeks
   return S.fromMeals('often:' + mealId, () => { const now = Date.now(), n = new Map(); for (const [date, list] of S.loggedDays()) { const age = (now - fromYmd(date)) / 864e5; if (age > 90) continue; for (const e of list.values()) { const id = e.f ? 'f:' + e.f : e.r ? 'r:' + e.r : null; if (id && !e.plan) n.set(id, (n.get(id) || 0) + (mealId && e.meal === mealId ? 4 : 1) * (age < 14 ? 2 : 1)); } } return [...n].sort((a, b) => b[1] - a[1]).map(x => x[0]); }).slice(0, max);
 }
-export const startAmount = f => { const l = lastUse().get(f.id); if (l && units(f).some(x => x[0] === l.u)) return { q: l.q, u: l.u, last: true }; if (f.recipe) return { q: 1, u: 'portion' }; const p = f.por?.[0]; return f.u === 'pc' ? { q: 1, u: base(f) } : p ? { q: 1, u: p[0] } : { q: 100, u: f.u || 'g' }; };
+export const startAmount = f => { const l = lastUse().get(f.id); if (l && units(f).some(x => x[0] === l.u)) return { q: l.q, u: l.u, last: true, ...(f.recipe && l.mix && { mix: l.mix, from: l.date }) }; if (f.recipe) return { q: 1, u: 'portion' }; const p = f.por?.[0]; return f.u === 'pc' ? { q: 1, u: base(f) } : p ? { q: 1, u: p[0] } : { q: 100, u: f.u || 'g' }; };
 
 // ---------- Making log entries ----------
 let tick = 0;
-export function entry({ date, meal, f, r, q, u, plan }) {
-  const food = f ? S.foodById(f) : recipeFood(S.recipe(r)), g = toG(food, q, u), e = { id: uid('m'), date, meal, at: Date.now() + (tick = (tick + 1) % 1000) / 1000, q, u, g };
-  if (f) e.f = f; else { e.r = r; e.name = food.name; e.n = nutOf(food, g); }
+export function entry({ date, meal, f, r, q, u, plan, mix }) {
+  const food = f ? S.foodById(f) : recipeFood(S.recipe(r), mix), g = toG(food, q, u), e = { id: uid('m'), date, meal, at: Date.now() + (tick = (tick + 1) % 1000) / 1000, q, u, g };
+  if (f) e.f = f; else { e.r = r; e.name = food.name; e.n = nutOf(food, g); if (mix) e.mix = mix; }
   if (plan || isFuture(date)) e.plan = true;
   return e;
 }
-export const resize = (e, q, u) => { const { n, ...x } = e; if (e.f) return { ...x, q, u, g: toG(S.foodById(e.f), q, u) }; const r = S.recipe(e.r), food = r && recipeFood(r), was = e.g || 1, g = food ? toG(food, q, u) : u === e.u ? (e.g * q) / (e.q || 1) : q; return { ...x, q, u, g, n: food ? nutOf(food, g) : scale(e.n, g / was) }; };
+export const resize = (e, q, u, mix = e.mix) => { const { n, mix: _, ...x } = e; if (e.f) return { ...x, q, u, g: toG(S.foodById(e.f), q, u) }; const r = S.recipe(e.r), food = r && recipeFood(r, mix), was = e.g || 1, g = food ? toG(food, q, u) : u === e.u ? (e.g * q) / (e.q || 1) : q; return { ...x, q, u, g, ...(mix && { mix }), n: food ? nutOf(food, g) : scale(e.n, g / was) }; };
 export const copyTo = (e, date, meal, plan) => { const { id, updated, created, sample, o, plan: _, ...x } = e; return { ...x, id: uid('m'), date, meal: meal || e.meal, at: Date.now() + (tick = (tick + 1) % 1000) / 1000, ...(plan || isFuture(date) ? { plan: true } : {}) }; };
 
 // ---------- Targets ----------

@@ -11,6 +11,7 @@ import { codeKey, spaced } from '../lib/codes.js';
 import { ago, big, byName, cx, fold, fromYmd, parseNum, plural, trim, uid, ymd } from '../lib/util.js';
 import { add, numField } from './food.js';
 import { Barcodes, addCode, scanFood } from './scan.js';
+import { TableButton, useTable } from './table.js';
 import { PriceOfFood } from './prices.js';
 import { SHOPS } from '../data/brands.js';
 import { shopsText } from './shops.js';
@@ -36,8 +37,8 @@ export function FoodBrowser({ browse, recipes, meal, onTap, onQuick, onCreate, a
   const hits = q ? F.search(here, q, use) : null, list = by ? sorted(hits || here, by) : hits ? hits : f.cat === 'all' && !browse ? here.filter(o => o.top && !freq.includes(o)) : [...here].sort((a, b) => (browse ? 0 : (use.has(b.id) ? 1 : 0) - (use.has(a.id) ? 1 : 0)) || (b.star ? 1 : 0) - (a.star ? 1 : 0) || byName(a, b)), exact = q && pool.some(o => [o.name, o.pl, F.label(o)].some(n => n?.toLowerCase() === q.toLowerCase())), pl = S.settings().showPl;
   const names = f.cat === 'brands' && !f.brand && !q ? F.brands() : null, [shown, more, again] = useGrow(names ? names.length : list.length, { from: browse && kept.shown, keep: browse && (n => { kept.shown = n; }) }), set = patch => { const n = { ...f, brand: null, ...patch, shown: 40 }; setF(n); again(); if (browse) kept = n; };
   const line = o => {
-    const x = o.serves ? { r: o.id } : { f: o.id }, food = o.serves ? F.recipeFood(o) : o, a = browse || plain ? F.shownAs(food) : F.startAmount(food), n = F.nutOf(food, F.toG(food, a.q, a.u)), count = added.filter(e => (x.f ? e.f === x.f : e.r === x.r)).length;
-    return html`<li key=${o.id}><div class="rowx"><${Row} onClick=${() => onTap(x)} left=${html`<${FoodThumb} f=${o} small />`} title=${o.name} sub=${by && ORDERS[by][2] && o.u !== 'pc' ? html`${o.brand && html`<b class="brand">${o.brand}</b>, `}${ORDERS[by][2](o)}` : o.brand ? html`<${BrandLine} o=${o} />` : (pl && o.pl) || (o.serves ? 'Your recipe' : S.isMine(o) && !o.preset ? 'Your food' : CATS[o.cat]?.[0])}
+    const x = o.serves ? { r: o.id } : { f: o.id }, is = o.serves ? F.recipeFood(o) : o, a = browse || plain ? F.shownAs(is) : F.startAmount(is), food = a.mix ? F.recipeFood(o, a.mix) : is, n = F.nutOf(food, F.toG(food, a.q, a.u)), count = added.filter(e => (x.f ? e.f === x.f : e.r === x.r)).length;
+    return html`<li key=${o.id}><div class="rowx"><${Row} onClick=${() => onTap(x)} left=${html`<${FoodThumb} f=${o} small />`} title=${o.name} sub=${by && ORDERS[by][2] && o.u !== 'pc' ? html`${o.brand && html`<b class="brand">${o.brand}</b>, `}${ORDERS[by][2](o)}` : o.brand ? html`<${BrandLine} o=${o} />` : (a.mix && 'Your batch, with own amounts') || (pl && o.pl) || (o.serves ? 'Your recipe' : S.isMine(o) && !o.preset ? 'Your food' : CATS[o.cat]?.[0])}
       right=${html`${o.star && html`<${Icon} n="star" fill s=${15} />`}<span class="amt"><b>${n?.kcal == null ? '–' : big(n.kcal)}<small> kcal</small></b><span>${F.amount(a.q, a.u)}<${Share} n=${food.n} /></span></span>`} />${onQuick && html`<button type="button" class=${cx('ok', 'plus', count && 'on')} aria-label=${`Add ${F.amount(a.q, a.u)}, ${F.label(o)}`} onClick=${() => onQuick(x)}>${count ? (count > 1 ? html`<b>${count}</b>` : html`<${Icon} n="check" s=${20} />`) : html`<${Icon} n="plus" s=${20} />`}</button>`}</div></li>`;
   };
   const create = html`<${Row} cls="last" onClick=${() => onCreate(q)} left=${html`<span class="fthumb sm"><${Icon} n="plus" /></span>`} title=${`Create “${q}”`} sub=${list.length ? 'If none of these is it. A name is enough.' : 'Nothing found. A name is enough, values can come later.'} />`;
@@ -134,6 +135,7 @@ async function dropFood(f) {
 
 // ---------- Create or edit ----------
 const LABEL = [['kcal', 'Energy', 'kcal'], ['f', 'Fat', 'g'], ['sat', 'of which saturates', 'g'], ['c', 'Carbs', 'g'], ['sug', 'of which sugars', 'g'], ['fib', 'Fibre', 'g'], ['p', 'Protein', 'g'], ['salt', 'Salt', 'g']];
+const SHORT = { kcal: 'Energy', p: 'Protein', c: 'Carbs', f: 'Fat', sug: 'Sugars', sat: 'Saturates', fib: 'Fibre', salt: 'Salt' };
 const EXTRA = ['mono', 'poly', 'ala', 'epa', 'chol', 'alc', ...VITS, ...MINS];
 const PERS = [['g', 'Per 100 g'], ['ml', 'Per 100 ml'], ['pc', 'Per portion']];
 const str = v => (v == null ? '' : trim(v, v < 1 ? 3 : 2));
@@ -143,10 +145,19 @@ function EnergyHint({ v, use }) {
   const n = readN(v), sum = Math.round(F.energyOf(n)); if (!sum) return null;
   return n.kcal == null ? html`<p class="small soft gap">The macros add up to ${big(sum)} kcal. <button type="button" class="link small" onClick=${() => use(String(sum))}>Use that</button></p>` : Math.abs(sum - n.kcal) > Math.max(20, n.kcal * 0.15) ? html`<p class="cue" role="status">The macros add up to ${big(sum)} kcal, not ${big(n.kcal)}. Check the label. Sweeteners and fibre can explain a small gap.</p>` : null;
 }
-// Brands you already have come up while you type. A barcode can suggest one before you type anything.
+// Brands the app knows come up while you type, those with many products first. One you typed in full stays and gets a tick, so you see that it exists.
+// A shop answers to its full name too: Albert Heijn is AH. A barcode can suggest a brand before you type anything.
+const fullName = b => SHOPS.find(s => s.brand === b.name && s.name !== b.name)?.name || '';
+export function brandHits(text, n = 6) {
+  const v = fold(text).trim(); if (!v) return [];
+  const rank = b => { const k = F.brandKey(b.name), full = fold(fullName(b)); return k === v ? 0 : full === v ? 1 : k.startsWith(v) || full.startsWith(v) ? 2 : v.length > 2 && ` ${k} ${full}`.includes(' ' + v) ? 3 : 9; };
+  return F.brands().map(b => [rank(b), b]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || b[1].list.length - a[1].list.length || byName(a[1], b[1])).slice(0, n).map(([r, b]) => ({ name: b.name, n: b.list.length, same: r < 2, full: r === 1 ? fullName(b) : '' }));
+}
 function BrandField({ value, onChange, code, id = 'food-brand' }) {
-  const v = fold(value).trim(), tips = (v ? F.brands().map(b => b.name).filter(b => fold(b).startsWith(v) && fold(b) !== v) : F.guessBrands(code)).slice(0, 4);
-  return html`<label class="f"><span>Brand</span><input type="text" id=${id} value=${value} autocomplete="off" placeholder="Piątnica, Lay's" onInput=${e => onChange(e.target.value)} /></label>${tips.length > 0 && html`<div class="chips tips">${tips.map(b => html`<button type="button" class="chip" key=${b} onClick=${() => onChange(b)}>${b}</button>`)}</div>`}`;
+  const v = value.trim(), tips = v ? brandHits(v) : F.guessBrands(code).map(name => ({ name }));
+  return html`<label class="f"><span>Brand</span><input type="text" id=${id} value=${value} autocomplete="off" placeholder="Piątnica, Lay's" onInput=${e => onChange(e.target.value)} /></label>
+    ${tips.length > 0 && html`<div class="chips tips">${tips.map(b => html`<button type="button" class="chip" key=${b.name} aria-pressed=${b.same ? b.name === v : undefined} onClick=${() => onChange(b.name)}>${b.name === v && html`<${Icon} n="check" s=${18} />`}${b.name}${b.same && html`<small>${b.full && `${b.full}, `}${plural(b.n, 'product')}</small>`}</button>`)}</div>`}
+    ${v.length > 1 && !tips.length && html`<p class="small soft" style="margin-top:6px" role="status">A new brand. No product has it yet.</p>`}`;
 }
 // What kind of food a product is. It fills in what the label leaves out.
 function KindField({ value, name, onChange }) {
@@ -160,7 +171,7 @@ const hintOf = (k, u) => key => (k && u !== 'pc' && k.n?.[key] != null ? str(k.n
 export function FoodEdit({ id, name = '', brand = '', kind = null, cat, u }) {
   S.useData();
   const old = id && S.foodById(id), start = () => { try { const x = JSON.parse(sessionStorage.getItem('gymtracker-food')); if (x?.id === (id || null) && (id || (x.d.kind === kind && x.d.brand === (brand || '')))) return x.d; } catch (e) { /* off */ } return old ? { name: old.name, brand: old.brand || '', kind: old.kind || null, cat: old.cat || 'other', u: old.u || 'g', weight: '', v: Object.fromEntries(Object.entries(old.raw || old.n || {}).map(([k, x]) => [k, str(x)])), por: (old.por || []).map(p => ({ id: uid('u'), n: p[0], g: str(p[1]) })), photos: old.photos || [], notes: old.notes || '', codes: old.codes || [] } : { name, brand: brand || '', kind, cat: cat || 'other', u: u || 'g', weight: '', v: {}, por: [], photos: [], notes: '', codes: [] }; };
-  const [d, set] = useState(start), [open, setOpen] = useState(() => !!old && EXTRA.some(k => (old.raw || old.n)?.[k] != null)), [busy, setBusy] = useState(false), first = useRef(JSON.stringify(d)), now = useRef(d), done = useRef(false), added = useRef([]), up = p => set(x => ({ ...x, ...p })), val = k => t => set(x => ({ ...x, v: { ...x.v, [k]: t } })), k = d.kind && S.foodById(d.kind), hint = hintOf(k, d.u);
+  const [d, set] = useState(start), [open, setOpen] = useState(() => !!old && EXTRA.some(k => (old.raw || old.n)?.[k] != null)), [busy, setBusy] = useState(false), first = useRef(JSON.stringify(d)), now = useRef(d), done = useRef(false), added = useRef([]), up = p => set(x => ({ ...x, ...p })), table = useTable(() => now.current, up), val = k => t => { table.touch(k); set(x => ({ ...x, v: { ...x.v, [k]: t } })); }, k = d.kind && S.foodById(d.kind), hint = hintOf(k, d.u);
   now.current = d;
   useEffect(() => { try { if (JSON.stringify(d) !== first.current) sessionStorage.setItem('gymtracker-food', JSON.stringify({ id: id || null, d })); } catch (e) { /* off */ } }, [d]);
   useEffect(() => { const off = nav.setGuard(() => !done.current && JSON.stringify(now.current) !== first.current); return () => { off(); try { sessionStorage.removeItem('gymtracker-food'); } catch (e) { /* off */ } if (!done.current) added.current.forEach(S.removePhoto); }; }, []);
@@ -184,8 +195,9 @@ export function FoodEdit({ id, name = '', brand = '', kind = null, cat, u }) {
       <div class="f"><span>${d.codes.length > 1 ? 'Barcodes' : 'Barcode'}</span>${d.codes.length > 0 && html`<ul class="codes">${d.codes.map(c => html`<li key=${c}><span class="num">${spaced(c)}</span><${IconBtn} n="close" label=${`Remove barcode ${c}`} onClick=${() => up({ codes: d.codes.filter(x => x !== c) })} /></li>`)}</ul>`}<${Btn} kind="mat" cls="sm" icon="scan" onClick=${scan}>${d.codes.length ? 'Add another' : 'Add a barcode'}<//></div>
       <fieldset class="f"><legend>Category</legend><div class="chips" style="margin-top:0" role="radiogroup" aria-label="Category">${Object.entries(CATS).map(([k, c]) => html`<button type="button" class="chip" role="radio" key=${k} aria-checked=${d.cat === k} onClick=${() => up({ cat: k })}>${c[0]}</button>`)}</div></fieldset>
       <div class="f"><span>Values from the label</span><${Seg} label="Values are" value=${d.u} onChange=${u => up({ u })} options=${PERS} />${k && d.u !== 'pc' && html`<small>Grey numbers are the usual values for ${k.name}. They count until you type your own.</small>`}</div>
+      <${TableButton} t=${table} />
       ${d.u === 'pc' && html`<div class="nfs" style="margin-top:12px;grid-template-columns:1fr">${numField('Weight of a portion, if you know it', d.weight, t => up({ weight: t }), 'g', 'food-weight')}</div>`}
-      <div class="nfs label" style="margin-top:12px">${LABEL.map(([k, t, unit]) => numField(t, d.v[k] ?? '', val(k), unit, `v-${k}`, hint(k)))}</div><${EnergyHint} v=${d.v} use=${val('kcal')} />
+      <div class="nfs label" style="margin-top:12px">${LABEL.map(([k, t, unit]) => numField(t, d.v[k] ?? '', val(k), unit, `v-${k}`, hint(k), table.marks[k]))}</div><${EnergyHint} v=${d.v} use=${val('kcal')} />
       <button type="button" class="toggle" style="margin-top:14px" aria-expanded=${open} onClick=${() => setOpen(!open)}><span class="grow"><span class="t">Vitamins, minerals and more</span><span class="s">Only what you know. ${k ? 'The rest is estimated.' : 'Empty fields count as unknown, not as zero.'}</span></span><${Icon} n=${open ? 'up' : 'down'} s=${20} /></button>
       ${open && html`<div class="nfs label">${EXTRA.map(k => numField(NUTRIENTS[k].name, d.v[k] ?? '', val(k), NUTRIENTS[k].unit, `v-${k}`, hint(k)))}</div>`}
       ${d.u !== 'pc' && html`<div class="f"><span>Portions</span><p class="small soft" style="margin:-2px 0 4px">So you can log “2 slices” or “1 tub” instead of grams.</p>${d.por.map((p, i) => html`<div class="flex" key=${p.id} style="gap:8px;margin-top:8px"><input type="text" id=${`por-n-${i}`} aria-label="Portion name" placeholder="slice, kromka" value=${p.n} onInput=${e => up({ por: d.por.map(x => (x.id === p.id ? { ...x, n: e.target.value } : x)) })} /><span class="box" style="flex:0 0 118px"><input type="text" id=${`por-g-${i}`} inputmode="decimal" aria-label="Weight" value=${p.g} onInput=${e => up({ por: d.por.map(x => (x.id === p.id ? { ...x, g: e.target.value.replace(/[^\d.,]/g, '') } : x)) })} /><small>${d.u}</small></span><${IconBtn} n="close" label="Remove portion" onClick=${() => up({ por: d.por.filter(x => x.id !== p.id) })} /></div>`)}<div style="margin-top:10px"><${Btn} kind="mat" cls="sm" icon="plus" onClick=${() => up({ por: [...d.por, { id: uid('u'), n: '', g: '' }] })}>Add a portion<//></div></div>`}
@@ -197,7 +209,7 @@ export function FoodEdit({ id, name = '', brand = '', kind = null, cat, u }) {
 // The short form, for adding something new in the middle of logging a meal or right after scanning it.
 export function NewFood({ name = '', brand = '', code, onDone }) {
   S.useData();
-  const [d, set] = useState({ name, brand: brand || '', kind: null, pack: '', u: 'g', v: {} }), [more, setMore] = useState(!!code || !!brand), up = p => set(x => ({ ...x, ...p })), val = k => t => set(x => ({ ...x, v: { ...x.v, [k]: t } })), n = readN(d.v), k = d.kind && S.foodById(d.kind), hint = hintOf(k, d.u); nav.useAsk(d);
+  const [d, set] = useState({ name, brand: brand || '', kind: null, pack: '', u: 'g', v: {} }), [more, setMore] = useState(!!code || !!brand), now = useRef(d), up = p => set(x => ({ ...x, ...p })), table = useTable(() => now.current, up), val = k => t => { table.touch(k); set(x => ({ ...x, v: { ...x.v, [k]: t } })); }, n = readN(d.v), k = d.kind && S.foodById(d.kind), hint = hintOf(k, d.u); now.current = d; nav.useAsk(d);
   const save = () => {
     const v = { ...n }, w = parseNum(d.pack), pc = d.u === 'pc'; if (v.kcal == null && F.energyOf(v) > 0) v.kcal = Math.round(F.energyOf(v));
     const p = packName(k), por = pc && !w ? [['portion', 1]] : [...(w ? [[pc ? 'portion' : p, w]] : []), ...(k?.por || []).filter(x => !w || x[0] !== p)];
@@ -208,8 +220,8 @@ export function NewFood({ name = '', brand = '', code, onDone }) {
     ${code && html`<p class="soft num" style="margin:-4px 0 12px">${spaced(code)}</p>`}
     <label class="f" style="margin-top:0"><span>Name</span><input type="text" id="new-food" value=${d.name} autocomplete="off" placeholder=${code ? 'Skyr malinowy' : ''} onInput=${e => up({ name: e.target.value })} /></label>
     ${more ? html`<${BrandField} id="new-brand" value=${d.brand} code=${code} onChange=${v => up({ brand: v })} /><${KindField} value=${d.kind} name=${d.name} onChange=${v => up({ kind: v, u: v && !Object.values(d.v).some(Boolean) ? S.foodById(v)?.u || 'g' : d.u })} />` : html`<button type="button" class="link small" style="margin-top:10px" onClick=${() => setMore(true)}>It's a brand product</button>`}
-    <div style="margin-top:16px"><${Seg} label="Values are" value=${d.u} onChange=${u => up({ u })} options=${PERS} /></div>
-    <div class="nfs" style="margin-top:12px">${numField('Energy', d.v.kcal ?? '', val('kcal'), 'kcal', 'nf-kcal', hint('kcal'))}${numField('Protein', d.v.p ?? '', val('p'), 'g', 'nf-p', hint('p'))}${numField('Carbs', d.v.c ?? '', val('c'), 'g', 'nf-c', hint('c'))}${numField('Fat', d.v.f ?? '', val('f'), 'g', 'nf-f', hint('f'))}${more && numField(d.u === 'pc' ? 'Weight of a portion' : 'Size of the pack', d.pack, t => up({ pack: t }), d.u === 'ml' ? 'ml' : 'g', 'nf-pack')}</div>
+    <div style="margin-top:16px"><${Seg} label="Values are" value=${d.u} onChange=${u => up({ u })} options=${PERS} /></div><${TableButton} t=${table} />
+    <div class="nfs" style="margin-top:12px">${(table.read ? ['kcal', 'p', 'c', 'f', 'sug', 'sat', 'fib', 'salt'] : ['kcal', 'p', 'c', 'f']).map(k => numField(SHORT[k], d.v[k] ?? '', val(k), k === 'kcal' ? 'kcal' : 'g', `nf-${k}`, hint(k), table.marks[k]))}${more && numField(d.u === 'pc' ? 'Weight of a portion' : 'Size of the pack', d.pack, t => up({ pack: t }), d.u === 'ml' ? 'ml' : 'g', 'nf-pack')}</div>
     <${EnergyHint} v=${d.v} use=${val('kcal')} /><p class="small soft gap">${k ? `Grey numbers are the usual values for ${k.name}. They count until you type your own.` : "A name is enough for now. You can add the rest of the label, vitamins, portions and photos on the food's page."}</p><//>`;
 }
 export { add };

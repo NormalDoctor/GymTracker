@@ -6,7 +6,7 @@ import * as nav from '../nav.js';
 import { Btn, Chip, Handle, Icon, IconBtn, Photo, PlateBtn, Row, SearchBox, Sec, Sheet, Stepper, Top, moved, openMenu, useGrow, useSort } from '../ui.js';
 import { AmountPick, EnergyBar, Facts4, FoodThumb, Share } from '../food-ui.js';
 import { TAGS } from '../data/recipes.js';
-import { big, byName, clone, cx, parseNum, plural, trim, uid, ymd } from '../lib/util.js';
+import { big, byName, clone, cx, fmtShort, fromYmd, parseNum, plural, trim, uid, ymd } from '../lib/util.js';
 import { FoodBrowser, NutritionTable } from './foods.js';
 import { ReadyMade } from './train.js';
 import { PriceOfRecipe } from './prices.js';
@@ -97,5 +97,46 @@ export function Ingredient({ onAdd }) {
   S.useData();
   const [n, set] = useState(0), put = i => { onAdd(i); set(x => x + 1); }, open = x => nav.sheet('amount', { f: x.f, pick: (q, u) => { put({ f: x.f, q, u }); nav.toast(`${F.label(S.foodById(x.f))} added.`); } });
   return html`<${Sheet} title="Add ingredients" tall foot=${html`<div class="btns"><${Btn} kind="mat" onClick=${() => nav.sheet('text', { title: 'Ingredient without values', placeholder: 'Salt to taste', onSave: v => v && put({ text: v }) })}>Just text<//><${Btn} onClick=${() => nav.back()}>${n ? `Done, ${n} added` : 'Done'}<//></div>`}><div style="margin:0 -16px"><${FoodBrowser} onTap=${open} onCreate=${name => nav.sheet('new-food', { name, onDone: id => open({ f: id }) })} /></div><//>`;
+}
+
+// ---------- A batch with other amounts ----------
+// Under the amount, when you log or plan a recipe: the way to change what went into the pot this time, and what is different once you did. "from" is the
+// day it was cooked, when it is the batch you logged last time.
+const name = f => F.label(S.foodById(f)) || 'Deleted food';
+export function Batch({ r, mix, from, onChange }) {
+  if (!r?.items?.some(i => i.f)) return null;
+  const open = () => nav.sheet('batch', { r: r.id, mix, onDone: onChange });
+  if (!mix) return html`<div style="margin-top:12px"><${Btn} kind="mat" cls="sm" icon="edit" onClick=${open}>Change the amounts<//></div>`;
+  const l = F.changes(r, mix), few = l.length > 5 ? l.slice(0, 4) : l, serves = r.serves || 1;
+  return html`<div class="batch"><b>${!from ? 'Your own amounts' : from === ymd() ? 'Your batch from today' : `Your batch from ${fmtShort(fromYmd(from))}`}</b>
+    <ul>${few.map(([f, was, now]) => html`<li key=${f}><span>${name(f)}</span><b>${now ? F.amount(...now) : 'left out'}</b><small>${!was ? 'added' : now ? `not ${F.amount(...was)}` : ''}</small></li>`)}${mix.serves !== serves && html`<li><span>Portions</span><b>${trim(mix.serves)}</b><small>not ${trim(serves)}</small></li>`}</ul>${l.length > few.length && html`<p class="small soft">and ${l.length - few.length} more</p>`}
+    <div class="btns"><${Btn} kind="line" cls="sm" onClick=${open}>Change<//><${Btn} kind="line" cls="sm" onClick=${() => onChange(null)}>As in the recipe<//></div></div>`;
+}
+// The ingredients of the whole batch, each with its amount. What they make of one portion stands on top and follows along.
+// A field shows two decimals. As long as nobody touches it, the recipe's own number counts, such as a third of a cup.
+const exact = i => (!i ? 0 : i.was && i.u === i.was[1] && i.q === trim(i.was[0]) ? i.was[0] : parseNum(i.q) || 0);
+export function BatchSheet({ r: id, mix, onDone }) {
+  S.useData();
+  const r = S.recipe(id), serves = r?.serves || 1, [d, set] = useState(() => {
+    const more = mix ? [...mix.items] : [], rows = (r?.items || []).filter(i => i.f).map(i => { const k = more.findIndex(x => x[0] === i.f), [, q, u] = !mix ? [0, i.q, i.u] : k < 0 ? [0, 0, i.u] : more.splice(k, 1)[0]; return { key: i.id, f: i.f, q: trim(q), u, was: [i.q, i.u] }; });
+    return { serves: mix?.serves || serves, rows: [...rows, ...more.map(([f, q, u]) => ({ key: uid('i'), f, q: trim(q), u }))] };
+  });
+  nav.useAsk([d.serves, d.rows.map(i => [i.f, exact(i), i.u])]); if (!r) return null;
+  const items = d.rows.map(i => [i.f, exact(i), i.u]).filter(i => i[1] > 0), now = F.mixOf(r, items, d.serves), t = F.recipeTotals(F.dish(r, now)), was = F.recipeInfo(r).per, row = (key, p) => set(x => ({ ...x, rows: x.rows.flatMap(i => (i.key !== key ? [i] : p ? [{ ...i, ...p }] : [])) }));
+  const diff = ['kcal', 'p'].map((k, i) => { const v = Math.round((t.per[k] || 0) - (was[k] || 0)); return v ? `${big(Math.abs(v))} ${i ? 'g protein' : 'kcal'} ${v > 0 ? 'more' : 'less'}` : null; }).filter(Boolean);
+  const add = () => nav.sheet('pick-food', { title: 'Add to this batch', onPick: f => nav.sheet('amount', { f, pick: (q, u) => set(x => ({ ...x, rows: [...x.rows, { key: uid('i'), f, q: trim(q), u }] })) }) });
+  // The recipe with these amounts. What has no values, and the notes, stay where they are.
+  const like = () => { const left = [...d.rows], of = i => { const k = left.findIndex(x => x.key === i.id); return k < 0 ? null : left.splice(k, 1)[0]; }, kept = (r.items || []).flatMap(i => { if (!i.f) return [i]; const x = of(i), q = exact(x); return q > 0 ? [{ ...i, q, u: x.u }] : []; }); return { serves: d.serves, items: [...kept, ...left.filter(x => exact(x) > 0).map(x => ({ id: uid('i'), f: x.f, q: exact(x), u: x.u, note: '' }))], ...(r.cooked ? { cooked: Math.round(F.dish(r, now).cooked) || null } : {}) }; };
+  const into = () => { const old = S.raw('recipes', id); S.save('recipes', { ...own({ ...r, preset: false }), id, ...like() }); nav.back(() => { onDone(null); nav.toast('The recipe has these amounts now.', ['Undo', () => { if (old) S.save('recipes', old); else S.restore('recipes', id); onDone(now); }]); }); };
+  const copy = () => { const c = S.save('recipes', { ...clone(own({ ...r, preset: false })), id: uid('r'), created: undefined, star: undefined, photos: [], custom: true, name: `${r.name} (own amounts)`, ...like(), items: like().items.map(i => ({ ...i, id: uid('i') })) }); nav.toast(`“${c.name}” added to your recipes.`); };
+  return html`<${Sheet} title="Your batch" tall foot=${html`<${Btn} cls="full" disabled=${!items.length} onClick=${() => nav.back(() => onDone(now))}>Done<//>`}>
+    <div class="stick"><${Facts4} n=${t.per} /><p class="small soft" role="status">${!now ? 'One portion, as in the recipe.' : `One portion${diff.length ? `: ${diff.join(', ')} than in the recipe` : ''}.`}</p></div>
+    <div class="f side" style="margin:14px 0 2px"><span>Portions it makes</span><${Stepper} label="Portions" value=${d.serves} min=${1} max=${50} step=${1} decimal onChange=${v => set(x => ({ ...x, serves: v }))} /></div>
+    <p class="small soft">The amounts are for the whole batch.</p>
+    <ul>${d.rows.map(i => { const q = exact(i), n = name(i.f), same = i.was && q === i.was[0] && i.u === i.was[1]; return html`<li key=${i.key} class=${cx('pricel mixr', !q && 'gone')}><span class="grow"><b>${n}</b><span class="small soft">${!q ? 'Left out' : !i.was ? 'Added' : same ? '' : `Recipe: ${F.amount(...i.was)}`}</span></span>
+      <span class="box"><input type="text" inputmode="decimal" autocomplete="off" aria-label=${`${n}, ${F.unitName(i.u, 2)}`} value=${i.q} onFocus=${e => e.target.select()} onInput=${e => row(i.key, { q: e.target.value.replace(/[^\d.,]/g, '') })} /><small>${F.unitName(i.u, q > 1 ? 2 : q)}</small></span>
+      ${same ? html`<${IconBtn} n="close" label=${`Leave out ${n}`} onClick=${() => row(i.key, { q: '0' })} />` : i.was ? html`<${IconBtn} n="undo" label=${`${n} as in the recipe`} onClick=${() => row(i.key, { q: trim(i.was[0]), u: i.was[1] })} />` : html`<${IconBtn} n="trash" label=${`Remove ${n}`} onClick=${() => row(i.key, null)} />`}</li>`; })}</ul>
+    <div class="gap"><${Btn} kind="mat" cls="sm" icon="plus" onClick=${add}>Add an ingredient<//></div>
+    ${now && html`<div class="gap2"><p class="small soft">This is only for what you log or plan now. The recipe stays as it is, unless you want it otherwise:</p><div class="btns wrap" style="margin-top:10px"><${Btn} kind="line" cls="sm" onClick=${into}>Save into the recipe<//><${Btn} kind="line" cls="sm" onClick=${copy}>Save as a new recipe<//></div></div>`}<//>`;
 }
 export { AmountPick };
