@@ -45,12 +45,13 @@ function solve(pts, ws, soft) {
   const n = soft.length, M = soft.map((r, i) => [...soft.map((_, j) => (i === j ? r : 0)), 0]); pts.forEach((p, q) => { for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) M[i][j] += ws[q] * p.t[i] * p.t[j]; M[i][n] += ws[q] * p.t[i] * p.v; } });
   for (let i = 0; i < n; i++) { const d = M[i][i] || 1e-9; for (let r = 0; r < n; r++) if (r !== i) { const f = M[r][i] / d; for (let c = i; c <= n; c++) M[r][c] -= f * M[i][c]; } } return M.map((r, i) => r[n] / (r[i] || 1e-9));
 }
-// A number may fall apart at its comma: "6," and "8 g". Side by side they are one again.
+// A number may fall apart at its comma: "6," and "8 g". Side by side they are one again. Without a trace of the comma, "2" and "5" are put together only
+// if it can't be a number and its unit, because a "g" on its own often looks like a 9 or a 0.
 function mend(ps) {
   const edge = (p, d) => p.x + d * p.w / 2, letters = o => o.at || [...o.t].map((_, k) => (k + 0.5) / o.t.length), out = [...ps];
   for (let i = 0; i < out.length; i++) {
-    const a = out[i]; if (!/\d\s?[.,]?$/.test(a.t) || a.t.length > 12) continue; const open = /[.,]$/.test(a.t.trim());
-    const k = out.findIndex(b => b !== a && (open ? /^\d{1,2}(?!\d)/ : /^[.,]\s?\d/).test(b.t) && near(a.y, b.y, Math.min(a.h, b.h) * 0.4) && edge(b, -1) - edge(a, 1) > -a.h * 0.6 && edge(b, -1) - edge(a, 1) < a.h * 0.6 && b.x > a.x); if (k < 0) continue;
+    const a = out[i]; if (!/\d\s?[.,]?$/.test(a.t) || a.t.length > 12) continue; const open = /[.,]$/.test(a.t.trim()), bare = /^\d$/.test(a.t), gap = b => edge(b, -1) - edge(a, 1), unit = b => out.some(u => u !== b && u !== a && /^[g90q8]$/.test(u.t) && near(u.y, b.y, b.h * 0.4) && Math.abs(edge(u, -1) - edge(b, 1)) < b.h * 0.5);
+    const k = out.findIndex(b => b !== a && ((open ? /^\d{1,2}(?!\d)/ : /^[.,]\s?\d/).test(b.t) || (bare && /^\d\s?g?$/.test(b.t) && (/g|[1-7]/.test(b.t) || unit(b)) && gap(b) < a.h * 0.35)) && near(a.y, b.y, Math.min(a.h, b.h) * 0.4) && gap(b) > -a.h * 0.6 && gap(b) < a.h * 0.6 && b.x > a.x); if (k < 0) continue;
     const b = out[k], l = edge(a, -1), r = Math.max(edge(a, 1), edge(b, 1)), w = r - l, join = (x, y) => ({ t: x.t.trimEnd() + y.t, q: Math.min(x.q, y.q), at: [...letters(x).slice(0, x.t.trimEnd().length).map(f => (edge(a, -1) + f * a.w - l) / w), ...letters(y).map(f => (edge(b, -1) + f * b.w - l) / w)], alt: x.alt && y.alt && [...x.alt.slice(0, x.t.trimEnd().length), ...y.alt] });
     out[i] = { ...a, ...join(a, b), x: (l + r) / 2, y: (a.y * a.w + b.y * b.w) / (a.w + b.w), w, h: Math.max(a.h, b.h), ...((a.also || b.also) && { also: join(a.also || a, b.also || b) }), more: [...(a.more || []), b.n] }; out.splice(k, 1); if (k < i) i--;
   }
@@ -168,7 +169,7 @@ export function readTable(pieces, every) {
     const x = median(col.map(n => n.x0)), left = labels.filter(l => l.x0 < x), nums = [...col].sort((a, b) => a.y - b.y), ys = nums.map(n => n.y), P = median(ys.slice(1).map((y, i) => y - ys[i]).filter(d => d > H * 0.6)) || H * 1.3, top = ys[0], high = Math.max(ys.at(-1) - top, 1);
     // Lines of writing beside the column, and what they say. Lines that say nothing may be the second half of the name above or the first half of the one below.
     const lines = []; for (const b of [...left.map(l => ({ y: l.y, l })), ...ps.filter(p => p.q > 0.45 && p.x - p.w / 2 < x && !/\d/.test(p.t) && /\p{L}{3}/u.test(p.t) && !labels.some(l => l.p === p)).map(p => ({ y: p.y }))].sort((a, b) => a.y - b.y)) { const t = lines.at(-1); if (t && b.y - t.y < H * 0.45) { t.n++; t.y += (b.y - t.y) / t.n; if (b.l) t.l.push(b.l); } else lines.push({ y: b.y, n: 1, l: b.l ? [b.l] : [] }); }
-    const blocks = []; let blank = null; for (const t of lines) { const k = says(t.l), last = blocks.at(-1); if (!k) { if (last && t.y - last.low < H * 2) last.low = t.y; blank = blank ?? t.y; continue; } if (last && last.k === k[0] && t.y - last.low < H * 2) { last.y1 = last.low = t.y; last.w = Math.max(last.w, 1 - k[1]); } else blocks.push({ k: k[0], y0: t.y, y1: t.y, high: blank != null && t.y - blank < H * 4 ? blank : t.y, low: t.y, w: 1 - k[1] }); blank = null; }
+    const blocks = []; let blank = null; for (const t of lines) { const last = blocks.at(-1), k = last?.more && t.y - last.low < H * 1.5 && says(t.l)?.[0] === 'sug' ? [last.k, 1 - last.w] : says(t.l); if (!k) { if (last && t.y - last.low < H * 2) last.low = t.y; blank = blank ?? t.y; continue; } if (last && last.k === k[0] && t.y - last.low < H * 2) { last.y1 = last.low = t.y; last.w = Math.max(last.w, 1 - k[1]); } else blocks.push({ k: k[0], more: k[0] === 'x' && t.l.some(l => l.k === 'x' && ADDED.test(l.p.t)) && !t.l.some(l => l.k === 'sug'), y0: t.y, y1: t.y, high: blank != null && t.y - blank < H * 4 ? blank : t.y, low: t.y, w: 1 - k[1] }); blank = null; }
     const close = (d, far) => Math.max(0, 1 - Math.max(0, d / H - 0.3) * far), out = y => b => { const d = Math.max(0, b.y0 - y, y - b.y1); return b.w * ('xyen'.includes(b.k) ? close(d, 2) : Math.max(close(d, 0.75), 0.6 * close(Math.max(0, b.high - y, y - b.low), 1.5))); };
     const NEED = { f: 0.2, sat: 0.15, c: 0.2, sug: 0.15, fib: 0.02, p: 0.2, salt: 0.15 };
     const lay = (order, off) => {
@@ -222,10 +223,11 @@ export function readTable(pieces, every) {
     const lines = []; for (const p of [...ps].sort((a, b) => a.y - b.y)) { const l = lines.find(l => near(l.y, p.y, H * 0.5)); if (l) { l.ps.push(p); } else lines.push({ y: p.y, ps: [p] }); }
     let chars = 0; const flow = lines.flatMap(l => l.ps.sort((a, b) => a.x - b.x)).flatMap(p => { const n = nums[ps.indexOf(p)], c = chars; chars += p.t.length + 1; return [...labels.filter(l => l.p === p).map(l => ({ x: l.x0, name: l, c: c + l.j })), ...n.amounts.filter(a => cells.includes(a)).map(a => ({ x: a.x0, num: a, c: c + a.i })), ...n.energy.map(e => ({ x: e.x0, en: e }))].sort((a, b) => a.x - b.x); });
     const r = {}; let k = null, far = 0, e = [], on = !flow.some(x => x.en); for (const x of flow) { if (x.en) on = true; if (!on) continue; if (x.name) { if (!(k === 'sat' && x.name.k === 'f')) k = x.name.k; far = x.c + 26; } else if (x.en) e.push(x.en); else if (k && k !== 'en') { if (x.c < far && !'xy'.includes(k) && !r[k] && (x.num.u === 'g' || /[.,]/.test(x.num.s))) r[k] = x.num; k = null; } }
-    if (Object.keys(r).length < 3) return null; const own = Object.values(r).filter(n => labels.some(l => l.p === n.p)).length / Object.keys(r).length; return { how: 'text', cand: Object.fromEntries(Object.entries(r).map(([k, n]) => [k, others(n).map(([v, q, t, d]) => [v, q * 0.9, t, d])])), energy: pairs(e), per: heads.find(h => h.u)?.u || 'g', headed: !!heads.length, part: !heads.length && served(Math.min(1e9, ...energy.map(x => x.y)) + H), pol: pol(cells), less: own > 0.4 ? 1 : 5, places: r, used: from([...labels, ...e, ...Object.values(r)]) };      // In a sentence, name and number are in one piece
+    if (Object.keys(r).length < 3) return null; const own = Object.values(r).filter(n => labels.some(l => l.p === n.p)).length / Object.keys(r).length; return { how: 'text', cand: Object.fromEntries(Object.entries(r).map(([k, n]) => [k, others(n).map(([v, q, t, d]) => [v, q * 0.9, t, d])])), energy: pairs(e), per: heads.find(h => h.u)?.u || 'g', headed: !!heads.length, part: !heads.length && served(Math.min(1e9, ...energy.map(x => x.y)) + H), pol: pol(cells), less: own > 0.4 ? 1 : 5, laid: own > 0.4, places: r, used: from([...labels, ...e, ...Object.values(r)]) };      // In a sentence, name and number are in one piece
   }
 }
 const from = l => [...new Set(l.flatMap(n => [n.p.n, ...(n.p.more || [])]))], top = l => l.reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+const ADDED = /to[ce]gev|added|dodan|zuges|ajout|tilsat/i;                // "Added sugars" may run over two lines
 const PRIO = { sat: 0, sug: 1, c: 2, fib: 3, p: 4, salt: 5, f: 6, x: 7, y: 8, en: 9 }, ORDERS = [['f', 'sat', 'c', 'sug', 'fib', 'p', 'salt'], ['p', 'c', 'sug', 'f', 'sat', 'fib', 'salt'], ['f', 'sat', 'c', 'fib', 'sug', 'p', 'salt'], ['f', 'sat', 'c', 'sug', 'p', 'fib', 'salt']];
 // Whether y for a portion goes with n for 100 g, when a portion is the part q of it. Both are rounded.
 const step = n => (/[.,]\s?\d\d/.test(n.s) ? 0.01 : /[.,]/.test(n.s) ? 0.1 : 1), n2s = v => String(v), goes = (q, n, y) => (y.less ? n.v * q <= y.v * 1.15 : Math.abs(y.v - n.v * q) <= (step(n) * q + step(y)) * 0.56);
@@ -246,10 +248,10 @@ function together(reads) {
 // Picks the numbers that fit together best, from one picture or from several. Energy has to fit protein, carbs, fat and fibre, a part can't be more than
 // the whole, and all together can't be more than 100 g. "sure" says which fields are beyond doubt.
 export function decide(all) {
-  const reads = all.length > 1 ? together(all) : all, L = {}, E = new Map(), V = {}, dots = {}, lost = {}, first = reads[0], count = (o, k, v, n) => { const m = o[k] || (o[k] = new Map()); m.set(v, (m.get(v) || 0) + n); }, voted = (k, v) => V[k]?.get(v) || 0;
+  const reads = all.length > 1 ? together(all) : all, L = {}, E = new Map(), V = {}, dots = {}, lost = {}, first = reads[0], count = (o, k, v, n) => { const m = o[k] || (o[k] = new Map()); m.set(v, (m.get(v) || 0) + n); }, voted = (k, v) => V[k]?.get(v) || 0, backs = (k, v) => voted(k, v) > 0 && ![...(V[k] || [])].some(([x, n]) => x !== v && n >= voted(k, v));
   for (const r of reads) {
     for (const [k, l] of Object.entries(r.cand)) for (const [v, w, , d] of l) if (v <= MOST[k]) { count(L, k, v, w); if (d) count(dots, k, v, d); }
-    for (const [a, b, w] of r.energy) { const key = `${a}|${b}`; E.set(key, [a, b, (E.get(key)?.[2] || 0) + w]); } for (const [k, v] of Object.entries(r.ratio?.ok || {})) count(V, k, v, 1); for (const [k, v] of Object.entries(r.ratio?.not || {})) count(V, k, v, -1);
+    for (const [a, b, w] of r.energy) { const key = `${a}|${b}`; E.set(key, [a, b, (E.get(key)?.[2] || 0) + w]); } if (r.laid !== false && r.fits !== false) { for (const [k, v] of Object.entries(r.ratio?.ok || {})) count(V, k, v, 1); for (const [k, v] of Object.entries(r.ratio?.not || {})) count(V, k, v, -1); }
   }
   for (const [k, m] of Object.entries(V)) for (const [v, n] of m) if (n && L[k]?.has(v)) L[k].set(v, L[k].get(v) * (n > 0 ? 1.3 : 0.6));
   // A comma is a small thing. It gets lost far more often than a reader makes one up, so 2.5 seen once counts as much as 25 seen three times.
@@ -271,13 +273,13 @@ export function decide(all) {
   const v = { kcal: best.kcal == null ? null : Math.round(best.kcal), f: best.f, c: best.c, p: best.p, fib: best.fib }, fits = best.d != null && best.d <= 1.4, part = (k, whole) => { const l = list(k).filter(([x]) => x == null || whole == null || x <= whole + 0.11); v[k] = l[0]?.[0] ?? null; lead[k] = l.length > 1 ? l[0][1] - l[1][1] : 3; }; part('sat', best.f); part('sug', best.c); part('salt', null);
   // Beyond doubt is what a second witness confirms: the column for a portion, the other reader, or another look. And nothing else may come close, neither
   // another number nor another way to lay names and numbers side by side.
-  const laid = reads.some(r => r.laid !== false), sure = {}, looks = k => reads.filter(r => r.cand[k]?.length && top(r.cand[k]) === v[k]).length, twice = k => reads.some(r => r.cand[k]?.some(([x, , t]) => t && x === v[k])), weight = k => (L[k]?.get(v[k]) || 0) / reads.length;
-  for (const k of ['f', 'c', 'p', 'fib', 'sat', 'sug', 'salt']) sure[k] = v[k] != null && fits && laid && (voted(k, v[k]) > 0 || (lead[k] > 0.7 && weight(k) > 0.45 && (twice(k) || looks(k) > 2) && (!(voted(k, v[k]) < 0) || looks(k) > 2) && ('fcp'.includes(k) || lost[k] !== v[k])));
+  const laid = reads.filter(r => r.laid !== false), sure = {}, looks = k => laid.filter(r => r.cand[k]?.length && top(r.cand[k]) === v[k]).length, twice = k => laid.some(r => r.cand[k]?.some(([x, , t]) => t && x === v[k])), weight = k => (L[k]?.get(v[k]) || 0) / reads.length;
+  for (const k of ['f', 'c', 'p', 'fib', 'sat', 'sug', 'salt']) sure[k] = v[k] != null && fits && laid.length > 0 && (backs(k, v[k]) || (lead[k] > 0.7 && weight(k) > 0.45 && (twice(k) || looks(k) > 2) && (!(voted(k, v[k]) < 0) || looks(k) > 2) && ('fcp'.includes(k) || lost[k] !== v[k])));
   // Carbs and protein hold the same energy, so what one has too much may hide what the other lacks. As long as one of the three is in doubt, so are the others.
   if (!(sure.f && sure.c && sure.p)) sure.f = sure.c = sure.p = false;
-  sure.kcal = fits && best.kcal != null && (best.kj != null || lead.kcal > 0.7);
+  sure.kcal = fits && best.kcal != null && (best.kj != null ? sure.f || (en[0][0] === best.kj && en[0][1] === best.kcal) : sure.f && lead.kcal > 0.7);
   // Nothing notices a comma that got lost in the salt, and hardly anything has that much. And what stands under "30 g" isn't for 100 g at all.
-  if (v.salt >= 6 && !(voted('salt', v.salt) > 0)) sure.salt = false; if (reads.some(r => r.part)) for (const k of FIELDS) sure[k] = false;
+  if (v.salt >= 6 && !backs('salt', v.salt)) sure.salt = false; if (reads.some(r => r.part)) for (const k of FIELDS) sure[k] = false;
   const n = FIELDS.filter(k => v[k] != null).length, backed = FIELDS.filter(k => voted(k, v[k]) > 0).length; return { v, sure, fits, per: first.per, head: reads.some(r => r.headed), kj: best.kj, looks: reads.length, score: n + (fits ? 6 : 0) + FIELDS.filter(k => sure[k]).length + backed * 0.5 + (first.headed ? 1 : 0) - (first.less || 0) };
 }
 // What counts as all of it: energy and the three that make it up fit together, there are more than five values, and none of them is doubtful

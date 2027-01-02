@@ -49,6 +49,7 @@ export function pieces(d, t, o = {}) {
     if (d.yes(o.shaky)) { const i = p.t.search(/[.,]/) + 1, n = p.t.length, c = Math.cos(p.a), w = p.w, x = p.x, y = p.y, part = (a, b, t) => ({ ...p, t, x: x + ((a + b) / 2 / n - 0.5) * w * c, y: y + ((a + b) / 2 / n - 0.5) * w * Math.sin(p.a), w: (b - a) / n * w, also: { t, q: p.also.q } }); out.push(part(i, n, p.t.slice(i))); Object.assign(p, part(0, i, p.t.slice(0, i))); continue; }
     if (d.yes(o.shaky)) { const t = p.t.replace(/^.*[.,]/, ''); out.push({ ...p, t, x: p.x + p.w * 0.2, y: p.y + h * 0.35, w: p.w * 0.6, h: p.h * 0.8, q: d.n(0.6, 1), also: { t, q: d.n(0.6, 1) } }); }
   }
+  if (o.shaky) for (let i = out.length - 1; i >= 0; i--) if (d.yes(o.shaky * 0.6)) out.splice(i, 1);                     // And some aren't found at all
   return out.sort(() => d.n(-1, 1));
 }
 // Pieces from lines as you would type them, for a pack that gave trouble. Two or more spaces divide the columns, and every letter is ten wide.

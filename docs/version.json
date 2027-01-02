@@ -3,7 +3,7 @@
  "version": "1.0.90",
  "name": "1.1 test",
  "date": "2027-01-02",
- "build": "567786a255",
+ "build": "b174ae169f",
  "news": [
   "Scan a nutrition table: hold the camera over it and the values are filled in, on your phone and without the internet. What was hard to read is marked.",
   "Recipes: change the amounts when you log or plan one, for a batch with more meat or less rice. The batch is offered again the next days.",
@@ -16,8 +16,8 @@
    64913
   ],
   "app.js": [
-   "34c6875e970bba368eb5",
-   1479965
+   "850f970b85c445e1666f",
+   1480117
   ],
   "archivo-latin-ext.woff2": [
    "8847eb8511c31f4c4561",
@@ -56,8 +56,8 @@
    4281692
   ],
   "letters.js": [
-   "db32cdb917bd6a82b461",
-   36980
+   "a78f275288c9e3694b6c",
+   37516
   ],
   "letters.wasm": [
    "1203a1d97af14b6cc831",

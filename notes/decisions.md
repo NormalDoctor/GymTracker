@@ -94,8 +94,9 @@ The first list comes from the owner and only changes with their word. The second
 - A shop that is switched off leaves lists and search, but a barcode still finds its products, and what was eaten before stays.
 - When a search finds nothing, words with one wrong letter count, from seven letters on with two. The most common word wins.
 - A scanned value is marked "check" unless a second witness confirms it: the other reader, the column for a portion, or another look, and only when the
-  energy fits. Tried on 65 photos of real packs, no wrong value may pass as certain after two looks. A comma that got lost in the salt would go
-  unnoticed, so more than 6 g of salt is always marked.
+  energy fits. Fat, carbs and protein are certain together or not at all, because carbs and protein hold the same energy and can hide each other's mistakes.
+  A look whose own numbers don't fit never vouches for another one. Measured with 65 photos of real packs, each also played as six scans with a shaky hand,
+  dim light and noise: none of them may end with a wrong value that looks certain. In salt a lost comma would go unnoticed, so more than 6 g is always marked.
 - What goes into a batch is for the whole pot, not for a portion, because that is what somebody weighs when cooking. The number of portions can change too.
 - A reminder is for its day and goes by itself at four in the morning. Otherwise "Taken" on an old one ticks off yesterday.
 - Stretches are "Stretch" as equipment. That keeps them out of records, suggestions and sets per muscle without a new field anywhere.
