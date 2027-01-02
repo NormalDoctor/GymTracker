@@ -1,0 +1,7 @@
+signed: GymTracker.apk, certificate ebcf2e58814c90b567e30dd0087aaadd833096221b140ea8d4f2aa01c0a7ba26, SHA-256 of the file 32b076b86d1efecbebd7e2d31836771e4041f6f19523e6e5ffd21cecfeac3321
+GymTracker 1.1 (30100): 10323854 bytes, 74 files
+GymTracker 1.1 (30100): 10324198 bytes, 74 files
+before: download/GymTracker-1.0.apk
+ok   table-33-google_apis: 9 fine, 0 failed
+ok   table-34-default: 9 fine, 0 failed
+ok   table-36-default: 9 fine, 0 failed

@@ -1,0 +1,7 @@
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+GymTracker 1.1 (30100): 10323854 bytes, 74 files
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+GymTracker 1.1 (30100): 10324198 bytes, 74 files
+before: download/GymTracker-1.0.apk

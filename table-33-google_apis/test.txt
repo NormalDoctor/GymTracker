@@ -1,0 +1,17 @@
+     the phone has settled after 193 s, load 2.05
+     Current WebView package (name, version): (com.google.android.webview, 109.0.5414.123)
+     4 cores, 4 GB
+ok   the form has the button, so the phone can run the reader
+ok   the camera runs
+ok   the reader is loaded, and a room without a pack gives nothing
+     memory with the reader: 82 MB
+     the picture: 61 kB
+     read in 4.6 s: {"kcal":"523","f":"30","sat":"2.4","c":"55","sug":"2.9","fib":"4.3","p":"6.1","salt":"1.2"}
+ok   all eight values of the pack are in the form
+ok   and nothing is left to check
+ok   saved as a food
+ok   the back key closes the scanner and stays in the form
+ok   the app always answered
+ok   and never crashed
+
+9 fine, 0 failed

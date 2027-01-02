@@ -1,0 +1,1035 @@
+01-02 17:23:33.877 D/LauncherAppsCallbackImpl( 1554): onPackageAdded triggered for packageName=io.github.normaldoctor.gymtracker, user=UserHandle{0}
+01-02 17:23:33.877 D/PackageUpdatedTask( 1554): Package updated: mOp=ADD packages=[io.github.normaldoctor.gymtracker], user=UserHandle{0}
+01-02 17:23:33.880 W/VvmPkgInstalledRcvr( 1225): carrierVvmPkgAdded: carrier vvm packages doesn't contain io.github.normaldoctor.gymtracker
+01-02 17:23:33.881 D/ImsResolver( 1225): maybeAddedImsService, packageName: io.github.normaldoctor.gymtracker
+01-02 17:23:33.881 V/ImsResolver( 1225): searchForImsServices: package=io.github.normaldoctor.gymtracker, users=[UserHandle{0}]
+01-02 17:23:33.881 V/ImsResolver( 1225): searchForImsServices: package=io.github.normaldoctor.gymtracker, users=[UserHandle{0}]
+01-02 17:23:33.937 I/SatelliteAppTracker( 1225): onPackageModified : io.github.normaldoctor.gymtracker
+01-02 17:23:33.937 D/CarrierSvcBindHelper( 1225): onPackageModified: io.github.normaldoctor.gymtracker
+01-02 17:23:33.978 D/ShortcutService(  663): changing package: io.github.normaldoctor.gymtracker userId=0
+01-02 17:23:33.992 D/SatelliteController( 1225): packageStateChanged: package:io.github.normaldoctor.gymtracker DefaultSmsPackageName:com.android.messaging
+01-02 17:23:33.992 D/ImsResolver( 1225): maybeAddedImsService, packageName: io.github.normaldoctor.gymtracker
+01-02 17:23:33.992 V/ImsResolver( 1225): searchForImsServices: package=io.github.normaldoctor.gymtracker, users=[UserHandle{0}]
+01-02 17:23:33.992 V/ImsResolver( 1225): searchForImsServices: package=io.github.normaldoctor.gymtracker, users=[UserHandle{0}]
+01-02 17:23:34.127 D/PackageUpdatedTask( 1554): Package updated: mOp=UPDATE packages=[io.github.normaldoctor.gymtracker], user=UserHandle{0}
+01-02 17:23:35.209 D/ActivityManager(  663): freezing 1723 com.android.documentsui
+01-02 17:23:36.126 D/AndroidRuntime( 2575): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:23:36.128 I/AndroidRuntime( 2575): Using default boot image
+01-02 17:23:36.129 I/AndroidRuntime( 2575): Leaving lock profiling enabled
+01-02 17:23:36.189 D/nativeloader( 2575): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-02 17:23:36.220 D/AndroidRuntime( 2575): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:23:37.252 D/AndroidRuntime( 2575): Shutting down VM
+01-02 17:23:37.915 D/ActivityManager(  663): freezing 1371 com.android.cellbroadcastreceiver.module
+01-02 17:23:37.959 D/ActivityManager(  663): freezing 1988 com.android.statementservice
+01-02 17:23:38.267 D/ActivityManager(  663): freezing 1837 com.android.managedprovisioning
+01-02 17:23:38.347 V/WindowManager(  663): Unknown focus tokens, dropping reportFocusChanged
+01-02 17:23:38.533 D/ActivityManager(  663): freezing 1936 com.android.providers.calendar
+01-02 17:23:39.941 D/ActivityManager(  663): freezing 2166 com.android.imsserviceentitlement
+01-02 17:23:40.230 D/ActivityManager(  663): freezing 2219 com.android.traceur
+01-02 17:23:40.460 D/ActivityManager(  663): freezing 2269 com.android.calendar
+01-02 17:23:40.545 D/ActivityManager(  663): freezing 2288 .adservices
+01-02 17:23:41.347 D/ActivityManager(  663): freezing 2319 com.android.devicediagnostics
+01-02 17:23:41.347 D/ActivityManager(  663): freezing 2305 com.android.camera2
+01-02 17:23:41.348 D/ActivityManager(  663): freezing 2345 com.android.dynsystem:dynsystem
+01-02 17:23:41.348 D/ActivityManager(  663): freezing 2332 com.android.dynsystem
+01-02 17:23:41.348 D/ActivityManager(  663): freezing 2004 com.android.localtransport
+01-02 17:23:41.348 D/ActivityManager(  663): freezing 1851 com.android.keychain
+01-02 17:23:41.348 D/ActivityManager(  663): freezing 2355 com.android.federatedcompute.services
+01-02 17:23:41.464 D/ActivityManager(  663): freezing 1282 com.android.settings
+01-02 17:23:42.087 D/ActivityManager(  663): freezing 1895 com.android.contacts
+01-02 17:23:42.120 D/ActivityManager(  663): freezing 2385 com.android.messaging
+01-02 17:23:42.134 D/ActivityManager(  663): freezing 2417 com.android.ondevicepersonalization.services
+01-02 17:23:42.622 D/ActivityManager(  663): freezing 2444 com.android.rkpdapp
+01-02 17:23:42.834 D/ActivityManager(  663): freezing 2468 com.android.shell
+01-02 17:23:43.215 D/AndroidRuntime( 2605): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:23:43.219 I/AndroidRuntime( 2605): Using default boot image
+01-02 17:23:43.219 I/AndroidRuntime( 2605): Leaving lock profiling enabled
+01-02 17:23:43.280 D/nativeloader( 2605): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-02 17:23:43.308 D/AndroidRuntime( 2605): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:23:43.871 D/ActivityManager(  663): freezing 2428 com.android.packageinstaller
+01-02 17:23:44.333 D/AndroidRuntime( 2605): Shutting down VM
+01-02 17:23:46.292 D/ActivityManager(  663): freezing 1493 android.process.acore
+01-02 17:23:50.258 D/AndroidRuntime( 2625): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:23:50.261 I/AndroidRuntime( 2625): Using default boot image
+01-02 17:23:50.261 I/AndroidRuntime( 2625): Leaving lock profiling enabled
+01-02 17:23:50.322 D/nativeloader( 2625): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-02 17:23:50.347 D/AndroidRuntime( 2625): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:23:51.375 D/AndroidRuntime( 2625): Shutting down VM
+01-02 17:23:54.015 D/ActivityManager(  663): freezing 1055 com.android.permissioncontroller
+01-02 17:23:55.626 D/ActivityManager(  663): sync unfroze 1055 com.android.permissioncontroller for 6
+01-02 17:23:57.302 D/AndroidRuntime( 2644): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:23:57.305 I/AndroidRuntime( 2644): Using default boot image
+01-02 17:23:57.305 I/AndroidRuntime( 2644): Leaving lock profiling enabled
+01-02 17:23:57.364 D/nativeloader( 2644): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-02 17:23:57.391 D/AndroidRuntime( 2644): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:23:58.416 D/AndroidRuntime( 2644): Shutting down VM
+01-02 17:24:01.785 D/ActivityManager(  663): freezing 1883 android.process.media
+01-02 17:24:04.348 D/AndroidRuntime( 2663): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:04.351 I/AndroidRuntime( 2663): Using default boot image
+01-02 17:24:04.351 I/AndroidRuntime( 2663): Leaving lock profiling enabled
+01-02 17:24:04.414 D/nativeloader( 2663): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-02 17:24:04.442 D/AndroidRuntime( 2663): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:05.465 D/AndroidRuntime( 2663): Shutting down VM
+01-02 17:24:11.387 D/AndroidRuntime( 2682): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:11.390 I/AndroidRuntime( 2682): Using default boot image
+01-02 17:24:11.390 I/AndroidRuntime( 2682): Leaving lock profiling enabled
+01-02 17:24:11.452 D/nativeloader( 2682): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-02 17:24:11.479 D/AndroidRuntime( 2682): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:12.506 D/AndroidRuntime( 2682): Shutting down VM
+01-02 17:24:15.382 D/ActivityManager(  663): sync unfroze 1493 android.process.acore for 7
+01-02 17:24:15.697 D/ActivityManager(  663): freezing 1055 com.android.permissioncontroller
+01-02 17:24:18.430 D/AndroidRuntime( 2702): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:18.433 I/AndroidRuntime( 2702): Using default boot image
+01-02 17:24:18.433 I/AndroidRuntime( 2702): Leaving lock profiling enabled
+01-02 17:24:18.493 D/nativeloader( 2702): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-02 17:24:18.522 D/AndroidRuntime( 2702): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:19.550 D/AndroidRuntime( 2702): Shutting down VM
+01-02 17:24:25.543 W/ActivityTaskManager(  663): callingPackage for (uid=2000, pid=2738) has no WPC
+01-02 17:24:25.563 I/ActivityTaskManager(  663): START u0 {flg=0x10000000 xflg=0x5 cmp=io.github.normaldoctor.gymtracker/.Main} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 17:24:25.567 V/WindowManagerShell( 1051): Transition requested (#6): android.os.BinderProxy@f05c0ef TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10150 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.normaldoctor.gymtracker/.Main } baseActivity=ComponentInfo{io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main} topActivity=ComponentInfo{io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main} origActivity=null realActivity=ComponentInfo{io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main} numActivities=1 lastActiveTime=114105 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e1627fc} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{885fe85 io.github.normaldoctor.gymtracker.Main} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(268, 665 - 813, 1745) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 6 }
+01-02 17:24:25.578 D/WindowManagerShell( 1051): setLauncherKeepClearAreaHeight: visible=false, height=294
+01-02 17:24:25.595 I/AppWidgetServiceImpl(  663): Updating package stopped masked state for uid 10150 package io.github.normaldoctor.gymtracker isStopped false
+01-02 17:24:25.599 I/ActivityManager(  663): Start proc 2741:io.github.normaldoctor.gymtracker/u0a150 for next-top-activity {io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main}
+01-02 17:24:25.599 I/ActivityManager(  663): ProcessObserver broadcast disabled
+01-02 17:24:25.613 I/ctor.gymtracker( 2741): Late-enabling -Xcheck:jni
+01-02 17:24:25.635 I/ctor.gymtracker( 2741): Using CollectorTypeCMC GC.
+01-02 17:24:25.635 W/ctor.gymtracker( 2741): Unexpected CPU variant for x86: x86_64.
+01-02 17:24:25.635 W/ctor.gymtracker( 2741): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+01-02 17:24:25.763 D/nativeloader( 2741): Configuring clns-9 for other apk /data/app/~~yiWiA-EyAPO_SB-BGS_KYw==/io.github.normaldoctor.gymtracker-UBM0ud0xPKYhIsNij5fkbA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~yiWiA-EyAPO_SB-BGS_KYw==/io.github.normaldoctor.gymtracker-UBM0ud0xPKYhIsNij5fkbA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.normaldoctor.gymtracker
+01-02 17:24:25.775 I/ctor.gymtracker( 2741): AssetManager2(0x7490fc573e18) locale list changing from [] to [en-US]
+01-02 17:24:25.781 V/GraphicsEnvironment( 2741): io.github.normaldoctor.gymtracker is not listed in per-application setting
+01-02 17:24:25.781 V/GraphicsEnvironment( 2741): io.github.normaldoctor.gymtracker is not listed in ANGLE allowlist or settings, returning default
+01-02 17:24:25.802 I/ctor.gymtracker( 2741): AssetManager2(0x7490fc5688d8) locale list changing from [] to [en-US]
+01-02 17:24:25.867 V/WindowManager(  663): Sent Transition (#6) createdAt=01-02 17:24:25.550 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10150 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.normaldoctor.gymtracker/.Main } baseActivity=ComponentInfo{io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main} topActivity=ComponentInfo{io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main} origActivity=null realActivity=ComponentInfo{io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main} numActivities=1 lastActiveTime=114105 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{b7bbb80 Task{1471169 #8 type=standard A=10150:io.github.normaldoctor.gymtracker}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{bd005b9 io.github.normaldoctor.gymtracker.Main} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(268, 665 - 813, 1745) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 6 }
+01-02 17:24:25.879 V/WindowManager(  663):     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+01-02 17:24:25.879 V/WindowManager(  663):     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+01-02 17:24:25.879 V/WindowManager(  663):         {WCT{RemoteToken{b7bbb80 Task{1471169 #8 type=standard A=10150:io.github.normaldoctor.gymtracker}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x63508b2 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+01-02 17:24:25.879 V/WindowManager(  663):         {WCT{RemoteToken{f66fdfe Task{2e6c7d7 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf5bdf18 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+01-02 17:24:25.879 V/WindowManager(  663):         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{6081434 showWhenLocked=false})/@0x3740903 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}
+01-02 17:24:25.879 V/WindowManager(  663):     ]}
+01-02 17:24:25.880 V/WindowManagerShell( 1051): onTransitionReady(transaction=2847563317785)
+01-02 17:24:25.881 V/WindowManagerShell( 1051): onTransitionReady (#6) android.os.BinderProxy@f05c0ef: {id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+01-02 17:24:25.881 V/WindowManagerShell( 1051):         {m=OPEN f=NONE leash=Surface(name=Task=8)/@0xe706971 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+01-02 17:24:25.881 V/WindowManagerShell( 1051):         {m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4638356 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+01-02 17:24:25.881 V/WindowManagerShell( 1051):         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{6081434 showWhenLocked=false})/@0xae74fd7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}
+01-02 17:24:25.881 V/WindowManagerShell( 1051):     ]}
+01-02 17:24:25.881 V/WindowManagerShell( 1051): Playing animation for (#6) android.os.BinderProxy@f05c0ef@0
+01-02 17:24:25.881 V/WindowManagerShell( 1051): Transition doesn't have explicit remote, search filters for match for {id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=8)/@0xe706971 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4638356 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{6081434 showWhenLocked=false})/@0xae74fd7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}]}
+01-02 17:24:25.881 V/WindowManagerShell( 1051):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} launchCookie=null windowingMode=undefined},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@72c7ee2, appThread = android.app.IApplicationThread$Stub$Proxy@1671273, debugName = QuickstepLaunchHome }}
+01-02 17:24:25.881 V/WindowManagerShell( 1051):  Delegate animation for (#6) to null
+01-02 17:24:25.881 V/WindowManagerShell( 1051): start default transition animation, info = {id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=8)/@0xe706971 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x4638356 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{6081434 showWhenLocked=false})/@0xae74fd7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}]}
+01-02 17:24:25.882 V/WindowManagerShell( 1051): loadAnimation: anim=android.view.animation.AnimationSet@b01d5a9 animAttr=0x13 type=OPEN isEntrance=false
+01-02 17:24:25.882 V/WindowManagerShell( 1051): loadAnimation: anim=android.view.animation.AnimationSet@a792365 animAttr=0x12 type=OPEN isEntrance=true
+01-02 17:24:25.887 V/WindowManagerShell( 1051):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@3030f29
+01-02 17:24:25.966 I/ctor.gymtracker( 2741): AssetManager2(0x7490fc56f638) locale list changing from [] to [en-US]
+01-02 17:24:25.977 I/ctor.gymtracker( 2741): AssetManager2(0x7490fc56f318) locale list changing from [] to [en-US]
+01-02 17:24:25.978 I/ctor.gymtracker( 2741): AssetManager2(0x7490fc5721f8) locale list changing from [] to [en-US]
+01-02 17:24:25.979 I/ctor.gymtracker( 2741): AssetManager2(0x7490fc5750d8) locale list changing from [] to [en-US]
+01-02 17:24:26.009 I/cr_WVCFactoryProvider( 2741): version=133.0.6943.137 (694313707) minSdkVersion=26 isBundle=false multiprocess=true packageId=2
+01-02 17:24:26.033 D/nativeloader( 2741): Load /product/app/webview/webview.apk!/lib/x86_64/libwebviewchromium.so using class loader ns product-clns-10 (caller=/product/app/webview/webview.apk): ok
+01-02 17:24:26.041 D/nativeloader( 2741): Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns product-clns-10 (caller=/product/app/webview/webview.apk): ok
+01-02 17:24:26.067 I/cr_LibraryLoader( 2741): Successfully loaded native library
+01-02 17:24:26.068 I/cr_CachingUmaRecorder( 2741): Flushed 6 samples from 6 histograms, 0 samples were dropped.
+01-02 17:24:26.085 I/chromium( 2741): [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-02 17:24:26.085 I/cr_VariationsUtils( 2741): Failed reading seed file "/data/user/0/io.github.normaldoctor.gymtracker/app_webview/variations_seed_new"
+01-02 17:24:26.085 I/chromium( 2741): [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-02 17:24:26.085 I/cr_VariationsUtils( 2741): Failed reading seed file "/data/user/0/io.github.normaldoctor.gymtracker/app_webview/variations_seed"
+01-02 17:24:26.086 I/cr_VariationsUtils( 2741): Requesting new seed from IVariationsSeedServer
+01-02 17:24:26.089 I/cr_CombinedPProvider( 2741): #registerProvider() provider:WV.J7@96af020 isPolicyCacheEnabled:false policyProvidersSize:0
+01-02 17:24:26.089 I/cr_PolicyProvider( 2741): #setManagerAndSource() 0
+01-02 17:24:26.138 I/ActivityManager(  663): Start proc 2768:com.android.webview:webview_service/u0a103 for service {com.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+01-02 17:24:26.138 I/cr_CombinedPProvider( 2741): #linkNativeInternal() 1
+01-02 17:24:26.139 I/ActivityManager(  663): ProcessObserver broadcast disabled
+01-02 17:24:26.139 I/cr_AppResProvider( 2741): #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+01-02 17:24:26.139 I/cr_PolicyProvider( 2741): #notifySettingsAvailable() 0
+01-02 17:24:26.139 I/cr_CombinedPProvider( 2741): #onSettingsAvailable() 0
+01-02 17:24:26.139 I/cr_CombinedPProvider( 2741): #flushPolicies()
+01-02 17:24:26.175 I/ActivityManager(  663): Start proc 2776:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {io.github.normaldoctor.gymtracker/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 17:24:26.175 I/ActivityManager(  663): ProcessObserver broadcast disabled
+01-02 17:24:26.189 V/WindowManagerShell( 1051): Transition animation finished (aborted=false), notifying core (#6) android.os.BinderProxy@f05c0ef@0
+01-02 17:24:26.193 V/WindowManager(  663): Finish Transition (#6): created at 01-02 17:24:25.550 collect-started=0.07ms request-sent=12.474ms started=24.809ms ready=239.476ms sent=313.797ms commit=31.059ms finished=642.724ms
+01-02 17:24:26.195 V/WindowManagerShell( 1051): Track 0 became idle
+01-02 17:24:26.195 V/WindowManagerShell( 1051): All active transition animations finished
+01-02 17:24:26.208 I/cr_WebViewApkApp( 2776): version=133.0.6943.137 (694313707) minSdkVersion=26 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 17:24:26.233 I/cr_ChildProcessService( 2776): Creating new ChildProcessService pid=2776
+01-02 17:24:26.240 I/cr_WebViewApkApp( 2768): version=133.0.6943.137 (694313707) minSdkVersion=26 isBundle=false processName=com.android.webview:webview_service
+01-02 17:24:26.327 I/ctor.gymtracker( 2741): AssetManager2(0x7490fc566998) locale list changing from [] to [en-US]
+01-02 17:24:26.333 I/ctor.gymtracker( 2741): AssetManager2(0x7490fc56f958) locale list changing from [] to [en-US]
+01-02 17:24:26.336 W/chromium( 2741): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 17:24:26.408 I/ActivityManager(  663): Start proc 2812:com.android.webview:webview_apk/u0a103 for service {com.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+01-02 17:24:26.408 I/ActivityManager(  663): ProcessObserver broadcast disabled
+01-02 17:24:26.419 E/chromium( 2741): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.normaldoctor.gymtracker/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-02 17:24:26.420 E/chromium( 2741): [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+01-02 17:24:26.506 W/cr_media( 2741): BLUETOOTH_CONNECT permission is missing.
+01-02 17:24:26.507 W/cr_media( 2741): getBluetoothAdapter() requires BLUETOOTH permission
+01-02 17:24:26.508 W/cr_media( 2741): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+01-02 17:24:26.523 I/cr_WebViewApkApp( 2812): version=133.0.6943.137 (694313707) minSdkVersion=26 isBundle=false processName=com.android.webview:webview_apk
+01-02 17:24:26.538 D/nativeloader( 2812): Load /product/app/webview/webview.apk!/lib/x86_64/libwebviewchromium.so using class loader ns product-clns-9 (caller=/product/app/webview/webview.apk): ok
+01-02 17:24:26.561 I/cr_LibraryLoader( 2812): Successfully loaded native library
+01-02 17:24:26.561 I/cr_LibraryLoader( 2776): Successfully loaded native library
+01-02 17:24:26.562 I/cr_CachingUmaRecorder( 2776): Flushed 2 samples from 2 histograms, 0 samples were dropped.
+01-02 17:24:26.593 W/chromium( 2776): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-02 17:24:26.598 W/chromium( 2776): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-02 17:24:26.598 W/chromium( 2776): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-02 17:24:26.671 I/cr_VariationsUtils( 2768): Scheduling seed download job
+01-02 17:24:26.685 I/cr_VariationsUtils( 2768): Downloading new seed [fastMode=FALSE]
+01-02 17:24:26.719 D/CoreBackPreview(  663): Window{956c0df u0 io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@91869eb, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+01-02 17:24:26.733 W/chromium( 2741): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-02 17:24:26.753 W/cr_AWNetworkFetcherTask( 2812): IOException during downloadToFile.
+01-02 17:24:26.753 W/cr_AWNetworkFetcherTask( 2812): java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+01-02 17:24:26.753 W/cr_AWNetworkFetcherTask( 2812): 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+01-02 17:24:26.753 W/cr_AWNetworkFetcherTask( 2812): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+01-02 17:24:26.753 W/cr_AWNetworkFetcherTask( 2812): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+01-02 17:24:26.753 W/cr_AWNetworkFetcherTask( 2812): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+01-02 17:24:26.753 W/cr_AWNetworkFetcherTask( 2812): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-SystemWebView.apk-default-694313707:58)
+01-02 17:24:26.807 I/cr_VariationsSeedFetch( 2768): Fetched first run seed in 121 ms
+01-02 17:24:26.897 E/chromium( 2776): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:24:26.900 E/chromium( 2776): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:24:27.057 E/chromium( 2776): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:24:27.057 E/chromium( 2776): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:24:27.072 E/chromium( 2776): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:24:27.072 E/chromium( 2776): [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:24:27.156 W/chromium( 2741): [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+01-02 17:24:27.245 I/ActivityTaskManager(  663): Displayed io.github.normaldoctor.gymtracker/.Main for user 0: +1s701ms
+01-02 17:24:27.368 E/chromium( 2812): [0102/172427.368808:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+01-02 17:24:27.632 I/ctor.gymtracker( 2741): Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+01-02 17:24:32.258 D/CoreBackPreview(  663): Window{956c0df u0 io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1a7e49f, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:35.693 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:35.697 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:35.699 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:35.700 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isZoomSupported(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:35.702 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceSupportedFormats(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:35.703 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:35.717 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:35.721 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:35.729 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:35.736 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:36.612 I/GymTracker( 2741): the page asks for [android.webkit.resource.VIDEO_CAPTURE], allowed so far: true
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:36.795 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:36.796 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:36.801 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:36.826 I/CameraService(  573): CameraService::connect call (PID 2741 "io.github.normaldoctor.gymtracker", camera ID 1) and Camera API version 2
+01-02 17:24:36.830 I/Camera2ClientBase(  573): Camera 1: Opened. Client: io.github.normaldoctor.gymtracker (PID 2741, UID 10150)
+01-02 17:24:36.830 I/CameraService(  573): makeClient: Camera2 API, rotationOverride 0
+01-02 17:24:36.836 D/CameraService(  573): notifyCameraOpening: Bypassing checkOp for uid 10150
+01-02 17:24:36.836 I/CameraService(  573): onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=0
+01-02 17:24:36.841 I/CameraService(  573): onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=0
+01-02 17:24:36.852 V/CameraService_proxy(  663): The activity is N or above and claims to support resizeable-activity. Crop-rotate-scale is disabled.
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:36.869 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:36.870 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:36.874 E/cr_VideoCapture( 2741): CameraDevice.StateCallback onOpened
+01-02 17:24:36.929 D/CameraService(  573): startCameraStreamingOps: Start data delivery for uid 10150
+01-02 17:24:37.030 W/ctor.gymtracker( 2741): Attempt to remove non-JNI local reference
+01-02 17:24:37.214 W/ctor.gymtracker( 2741): Attempt to remove non-JNI local reference
+01-02 17:24:37.389 D/ActivityManager(  663): freezing 2812 com.android.webview:webview_apk
+01-02 17:24:37.390 D/ActivityManager(  663): freezing 2768 com.android.webview:webview_service
+01-02 17:24:37.695 D/AndroidRuntime( 2917): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:37.700 I/AndroidRuntime( 2917): Using default boot image
+01-02 17:24:37.700 I/AndroidRuntime( 2917): Leaving lock profiling enabled
+01-02 17:24:37.777 D/nativeloader( 2917): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-02 17:24:37.817 D/AndroidRuntime( 2917): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:39.143 I/cr_A11yState( 2741): Enabled accessibility services list updated. []
+01-02 17:24:39.144 I/cr_A11yState( 2741): Informing listeners of changes.
+01-02 17:24:39.144 I/cr_A11yState( 2741): New AccessibilityState: State{isScreenReaderEnabled=false, isTouchExplorationEnabled=false, isPerformGesturesEnabled=false, isAnyAccessibilityServiceEnabled=false, isAccessibilityToolPresent=false, isSpokenFeedbackServicePresent=false, isTextShowPasswordEnabled=true, isOnlyPasswordManagersEnabled=false}
+01-02 17:24:39.155 D/AndroidRuntime( 2917): Shutting down VM
+01-02 17:24:39.156 E/AndroidRuntime( 2917): FATAL EXCEPTION: UiAutomation
+01-02 17:24:39.156 E/AndroidRuntime( 2917): PID: 2917
+01-02 17:24:39.156 E/AndroidRuntime( 2917): java.lang.RuntimeException: Bad file descriptor
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.os.BinderProxy.transactNative(Native Method)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.os.BinderProxy.transact(BinderProxy.java:592)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.accessibilityservice.IAccessibilityServiceConnection$Stub$Proxy.findAccessibilityNodeInfoByAccessibilityId(IAccessibilityServiceConnection.java:1233)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.view.accessibility.AccessibilityInteractionClient.findAccessibilityNodeInfoByAccessibilityId(AccessibilityInteractionClient.java:671)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.view.accessibility.AccessibilityNodeInfo.refresh(AccessibilityNodeInfo.java:1345)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.view.accessibility.AccessibilityCache$AccessibilityNodeRefresher.refreshNode(AccessibilityCache.java:933)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.view.accessibility.AccessibilityCache.onAccessibilityEvent(AccessibilityCache.java:309)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.view.accessibility.AccessibilityInteractionClient.onAccessibilityEvent(AccessibilityInteractionClient.java:1173)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$onAccessibilityEvent$2(AccessibilityService.java:2993)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$BK9U4O9uTvtOrxe1k6nU74w4nWg(Unknown Source:0)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda8.run(D8$$SyntheticClass:0)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.os.Looper.loop(Looper.java:338)
+01-02 17:24:39.156 E/AndroidRuntime( 2917): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): Couldn't report crash. Here's the crash:
+01-02 17:24:39.157 E/AndroidRuntime( 2917): java.lang.RuntimeException: Bad file descriptor
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.os.BinderProxy.transactNative(Native Method)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.os.BinderProxy.transact(BinderProxy.java:592)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.accessibilityservice.IAccessibilityServiceConnection$Stub$Proxy.findAccessibilityNodeInfoByAccessibilityId(IAccessibilityServiceConnection.java:1233)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.view.accessibility.AccessibilityInteractionClient.findAccessibilityNodeInfoByAccessibilityId(AccessibilityInteractionClient.java:671)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.view.accessibility.AccessibilityNodeInfo.refresh(AccessibilityNodeInfo.java:1345)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.view.accessibility.AccessibilityCache$AccessibilityNodeRefresher.refreshNode(AccessibilityCache.java:933)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.view.accessibility.AccessibilityCache.onAccessibilityEvent(AccessibilityCache.java:309)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.view.accessibility.AccessibilityInteractionClient.onAccessibilityEvent(AccessibilityInteractionClient.java:1173)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$onAccessibilityEvent$2(AccessibilityService.java:2993)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$BK9U4O9uTvtOrxe1k6nU74w4nWg(Unknown Source:0)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda8.run(D8$$SyntheticClass:0)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.os.Handler.handleCallback(Handler.java:995)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.os.Looper.loopOnce(Looper.java:248)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.os.Looper.loop(Looper.java:338)
+01-02 17:24:39.157 E/AndroidRuntime( 2917): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+01-02 17:24:39.158 E/AndroidRuntime( 2917): Error reporting crash. Here's the error:
+01-02 17:24:39.158 E/AndroidRuntime( 2917): java.lang.RuntimeException: Bad file descriptor
+01-02 17:24:39.158 E/AndroidRuntime( 2917): 	at android.os.BinderProxy.transactNative(Native Method)
+01-02 17:24:39.158 E/AndroidRuntime( 2917): 	at android.os.BinderProxy.transact(BinderProxy.java:592)
+01-02 17:24:39.158 E/AndroidRuntime( 2917): 	at android.app.IActivityManager$Stub$Proxy.handleApplicationCrash(IActivityManager.java:6016)
+01-02 17:24:39.158 E/AndroidRuntime( 2917): 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:170)
+01-02 17:24:39.158 E/AndroidRuntime( 2917): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1071)
+01-02 17:24:39.158 E/AndroidRuntime( 2917): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1066)
+01-02 17:24:39.158 E/AndroidRuntime( 2917): 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2442)
+01-02 17:24:51.473 D/ActivityManager(  663): freezing 1493 android.process.acore
+01-02 17:24:54.653 D/ActivityManager(  663): freezer override set to true
+01-02 17:24:54.654 D/ActivityManager(  663): sync unfroze 1227 com.android.sdksetup for 19
+01-02 17:24:54.654 D/ActivityManager(  663): sync unfroze 1476 com.android.carrierconfig for 19
+01-02 17:24:54.654 D/ActivityManager(  663): sync unfroze 1518 com.android.carrierdefaultapp for 19
+01-02 17:24:54.654 D/ActivityManager(  663): sync unfroze 1404 com.android.cellbroadcastreceiver for 19
+01-02 17:24:54.654 D/ActivityManager(  663): sync unfroze 1734 com.android.music for 19
+01-02 17:24:54.654 D/ActivityManager(  663): sync unfroze 1707 com.android.printspooler for 19
+01-02 17:24:54.654 D/ActivityManager(  663): sync unfroze 1915 com.android.photopicker for 19
+01-02 17:24:54.654 D/ActivityManager(  663): sync unfroze 1851 com.android.keychain for 19
+01-02 17:24:54.654 D/ActivityManager(  663): sync unfroze 1371 com.android.cellbroadcastreceiver.module for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 2004 com.android.localtransport for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 1837 com.android.managedprovisioning for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 1988 com.android.statementservice for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 2219 com.android.traceur for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 2269 com.android.calendar for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 2166 com.android.imsserviceentitlement for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 2288 .adservices for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 2305 com.android.camera2 for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 2319 com.android.devicediagnostics for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 2332 com.android.dynsystem for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 2345 com.android.dynsystem:dynsystem for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 2355 com.android.federatedcompute.services for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 2417 com.android.ondevicepersonalization.services for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 1895 com.android.contacts for 19
+01-02 17:24:54.655 D/ActivityManager(  663): sync unfroze 2385 com.android.messaging for 19
+01-02 17:24:54.656 D/ActivityManager(  663): sync unfroze 2468 com.android.shell for 19
+01-02 17:24:54.661 D/ActivityManager(  663): sync unfroze 1936 com.android.providers.calendar for 19
+01-02 17:24:54.662 D/ActivityManager(  663): sync unfroze 2444 com.android.rkpdapp for 19
+01-02 17:24:54.662 D/ActivityManager(  663): sync unfroze 2063 com.android.quicksearchbox for 19
+01-02 17:24:54.662 D/ActivityManager(  663): sync unfroze 1805 com.android.externalstorage for 19
+01-02 17:24:54.662 D/ActivityManager(  663): sync unfroze 1723 com.android.documentsui for 19
+01-02 17:24:54.662 D/ActivityManager(  663): sync unfroze 1883 android.process.media for 19
+01-02 17:24:54.663 D/ActivityManager(  663): sync unfroze 1282 com.android.settings for 19
+01-02 17:24:54.663 D/ActivityManager(  663): sync unfroze 2428 com.android.packageinstaller for 19
+01-02 17:24:54.663 D/ActivityManager(  663): sync unfroze 1055 com.android.permissioncontroller for 19
+01-02 17:24:54.663 D/ActivityManager(  663): sync unfroze 1493 android.process.acore for 19
+01-02 17:24:54.664 D/ActivityManager(  663): sync unfroze 2768 com.android.webview:webview_service for 19
+01-02 17:24:54.664 D/ActivityManager(  663): sync unfroze 2812 com.android.webview:webview_apk for 19
+01-02 17:24:54.746 I/ctor.gymtracker( 2741): Explicit concurrent mark compact GC freed 845KB AllocSpace bytes, 3(204KB) LOS objects, 49% free, 2537KB/5075KB, paused 89us,5.336ms total 43.370ms
+01-02 17:24:54.752 W/ctor.gymtracker( 2741): Suspending all threads took: 5.308ms
+01-02 17:24:54.791 D/ActivityManager(  663): freezer override set to false
+01-02 17:24:58.041 D/CameraService(  573): finishCameraStreamingOps: finishDataDelivery for uid 10150
+01-02 17:24:58.111 I/CameraService(  573): onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=1
+01-02 17:24:58.120 I/CameraService(  573): disconnect: Disconnected client for camera 1 for PID 2741
+01-02 17:24:58.124 W/ctor.gymtracker( 2741): Long monitor contention with owner VideoCaptureCamera2_CameraThread (2892) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1800) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 435ms
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:58.140 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:58.142 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:24:58.143 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.928 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.929 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.930 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.933 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.937 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.938 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.940 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.946 I/GymTracker( 2741): the page asks for [android.webkit.resource.VIDEO_CAPTURE], allowed so far: true
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.948 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.949 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.955 I/CameraService(  573): CameraService::connect call (PID 2741 "io.github.normaldoctor.gymtracker", camera ID 1) and Camera API version 2
+01-02 17:25:01.957 I/Camera2ClientBase(  573): Camera 1: Opened. Client: io.github.normaldoctor.gymtracker (PID 2741, UID 10150)
+01-02 17:25:01.957 I/CameraService(  573): makeClient: Camera2 API, rotationOverride 0
+01-02 17:25:01.957 D/CameraService(  573): notifyCameraOpening: Bypassing checkOp for uid 10150
+01-02 17:25:01.957 I/CameraService(  573): onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=0
+01-02 17:25:01.960 I/CameraService(  573): onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=0
+01-02 17:25:01.975 V/CameraService_proxy(  663): The activity is N or above and claims to support resizeable-activity. Crop-rotate-scale is disabled.
+01-02 17:25:01.984 E/cr_VideoCapture( 2741): CameraDevice.StateCallback onOpened
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.986 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.988 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:01.993 D/CameraService(  573): startCameraStreamingOps: Start data delivery for uid 10150
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:01.994 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:02.028 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:02.358 W/ctor.gymtracker( 2741): Attempt to remove non-JNI local reference
+01-02 17:25:02.842 W/ctor.gymtracker( 2741): Attempt to remove non-JNI local reference
+01-02 17:25:04.842 D/ActivityManager(  663): freezing 1227 com.android.sdksetup
+01-02 17:25:04.843 D/ActivityManager(  663): freezing 1476 com.android.carrierconfig
+01-02 17:25:04.844 D/ActivityManager(  663): freezing 1518 com.android.carrierdefaultapp
+01-02 17:25:04.844 D/ActivityManager(  663): freezing 1404 com.android.cellbroadcastreceiver
+01-02 17:25:04.844 D/ActivityManager(  663): freezing 1734 com.android.music
+01-02 17:25:04.844 D/ActivityManager(  663): freezing 1707 com.android.printspooler
+01-02 17:25:04.845 D/ActivityManager(  663): freezing 1915 com.android.photopicker
+01-02 17:25:04.848 D/ActivityManager(  663): freezing 1851 com.android.keychain
+01-02 17:25:04.849 D/ActivityManager(  663): freezing 1371 com.android.cellbroadcastreceiver.module
+01-02 17:25:04.850 D/ActivityManager(  663): freezing 2004 com.android.localtransport
+01-02 17:25:04.850 D/ActivityManager(  663): freezing 1837 com.android.managedprovisioning
+01-02 17:25:04.850 D/ActivityManager(  663): freezing 1988 com.android.statementservice
+01-02 17:25:04.851 D/ActivityManager(  663): freezing 2219 com.android.traceur
+01-02 17:25:04.851 D/ActivityManager(  663): freezing 2269 com.android.calendar
+01-02 17:25:04.851 D/ActivityManager(  663): freezing 2166 com.android.imsserviceentitlement
+01-02 17:25:04.851 D/ActivityManager(  663): freezing 2288 .adservices
+01-02 17:25:04.851 D/ActivityManager(  663): freezing 2305 com.android.camera2
+01-02 17:25:04.852 D/ActivityManager(  663): freezing 2319 com.android.devicediagnostics
+01-02 17:25:04.852 D/ActivityManager(  663): freezing 2332 com.android.dynsystem
+01-02 17:25:04.852 D/ActivityManager(  663): freezing 2345 com.android.dynsystem:dynsystem
+01-02 17:25:04.852 D/ActivityManager(  663): freezing 2355 com.android.federatedcompute.services
+01-02 17:25:04.852 D/ActivityManager(  663): freezing 2417 com.android.ondevicepersonalization.services
+01-02 17:25:04.853 D/ActivityManager(  663): freezing 1895 com.android.contacts
+01-02 17:25:04.853 D/ActivityManager(  663): freezing 2385 com.android.messaging
+01-02 17:25:04.853 D/ActivityManager(  663): freezing 2468 com.android.shell
+01-02 17:25:04.853 D/ActivityManager(  663): freezing 1936 com.android.providers.calendar
+01-02 17:25:04.853 D/ActivityManager(  663): freezing 2444 com.android.rkpdapp
+01-02 17:25:04.854 D/ActivityManager(  663): freezing 2063 com.android.quicksearchbox
+01-02 17:25:04.854 D/ActivityManager(  663): freezing 1805 com.android.externalstorage
+01-02 17:25:04.854 D/ActivityManager(  663): freezing 1883 android.process.media
+01-02 17:25:04.855 D/ActivityManager(  663): freezing 1282 com.android.settings
+01-02 17:25:04.855 D/ActivityManager(  663): freezing 2428 com.android.packageinstaller
+01-02 17:25:04.855 D/ActivityManager(  663): freezing 1055 com.android.permissioncontroller
+01-02 17:25:04.855 D/ActivityManager(  663): freezing 1493 android.process.acore
+01-02 17:25:04.856 D/ActivityManager(  663): freezing 2768 com.android.webview:webview_service
+01-02 17:25:04.856 D/ActivityManager(  663): freezing 2812 com.android.webview:webview_apk
+01-02 17:25:04.856 D/ActivityManager(  663): freezing 1723 com.android.documentsui
+01-02 17:25:05.666 D/CameraService(  573): finishCameraStreamingOps: finishDataDelivery for uid 10150
+01-02 17:25:05.750 I/CameraService(  573): onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=1
+01-02 17:25:05.758 I/CameraService(  573): disconnect: Disconnected client for camera 1 for PID 2741
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:05.773 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:05.780 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:05.781 E/cr_VideoCapture( 2741): 	... 4 more
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): getCameraCharacteristics: 
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): java.lang.IllegalArgumentException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.utils.ExceptionUtils.throwAsPublicException(ExceptionUtils.java:66)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:790)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:736)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	at WV.HP.o(chromium-SystemWebView.apk-default-694313707:15)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-694313707:1)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:1333: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3354)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	at android.os.Parcel.createException(Parcel.java:3324)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3307)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	at android.os.Parcel.readException(Parcel.java:3249)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:1175)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:782)
+01-02 17:25:05.782 E/cr_VideoCapture( 2741): 	... 4 more

@@ -1,0 +1,1089 @@
+01-02 17:23:50.438 D/AppWidgetServiceImpl(  520): Provider info from ComponentInfo{io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Widget$Small} won't be persisted.
+01-02 17:23:50.438 D/AppWidgetServiceImpl(  520): Provider info from ComponentInfo{io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Widget$Square} won't be persisted.
+01-02 17:23:50.438 D/AppWidgetServiceImpl(  520): Provider info from ComponentInfo{io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Widget$Tall} won't be persisted.
+01-02 17:23:50.438 D/AppWidgetServiceImpl(  520): Provider info from ComponentInfo{io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Widget$Wide} won't be persisted.
+01-02 17:23:50.438 D/AppWidgetServiceImpl(  520): Provider info from ComponentInfo{io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Widget$Large} won't be persisted.
+01-02 17:23:50.484 D/CarrierSvcBindHelper( 1078): onPackageModified: io.github.normaldoctor.gymtracker
+01-02 17:23:50.491 D/ImsResolver( 1078): maybeAddedImsService, packageName: io.github.normaldoctor.gymtracker
+01-02 17:23:50.514 I/BlockstoreStorage( 1418): Clearing Blockstore Data for package io.github.normaldoctor.gymtracker [CONTEXT service_id=258 ]
+01-02 17:23:50.947 I/AiAiEcho( 1794): EchoSearch: AppFetcherImpl is initialized with [19] apps [time=72, reason=io.github.normaldoctor.gymtracker is added]
+01-02 17:23:51.107 D/AndroidRuntime( 4173): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:23:51.110 I/AndroidRuntime( 4173): Using default boot image
+01-02 17:23:51.110 I/AndroidRuntime( 4173): Leaving lock profiling enabled
+01-02 17:23:51.360 W/system_server(  520): Long monitor contention with owner ActivityManager (549) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:1156) waiters=7 in int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 278ms
+01-02 17:23:51.360 W/system_server(  520): Long monitor contention with owner ActivityManager (549) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:1156) waiters=8 in boolean com.android.server.am.ActivityManagerService.unbindService(android.app.IServiceConnection) for 265ms
+01-02 17:23:51.373 W/system_server(  520): Long monitor contention with owner ActivityManager (549) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:1156) waiters=14 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeature(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 104ms
+01-02 17:23:51.418 D/AndroidRuntime( 4173): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:23:52.073 W/system_server(  520): Long monitor contention with owner ActivityManager (549) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:1156) waiters=1 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeature(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 485ms
+01-02 17:23:52.081 W/system_server(  520): Long monitor contention with owner ActivityManager (549) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:1156) waiters=2 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeature(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 472ms
+01-02 17:23:52.082 W/system_server(  520): Long monitor contention with owner ActivityManager (549) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:1156) waiters=3 in int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, int, java.lang.String, boolean, int, java.lang.String, java.lang.String, int) for 394ms
+01-02 17:23:52.092 W/system_server(  520): Long monitor contention with owner ActivityManager (549) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:1156) waiters=7 in int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, int, java.lang.String, boolean, int, java.lang.String, java.lang.String, int) for 125ms
+01-02 17:23:53.899 I/ActivityManager(  520): reportOnUserCompletedEvent(0): stored=10, eligible=111
+01-02 17:23:53.913 D/SystemServerTimingAsync(  520): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.wm.ActivityTaskManagerService$Lifecycle
+01-02 17:23:53.913 V/SystemServerTimingAsync(  520): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.wm.ActivityTaskManagerService$Lifecycle took to complete: 0ms
+01-02 17:23:53.913 D/SystemServerTimingAsync(  520): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.am.ActivityManagerService$Lifecycle
+01-02 17:23:53.913 V/SystemServerTimingAsync(  520): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.am.ActivityManagerService$Lifecycle took to complete: 0ms
+01-02 17:23:53.915 D/SystemServerTimingAsync(  520): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.camera.CameraServiceProxy
+01-02 17:23:53.915 V/SystemServerTimingAsync(  520): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.camera.CameraServiceProxy took to complete: 0ms
+01-02 17:23:54.085 D/AndroidRuntime( 4173): Shutting down VM
+01-02 17:23:54.637 I/ActivityManager(  520): Start proc 4321:com.google.android.calendar/u0a123 for broadcast {com.google.android.calendar/com.google.android.calendar.SyncUpgradeReceiver}
+01-02 17:23:55.171 I/ActivityManager(  520): Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10114; uidState: BTOP; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<broadcast:1000:android.intent.action.BOOT_COMPLETED,reason:,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+01-02 17:23:55.518 I/ActivityManager(  520): Start proc 4438:com.android.camera2/u0a141 for broadcast {com.android.camera2/com.android.camera.SetActivitiesCameraReceiver}
+01-02 17:23:55.658 I/ActivityManager(  520): Start proc 4466:com.android.dynsystem/1000 for broadcast {com.android.dynsystem/com.android.dynsystem.BootCompletedReceiver}
+01-02 17:23:55.749 I/ActivityManager(  520): Start proc 4486:com.android.dynsystem:dynsystem/1000 for service {com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService}
+01-02 17:23:55.787 I/ActivityManager(  520): Start proc 4507:com.android.nfc/1027 for broadcast {com.android.nfc/com.android.nfc.NfcBootCompletedReceiver}
+01-02 17:23:55.981 I/ActivityManager(  520): Killing 4507:com.android.nfc/1027 (adj 0): change com.android.nfc
+01-02 17:23:56.037 V/ActivityManager(  520): Got obituary of 4507:com.android.nfc
+01-02 17:23:56.137 I/ActivityManager(  520): com.android.shell is exempt from freezer
+01-02 17:23:56.144 I/ActivityManager(  520): Start proc 4553:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+01-02 17:23:56.360 I/ActivityManager(  520): Start proc 4573:com.google.android.apps.maps/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.geofence.RestartDetectionBroadcastReceiver}
+01-02 17:23:57.095 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.service.impl.GearheadCarStartupService } U=0: not found
+01-02 17:23:57.095 W/ActivityManager(  520): Unbind failed: could not find connection for android.os.BinderProxy@b3cb12f
+01-02 17:23:57.500 I/ActivityManager(  520): Start proc 4646:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:23:58.792 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+01-02 17:23:58.792 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+01-02 17:23:58.792 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+01-02 17:23:58.792 D/StrictMode( 2872): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+01-02 17:23:58.798 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+01-02 17:23:58.798 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+01-02 17:23:58.798 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+01-02 17:23:58.798 D/StrictMode( 2872): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+01-02 17:23:58.798 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+01-02 17:23:58.798 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+01-02 17:23:58.798 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+01-02 17:23:58.798 D/StrictMode( 2872): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+01-02 17:23:58.800 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+01-02 17:23:58.800 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+01-02 17:23:58.800 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+01-02 17:23:58.800 D/StrictMode( 2872): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+01-02 17:23:58.803 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+01-02 17:23:58.803 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+01-02 17:23:58.803 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+01-02 17:23:58.803 D/StrictMode( 2872): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+01-02 17:23:58.812 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+01-02 17:23:58.812 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+01-02 17:23:58.812 D/StrictMode( 2872): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+01-02 17:23:58.812 D/StrictMode( 2872): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+01-02 17:23:59.017 I/cr_CronetLibraryLoader( 2872): Cronet version: 113.0.5672.51, arch: x86_64
+01-02 17:23:59.372 W/ActivityManager(  520): Receiver with filter android.content.IntentFilter@96fd9da already registered for pid 1117, callerPackage is com.google.android.apps.nexuslauncher
+01-02 17:23:59.468 I/ActivityManager(  520): Start proc 4753:com.google.android.configupdater/u0a105 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+01-02 17:23:59.645 I/ActivityManager(  520): Killing 2941:com.google.android.gm/u0a145 (adj 0): change com.google.android.gm
+01-02 17:23:59.646 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gm/androidx.work.impl.background.systemjob.SystemJobService in 1000ms for connection
+01-02 17:23:59.646 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gm/.job.GoogleMailWidgetAndShortcutSwitchJob$GoogleMailWidgetAndShortcutSwitchJobService in 11000ms for connection
+01-02 17:23:59.653 W/ActivityManager(  520): ProcessRecord{fc173d5 0:com.google.android.gm/u0a145} is attached to a previous process 2941
+01-02 17:23:59.664 W/ActivityManager(  520): ProcessRecord{fc173d5 0:com.google.android.gm/u0a145} is attached to a previous process 2941
+01-02 17:23:59.702 V/ActivityManager(  520): Got obituary of 2941:com.google.android.gm
+01-02 17:23:59.713 W/ActivityManager(  520): Slow operation: 60ms so far, now at startProcess: returned from zygote!
+01-02 17:23:59.713 W/ActivityManager(  520): Slow operation: 60ms so far, now at startProcess: done updating battery stats
+01-02 17:23:59.713 W/ActivityManager(  520): Slow operation: 61ms so far, now at startProcess: building log message
+01-02 17:23:59.713 I/ActivityManager(  520): Start proc 4809:com.google.android.gm/u0a145 for broadcast {com.google.android.gm/com.google.android.libraries.notifications.entrypoints.restart.RestartReceiver}
+01-02 17:23:59.713 W/ActivityManager(  520): Slow operation: 61ms so far, now at startProcess: starting to update pids map
+01-02 17:23:59.714 W/ActivityManager(  520): Slow operation: 62ms so far, now at startProcess: done updating pids map
+01-02 17:23:59.738 I/cr_CronetUrlRequestContext( 2872): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@519cbb3
+01-02 17:24:00.217 D/AndroidRuntime( 4877): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:00.222 I/AndroidRuntime( 4877): Using default boot image
+01-02 17:24:00.222 I/AndroidRuntime( 4877): Leaving lock profiling enabled
+01-02 17:24:00.362 D/AndroidRuntime( 4877): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:01.002 I/ActivityManager(  520): Start proc 4959:com.google.android.onetimeinitializer/u0a109 for broadcast {com.google.android.onetimeinitializer/com.google.android.onetimeinitializer.OneTimeInitializerReceiver}
+01-02 17:24:01.202 I/ActivityManager(  520): Killing 851:com.google.android.permissioncontroller/u0a160 (adj 0): change com.google.android.permissioncontroller
+01-02 17:24:01.203 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl in 1000ms for connection
+01-02 17:24:01.203 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.permissioncontroller/com.android.permissioncontroller.role.service.RoleControllerServiceImpl in 11000ms for connection
+01-02 17:24:01.210 W/ActivityManager(  520): ProcessRecord{4d9423 0:com.google.android.permissioncontroller/u0a160} is attached to a previous process 851
+01-02 17:24:01.232 V/ActivityManager(  520): Got obituary of 851:com.google.android.permissioncontroller
+01-02 17:24:01.240 I/ActivityManager(  520): Start proc 5003:com.google.android.permissioncontroller/u0a160 for broadcast {com.google.android.permissioncontroller/com.android.permissioncontroller.safetycenter.service.SafetyCenterBackgroundRefreshJobService$SetupSafetyCenterBackgroundRefreshReceiver}
+01-02 17:24:01.331 I/ActivityManager(  520): Start proc 5025:com.google.android.projection.gearhead:shared/u0a111 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.components.app.fzero.FzeroReceiver}
+01-02 17:24:01.423 I/ActivityManager(  520): Killing 3885:com.google.android.settings.intelligence/u0a107 (adj 0): change com.google.android.settings.intelligence
+01-02 17:24:01.427 W/ActivityManager(  520): ProcessRecord{7a7d91b 0:com.google.android.settings.intelligence/u0a107} is attached to a previous process 3885
+01-02 17:24:01.431 D/AndroidRuntime( 4877): Shutting down VM
+01-02 17:24:01.513 V/ActivityManager(  520): Got obituary of 3885:com.google.android.settings.intelligence
+01-02 17:24:01.513 W/ActivityManager(  520): Slow operation: 85ms so far, now at startProcess: asking zygote to start proc
+01-02 17:24:01.527 W/ActivityManager(  520): Slow operation: 98ms so far, now at startProcess: returned from zygote!
+01-02 17:24:01.536 W/ActivityManager(  520): Slow operation: 108ms so far, now at startProcess: done updating battery stats
+01-02 17:24:01.536 W/ActivityManager(  520): Slow operation: 108ms so far, now at startProcess: building log message
+01-02 17:24:01.537 I/ActivityManager(  520): Start proc 5059:com.google.android.settings.intelligence/u0a107 for broadcast {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.batterywidget.impl.BatteryWidgetBootBroadcastReceiver}
+01-02 17:24:01.537 W/ActivityManager(  520): Slow operation: 108ms so far, now at startProcess: starting to update pids map
+01-02 17:24:01.537 W/ActivityManager(  520): Slow operation: 108ms so far, now at startProcess: done updating pids map
+01-02 17:24:01.743 I/ActivityManager(  520): Finished processing BOOT_COMPLETED for u0
+01-02 17:24:02.676 I/ActivityManager(  520): Start proc 5144:com.android.emergency/u0a156 for content provider {com.android.emergency/com.android.emergency.EmergencySearchIndexablesProvider}
+01-02 17:24:02.691 I/ActivityManager(  520): Start proc 5161:com.google.android.gms.ui/u0a119 for content provider {com.google.android.gms/com.google.android.gms.app.search.GmsSearchIndexablesProvider}
+01-02 17:24:02.712 I/ActivityManager(  520): Start proc 5165:com.google.android.marvin.talkback/u0a144 for content provider {com.google.android.marvin.talkback/com.google.android.accessibility.talkback.preference.search.TalkBackSearchIndexablesProvider}
+01-02 17:24:02.813 I/cr_CronetLibraryLoader( 1169): Cronet version: 113.0.5672.51, arch: x86_64
+01-02 17:24:04.682 I/AndroidRuntime( 4646): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:04.704 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 4646) has died: fg  RCVR
+01-02 17:24:04.719 I/ActivityManager(  520): Start proc 5288:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:04.815 I/AndroidRuntime( 5288): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:04.836 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 5288) has died: fg  RCVR
+01-02 17:24:05.970 I/ActivityManager(  520): Background started FGS: Allowed [callingPackage: com.google.android.googlequicksearchbox; callingUid: 10120; uidState: BTOP; intent: Intent { cmp=com.google.android.googlequicksearchbox/com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<broadcast:1000:android.intent.action.BOOT_COMPLETED,reason:,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null]
+01-02 17:24:06.028 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:24:07.405 D/AndroidRuntime( 5370): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:07.409 I/AndroidRuntime( 5370): Using default boot image
+01-02 17:24:07.409 I/AndroidRuntime( 5370): Leaving lock profiling enabled
+01-02 17:24:07.517 D/AndroidRuntime( 5370): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:08.545 D/AndroidRuntime( 5370): Shutting down VM
+01-02 17:24:08.658 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:24:12.770 W/ActivityManager(  520): Unable to start service Intent { act=com.google.android.play.core.splitinstall.BIND_SPLIT_INSTALL_SERVICE pkg=com.android.vending } U=0: not found
+01-02 17:24:13.044 I/ActivityManager(  520): Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10135; uidState: IMPB; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:BOOT_COMPLETED; tempAllowListReason:<broadcast:1000:android.intent.action.BOOT_COMPLETED,reason:,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+01-02 17:24:13.049 W/ActivityManager(  520): Foreground service started from background can not have location/camera/microphone access: service com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService
+01-02 17:24:14.598 D/AndroidRuntime( 5534): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:14.602 I/AndroidRuntime( 5534): Using default boot image
+01-02 17:24:14.602 I/AndroidRuntime( 5534): Leaving lock profiling enabled
+01-02 17:24:14.765 D/AndroidRuntime( 5534): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:15.831 D/AndroidRuntime( 5534): Shutting down VM
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): Exception in upload method
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): com.google.android.apps.gsa.shared.r.d: Error code: 262182
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.i(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:12)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.j.a(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.j.a(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.j.a(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.j.a(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.c.a(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:17)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.i(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:12)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.j.a(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.c.a(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.cd.g.a.f.e(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at java.lang.Thread.run(Thread.java:1012)
+01-02 17:24:16.122 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+01-02 17:24:16.184 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:24:17.247 I/ActivityManager(  520): Start proc 5582:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:18.326 I/ActivityManager(  520): Start proc 5665:com.google.android.webview/u0a124 for broadcast {com.google.android.webview/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
+01-02 17:24:18.396 I/cr_WebViewApkApp( 5665): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview
+01-02 17:24:18.583 I/ActivityManager(  520): Start proc 5687:com.google.android.googlequicksearchbox/u0a120 for broadcast {com.google.android.googlequicksearchbox/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
+01-02 17:24:18.660 I/ActivityManager(  520): Killing 5059:com.google.android.settings.intelligence/u0a107 (adj 0): change com.google.android.settings.intelligence
+01-02 17:24:18.661 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 1000ms for connection
+01-02 17:24:18.661 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.appsearchindexing.impl.AppSearchIndexUpdateJobService in 11000ms for connection
+01-02 17:24:18.661 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.ComputeNewInferencesJobService in 21000ms for connection
+01-02 17:24:18.661 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 31000ms for connection
+01-02 17:24:18.717 V/ActivityManager(  520): Got obituary of 5059:com.google.android.settings.intelligence
+01-02 17:24:19.673 I/ActivityManager(  520): Start proc 5740:com.google.android.settings.intelligence/u0a107 for service {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.routines.impl.RoutinesJobIntentService}
+01-02 17:24:20.980 I/AndroidRuntime( 5582): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:20.986 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 5582) has died: fg  RCVR
+01-02 17:24:21.904 D/AndroidRuntime( 5805): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:21.908 I/AndroidRuntime( 5805): Using default boot image
+01-02 17:24:21.908 I/AndroidRuntime( 5805): Leaving lock profiling enabled
+01-02 17:24:22.014 D/AndroidRuntime( 5805): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:23.034 D/AndroidRuntime( 5805): Shutting down VM
+01-02 17:24:23.116 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:24:23.795 I/ActivityManager(  520): Start proc 5847:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:23.839 I/AndroidRuntime( 5847): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:23.847 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 5847) has died: fg  RCVR
+01-02 17:24:25.958 I/ActivityManager(  520): Start proc 5885:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:26.034 I/AndroidRuntime( 5885): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:26.040 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 5885) has died: fg  RCVR
+01-02 17:24:27.504 I/ActivityManager(  520): Start proc 5956:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:27.537 I/ActivityManager(  520): Start proc 5963:com.google.android.apps.messaging:rcs/u0a113 for service {com.google.android.apps.messaging/com.google.android.ims.binding.SystemBindingService}
+01-02 17:24:27.670 I/AndroidRuntime( 5956): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:27.679 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 5956) has died: fg  RCVR
+01-02 17:24:28.504 I/ActivityManager(  520): Process com.google.android.gms.ui (pid 5161) has died: cch+85 CEM 
+01-02 17:24:28.551 I/ActivityManager(  520): Process com.google.android.gms.persistent (pid 1169) has died: fg  BTOP
+01-02 17:24:28.587 W/ActivityManager(  520): Exception when unbinding service com.google.android.gms/.pay.gcmtask.PayGcmTaskService
+01-02 17:24:28.587 W/ActivityManager(  520): android.os.DeadObjectException
+01-02 17:24:28.587 W/ActivityManager(  520): 	at android.os.BinderProxy.transactNative(Native Method)
+01-02 17:24:28.587 W/ActivityManager(  520): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+01-02 17:24:28.587 W/ActivityManager(  520): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1346)
+01-02 17:24:28.587 W/ActivityManager(  520): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:4923)
+01-02 17:24:28.587 W/ActivityManager(  520): 	at com.android.server.am.ActiveServices.killServicesLocked(ActiveServices.java:5441)
+01-02 17:24:28.587 W/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.cleanUpApplicationRecordLocked(ActivityManagerService.java:12441)
+01-02 17:24:28.587 W/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3246)
+01-02 17:24:28.587 W/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3353)
+01-02 17:24:28.587 W/ActivityManager(  520): 	at com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied(ActivityManagerService.java:1478)
+01-02 17:24:28.587 W/ActivityManager(  520): 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:317)
+01-02 17:24:28.587 W/ActivityManager(  520): 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:704)
+01-02 17:24:28.589 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureMatchingService in 1000ms for start-requested
+01-02 17:24:28.589 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.geotimezone.GeoTimeZoneService in 11000ms for connection
+01-02 17:24:28.589 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.location.persistent.LocationPersistentService in 21000ms for start-requested
+01-02 17:24:28.589 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 31000ms for start-requested
+01-02 17:24:28.589 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.tapandpay.security.StorageKeyCacheService in 41000ms for start-requested
+01-02 17:24:28.589 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 51000ms for start-requested
+01-02 17:24:28.589 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.deviceconnection.service.DeviceConnectionWatcherService in 61000ms for start-requested
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.fido.fido2.pollux.CableAuthenticatorService in 71000ms for start-requested
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 81000ms for connection
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 91000ms for connection
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 101000ms for connection
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 111000ms for start-requested
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 121000ms for connection
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.common.stats.GmsCoreStatsService in 131000ms for start-requested
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 141000ms for connection
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 151000ms for connection
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 161000ms for start-requested
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.network.NetworkLocationService in 171000ms for connection
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.nearby.sharing.ReceiveSurfaceService in 181000ms for start-requested
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.gcm.nts.SchedulerService in 191000ms for start-requested
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.thunderbird.EmergencyPersistentService in 201000ms for start-requested
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.gcm.GcmService in 210999ms for start-requested
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.lockbox.service.LockboxBrokerService in 220999ms for connection
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.nearby.messages.service.NearbyMessagesService in 230999ms for start-requested
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 240999ms for start-requested
+01-02 17:24:28.590 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 250999ms for start-requested
+01-02 17:24:28.595 I/ActivityManager(  520): Process com.google.android.gms (pid 1418) has died: fg  IMPF
+01-02 17:24:28.596 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 260994ms for start-requested
+01-02 17:24:28.596 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 270994ms for connection
+01-02 17:24:28.596 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 280994ms for connection
+01-02 17:24:28.596 W/ActivityManager(  520): Scheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 290994ms for start-requested
+01-02 17:24:28.602 I/ActivityManager(  520): Start proc 6054:com.google.android.gms.persistent/u0a119 for content provider {com.google.android.gms/com.google.android.gms.chimera.container.GmsModuleProvider}
+01-02 17:24:28.627 W/ActivityManager(  520): Rescheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 969ms for other
+01-02 17:24:28.627 W/ActivityManager(  520): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 10969ms for other
+01-02 17:24:28.627 W/ActivityManager(  520): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 20969ms for other
+01-02 17:24:28.627 W/ActivityManager(  520): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 30969ms for other
+01-02 17:24:28.777 I/ActivityManager(  520): Start proc 6113:com.google.android.gms/u0a119 for service {com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}
+01-02 17:24:28.786 I/ActivityManager(  520): Start proc 6121:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:28.848 I/AndroidRuntime( 6121): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:28.857 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6121) has died: fg  RCVR
+01-02 17:24:28.999 D/AndroidRuntime( 6179): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:29.004 I/AndroidRuntime( 6179): Using default boot image
+01-02 17:24:29.004 I/AndroidRuntime( 6179): Leaving lock profiling enabled
+01-02 17:24:29.113 D/AndroidRuntime( 6179): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:29.633 I/ActivityManager(  520): Start proc 6294:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:29.763 I/AndroidRuntime( 6294): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:29.787 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6294) has died: fg  RCVR
+01-02 17:24:29.898 W/ActivityManager(  520): Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+01-02 17:24:29.903 W/ActivityManager(  520): Unbind failed: could not find connection for android.os.BinderProxy@6eb4f6e
+01-02 17:24:30.158 D/AndroidRuntime( 6179): Shutting down VM
+01-02 17:24:30.211 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:24:31.116 I/cr_CronetLibraryLoader( 6054): Cronet version: 113.0.5672.51, arch: x86_64
+01-02 17:24:36.134 D/AndroidRuntime( 6507): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:36.139 I/AndroidRuntime( 6507): Using default boot image
+01-02 17:24:36.139 I/AndroidRuntime( 6507): Leaving lock profiling enabled
+01-02 17:24:36.244 D/AndroidRuntime( 6507): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:37.263 D/AndroidRuntime( 6507): Shutting down VM
+01-02 17:24:37.310 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:24:38.968 I/ActivityManager(  520): Start proc 6531:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:39.073 I/AndroidRuntime( 6531): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:39.125 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6531) has died: fg  RCVR
+01-02 17:24:39.164 I/ActivityManager(  520): Start proc 6563:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:39.246 I/AndroidRuntime( 6563): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:39.255 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6563) has died: fg  RCVR
+01-02 17:24:39.268 I/ActivityManager(  520): Start proc 6585:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:39.320 I/AndroidRuntime( 6585): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:39.326 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6585) has died: fg  RCVR
+01-02 17:24:39.338 I/ActivityManager(  520): Start proc 6604:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:39.396 I/AndroidRuntime( 6604): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:39.401 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6604) has died: fg  RCVR
+01-02 17:24:40.670 I/ActivityManager(  520): Start proc 6647:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:40.767 I/AndroidRuntime( 6647): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:40.773 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6647) has died: fg  RCVR
+01-02 17:24:43.041 I/ActivityManager(  520): Start proc 6670:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:43.096 I/AndroidRuntime( 6670): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:43.101 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6670) has died: fg  RCVR
+01-02 17:24:43.217 D/AndroidRuntime( 6692): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:43.219 I/AndroidRuntime( 6692): Using default boot image
+01-02 17:24:43.219 I/AndroidRuntime( 6692): Leaving lock profiling enabled
+01-02 17:24:43.301 D/AndroidRuntime( 6692): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:44.319 D/AndroidRuntime( 6692): Shutting down VM
+01-02 17:24:44.374 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:24:45.597 I/ActivityManager(  520): Start proc 6716:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:45.657 I/AndroidRuntime( 6716): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:45.669 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6716) has died: fg  RCVR
+01-02 17:24:45.724 I/ActivityManager(  520): Start proc 6736:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:45.793 I/AndroidRuntime( 6736): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:45.799 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6736) has died: fg  RCVR
+01-02 17:24:45.809 I/ActivityManager(  520): Start proc 6755:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:45.880 I/AndroidRuntime( 6755): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:45.887 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6755) has died: fg  RCVR
+01-02 17:24:45.898 I/ActivityManager(  520): Start proc 6775:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:45.944 I/AndroidRuntime( 6775): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:45.949 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6775) has died: fg  RCVR
+01-02 17:24:45.968 I/ActivityManager(  520): Start proc 6794:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.019 I/AndroidRuntime( 6794): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:46.026 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6794) has died: fg  RCVR
+01-02 17:24:46.050 I/ActivityManager(  520): Start proc 6813:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.146 I/AndroidRuntime( 6813): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:46.151 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6813) has died: fg  RCVR
+01-02 17:24:46.161 I/ActivityManager(  520): Start proc 6832:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.221 I/AndroidRuntime( 6832): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:46.225 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6832) has died: fg  RCVR
+01-02 17:24:46.234 I/ActivityManager(  520): Start proc 6851:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.290 I/AndroidRuntime( 6851): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:46.295 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6851) has died: fg  RCVR
+01-02 17:24:46.328 I/ActivityManager(  520): Start proc 6870:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.379 I/AndroidRuntime( 6870): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:46.383 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6870) has died: fg  RCVR
+01-02 17:24:46.390 I/ActivityManager(  520): Start proc 6889:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.439 I/AndroidRuntime( 6889): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:46.443 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6889) has died: fg  RCVR
+01-02 17:24:46.455 I/ActivityManager(  520): Start proc 6908:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.540 I/AndroidRuntime( 6908): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:46.544 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6908) has died: fg  RCVR
+01-02 17:24:46.551 I/ActivityManager(  520): Start proc 6927:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.620 I/AndroidRuntime( 6927): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:46.624 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6927) has died: fg  RCVR
+01-02 17:24:46.631 I/ActivityManager(  520): Start proc 6946:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.691 I/AndroidRuntime( 6946): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:46.695 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6946) has died: fg  RCVR
+01-02 17:24:46.702 I/ActivityManager(  520): Start proc 6965:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.768 I/AndroidRuntime( 6965): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:46.772 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6965) has died: fg  RCVR
+01-02 17:24:46.780 I/ActivityManager(  520): Start proc 6984:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.845 I/AndroidRuntime( 6984): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:46.850 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 6984) has died: fg  RCVR
+01-02 17:24:46.861 I/ActivityManager(  520): Start proc 7003:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.923 I/AndroidRuntime( 7003): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:46.927 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 7003) has died: fg  RCVR
+01-02 17:24:46.935 I/ActivityManager(  520): Start proc 7022:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:46.994 I/AndroidRuntime( 7022): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:47.000 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 7022) has died: fg  RCVR
+01-02 17:24:47.008 I/ActivityManager(  520): Start proc 7041:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:47.107 I/AndroidRuntime( 7041): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:47.116 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 7041) has died: fg  RCVR
+01-02 17:24:47.127 I/ActivityManager(  520): Start proc 7060:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:47.184 I/AndroidRuntime( 7060): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:47.188 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 7060) has died: fg  RCVR
+01-02 17:24:47.310 I/ActivityManager(  520): Start proc 7092:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:47.370 I/AndroidRuntime( 7092): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:47.375 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 7092) has died: fg  RCVR
+01-02 17:24:47.383 I/ActivityManager(  520): Start proc 7112:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:47.437 I/AndroidRuntime( 7112): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:47.441 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 7112) has died: fg  RCVR
+01-02 17:24:48.648 I/ActivityManager(  520): Start proc 7143:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:48.725 I/AndroidRuntime( 7143): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:48.732 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 7143) has died: fg  RCVR
+01-02 17:24:48.742 I/ActivityManager(  520): Start proc 7162:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:48.802 I/AndroidRuntime( 7162): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:48.808 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 7162) has died: fg  RCVR
+01-02 17:24:48.822 I/ActivityManager(  520): Start proc 7183:com.google.android.apps.maps:server_recovery_process/u0a140 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+01-02 17:24:48.872 I/AndroidRuntime( 7183): VM exiting with result code 0, cleanup skipped.
+01-02 17:24:48.877 I/ActivityManager(  520): Process com.google.android.apps.maps:server_recovery_process (pid 7183) has died: fg  RCVR
+01-02 17:24:50.302 D/AndroidRuntime( 7232): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:50.307 I/AndroidRuntime( 7232): Using default boot image
+01-02 17:24:50.308 I/AndroidRuntime( 7232): Leaving lock profiling enabled
+01-02 17:24:50.431 D/AndroidRuntime( 7232): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:51.458 D/AndroidRuntime( 7232): Shutting down VM
+01-02 17:24:51.520 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:24:53.346 W/ActivityManager(  520): Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+01-02 17:24:57.389 D/AndroidRuntime( 7284): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:24:57.392 I/AndroidRuntime( 7284): Using default boot image
+01-02 17:24:57.392 I/AndroidRuntime( 7284): Leaving lock profiling enabled
+01-02 17:24:57.472 D/AndroidRuntime( 7284): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:24:58.488 D/AndroidRuntime( 7284): Shutting down VM
+01-02 17:24:58.550 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:25:04.416 D/AndroidRuntime( 7317): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:25:04.419 I/AndroidRuntime( 7317): Using default boot image
+01-02 17:25:04.419 I/AndroidRuntime( 7317): Leaving lock profiling enabled
+01-02 17:25:04.493 D/AndroidRuntime( 7317): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:25:05.511 D/AndroidRuntime( 7317): Shutting down VM
+01-02 17:25:05.543 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:25:11.525 D/AndroidRuntime( 7417): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:25:11.529 I/AndroidRuntime( 7417): Using default boot image
+01-02 17:25:11.529 I/AndroidRuntime( 7417): Leaving lock profiling enabled
+01-02 17:25:11.647 D/AndroidRuntime( 7417): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:25:12.697 D/AndroidRuntime( 7417): Shutting down VM
+01-02 17:25:12.768 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:25:18.651 D/AndroidRuntime( 7445): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:25:18.654 I/AndroidRuntime( 7445): Using default boot image
+01-02 17:25:18.654 I/AndroidRuntime( 7445): Leaving lock profiling enabled
+01-02 17:25:18.733 D/AndroidRuntime( 7445): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:25:19.749 D/AndroidRuntime( 7445): Shutting down VM
+01-02 17:25:19.783 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:25:25.666 D/AndroidRuntime( 7469): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:25:25.669 I/AndroidRuntime( 7469): Using default boot image
+01-02 17:25:25.669 I/AndroidRuntime( 7469): Leaving lock profiling enabled
+01-02 17:25:25.745 D/AndroidRuntime( 7469): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:25:26.772 D/AndroidRuntime( 7469): Shutting down VM
+01-02 17:25:26.802 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:25:32.681 D/AndroidRuntime( 7567): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:25:32.684 I/AndroidRuntime( 7567): Using default boot image
+01-02 17:25:32.684 I/AndroidRuntime( 7567): Leaving lock profiling enabled
+01-02 17:25:32.755 D/AndroidRuntime( 7567): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:25:33.770 D/AndroidRuntime( 7567): Shutting down VM
+01-02 17:25:33.801 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:25:39.672 D/AndroidRuntime( 7591): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:25:39.674 I/AndroidRuntime( 7591): Using default boot image
+01-02 17:25:39.674 I/AndroidRuntime( 7591): Leaving lock profiling enabled
+01-02 17:25:39.748 D/AndroidRuntime( 7591): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:25:40.763 D/AndroidRuntime( 7591): Shutting down VM
+01-02 17:25:40.799 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:25:46.674 D/AndroidRuntime( 7621): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:25:46.676 I/AndroidRuntime( 7621): Using default boot image
+01-02 17:25:46.676 I/AndroidRuntime( 7621): Leaving lock profiling enabled
+01-02 17:25:46.754 D/AndroidRuntime( 7621): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:25:47.772 D/AndroidRuntime( 7621): Shutting down VM
+01-02 17:25:47.807 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): Exception in upload method
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): com.google.android.apps.gsa.shared.r.d: Error code: 262182
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.i(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:12)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.j.a(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.j.a(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.j.a(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.j.a(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.c.a(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:17)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.i(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:12)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.j.a(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.m(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.c.a(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.l(PG:3)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.cd.g.a.f.e(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at java.lang.Thread.run(Thread.java:1012)
+01-02 17:25:51.428 E/cr_CronetUrlRequestContext( 2050): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+01-02 17:25:53.686 D/AndroidRuntime( 7665): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:25:53.688 I/AndroidRuntime( 7665): Using default boot image
+01-02 17:25:53.688 I/AndroidRuntime( 7665): Leaving lock profiling enabled
+01-02 17:25:53.765 D/AndroidRuntime( 7665): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:25:54.803 D/AndroidRuntime( 7665): Shutting down VM
+01-02 17:25:54.821 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:26:00.719 D/AndroidRuntime( 7694): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:26:00.721 I/AndroidRuntime( 7694): Using default boot image
+01-02 17:26:00.721 I/AndroidRuntime( 7694): Leaving lock profiling enabled
+01-02 17:26:00.794 D/AndroidRuntime( 7694): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:26:01.809 D/AndroidRuntime( 7694): Shutting down VM
+01-02 17:26:01.830 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:26:07.717 D/AndroidRuntime( 7717): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:26:07.720 I/AndroidRuntime( 7717): Using default boot image
+01-02 17:26:07.720 I/AndroidRuntime( 7717): Leaving lock profiling enabled
+01-02 17:26:07.793 D/AndroidRuntime( 7717): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:26:08.817 D/AndroidRuntime( 7717): Shutting down VM
+01-02 17:26:08.853 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:26:14.715 D/AndroidRuntime( 7760): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:26:14.718 I/AndroidRuntime( 7760): Using default boot image
+01-02 17:26:14.718 I/AndroidRuntime( 7760): Leaving lock profiling enabled
+01-02 17:26:14.790 D/AndroidRuntime( 7760): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:26:15.807 D/AndroidRuntime( 7760): Shutting down VM
+01-02 17:26:15.824 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:26:21.710 D/AndroidRuntime( 7793): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:26:21.712 I/AndroidRuntime( 7793): Using default boot image
+01-02 17:26:21.712 I/AndroidRuntime( 7793): Leaving lock profiling enabled
+01-02 17:26:21.786 D/AndroidRuntime( 7793): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:26:22.801 D/AndroidRuntime( 7793): Shutting down VM
+01-02 17:26:22.843 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:26:28.715 D/AndroidRuntime( 7816): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:26:28.717 I/AndroidRuntime( 7816): Using default boot image
+01-02 17:26:28.717 I/AndroidRuntime( 7816): Leaving lock profiling enabled
+01-02 17:26:28.790 D/AndroidRuntime( 7816): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:26:29.810 D/AndroidRuntime( 7816): Shutting down VM
+01-02 17:26:29.846 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:26:35.748 D/AndroidRuntime( 7856): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:26:35.751 I/AndroidRuntime( 7856): Using default boot image
+01-02 17:26:35.751 I/AndroidRuntime( 7856): Leaving lock profiling enabled
+01-02 17:26:35.825 D/AndroidRuntime( 7856): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:26:36.844 D/AndroidRuntime( 7856): Shutting down VM
+01-02 17:26:36.886 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:26:42.755 D/AndroidRuntime( 7879): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:26:42.758 I/AndroidRuntime( 7879): Using default boot image
+01-02 17:26:42.758 I/AndroidRuntime( 7879): Leaving lock profiling enabled
+01-02 17:26:42.834 D/AndroidRuntime( 7879): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:26:43.865 D/AndroidRuntime( 7879): Shutting down VM
+01-02 17:26:43.906 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:26:49.805 D/AndroidRuntime( 7903): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:26:49.807 I/AndroidRuntime( 7903): Using default boot image
+01-02 17:26:49.807 I/AndroidRuntime( 7903): Leaving lock profiling enabled
+01-02 17:26:49.890 D/AndroidRuntime( 7903): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:26:50.914 D/AndroidRuntime( 7903): Shutting down VM
+01-02 17:26:50.975 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:26:56.834 D/AndroidRuntime( 7926): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:26:56.836 I/AndroidRuntime( 7926): Using default boot image
+01-02 17:26:56.836 I/AndroidRuntime( 7926): Leaving lock profiling enabled
+01-02 17:26:56.916 D/AndroidRuntime( 7926): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:26:57.934 D/AndroidRuntime( 7926): Shutting down VM
+01-02 17:26:57.979 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:27:03.887 I/ActivityTaskManager(  520): START u0 {flg=0x10000000 cmp=io.github.normaldoctor.gymtracker/.Main} from uid 2000
+01-02 17:27:03.932 I/ActivityManager(  520): Start proc 7971:io.github.normaldoctor.gymtracker/u0a174 for next-top-activity {io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main}
+01-02 17:27:03.945 I/ctor.gymtracker( 7971): Late-enabling -Xcheck:jni
+01-02 17:27:04.113 I/ctor.gymtracker( 7971): Using CollectorTypeCC GC.
+01-02 17:27:04.114 W/ctor.gymtracker( 7971): Unexpected CPU variant for x86: x86_64.
+01-02 17:27:04.114 W/ctor.gymtracker( 7971): Known variants: atom, sandybridge, silvermont, kabylake, default
+01-02 17:27:04.205 W/ziparchive( 7971): Unable to open '/data/app/~~Ync_rep8MqoawgQUOgLKEA==/io.github.normaldoctor.gymtracker-VavTP_YzsjYMAF361uw0Bg==/base.dm': No such file or directory
+01-02 17:27:04.205 W/ziparchive( 7971): Unable to open '/data/app/~~Ync_rep8MqoawgQUOgLKEA==/io.github.normaldoctor.gymtracker-VavTP_YzsjYMAF361uw0Bg==/base.dm': No such file or directory
+01-02 17:27:04.208 D/nativeloader( 7971): Configuring classloader-namespace for other apk /data/app/~~Ync_rep8MqoawgQUOgLKEA==/io.github.normaldoctor.gymtracker-VavTP_YzsjYMAF361uw0Bg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~Ync_rep8MqoawgQUOgLKEA==/io.github.normaldoctor.gymtracker-VavTP_YzsjYMAF361uw0Bg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.normaldoctor.gymtracker
+01-02 17:27:04.217 V/GraphicsEnvironment( 7971): ANGLE Developer option for 'io.github.normaldoctor.gymtracker' set to: 'default'
+01-02 17:27:04.217 V/GraphicsEnvironment( 7971): ANGLE GameManagerService for io.github.normaldoctor.gymtracker: false
+01-02 17:27:04.298 W/ctor.gymtracker( 7971): Entry not found
+01-02 17:27:04.402 W/ctor.gymtracker( 7971): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+01-02 17:27:04.402 W/ctor.gymtracker( 7971): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+01-02 17:27:04.403 W/ctor.gymtracker( 7971): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+01-02 17:27:04.405 W/ctor.gymtracker( 7971): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-02 17:27:04.405 W/ctor.gymtracker( 7971): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-02 17:27:04.409 I/cr_WVCFactoryProvider( 7971): Loaded version=109.0.5414.123 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+01-02 17:27:04.425 I/cr_LibraryLoader( 7971): Successfully loaded native library
+01-02 17:27:04.426 I/cr_CachingUmaRecorder( 7971): Flushed 9 samples from 9 histograms.
+01-02 17:27:04.427 I/cr_VariationsUtils( 7971): Failed reading seed file "/data/user/0/io.github.normaldoctor.gymtracker/app_webview/variations_seed_new"
+01-02 17:27:04.427 I/cr_VariationsUtils( 7971): Failed reading seed file "/data/user/0/io.github.normaldoctor.gymtracker/app_webview/variations_seed"
+01-02 17:27:04.427 I/cr_VariationsUtils( 7971): Requesting new seed from IVariationsSeedServer
+01-02 17:27:04.479 I/ActivityManager(  520): Start proc 8003:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {io.github.normaldoctor.gymtracker/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 17:27:04.559 I/cr_WebViewApkApp( 8003): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 17:27:04.560 I/cr_ChildProcessService( 8003): Creating new ChildProcessService pid=8003
+01-02 17:27:04.752 W/chromium( 7971): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 17:27:04.891 I/ActivityManager(  520): Start proc 8040:com.google.android.webview:webview_apk/u0a124 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+01-02 17:27:04.997 I/cr_WebViewApkApp( 8040): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
+01-02 17:27:05.049 W/ctor.gymtracker( 7971): Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+01-02 17:27:05.057 W/cr_media( 7971): BLUETOOTH_CONNECT permission is missing.
+01-02 17:27:05.057 W/cr_media( 7971): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+01-02 17:27:05.067 I/cr_LibraryLoader( 8040): Successfully loaded native library
+01-02 17:27:05.072 I/cr_LibraryLoader( 8003): Successfully loaded native library
+01-02 17:27:05.072 I/cr_CachingUmaRecorder( 8003): Flushed 3 samples from 3 histograms.
+01-02 17:27:05.321 D/CoreBackPreview(  520): Window{c8837e6 u0 io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ff4d7ed, mPriority=-1}
+01-02 17:27:05.336 I/cr_VariationsUtils( 3129): Throttling seed download job
+01-02 17:27:05.336 I/cr_VariationsUtils( 3129): Writing new seed to app's data directory
+01-02 17:27:05.712 W/cr_AWNetworkFetcherTask( 8040): IOException during downloadToFile.
+01-02 17:27:05.712 W/cr_AWNetworkFetcherTask( 8040): java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+01-02 17:27:05.712 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+01-02 17:27:05.712 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+01-02 17:27:05.712 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+01-02 17:27:05.712 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+01-02 17:27:05.712 W/cr_AWNetworkFetcherTask( 8040): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+01-02 17:27:05.759 E/chromium( 8003): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:27:05.761 E/chromium( 8003): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:27:06.286 W/cr_AWNetworkFetcherTask( 8040): IOException during downloadToFile.
+01-02 17:27:06.286 W/cr_AWNetworkFetcherTask( 8040): java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+01-02 17:27:06.286 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+01-02 17:27:06.286 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+01-02 17:27:06.286 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+01-02 17:27:06.286 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+01-02 17:27:06.286 W/cr_AWNetworkFetcherTask( 8040): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+01-02 17:27:06.287 W/cr_AWNetworkFetcherTask( 8040): IOException during downloadToFile.
+01-02 17:27:06.287 W/cr_AWNetworkFetcherTask( 8040): java.io.IOException: Cleartext HTTP traffic to redirector.gvt1.com not permitted
+01-02 17:27:06.287 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+01-02 17:27:06.287 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+01-02 17:27:06.287 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+01-02 17:27:06.287 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+01-02 17:27:06.287 W/cr_AWNetworkFetcherTask( 8040): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+01-02 17:27:06.377 W/cr_AWNetworkFetcherTask( 8040): IOException during downloadToFile.
+01-02 17:27:06.377 W/cr_AWNetworkFetcherTask( 8040): java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+01-02 17:27:06.377 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+01-02 17:27:06.377 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+01-02 17:27:06.377 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+01-02 17:27:06.377 W/cr_AWNetworkFetcherTask( 8040): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+01-02 17:27:06.377 W/cr_AWNetworkFetcherTask( 8040): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+01-02 17:27:06.386 I/ctor.gymtracker( 7971): Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
+01-02 17:27:06.547 E/chromium( 8003): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:27:06.548 E/chromium( 8003): [ERROR:tile_manager.cc(826)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:27:06.945 W/ziparchive(  520): Unable to open '/data/app/~~Ync_rep8MqoawgQUOgLKEA==/io.github.normaldoctor.gymtracker-VavTP_YzsjYMAF361uw0Bg==/base.dm': No such file or directory
+01-02 17:27:06.946 I/ActivityTaskManager(  520): Displayed io.github.normaldoctor.gymtracker/.Main: +2s923ms
+01-02 17:27:07.015 W/WindowManager(  520): Attempted to set replacing window on app token with no content Token{ca2a880 ActivityRecord{398eeb9 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity} t8}}
+01-02 17:27:07.283 I/ActivityTaskManager(  520): Activity reported stop, but no longer stopping: ActivityRecord{398eeb9 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity} t8} STOPPED
+01-02 17:27:08.002 W/InputManager-JNI(  520): Input channel object 'b94869a Splash Screen io.github.normaldoctor.gymtracker (client)' was disposed without first being removed with the input manager!
+01-02 17:27:10.686 I/InputDispatcher(  520): c8837e6 io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main (server) spent 3657ms processing FocusEvent(hasFocus=true)
+01-02 17:27:11.783 I/GoogleInputMethodService( 1616): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.normaldoctor.gymtracker fieldId=-1 fieldName=null extras=null}, false)
+01-02 17:27:12.414 I/GoogleInputMethodService( 1616): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.normaldoctor.gymtracker fieldId=-1 fieldName=null extras=null}, false)
+01-02 17:27:14.310 D/CoreBackPreview(  520): Window{c8837e6 u0 io.github.normaldoctor.gymtracker/io.github.normaldoctor.gymtracker.Main}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1441c1, mPriority=0}
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.652 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.659 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.673 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.674 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isZoomSupported(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.675 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceSupportedFormats(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.677 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.690 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.691 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.693 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.694 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.695 I/GymTracker( 7971): the page asks for [android.webkit.resource.VIDEO_CAPTURE], allowed so far: true
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.702 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.705 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.706 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:19.707 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:19.734 I/CameraService(  431): CameraService::connect call (PID 7971 "io.github.normaldoctor.gymtracker", camera ID 1) and Camera API version 2
+01-02 17:27:19.736 I/Camera2ClientBase(  431): Camera 1: Opened. Client: io.github.normaldoctor.gymtracker (PID 7971, UID 10174)
+01-02 17:27:19.736 I/CameraService(  431): makeClient: Camera2 API, override to portrait 0
+01-02 17:27:19.737 I/CameraService(  431): onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=0
+01-02 17:27:19.778 I/CameraService(  431): onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=0
+01-02 17:27:19.812 E/cr_MediaCodecUtil( 7971): Decoder for type video/av01 is not supported on this device [requireSoftware=false, requireHardware=true].
+01-02 17:27:19.812 V/CameraService_proxy(  520): The activity is N or above and claims to support resizeable-activity. Crop-rotate-scale is disabled.
+01-02 17:27:19.815 E/cr_VideoCapture( 7971): CameraDevice.StateCallback onOpened
+01-02 17:27:19.993 D/AndroidRuntime( 8150): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 17:27:19.997 I/AndroidRuntime( 8150): Using default boot image
+01-02 17:27:19.997 I/AndroidRuntime( 8150): Leaving lock profiling enabled
+01-02 17:27:20.153 W/ctor.gymtracker( 7971): Attempt to remove non-JNI local reference, dumping thread
+01-02 17:27:20.191 D/AndroidRuntime( 8150): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 17:27:20.392 W/ctor.gymtracker( 7971): Attempt to remove non-JNI local reference, dumping thread
+01-02 17:27:21.899 D/AndroidRuntime( 8150): Shutting down VM
+01-02 17:27:22.056 W/ActivityManager(  520): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 17:27:38.970 D/ActivityManager(  520): freezer override set to true
+01-02 17:27:39.053 I/ctor.gymtracker( 7971): Explicit concurrent copying GC freed 5565(246KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 2556KB/5112KB, paused 19us,14us total 24.096ms
+01-02 17:27:39.131 D/ActivityManager(  520): freezer override set to false
+01-02 17:27:44.861 I/CameraService(  431): onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=1
+01-02 17:27:45.002 I/CameraService(  431): disconnect: Disconnected client for camera 1 for PID 7971
+01-02 17:27:45.003 W/ctor.gymtracker( 7971): Long monitor contention with owner VideoCaptureCamera2_CameraThread (8133) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1436) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 678ms
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:49.158 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:49.175 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:49.176 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:49.177 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:49.360 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:49.374 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:49.381 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:49.396 I/GymTracker( 7971): the page asks for [android.webkit.resource.VIDEO_CAPTURE], allowed so far: true
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:49.400 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:49.401 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:49.402 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): getCameraCharacteristics: 
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): java.lang.IllegalArgumentException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1481)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): 	at Bx0.i(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:15)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:784: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3025)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:769)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:629)
+01-02 17:27:49.403 E/cr_VideoCapture( 7971): 	... 3 more
+01-02 17:27:49.431 I/CameraService(  431): CameraService::connect call (PID 7971 "io.github.normaldoctor.gymtracker", camera ID 1) and Camera API version 2
+01-02 17:27:49.431 I/Camera2ClientBase(  431): Camera 1: Opened. Client: io.github.normaldoctor.gymtracker (PID 7971, UID 10174)
+01-02 17:27:49.431 I/CameraService(  431): makeClient: Camera2 API, override to portrait 0
+01-02 17:27:49.432 I/CameraService(  431): onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=0
+01-02 17:27:49.445 I/CameraService(  431): onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=0
+01-02 17:27:49.469 V/CameraService_proxy(  520): The activity is N or above and claims to support resizeable-activity. Crop-rotate-scale is disabled.
+01-02 17:27:49.477 E/cr_VideoCapture( 7971): CameraDevice.StateCallback onOpened
+01-02 17:27:49.993 W/ctor.gymtracker( 7971): Attempt to remove non-JNI local reference, dumping thread
+01-02 17:27:50.138 W/ctor.gymtracker( 7971): Attempt to remove non-JNI local reference, dumping thread
+01-02 17:27:53.195 I/CameraService(  431): onTorchStatusChangedLocked: Torch status changed for cameraId=1, newStatus=1
+01-02 17:27:53.208 I/CameraService(  431): disconnect: Disconnected client for camera 1 for PID 7971
+01-02 17:27:53.211 W/ctor.gymtracker( 7971): Long monitor contention with owner VideoCaptureCamera2_CameraThread (8200) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1436) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 392ms

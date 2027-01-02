@@ -1,0 +1,671 @@
+--------- beginning of main
+01-02 17:23:19.136 W/app_process( 2594): Unexpected CPU variant for x86: x86_64.
+01-02 17:23:19.136 W/app_process( 2594): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 17:23:19.137 W/app_process( 2594): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+01-02 17:23:19.140 W/app_process( 2594): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+01-02 17:23:19.153 W/libc    ( 2594): Access denied finding property "ro.product.name_for_attestation"
+01-02 17:23:19.153 W/libc    ( 2594): Access denied finding property "ro.product.brand_for_attestation"
+01-02 17:23:19.153 W/libc    ( 2594): Access denied finding property "ro.product.model_for_attestation"
+01-02 17:23:19.156 W/UiAutomation( 2594): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+--------- beginning of system
+01-02 17:23:19.159 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:19.161 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:20.167 W/AccessibilityNodeInfoDumper( 2594): Fetch time: 1ms
+01-02 17:23:20.168 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:26.149 W/app_process( 2619): Unexpected CPU variant for x86: x86_64.
+01-02 17:23:26.149 W/app_process( 2619): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 17:23:26.150 W/app_process( 2619): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+01-02 17:23:26.151 W/app_process( 2619): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+01-02 17:23:26.160 W/main    ( 2619): type=1400 audit(0.0:21): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:26.164 W/libc    ( 2619): Access denied finding property "ro.product.name_for_attestation"
+01-02 17:23:26.164 W/libc    ( 2619): Access denied finding property "ro.product.brand_for_attestation"
+01-02 17:23:26.164 W/libc    ( 2619): Access denied finding property "ro.product.model_for_attestation"
+01-02 17:23:26.160 W/main    ( 2619): type=1400 audit(0.0:22): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:26.170 W/UiAutomation( 2619): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+01-02 17:23:26.172 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:26.174 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:26.164 W/main    ( 2619): type=1400 audit(0.0:23): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:27.178 W/AccessibilityNodeInfoDumper( 2619): Fetch time: 2ms
+01-02 17:23:27.179 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:33.148 W/app_process( 2645): Unexpected CPU variant for x86: x86_64.
+01-02 17:23:33.148 W/app_process( 2645): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 17:23:33.150 W/app_process( 2645): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+01-02 17:23:33.150 W/app_process( 2645): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+01-02 17:23:33.160 W/libc    ( 2645): Access denied finding property "ro.product.name_for_attestation"
+01-02 17:23:33.160 W/libc    ( 2645): Access denied finding property "ro.product.brand_for_attestation"
+01-02 17:23:33.160 W/libc    ( 2645): Access denied finding property "ro.product.model_for_attestation"
+01-02 17:23:33.163 W/UiAutomation( 2645): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+01-02 17:23:33.156 W/main    ( 2645): type=1400 audit(0.0:24): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:33.166 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:33.168 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:33.156 W/main    ( 2645): type=1400 audit(0.0:25): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:33.160 W/main    ( 2645): type=1400 audit(0.0:26): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:34.183 W/AccessibilityNodeInfoDumper( 2645): Fetch time: 2ms
+01-02 17:23:34.184 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:35.701 E/WifiHealthMonitor(  533):  Hit PackageManager exception
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): android.content.pm.PackageManager$NameNotFoundException: No module info for package: com.android.wifi
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at android.app.ApplicationPackageManager.getModuleInfo(ApplicationPackageManager.java:1190)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at com.android.server.wifi.WifiHealthMonitor.getWifiStackVersion(WifiHealthMonitor.java:367)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at com.android.server.wifi.WifiHealthMonitor.extractCurrentSoftwareBuildInfo(WifiHealthMonitor.java:588)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at com.android.server.wifi.WifiHealthMonitor.postBootSwBuildCheck(WifiHealthMonitor.java:523)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at com.android.server.wifi.WifiHealthMonitor.postBootDetectionHandler(WifiHealthMonitor.java:514)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at com.android.server.wifi.WifiHealthMonitor.-$$Nest$mpostBootDetectionHandler(WifiHealthMonitor.java:0)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at com.android.server.wifi.WifiHealthMonitor$2.onAlarm(WifiHealthMonitor.java:190)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at android.app.AlarmManager$ListenerWrapper.run(AlarmManager.java:375)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at android.os.Handler.handleCallback(Handler.java:958)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at com.android.server.wifi.RunnerHandler.dispatchMessage(RunnerHandler.java:122)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at android.os.Looper.loopOnce(Looper.java:205)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at android.os.Looper.loop(Looper.java:294)
+01-02 17:23:35.701 E/WifiHealthMonitor(  533): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+--------- beginning of kernel
+01-02 17:23:38.282 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+01-02 17:23:40.160 W/app_process( 2669): Unexpected CPU variant for x86: x86_64.
+01-02 17:23:40.160 W/app_process( 2669): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 17:23:40.161 W/app_process( 2669): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+01-02 17:23:40.161 W/app_process( 2669): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+01-02 17:23:40.171 W/libc    ( 2669): Access denied finding property "ro.product.name_for_attestation"
+01-02 17:23:40.171 W/libc    ( 2669): Access denied finding property "ro.product.brand_for_attestation"
+01-02 17:23:40.171 W/libc    ( 2669): Access denied finding property "ro.product.model_for_attestation"
+01-02 17:23:40.175 W/UiAutomation( 2669): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+01-02 17:23:40.168 W/main    ( 2669): type=1400 audit(0.0:27): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:40.178 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:40.168 W/main    ( 2669): type=1400 audit(0.0:28): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:40.182 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:40.168 W/main    ( 2669): type=1400 audit(0.0:29): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:41.185 W/AccessibilityNodeInfoDumper( 2669): Fetch time: 2ms
+01-02 17:23:41.186 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:47.160 W/app_process( 2692): Unexpected CPU variant for x86: x86_64.
+01-02 17:23:47.160 W/app_process( 2692): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 17:23:47.161 W/app_process( 2692): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+01-02 17:23:47.162 W/app_process( 2692): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+01-02 17:23:47.171 W/libc    ( 2692): Access denied finding property "ro.product.name_for_attestation"
+01-02 17:23:47.171 W/libc    ( 2692): Access denied finding property "ro.product.brand_for_attestation"
+01-02 17:23:47.172 W/libc    ( 2692): Access denied finding property "ro.product.model_for_attestation"
+01-02 17:23:47.174 W/UiAutomation( 2692): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+01-02 17:23:47.168 W/main    ( 2692): type=1400 audit(0.0:30): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:47.176 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:47.178 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:47.168 W/main    ( 2692): type=1400 audit(0.0:31): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:47.168 W/main    ( 2692): type=1400 audit(0.0:32): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:48.189 W/AccessibilityNodeInfoDumper( 2692): Fetch time: 1ms
+01-02 17:23:48.190 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:53.182 W/BatteryExternalStatsWorker(  533): error reading Bluetooth stats: 11
+01-02 17:23:54.166 W/app_process( 2717): Unexpected CPU variant for x86: x86_64.
+01-02 17:23:54.166 W/app_process( 2717): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 17:23:54.168 W/app_process( 2717): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+01-02 17:23:54.168 W/app_process( 2717): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+01-02 17:23:54.178 W/libc    ( 2717): Access denied finding property "ro.product.name_for_attestation"
+01-02 17:23:54.178 W/libc    ( 2717): Access denied finding property "ro.product.brand_for_attestation"
+01-02 17:23:54.178 W/libc    ( 2717): Access denied finding property "ro.product.model_for_attestation"
+01-02 17:23:54.181 W/UiAutomation( 2717): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+01-02 17:23:54.176 W/main    ( 2717): type=1400 audit(0.0:33): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:54.176 W/main    ( 2717): type=1400 audit(0.0:34): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:54.176 W/main    ( 2717): type=1400 audit(0.0:35): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:23:54.191 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:54.192 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:23:55.198 W/AccessibilityNodeInfoDumper( 2717): Fetch time: 2ms
+01-02 17:23:55.199 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:24:01.136 W/ActivityTaskManager(  533): callingPackage for (uid=2000, pid=2757) has no WPC
+01-02 17:24:01.333 W/ctor.gymtracker( 2760): Unexpected CPU variant for x86: x86_64.
+01-02 17:24:01.333 W/ctor.gymtracker( 2760): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 17:24:01.425 W/ziparchive( 2760): Unable to open '/data/app/~~dZWqZMupNyQ3rT2Y1JN1ew==/io.github.normaldoctor.gymtracker-g_Pzy7lfdhYzFB5OnnH__A==/base.dm': No such file or directory
+01-02 17:24:01.426 W/ziparchive( 2760): Unable to open '/data/app/~~dZWqZMupNyQ3rT2Y1JN1ew==/io.github.normaldoctor.gymtracker-g_Pzy7lfdhYzFB5OnnH__A==/base.dm': No such file or directory
+01-02 17:24:01.579 W/ctor.gymtracker( 2760): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+01-02 17:24:01.580 W/ctor.gymtracker( 2760): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+01-02 17:24:01.580 W/ctor.gymtracker( 2760): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+01-02 17:24:01.580 W/ctor.gymtracker( 2760): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-02 17:24:01.580 W/ctor.gymtracker( 2760): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-02 17:24:01.715 W/webview_service( 2794): Unexpected CPU variant for x86: x86_64.
+01-02 17:24:01.715 W/webview_service( 2794): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 17:24:01.716 E/webview_service( 2794): Not starting debugger since process cannot load the jdwp agent.
+01-02 17:24:01.737 W/chromium( 2760): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 17:24:01.740 W/ActivityManager(  533): Slow operation: 88ms so far, now at startProcess: returned from zygote!
+01-02 17:24:01.743 W/ActivityManager(  533): Slow operation: 91ms so far, now at startProcess: done updating battery stats
+01-02 17:24:01.743 W/ActivityManager(  533): Slow operation: 91ms so far, now at startProcess: building log message
+01-02 17:24:01.743 W/ActivityManager(  533): Slow operation: 91ms so far, now at startProcess: starting to update pids map
+01-02 17:24:01.752 W/ActivityManager(  533): Slow operation: 100ms so far, now at startProcess: done updating pids map
+01-02 17:24:01.821 W/ocessService0:0( 2825): Unexpected CPU variant for x86: x86_64.
+01-02 17:24:01.821 W/ocessService0:0( 2825): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 17:24:01.832 E/ocessService0:0( 2825): Not starting debugger since process cannot load the jdwp agent.
+01-02 17:24:01.859 W/ActivityManager(  533): Slow operation: 146ms so far, now at startProcess: returned from zygote!
+01-02 17:24:01.860 W/ActivityManager(  533): Slow operation: 146ms so far, now at startProcess: done updating battery stats
+01-02 17:24:01.860 W/ActivityManager(  533): Slow operation: 147ms so far, now at startProcess: building log message
+01-02 17:24:01.860 W/ActivityManager(  533): Slow operation: 147ms so far, now at startProcess: starting to update pids map
+01-02 17:24:01.860 W/ActivityManager(  533): Slow operation: 147ms so far, now at startProcess: done updating pids map
+01-02 17:24:01.915 W/SystemServiceRegistry( 2825): No service published for: virtualdevice
+01-02 17:24:02.122 E/SELinux (    0): avc:  denied  { find } for pid=2825 uid=99000 name=content_capture scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:content_capture_service:s0 tclass=service_manager permissive=0
+01-02 17:24:01.955 W/iew:webview_apk( 2846): Unexpected CPU variant for x86: x86_64.
+01-02 17:24:01.955 W/iew:webview_apk( 2846): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 17:24:01.964 E/iew:webview_apk( 2846): Not starting debugger since process cannot load the jdwp agent.
+01-02 17:24:01.976 W/cr_media( 2760): BLUETOOTH_CONNECT permission is missing.
+01-02 17:24:01.979 W/cr_media( 2760): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+01-02 17:24:01.998 W/OpenGLRenderer( 2760): Unknown dataspace 0
+01-02 17:24:02.015 W/SystemServiceRegistry( 2825): No service published for: uimode
+01-02 17:24:02.109 W/ServiceManagerCppClient(  415): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10141 pid=0
+01-02 17:24:02.109 W/ServiceManagerCppClient(  415): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10141 pid=0
+01-02 17:24:02.109 W/ServiceManagerCppClient(  415): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10141 pid=0
+01-02 17:24:02.114 W/OpenGLRenderer( 2760): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 17:24:02.241 E/chromium( 2825): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:24:02.241 E/chromium( 2825): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:24:02.388 E/chromium( 2825): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:24:02.388 E/chromium( 2825): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:24:02.392 E/chromium( 2825): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:24:02.392 E/chromium( 2825): [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+01-02 17:24:02.461 W/chromium( 2760): [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+01-02 17:24:02.539 W/ServiceManagerCppClient(  533): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10141 pid=0
+01-02 17:24:02.539 W/ServiceManagerCppClient(  533): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10141 pid=0
+01-02 17:24:02.539 W/ServiceManagerCppClient(  533): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10141 pid=0
+01-02 17:24:02.541 W/ziparchive(  533): Unable to open '/data/app/~~dZWqZMupNyQ3rT2Y1JN1ew==/io.github.normaldoctor.gymtracker-g_Pzy7lfdhYzFB5OnnH__A==/base.dm': No such file or directory
+01-02 17:24:04.167 E/TaskPersister(  533): File error accessing recents directory (directory doesn't exist?).
+01-02 17:24:04.239 W/InputManager-JNI(  533): Input channel object '6396414 Splash Screen io.github.normaldoctor.gymtracker (client)' was disposed without first being removed with the input manager!
+01-02 17:24:04.287 W/FrameTracker(  867): Missed App frame:UNKNOWN: 24, 4234, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-02 17:24:04.287 W/FrameTracker(  867): Missed SF frame:UNKNOWN: 24, 4234, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-02 17:24:04.287 W/FrameTracker(  867): Missing HWUI jank callback for vsyncId: 4234, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-02 17:24:04.287 W/FrameTracker(  867): Missed App frame:UNKNOWN: 88, 4256, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-02 17:24:04.287 W/FrameTracker(  867): Missed SF frame:UNKNOWN: 88, 4256, 0, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-02 17:24:04.288 W/FrameTracker(  867): Missing HWUI jank callback for vsyncId: 4256, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-02 17:24:04.288 W/FrameTracker(  867): Missed App frame:UNKNOWN: 74, 4271, 1354138261, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-02 17:24:04.288 W/FrameTracker(  867): Missed SF frame:UNKNOWN: 74, 4271, 1354138261, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+01-02 17:24:11.389 W/BpBinder( 2920): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 17:24:11.389 W/ProcessState( 2920): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 17:24:11.391 W/ServiceManagerCppClient(  415): Permission failure: android.permission.CAPTURE_BLACKOUT_CONTENT from uid=2000 pid=2920
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:11.709 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:11.751 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:11.755 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:11.758 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isZoomSupported(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:11.760 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceSupportedFormats(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:11.762 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:12.962 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:12.967 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:12.971 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:12.974 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:13.049 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:13.053 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:13.054 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:13.056 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:13.066 W/System.err(  533): java.lang.SecurityException: Caller with uid 1047 is not android
+01-02 17:24:13.067 W/System.err(  533): 	at com.android.server.devicepolicy.DevicePolicyManagerService.getCallerIdentity(DevicePolicyManagerService.java:2368)
+01-02 17:24:13.067 W/System.err(  533): 	at com.android.server.devicepolicy.DevicePolicyManagerService.getCameraDisabled(DevicePolicyManagerService.java:9311)
+01-02 17:24:13.067 W/System.err(  533): 	at android.app.admin.DevicePolicyManager.getCameraDisabled(DevicePolicyManager.java:8423)
+01-02 17:24:13.067 W/System.err(  533): 	at com.android.server.camera.CameraServiceProxy$2.isCameraDisabled(CameraServiceProxy.java:622)
+01-02 17:24:13.067 W/System.err(  533): 	at android.hardware.ICameraServiceProxy$Stub.onTransact(ICameraServiceProxy.java:174)
+01-02 17:24:13.067 W/System.err(  533): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+01-02 17:24:13.067 W/System.err(  533): 	at android.os.Binder.execTransact(Binder.java:1275)
+01-02 17:24:13.074 W/StreamConfigurationMap(  359): StreamConfigurationMap: ANDROID_SCALER_AVAILABLE_STREAM_CONFIGURATIONS missing, maxResolution ? true!
+01-02 17:24:13.074 W/StreamConfigurationMap(  359): StreamConfigurationMap: ANDROID_SCALER_AVAILABLE_MIN_FRAME_DURATIONS missing!, max resolution ? true
+01-02 17:24:13.074 W/StreamConfigurationMap(  359): StreamConfigurationMap: ANDROID_SCALER_AVAILABLE_STALL_DURATIONS missing! maxResolution ? true
+01-02 17:24:13.077 W/EmulatedRequestState(  359): InitializeControlDefaults: No available post RAW boost! Setting default!
+01-02 17:24:13.077 E/EmulatedRequestProcessor(  359): onEvent: unexpected event received type: 33
+01-02 17:24:13.077 E/EmulatedRequestProcessor(  359): onEvent: unexpected event received type: 33
+01-02 17:24:13.077 E/EmulatedRequestProcessor(  359): onEvent: unexpected event received type: 33
+01-02 17:24:13.174 W/ServiceManagerCppClient(  359): Failed to get isDeclared for android.hardware.thermal.IThermal/default: Status(-1, EX_SECURITY): 'SELinux denied.'
+01-02 17:24:13.174 W/GCH_AidlCameraDeviceSession(  359): Thermal AIDL service is not declared; trying Thermal HIDL service
+01-02 17:24:13.174 E/SELinux (  155): avc:  denied  { find } for interface=android.hardware.thermal::IThermal sid=u:r:hal_camera_default:s0 pid=359 scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:hal_thermal_hwservice:s0 tclass=hwservice_manager permissive=0
+01-02 17:24:13.174 E/GCH_AidlCameraDeviceSession(  359): Initialize: Getting thermal failed.
+01-02 17:24:13.176 E/GCH_AidlCameraDeviceSession(  359): RegisterThermalChangedCallback: thermal was not initialized.
+01-02 17:24:13.176 W/GCH_CameraDeviceSession(  359): SetSessionCallback: Registering thermal callback failed: No such device(-19)
+01-02 17:24:13.364 E/SELinux (    0): avc:  denied  { find } for pid=359 uid=1000 name=android.hardware.thermal.IThermal/default scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:hal_thermal_service:s0 tclass=service_manager permissive=0
+01-02 17:24:13.194 E/cr_VideoCapture( 2760): CameraDevice.StateCallback onOpened
+01-02 17:24:13.211 E/GCH_ZslSnapshotCaptureSession(  359): IsStreamConfigurationSupported: Software denoised not enabled
+01-02 17:24:13.211 W/GCH_HalUtils(  359): IsStreamHdrplusCompatible: Getting kHdrplusPayloadFrames failed or number <= 0
+01-02 17:24:13.235 W/resolv  (  350): SSL_connect ssl error =5, mark 0xf0065: Connection refused
+01-02 17:24:13.235 W/resolv  (  350): TLS Handshake failed
+01-02 17:24:13.235 W/resolv  (  350): query failed
+01-02 17:24:13.235 W/resolv  (  350): validateDnsTlsServer returned 0 for 10.0.2.3
+01-02 17:24:13.235 W/resolv  (  350): Validation failed
+01-02 17:24:13.333 W/ctor.gymtracker( 2760): Attempt to remove non-JNI local reference
+01-02 17:24:13.491 W/ctor.gymtracker( 2760): Attempt to remove non-JNI local reference
+01-02 17:24:13.771 W/app_process( 2944): Unexpected CPU variant for x86: x86_64.
+01-02 17:24:13.771 W/app_process( 2944): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 17:24:13.773 W/app_process( 2944): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+01-02 17:24:13.774 W/app_process( 2944): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+01-02 17:24:13.805 W/libc    ( 2944): Access denied finding property "ro.product.name_for_attestation"
+01-02 17:24:13.806 W/libc    ( 2944): Access denied finding property "ro.product.brand_for_attestation"
+01-02 17:24:13.806 W/libc    ( 2944): Access denied finding property "ro.product.model_for_attestation"
+01-02 17:24:13.800 W/main    ( 2944): type=1400 audit(0.0:36): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:24:13.818 W/UiAutomation( 2944): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+01-02 17:24:13.804 W/main    ( 2944): type=1400 audit(0.0:37): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:24:13.828 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:24:13.804 W/main    ( 2944): type=1400 audit(0.0:38): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+01-02 17:24:13.894 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:24:15.229 W/AccessibilityNodeInfoDumper( 2944): Fetch time: 14ms
+01-02 17:24:15.230 W/WindowMagnificationMgr(  533): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+01-02 17:24:36.123 W/BpBinder( 2966): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 17:24:36.123 W/ProcessState( 2966): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 17:24:36.374 W/ndroid.sdksetup( 1609): Cleared Reference was only reachable from finalizer (only reported once)
+01-02 17:24:38.282 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+01-02 17:24:38.647 W/BpBinder( 2991): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 17:24:38.648 W/ProcessState( 2991): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 17:24:38.783 W/ctor.gymtracker( 2760): Long monitor contention with owner VideoCaptureCamera2_CameraThread (2925) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1457) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 490ms
+01-02 17:24:40.555 W/BpBinder( 2997): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 17:24:40.556 W/ProcessState( 2997): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:42.376 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:42.381 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:42.383 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:42.386 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:42.598 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:42.603 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:42.613 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:42.617 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceName(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:42.756 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getDeviceId(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:42.760 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getCaptureApiType(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:42.761 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): getCameraCharacteristics: 
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): java.lang.IllegalArgumentException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.throwAsPublicException(CameraManager.java:1625)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:671)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:612)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	at dt0.i(chromium-SystemWebView.apk-default-567263606:15)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.isLegacyOrDeprecatedDevice(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	at org.chromium.media.VideoCaptureFactory.getFacingMode(chromium-SystemWebView.apk-default-567263606:1)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): Caused by: android.os.ServiceSpecificException: getCameraCharacteristics:851: Unable to retrieve camera characteristics for unknown device 0: No such file or directory (-2) (code 3)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	at android.os.Parcel.createException(Parcel.java:3041)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:3024)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	at android.os.Parcel.readException(Parcel.java:2966)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	at android.hardware.ICameraService$Stub$Proxy.getCameraCharacteristics(ICameraService.java:805)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	at android.hardware.camera2.CameraManager.getCameraCharacteristics(CameraManager.java:650)
+01-02 17:24:42.767 E/cr_VideoCapture( 2760): 	... 4 more
+01-02 17:24:42.836 W/System.err(  533): java.lang.SecurityException: Caller with uid 1047 is not android
+01-02 17:24:42.836 W/System.err(  533): 	at com.android.server.devicepolicy.DevicePolicyManagerService.getCallerIdentity(DevicePolicyManagerService.java:2368)
+01-02 17:24:42.836 W/System.err(  533): 	at com.android.server.devicepolicy.DevicePolicyManagerService.getCameraDisabled(DevicePolicyManagerService.java:9311)
+01-02 17:24:42.836 W/System.err(  533): 	at android.app.admin.DevicePolicyManager.getCameraDisabled(DevicePolicyManager.java:8423)
+01-02 17:24:42.836 W/System.err(  533): 	at com.android.server.camera.CameraServiceProxy$2.isCameraDisabled(CameraServiceProxy.java:622)
+01-02 17:24:42.836 W/System.err(  533): 	at android.hardware.ICameraServiceProxy$Stub.onTransact(ICameraServiceProxy.java:174)
+01-02 17:24:42.836 W/System.err(  533): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+01-02 17:24:42.836 W/System.err(  533): 	at android.os.Binder.execTransact(Binder.java:1275)
+01-02 17:24:42.841 W/StreamConfigurationMap(  359): StreamConfigurationMap: ANDROID_SCALER_AVAILABLE_STREAM_CONFIGURATIONS missing, maxResolution ? true!
+01-02 17:24:42.841 W/StreamConfigurationMap(  359): StreamConfigurationMap: ANDROID_SCALER_AVAILABLE_MIN_FRAME_DURATIONS missing!, max resolution ? true
+01-02 17:24:42.841 W/StreamConfigurationMap(  359): StreamConfigurationMap: ANDROID_SCALER_AVAILABLE_STALL_DURATIONS missing! maxResolution ? true
+01-02 17:24:42.855 W/EmulatedRequestState(  359): InitializeControlDefaults: No available post RAW boost! Setting default!
+01-02 17:24:42.858 E/EmulatedRequestProcessor(  359): onEvent: unexpected event received type: 33
+01-02 17:24:42.858 E/EmulatedRequestProcessor(  359): onEvent: unexpected event received type: 33
+01-02 17:24:42.858 E/EmulatedRequestProcessor(  359): onEvent: unexpected event received type: 33
+01-02 17:24:42.892 W/ServiceManagerCppClient(  359): Failed to get isDeclared for android.hardware.thermal.IThermal/default: Status(-1, EX_SECURITY): 'SELinux denied.'
+01-02 17:24:42.892 W/GCH_AidlCameraDeviceSession(  359): Thermal AIDL service is not declared; trying Thermal HIDL service
+01-02 17:24:42.892 E/SELinux (  155): avc:  denied  { find } for interface=android.hardware.thermal::IThermal sid=u:r:hal_camera_default:s0 pid=359 scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:hal_thermal_hwservice:s0 tclass=hwservice_manager permissive=0
+01-02 17:24:42.892 E/GCH_AidlCameraDeviceSession(  359): Initialize: Getting thermal failed.
+01-02 17:24:42.892 E/GCH_AidlCameraDeviceSession(  359): RegisterThermalChangedCallback: thermal was not initialized.
+01-02 17:24:42.892 W/GCH_CameraDeviceSession(  359): SetSessionCallback: Registering thermal callback failed: No such device(-19)
+01-02 17:24:43.089 E/SELinux (    0): avc:  denied  { find } for pid=359 uid=1000 name=android.hardware.thermal.IThermal/default scontext=u:r:hal_camera_default:s0 tcontext=u:object_r:hal_thermal_service:s0 tclass=service_manager permissive=0
+01-02 17:24:42.901 E/cr_VideoCapture( 2760): CameraDevice.StateCallback onOpened
+01-02 17:24:42.913 E/GCH_ZslSnapshotCaptureSession(  359): IsStreamConfigurationSupported: Software denoised not enabled
+01-02 17:24:42.913 W/GCH_HalUtils(  359): IsStreamHdrplusCompatible: Getting kHdrplusPayloadFrames failed or number <= 0
+01-02 17:24:42.997 W/ctor.gymtracker( 2760): Attempt to remove non-JNI local reference
+01-02 17:24:43.173 W/ctor.gymtracker( 2760): Attempt to remove non-JNI local reference
