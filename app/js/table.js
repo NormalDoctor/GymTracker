@@ -4,7 +4,7 @@ import { FIELDS, decide, whole } from './lib/label.js';
 
 const pause = ms => new Promise(r => setTimeout(r, ms));
 // The same table, looked at in different ways: what one misses, another finds
-const WAYS = [{ side: 736 }, { side: 1280 }, { side: 736, clear: true }, { side: 960 }], known = r => FIELDS.filter(k => r?.v[k] != null);
+const WAYS = [{ side: 736 }, { side: 1280 }, { side: 736, clear: true }, { side: 960 }], known = r => FIELDS.filter(k => r?.v[k] != null), full = r => known(r).length > 5 && ['kcal', 'f', 'c', 'p'].every(k => r.v[k] != null);
 // The reader needs WebAssembly with SIMD. Android has that since version 91 of its web engine, iPhones since iOS 16.4.
 export const canRead = (() => { try { return typeof Worker === 'function' && WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); } catch (e) { return false; } })();
 
@@ -31,20 +31,21 @@ function visible(video, c, x) {
   c.width = Math.round(w); c.height = Math.round(h); x.drawImage(video, (W - w) / 2, (H - h) / 2, w, h, 0, 0, c.width, c.height); return x.getImageData(0, 0, c.width, c.height);
 }
 // Reads the camera's picture again and again. "step" gets what is known so far, and whether that is all: when the numbers fit and nothing is doubtful, or
-// when five more looks in a row changed nothing. Then what is doubtful stays so, and the form says which ones to check.
+// when five more looks in a row changed nothing. Then what is doubtful stays so, and the form says which ones to check. The energy of a beer never fits,
+// because of its alcohol. There it takes ten.
 export function watchTable(video, step) {
-  let on = true, reads = [], empty = 0, n = 0, same = 0, before = '', turn = 0;
+  let on = true, reads = [], empty = 0, n = 0, still = 0, before = '', turn = 0;
   const watch = async r => {
     const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
     while (on) {
       if (photos || video.readyState < 2 || !video.videoWidth) { await pause(80); continue; }
       // Nothing so far? Then the table may run along the pack, and the picture is turned now and then
       const q = empty < 3 ? turn : [0, 1, 0, 3][empty % 4]; let one = null; try { one = await r.look(visible(video, c, x), { ...WAYS[n++ % WAYS.length], turn: q }); } catch (e) { if (!on) return; console.error('This picture could not be read', e); await pause(300); }
-      if (!on) return; if (known(one).length < 3) { if (++empty > 6 && reads.length) { reads = []; same = 0; step(null, false); } await pause(30); continue; }
+      if (!on) return; if (known(one).length < 3) { if (++empty > 6 && reads.length) { reads = []; still = 0; step(null, false); } await pause(30); continue; }
       empty = 0; turn = q;
       // Another pack in front of the camera? Then the old numbers go.
       const last = reads.length && decide(reads).v; if (last && one.fits && FIELDS.filter(k => last[k] != null && last[k] === one.v[k]).length < 2) reads = [];
-      reads = [...reads, one].slice(-8); const all = decide(reads), now = JSON.stringify(all.v); same = all.fits && now === before ? same + 1 : 0; before = now; step(all, reads.length > 1 && (whole(all) || same > 4)); await pause(10);
+      reads = [...reads, one].slice(-8); const all = decide(reads), now = JSON.stringify(all.v); still = now === before ? still + 1 : 0; before = now; step(all, reads.length > 1 && (whole(all) || still > (all.fits ? 4 : full(all) ? 9 : 1e9))); await pause(10);
     }
   };
   readers().then(l => { if (on) l.forEach(watch); }, e => { if (on) step(null, false, e); });

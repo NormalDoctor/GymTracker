@@ -37,7 +37,7 @@ export function useTable(get, set) {
   const take = r => {
     const d = get(), was = { u: d.u, v: d.v }, before = [marks, read, ours.current], v = { ...d.v }; for (const k of ours.current) delete v[k];                                   // A second scan takes the place of the first
     for (const k of FIELDS) if (r.v[k] != null) v[k] = shown(r.v[k]); ours.current = FIELDS.filter(k => r.v[k] != null);
-    set({ u: r.per, v }); setRead({ n: ours.current.length, missing: FIELDS.filter(k => r.v[k] == null), head: r.head, per: r.per }); setMarks(Object.fromEntries(ours.current.filter(k => !r.sure[k]).map(k => [k, true])));
+    set({ u: r.per, v }); setRead({ n: ours.current.length, missing: FIELDS.filter(k => r.v[k] == null), head: r.head, per: r.per, odd: !r.fits && ['kcal', 'f', 'c', 'p'].every(k => r.v[k] != null) }); setMarks(Object.fromEntries(ours.current.filter(k => !r.sure[k]).map(k => [k, true])));
     nav.toast(`${ours.current.length} values filled in.`, ['Undo', () => { set(was); setMarks(before[0]); setRead(before[1]); ours.current = before[2]; }]);
   };
   return { read, marks, scan: () => nav.sheet('scan-table', { onDone: take }), touch: k => { if (marks[k]) setMarks(({ [k]: _, ...m }) => m); } };
@@ -48,5 +48,5 @@ export function TableButton({ t }) {
   if (!canRead) return null;
   const open = Object.keys(t.marks).map(k => NAME[k].toLowerCase()), r = t.read, gone = r ? r.missing.map(k => NAME[k].toLowerCase()) : [];
   return html`<div style="margin-top:12px"><${Btn} kind="mat" cls="sm" icon="table" onClick=${t.scan}>${r ? 'Scan again' : 'Scan the table'}<//>
-    ${r && html`<p id="table-said" class=${open.length || !r.head ? 'cue' : 'small soft gap'} role="status">${[open.length > 5 ? r.head && 'Compare the numbers with the pack. They were hard to read.' : open.length ? `Compare ${list(open)} with the pack. ${open.length > 1 ? 'They were' : 'It was'} hard to read.` : 'Read from the pack. The numbers fit together.', !r.head && `“100 ${r.per}” wasn't in the picture. Check that the values are for 100 ${r.per}, not for a portion.`, gone.length > 0 && `Not found: ${gone.join(', ')}.`].filter(Boolean).join(' ')}</p>`}</div>`;
+    ${r && html`<p id="table-said" class=${open.length || !r.head ? 'cue' : 'small soft gap'} role="status">${[r.odd && r.head ? "The calories don't match protein, carbs and fat. With alcohol or sweeteners that is normal. Otherwise compare the numbers with the pack." : open.length > 5 ? r.head && 'Compare the numbers with the pack. They were hard to read.' : open.length ? `Compare ${list(open)} with the pack. ${open.length > 1 ? 'They were' : 'It was'} hard to read.` : 'Read from the pack. The numbers fit together.', !r.head && `“100 ${r.per}” wasn't in the picture. Check that the values are for 100 ${r.per}, not for a portion.`, gone.length > 0 && `Not found: ${gone.join(', ')}.`].filter(Boolean).join(' ')}</p>`}</div>`;
 }

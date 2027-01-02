@@ -4,14 +4,15 @@
 import fs from 'fs'; import * as where from '../tools/where.mjs'; import { kit } from './kit.mjs'; import { AH, CHIPS, paint } from './tablekit.mjs';
 const PL = [['Wartość odżywcza', 'w 100 ml'], ['Wartość energetyczna', '193 kJ / 46 kcal'], ['Tłuszcz', '1,5 g'], ['w tym kwasy nasycone', '1,0 g'], ['Węglowodany', '4,8 g'], ['w tym cukry', '4,8 g'], ['Białko', '3,3 g'], ['Sól', '0,10 g']];
 const ONLY = [['Nutrition', 'per 30 g'], ['Energy', '655 kJ / 157 kcal'], ['Fat', '9,0 g'], ['of which saturates', '0,7 g'], ['Carbohydrate', '17 g'], ['of which sugars', '0,9 g'], ['Protein', '1,8 g'], ['Salt', '0,36 g']];
+const BEER = [['Wartość odżywcza', 'w 100 ml'], ['Wartość energetyczna', '180 kJ / 43 kcal'], ['Tłuszcz', '0 g'], ['w tym kwasy nasycone', '0 g'], ['Węglowodany', '3,5 g'], ['w tym cukry', '0,2 g'], ['Białko', '0,4 g'], ['Sól', '0,01 g']];
 const draw = (p, rows, o = {}) => p.evaluate(paint, [rows, o]).then(t => Buffer.from(t, 'base64'));
 let pass = 0, fail = 0; const errs = [], ok = (is, what) => { if (is) pass++; else { fail++; console.log('FAIL', what); } };
 const film = where.out + '/table-cam.mjpeg', form = async p => p.locator('.nfs.label').first().locator('input').evaluateAll(l => Object.fromEntries(l.map(x => [x.id.slice(2), x.value]))), is = (v, want) => Object.entries(want).every(([k, x]) => String(v[k] ?? '') === String(x));
 const MILK = { kcal: 46, f: 1.5, sat: 1, c: 4.8, sug: 4.8, fib: '', p: 3.3, salt: 0.1 };
 
 // ---------- From a picture ----------
-{ const t = await kit('table', {}), { p, btn, wait, sheet, shot } = t; const pack = { chips: await draw(p, AH), milk: await draw(p, PL, { bag: '#bcd7ea', turn: -2 }), only: await draw(p, ONLY), side: await draw(p, AH, { turn: 91 }), none: await draw(p, [['Ingrediënten: tarwebloem, water,'], ['zout, suiker, gist.'], ['Koel en droog bewaren.']]) };
-  fs.mkdirSync(where.out + '/shots/table', { recursive: true }); fs.writeFileSync(film, Buffer.concat(Array(12).fill(pack.chips))); for (const k of ['side', 'none']) fs.writeFileSync(film.replace('.mjpeg', `-${k}.mjpeg`), Buffer.concat(Array(12).fill(pack[k]))); fs.writeFileSync(where.out + '/shots/table/pack.jpg', pack.chips);
+{ const t = await kit('table', {}), { p, btn, wait, sheet, shot } = t; const pack = { chips: await draw(p, AH), milk: await draw(p, PL, { bag: '#bcd7ea', turn: -2 }), only: await draw(p, ONLY), side: await draw(p, AH, { turn: 91 }), beer: await draw(p, BEER), none: await draw(p, [['Ingrediënten: tarwebloem, water,'], ['zout, suiker, gist.'], ['Koel en droog bewaren.']]) };
+  fs.mkdirSync(where.out + '/shots/table', { recursive: true }); fs.writeFileSync(film, Buffer.concat(Array(12).fill(pack.chips))); for (const k of ['side', 'none', 'beer']) fs.writeFileSync(film.replace('.mjpeg', `-${k}.mjpeg`), Buffer.concat(Array(12).fill(pack[k]))); fs.writeFileSync(where.out + '/shots/table/pack.jpg', pack.chips);
   const scan = async (b, again) => { await btn(again ? 'Scan again' : 'Scan the table').click(); await wait(500); await p.locator('#table-photo').setInputFiles({ name: 'pack.jpg', mimeType: 'image/jpeg', buffer: b }); }, closed = () => p.waitForFunction(() => !document.querySelector('.sheet'), null, { timeout: 60000 }).then(() => wait(400)), note = () => p.locator('#table-said').innerText();
   try {
     const out = []; p.on('request', r => { if (!r.url().startsWith(new URL(p.url()).origin) && !/^(blob|data):/.test(r.url())) out.push(r.url()); });
@@ -45,6 +46,11 @@ const filmed = f => ({ args: ['--use-fake-ui-for-media-stream', '--use-fake-devi
 
 { const t = await kit('table', filmed(film.replace('.mjpeg', '-none.mjpeg'))), { p, btn, wait, sheet, shot } = t; try {
     await t.tab('Food'); await t.go('food-edit'); await btn('Scan the table').click(); await p.getByText('Fit the whole table into the frame').waitFor({ timeout: 15000 }); await p.getByText('Nothing yet. Go closer, or use the light').waitFor({ timeout: 15000 }); await shot('8-nothing'); ok(await btn('Use these').isDisabled(), 'no table in sight: says what helps, and there is nothing to take over');
+  } catch (e) { ok(false, 'came to its end: ' + e.stack.slice(0, 500)); }
+  errs.push(...t.errs); await t.close(); }
+
+{ const t = await kit('table', filmed(film.replace('.mjpeg', '-beer.mjpeg'))), { p, btn, wait, shot } = t; try {
+    await t.tab('Food'); await t.go('food-edit'); await btn('Scan the table').click(); await p.waitForFunction(() => !document.querySelector('.sheet'), null, { timeout: 90000 }); await wait(400); const v = await form(p), said = await p.locator('#table-said').innerText(); ok(is(v, { kcal: 43, f: 0, c: 3.5, sug: 0.2, p: 0.4 }) && await p.locator('.nf.doubt').count() >= 6, 'a beer, whose calories never fit: it still comes to an end, and everything is to be checked. ' + JSON.stringify(v)); ok(/alcohol/.test(said), said); await shot('9-beer');
   } catch (e) { ok(false, 'came to its end: ' + e.stack.slice(0, 500)); }
   errs.push(...t.errs); await t.close(); }
 
