@@ -8,6 +8,7 @@ import { AmountPick } from '../food-ui.js';
 import { RangeCal, Weekdays, datesIn, dayText, plus } from '../calendar.js';
 import { big, fmtLong, fmtShort, fromYmd, plural, ymd } from '../lib/util.js';
 import { add, copyAll, dayTitle, eat, openDay } from './food.js';
+import { Batch } from './recipes.js';
 
 const pos = e => e.o ?? e.at;
 export const entriesIn = (date, meal) => S.mealsOn(date).filter(e => F.inMeal(e, meal));
@@ -103,11 +104,11 @@ export function CopyMeal({ date, meal }) {
 // Plans a recipe or a food for one day or many.
 export function PlanItem({ r, f, q: q0, u: u0 }) {
   S.useData();
-  const food = r ? F.recipeFood(S.recipe(r)) : S.foodById(f), [{ q, u }, setA] = useState(q0 ? { q: q0, u: u0 } : r ? { q: 1, u: 'portion' } : F.startAmount(food)), [v, set] = useState(() => { const d = new Date().getHours() > 20 ? plus(ymd(), 1) : ymd(); return { from: d, to: d, skip: [] }; }), [m, setM] = useState(() => F.mealFor(r ? S.recipe(r).tags : [])), days = datesIn(v), n = days.length;
-  const go = () => nav.back(() => change({ save: days.map(d => F.entry({ date: d, meal: m, r, f, q, u, plan: true })) }, n === 1 ? `Planned for ${inDay(days[0])}.` : `Planned for ${n} days.`));
+  const [own] = useState(() => (r ? F.startAmount(F.recipeFood(S.recipe(r))) : {})), [mix, setMix] = useState(own.mix || null), food = r ? F.recipeFood(S.recipe(r), mix) : S.foodById(f), [{ q, u }, setA] = useState(q0 ? { q: q0, u: u0 } : r ? { q: 1, u: 'portion' } : F.startAmount(food)), [v, set] = useState(() => { const d = new Date().getHours() > 20 ? plus(ymd(), 1) : ymd(); return { from: d, to: d, skip: [] }; }), [m, setM] = useState(() => F.mealFor(r ? S.recipe(r).tags : [])), days = datesIn(v), n = days.length;
+  const go = () => nav.back(() => change({ save: days.map(d => F.entry({ date: d, meal: m, r, f, q, u, plan: true, mix })) }, n === 1 ? `Planned for ${inDay(days[0])}.` : `Planned for ${n} days.`));
   return html`<${Sheet} title=${`Plan ${F.label(food)}`} tall foot=${html`<${Btn} cls="full" disabled=${!n || !(q > 0)} onClick=${go}>${n === 1 ? `Plan for ${inDay(days[0])}` : `Plan for ${n} days`}<//>`}>
     <${RangeCal} value=${v} onChange=${set} min=${ymd()} mark=${dayMark} quick label="Days to plan" /><${Weekdays} value=${v} onChange=${set} />
     <h3 style="margin-top:20px">Meal</h3><${Where} meals=${F.mealChoices(days[0], m)} value=${m} onChange=${setM} />
-    <h3 style="margin:20px 0 10px">Amount${n > 1 ? ' each day' : ''}</h3><${AmountPick} f=${r ? { ...food, por: [['portion', food.por[0][1]]] } : food} q=${q} u=${u} onChange=${(q, u) => setA({ q, u })} /><//>`;
+    <h3 style="margin:20px 0 10px">Amount${n > 1 ? ' each day' : ''}</h3><${AmountPick} f=${r ? { ...food, por: [['portion', food.por[0][1]]] } : food} q=${q} u=${u} onChange=${(q, u) => setA({ q, u })} />${r && html`<${Batch} r=${S.recipe(r)} mix=${mix} from=${mix && mix === own.mix ? own.from : null} onChange=${setMix} />`}<//>`;
 }
 

@@ -43,6 +43,11 @@ icon at about 82% of its size; its original is gone.
 a file with the line `export { prepareZXingModule, readBarcodes } from 'zxing-wasm/reader';` next to zxing-wasm 3.1.9. The comment in the first line
 is put in front by hand. The packages as they were used are in Git: `git show 4447ea0:source/tools/node_modules/…`.
 
+**The reader for nutrition tables** in `app/js/reader`. `reader/build.sh <where to>` makes `letters.wasm` from `letters.c` with clang and wasm-ld 18.
+`python3 reader/convert.py <folder> <letters.bin> find=PP-OCRv6_tiny_det_onnx read=PP-OCRv6_tiny_rec_onnx fine=PP-OCRv6_small_rec_onnx` makes
+`letters.bin` from three official models of PaddleOCR, each folder with its `inference.onnx` and `inference.yml`. It needs numpy. Characters that
+aren't on packs around here are left out, and every weight becomes one byte. `BITS=32` in front keeps the exact weights, to compare.
+
 ## Where the inputs come from
 
 | What | From | Version | Where |
@@ -52,6 +57,7 @@ is put in front by hand. The packages as they were used are in Git: `git show 44
 | USDA FoodData Central, public domain | the Python package pyfooda | 0.6.0 | `sources/usda-fdc`, read from inside the package |
 | Polish products from Open Food Facts | ericsocrat/tryvit, `db/pipelines/` | commit `94d4457f` | `data/fetch.sh tryvit`. Its author offers it under CC BY-NC-SA 4.0, so it stays out of this repository |
 | Products of Albert Heijn, Jumbo, Lidl and Dutch brands from Open Food Facts, ODbL | openfoodfacts/product-database on Hugging Face | as of December 2026 | picked and checked by hand, the result is `lists/shops.txt` |
+| Text recognition PP-OCRv6 by PaddlePaddle, Apache 2.0 | `PP-OCRv6_tiny_det_onnx`, `PP-OCRv6_tiny_rec_onnx` and `PP-OCRv6_small_rec_onnx` of PaddlePaddle on Hugging Face | revisions `2ba1506c`, `2612ab37`, `b8f84f0b`; `inference.onnx` has the SHA-256 `193bab7a…`, `9ef676d6…`, `5435fd74…` | 27 MB, not in this repository |
 | Exercise drawings by Everkinetic, CC BY-SA 4.0 | everkinetic/data | commit `446bb9a3` | `data/fetch.sh everkinetic`, about 280 MB |
 | Body diagram, MIT | react-native-body-highlighter | 3.2.0 | `sources/body-highlighter` |
 | Icons, ISC | lucide-static, only those the app uses | 1.96.0 | `sources/lucide` |

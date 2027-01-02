@@ -34,6 +34,9 @@ To try them: `tools/phones.sh`, or on GitHub under *Actions*, *Android*, *Run wo
 is 20000 + the number: 1.0 is 30000, 1.0.1 is 30001, 1.1 is 30100. It may only go up. The web version goes by the build number, a fingerprint of all
 files.
 
+A test app for the owner needs a code between the last release and the next one, so that the release installs over it: "1.1 test" had the number
+1.0.90, which is 30090. Such a name ends with "test". The number becomes the real one before the release.
+
 The numbers people see have started again twice. The betas went from 1.0 to 1.2.1 (codes 10000 to 10201), the pre-releases from 1.0 to 1.2 (20000 to
 20200; 1.2 was only tried by the owner and never released). 1.0 without anything behind it is the first full version.
 

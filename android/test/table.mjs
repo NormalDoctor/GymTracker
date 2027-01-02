@@ -1,0 +1,24 @@
+// The scanner for nutrition tables on a phone: does the phone's web engine run the reader, does a picture of a pack end up in the form, and how long does a
+// look take. Then the camera, which only shows a made-up room here, so it must find nothing and still go away in peace.
+import { APP, has, js, key, note, ok, press, run, screenText, seen, sh, shot, start, tap, text, until, wait } from './phone.mjs';
+const PACK = [['Voedingswaarde per', '100 g', 'portie (30 g)'], ['energie', '2183 kJ / 523 kcal', ''], ['vetten, waarvan', '30 g', '9,0 g'], ['- verzadigde vetzuren', '2,4 g', '0,7 g'], ['koolhydraten, waarvan', '55 g', '17 g'], ['- suikers', '2,9 g', '0,9 g'], ['vezels', '4,3 g', '1,3 g'], ['eiwitten', '6,1 g', '1,8 g'], ['zout', '1,20 g', '0,36 g']];
+// Draws the pack in the page and hands it over like a chosen photo
+const hand = () => js(`(async () => {
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 1920; c.height = 1080; x.fillStyle = '#e6dfca'; x.fillRect(0, 0, 1920, 1080); x.translate(960, 540); x.rotate(.03); x.fillStyle = '#26241f'; x.font = '600 33px Roboto, Arial, sans-serif';
+  ${JSON.stringify(PACK)}.forEach((r, i) => { const y = -240 + i * 54; x.textAlign = 'left'; x.fillText(r[0], -380, y); x.textAlign = 'right'; r.slice(1).forEach((t, j) => x.fillText(t, [170, 380][j], y)); });
+  const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .85)), d = new DataTransfer(), i = document.querySelector('#table-photo'); d.items.add(new File([b], 'pack.jpg', { type: 'image/jpeg' })); window.handed = performance.now(); i.files = d.files; i.dispatchEvent(new Event('change', { bubbles: true })); return b.size; })()`);
+// The list of foods grows while it scrolls, so a finger would miss the button at its end
+const fresh = async () => { await js(`[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'New food').click()`); await until(() => js(`!!document.querySelector('#food-name')`), 'the form'); await wait(600); };
+const form = () => js(`Object.fromEntries(['kcal', 'f', 'sat', 'c', 'sug', 'fib', 'p', 'salt'].map(k => [k, document.querySelector('#v-' + k)?.value]))`), memory = () => (sh(`dumpsys meminfo ${APP}`).match(/TOTAL PSS:\s+(\d+)/) || [])[1];
+run(async () => {
+  note(sh('dumpsys webviewupdate').split('\n').filter(l => /Current WebView package/.test(l)).join(' ').trim()); sh(`pm grant ${APP} android.permission.CAMERA`); await start(); await seen('Food today'); note(await js(`[navigator.hardwareConcurrency + ' cores', navigator.deviceMemory + ' GB'].join(', ')`));
+  await tap('Food'); await wait(700); await tap('Foods'); await wait(900); await fresh(); await js(`(() => { const i = document.querySelector('#food-name'); i.value = 'Chips'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`); ok(await has('Scan the table'), 'the form has the button, so the phone can run the reader', (await text()).slice(0, 500)); shot('form');
+  // The camera first. It shows a room without any pack.
+  await tap('Scan the table'); await wait(1500); if (/while using/i.test(screenText())) await press(/while using/i); const live = await until(async () => /Fit the whole table into the frame|Nothing yet\. Go closer/.test(await text()), 'the camera', 20000).then(() => true, () => false); ok(live, 'the camera runs', (await text()).slice(-300)); await wait(15000); shot('camera'); ok(await has('Scan the table') && !await has("didn't load"), 'the reader is loaded, and a room without a pack gives nothing', (await text()).slice(-400)); note('memory with the reader:', Math.round(memory() / 1024), 'MB');
+  // Then a picture of a pack
+  const size = await hand(); note('the picture:', Math.round(size / 1024), 'kB'); const closed = await until(() => js(`!document.querySelector('.sheet') && performance.now() - window.handed`), 'the numbers', 120000).catch(() => 0); shot('filled'); const v = await form(); note(`read in ${(closed / 1000).toFixed(1)} s:`, JSON.stringify(v));
+  ok(closed && Object.entries({ kcal: 523, f: 30, sat: 2.4, c: 55, sug: 2.9, fib: 4.3, p: 6.1, salt: 1.2 }).every(([k, x]) => parseFloat(v[k]) === x), 'all eight values of the pack are in the form', v); ok(/fit together/.test(await js(`document.querySelector('#table-said')?.innerText || ''`)), 'and nothing is left to check', await js(`document.querySelector('#table-said')?.innerText || ''`));
+  await tap('Save'); await wait(900); ok(await has('Chips') && await has('523'), 'saved as a food', (await text()).slice(0, 400)); shot('saved');
+  // Left in the middle with the back key
+  await js('history.back()'); await wait(900); await fresh(); await tap('Scan the table'); await wait(3000); key('BACK'); await wait(1500); ok(!await js(`!!document.querySelector('.sheet')`) && await has('Values from the label'), 'the back key closes the scanner and stays in the form', (await text()).slice(0, 300)); await wait(3000);
+});

@@ -106,7 +106,7 @@ const copies = () => copiesOf([...maps.foods.values()], READY.foods);
 export function joinCopies() {
   const to = copies(); if (!to.size) return 0;
   const id = x => to.get(x)?.id || x, turn = o => ({ ...o, f: id(o.f) }), swap = (name, has, make) => { const l = [...maps[name].values()].filter(has).map(make); if (l.length) saveMany(name, l); };
-  swap('meals', e => to.has(e.f), turn); swap('shopping', x => to.has(x.f), turn); swap('recipes', r => r.items?.some(i => to.has(i.f)), r => ({ ...r, items: r.items.map(i => (to.has(i.f) ? turn(i) : i)) }));
+  swap('meals', e => to.has(e.f) || e.mix?.items.some(i => to.has(i[0])), e => ({ ...(e.f ? turn(e) : e), ...(e.mix && { mix: { ...e.mix, items: e.mix.items.map(([f, ...x]) => [id(f), ...x]) } }) })); swap('shopping', x => to.has(x.f), turn); swap('recipes', r => r.items?.some(i => to.has(i.f)), r => ({ ...r, items: r.items.map(i => (to.has(i.f) ? turn(i) : i)) }));
   const prices = kv.get('prices'), draft = kv.get('unfinished'); if (prices && Object.keys(prices).some(x => to.has(x))) setKV('prices', Object.fromEntries(Object.entries(prices).map(([x, v]) => [id(x), v])));
   if (draft) { let t = JSON.stringify(draft); for (const [x, p] of to) if (t.includes(`"${x}"`)) t = t.replaceAll(`"${x}"`, `"${p.id}"`); setKV('unfinished', JSON.parse(t)); }
   for (const [x, p] of to) { const o = maps.foods.get(x), was = maps.foods.get(p.id), more = (o.codes || []).filter(c => !(was?.codes || p.codes).includes(c)); if (o.star || more.length) patch('foods', p.id, { ...(o.star ? { star: true } : {}), ...(more.length ? { codes: [...(was?.codes || p.codes), ...more] } : {}) }); }

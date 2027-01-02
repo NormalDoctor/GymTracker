@@ -207,7 +207,7 @@ public final class Main extends Activity {
     @Override public boolean dispatchTouchEvent(MotionEvent e) { if (e.getActionMasked() == MotionEvent.ACTION_DOWN) Rest.touched(); return super.dispatchTouchEvent(e); }
 
     // ---------- Coming and going ----------
-    @Override protected void onStart() { super.onStart(); visible = true; }
+    @Override protected void onStart() { super.onStart(); visible = true; tell("ticked", new JSONObject()); }        // A button in a notification may have been used meanwhile
     @Override protected void onStop() { visible = false; super.onStop(); }
     @Override protected void onNewIntent(Intent in) { super.onNewIntent(in); setIntent(in); Inbox.take(this, in); }
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); out.putString("nav", nav); }

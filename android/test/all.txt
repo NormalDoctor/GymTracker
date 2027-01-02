@@ -22,6 +22,9 @@ qr 34 default
 qr 36 default
 cam 33 google_apis
 cam 36 default
+table 33 google_apis
+table 34 default
+table 36 default
 old 29 default
 back 34 default
 back 36 default

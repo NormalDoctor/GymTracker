@@ -2,7 +2,7 @@
 
 **Not tried on a real device yet**
 
-- Android app: the rest alarm through headphones and with Do not disturb. With the screen locked it rings on the owner's phone (28 December 2026). The four switches on Xiaomi phones, and whether their pages open directly. A real camera. The widget on HyperOS. The button in the reminder for supplements.
+- Android app: the rest alarm through headphones and with Do not disturb. With the screen locked it rings on the owner's phone (28 December 2026). The four switches on Xiaomi phones, and whether their pages open directly. The camera and the widget work on the owner's phone (31 December 2026). So do the scanner for nutrition tables and "Taken" in the reminder for supplements, on a Xiaomi phone (2 January 2027).
 - A QR code from one real phone to another. In the tests the reader gets a tilted, blurred picture and a played-back camera.
 - iPhone: everything. Safari's engine passes the tests, but only on Linux.
 - The prompt for chatbots: only tried with answers written for the tests, never with a real chatbot.
@@ -12,6 +12,8 @@
 - Two reminders at the same minute, and the one for food staying quiet after something was logged, are only tried on Android 8 to 12 (`native`). Both had a fault once.
 - In the test `plates` the simulated phone with Android 14 often quits, the whole phone and not the app, with 1.0.1 just the same (28 December 2026).
   `emulator.txt` then ends with "The simulated phone is gone." Run it again. Android 15 and 16 didn't do that so far.
+- The scanner for nutrition tables was adjusted with the same 65 photos it is measured with. Packs it had never seen came to 37 of 44 right at the first look
+  and 40 of 44 after three. The photos belong to other people, so they aren't in this repository.
 
 **Parked**
 

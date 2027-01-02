@@ -7,7 +7,7 @@ import { Btn, Icon, IconBtn, Sec, Seg, Sheet, Stepper, Words, openMenu } from '.
 import { AmountPick, EnergyBar, Facts4, FoodThumb, Macros, ShareLine, WeekStrip } from '../food-ui.js';
 import { addDays, big, cx, fmtLong, fmtShort, fromYmd, parseNum, plural, uid, ymd } from '../lib/util.js';
 import { FoodBrowser } from './foods.js';
-import { Recipes } from './recipes.js';
+import { Batch, Recipes } from './recipes.js';
 import { Plan } from './plan.js';
 import { at as placed, mealMenu } from './move.js';
 import { openProgress } from './progress.js';
@@ -72,7 +72,7 @@ export function eat(list) { S.saveMany('meals', list.map(({ plan, ...e }) => ({ 
 
 export function Entry({ e, future }) {
   const n = F.entryN(e), f = F.entryFood(e) || (e.r && S.recipe(e.r)) || (e.n && { name: F.entryName(e), cat: 'dish', n: e.n }), known = n.kcal != null;
-  return html`<div class="rowx"><button type="button" class=${cx('row', 'entry', e.plan && 'plan')} onClick=${() => nav.sheet(e.q == null ? 'quick-entry' : 'amount', { id: e.id })}><${FoodThumb} f=${f} small /><span class="grow"><b>${F.entryName(e)}</b><span class="s">${[F.entryAmount(e), n.p >= 0.5 && `${Math.round(n.p)} g protein${F.inShare(n)}`].filter(Boolean).join(', ') || 'Energy only'}</span></span><span class="num">${known ? big(n.kcal) : '–'}</span></button>${e.plan && !future && html`<button type="button" class="ok" aria-label=${`Mark ${F.entryName(e)} as eaten`} title="Mark as eaten" onClick=${() => eat([e])}><${Icon} n="check" s=${20} /></button>`}</div>`;
+  return html`<div class="rowx"><button type="button" class=${cx('row', 'entry', e.plan && 'plan')} onClick=${() => nav.sheet(e.q == null ? 'quick-entry' : 'amount', { id: e.id })}><${FoodThumb} f=${f} small /><span class="grow"><b>${F.entryName(e)}</b><span class="s">${[F.entryAmount(e), e.mix && 'own amounts', n.p >= 0.5 && `${Math.round(n.p)} g protein${F.inShare(n)}`].filter(Boolean).join(', ') || 'Energy only'}</span></span><span class="num">${known ? big(n.kcal) : '–'}</span></button>${e.plan && !future && html`<button type="button" class="ok" aria-label=${`Mark ${F.entryName(e)} as eaten`} title="Mark as eaten" onClick=${() => eat([e])}><${Icon} n="check" s=${20} /></button>`}</div>`;
 }
 
 // All you drank that day. Water logged as a food already counts, so only the rest is kept with the day.
@@ -89,7 +89,7 @@ function Water({ date, goal }) {
 export function AddFood({ date, dates, meal, plan }) {
   S.useData();
   const days = dates || [date], n = days.length, [m, setM] = useState(() => meal || F.mealFor()), [added, set] = useState([]), list = added.map(ids => S.meal(ids[0])).filter(Boolean), where = F.low(F.mealName(m)), future = plan || F.isFuture(days[0]), note = made => set(a => [...a, [].concat(made).map(e => e.id)]);
-  const quick = x => { const o = x.f ? S.foodById(x.f) : F.recipeFood(S.recipe(x.r)), a = F.startAmount(o), made = days.map(d => F.entry({ date: d, meal: m, plan, ...x, q: a.q, u: a.u })); S.saveMany('meals', made); note(made); };
+  const quick = x => { const o = x.f ? S.foodById(x.f) : F.recipeFood(S.recipe(x.r)), a = F.startAmount(o), made = days.map(d => F.entry({ date: d, meal: m, plan, ...x, q: a.q, u: a.u, mix: a.mix })); S.saveMany('meals', made); note(made); };
   const open = x => nav.sheet('amount', { ...x, dates: days, meal: m, plan, onAdd: note });
   const create = (name, brand) => nav.sheet('new-food', { name, brand, onDone: id => open({ f: id }) });
   return html`<${Sheet} title=${`${future ? 'Plan' : 'Add to'} ${where}${n > 1 ? `, ${n} days` : ''}`} tall foot=${list.length ? html`<${Btn} cls="full" icon="check" onClick=${() => nav.back()}>${`Done. ${plural(list.length, 'item')}, ${big(F.totals(list).n.kcal)} kcal${n > 1 ? ' a day' : ''}`}<//>` : html`<div class="btns"><${Btn} kind="mat" onClick=${() => nav.sheet('quick-entry', { dates: days, meal: m, plan, onAdd: note })}>Just calories<//><${Btn} kind="mat" icon="plus" onClick=${() => create('')}>New food<//></div>`}>
@@ -100,19 +100,20 @@ export function AddFood({ date, dates, meal, plan }) {
 // How much of it. Also used to change or remove something already logged, and to pick an ingredient's amount.
 export function AmountSheet({ f, r, id, date, dates, meal, plan, onAdd, pick, swaps, q: q0, u: u0 }) {
   S.useData();
-  const e = id && S.meal(id), [other, setOther] = useState(null), x = other || (e ? { f: e.f, r: e.r } : { f, r }), food = x.f ? S.foodById(x.f) : S.recipe(x.r) ? F.recipeFood(S.recipe(x.r)) : e ? { id: e.r, name: e.name, u: 'g', n: F.scale(e.n, 100 / (e.g || 1)), por: [['portion', e.g / (e.u === 'portion' ? e.q || 1 : 1) || 1]], recipe: true, cat: 'dish' } : null;
-  const a = e ? { q: e.q, u: e.u } : q0 ? { q: q0, u: u0 } : F.startAmount(food), [{ q, u }, set] = useState(a), [m, setM] = useState(e ? e.meal : meal), [p, setP] = useState(e ? !!e.plan : !!plan), days = dates || [date], [day, setDay] = useState(e ? e.date : days[0]), n = F.nutOf(food, F.toG(food, q, u)), last = !e && !q0 && a.last; nav.useAsk(e || (pick && q0) ? [q, u, m, p, day, other] : 0); const many = days.length > 1, later = F.isFuture(day);
+  const e = id && S.meal(id), [other, setOther] = useState(null), x = other || (e ? { f: e.f, r: e.r } : { f, r }), dish = x.r && S.recipe(x.r), [own] = useState(() => (!e && !q0 && dish ? F.startAmount(F.recipeFood(dish)) : {})), [mix, setMix] = useState(e?.mix || own.mix || null), food = x.f ? S.foodById(x.f) : dish ? F.recipeFood(dish, mix) : e ? { id: e.r, name: e.name, u: 'g', n: F.scale(e.n, 100 / (e.g || 1)), por: [['portion', e.g / (e.u === 'portion' ? e.q || 1 : 1) || 1]], recipe: true, cat: 'dish' } : null;
+  const a = e ? { q: e.q, u: e.u } : q0 ? { q: q0, u: u0 } : F.startAmount(food), [{ q, u }, set] = useState(a), [m, setM] = useState(e ? e.meal : meal), [p, setP] = useState(e ? !!e.plan : !!plan), days = dates || [date], [day, setDay] = useState(e ? e.date : days[0]), n = F.nutOf(food, F.toG(food, q, u)), last = !e && !q0 && a.last; nav.useAsk(e || (pick && q0) ? [q, u, m, p, day, other, mix] : 0); const many = days.length > 1, later = F.isFuture(day);
   if (!food) return null;
   const save = () => {
     if (pick) { nav.back(() => pick(q, u, other?.f)); return; }
-    if (e) { const base = other ? { ...F.entry({ date: e.date, meal: e.meal, ...other, q, u }), id: e.id, at: e.at, ...(e.o ? { o: e.o } : {}), ...(e.plan ? { plan: true } : {}) } : F.resize(e, q, u), moved = placed({ ...base, plan: day === ymd() ? p : e.plan }, day, m); S.save('meals', moved); nav.back(() => (day !== e.date || m !== e.meal) && nav.toast(`Moved to ${F.low(F.mealName(m))}${day !== e.date ? `, ${dayTitle(day)?.toLowerCase() || fmtShort(fromYmd(day))}` : ''}.`, ['Undo', () => S.save('meals', e)])); return; }
-    const made = days.map(d => F.entry({ date: d, meal: m, f, r, q, u, plan: p })); S.saveMany('meals', made); nav.back(() => { onAdd?.(made); if (m !== meal) nav.toast(`Added to ${F.low(F.mealName(m))}.`); });
+    if (e) { const base = other ? { ...F.entry({ date: e.date, meal: e.meal, ...other, q, u, mix }), id: e.id, at: e.at, ...(e.o ? { o: e.o } : {}), ...(e.plan ? { plan: true } : {}) } : F.resize(e, q, u, mix), moved = placed({ ...base, plan: day === ymd() ? p : e.plan }, day, m); S.save('meals', moved); nav.back(() => (day !== e.date || m !== e.meal) && nav.toast(`Moved to ${F.low(F.mealName(m))}${day !== e.date ? `, ${dayTitle(day)?.toLowerCase() || fmtShort(fromYmd(day))}` : ''}.`, ['Undo', () => S.save('meals', e)])); return; }
+    const made = days.map(d => F.entry({ date: d, meal: m, f, r, q, u, plan: p, mix })); S.saveMany('meals', made); nav.back(() => { onAdd?.(made); if (m !== meal) nav.toast(`Added to ${F.low(F.mealName(m))}.`); });
   };
-  const remove = () => nav.back(() => undoable([e], `${F.entryName(e)} removed.`)), swap = () => nav.sheet('swap', { food, g: F.toG(food, q, u), recipes: !pick, onPick: (v, a) => { setOther(v); set(a); } });
+  const remove = () => nav.back(() => undoable([e], `${F.entryName(e)} removed.`)), swap = () => nav.sheet('swap', { food, g: F.toG(food, q, u), recipes: !pick, onPick: (v, a) => { setOther(v); setMix(null); set(a); } });
   return html`<${Sheet} title=${F.label(food)} right=${e && html`<${IconBtn} n="trash" label="Remove" onClick=${remove} />`} foot=${html`<${Btn} cls="full" disabled=${!(q > 0)} onClick=${save}>${e ? 'Save' : pick ? (q0 ? 'Save' : 'Add ingredient') : many ? `Add to ${days.length} days` : p || later ? 'Add to the plan' : `Add to ${F.low(F.mealName(m))}`}<//>`}>
     ${food.pl && S.settings().showPl && html`<p class="soft" lang="pl" style="margin:-4px 0 10px">${food.pl}</p>`}
     <${AmountPick} key=${food.id} f=${food} q=${q} u=${u} onChange=${(q, u) => set({ q, u })} />
     ${last && html`<p class="small soft" style="margin-top:8px">The amount you logged last time.</p>`}
+    ${dish && !pick && html`<${Batch} r=${dish} mix=${mix} from=${mix && mix === own.mix ? own.from : null} onChange=${setMix} />`}
     <${Facts4} n=${n} />
     ${!pick && html`<div class="chips wrap" style="margin-inline:0;padding:0" role="radiogroup" aria-label="Meal">${F.mealChoices(day, m).map(x => html`<button type="button" class="chip" role="radio" key=${x.id} aria-checked=${m === x.id} onClick=${() => setM(x.id)}>${x.name}</button>`)}</div>`}
     ${e && html`<div class="f side" style="margin-top:14px"><span>Day</span><label class="datebtn"><b>${dayTitle(day) || fmtLong(fromYmd(day))}</b><${Icon} n="calendar" s=${20} /><input type="date" id="entry-day" aria-label="Day" value=${day} onChange=${v => v.target.value && setDay(v.target.value)} /></label></div>`}
@@ -121,7 +122,7 @@ export function AmountSheet({ f, r, id, date, dates, meal, plan, onAdd, pick, sw
     <div class="gap"><button type="button" class="link small" onClick=${() => nav.closeSheets(() => nav.go(food.recipe ? 'recipe' : 'food', { id: food.id }), true)}>${food.recipe ? 'Open the recipe' : 'All its nutrition values'}</button></div><//>`;
 }
 
-const numField = (label, value, set, unit, id, hint) => html`<label class="nf"><span>${label}</span><span class="box"><input type="text" id=${id} inputmode="decimal" autocomplete="off" value=${value} placeholder=${hint || ''} onInput=${e => set(e.target.value.replace(/[^\d.,]/g, ''))} /><small>${unit}</small></span></label>`;
+const numField = (label, value, set, unit, id, hint, doubt) => html`<label class=${cx('nf', doubt && 'doubt')}><span>${label}${doubt && html`<em>check</em>`}</span><span class="box"><input type="text" id=${id} inputmode="decimal" autocomplete="off" value=${value} placeholder=${hint || ''} onInput=${e => set(e.target.value.replace(/[^\d.,]/g, ''))} /><small>${unit}</small></span></label>`;
 export { numField };
 // Calories (and macros, if you know them) without a food behind them. For eating out.
 export function QuickEntry({ id, date, dates, meal, plan, onAdd }) {

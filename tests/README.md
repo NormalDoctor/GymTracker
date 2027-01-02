@@ -14,6 +14,8 @@ Pictures land in `out/shots/`.
 | `sets` `reach` `machine` | Sets per muscle for a plan, a record before the set, the setup of an exercise |
 | `qr` | The QR code in all sizes, what goes in and comes out, a photo, a played-back camera, and the address in a browser |
 | `food` `food2` `meals` `plan` `shop` `prices` `supps` | Everything around food |
+| `brand` `batch` | The brand of a new food, and a recipe with other amounts |
+| `label` `table` | Understanding nutrition tables without a picture (made up ones from `tablekit.mjs`, and packs that gave trouble), then the whole scanner with packs drawn in the test |
 | `shops` | The products of shops and restaurants, their switches, files with foods as a whole, and copies from before an update |
 | `protein` | How much of the calories is protein, sorting by it, amounts by protein or calories, swapping a food |
 | `targets` | Daily targets: calories and macros, only protein, or none, and what past days keep |

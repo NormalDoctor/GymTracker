@@ -37,9 +37,9 @@ jobs:
         sets:
           - fwidths
           - edit
-          - food food2 meals
+          - food food2 meals brand batch
           - shops protein targets search stretch
-          - flows t8 t9 codes plan shop
+          - flows t8 t9 codes plan shop label table
           - swidths plates active gyms groups machine prices supps recap
           - stats weight suggest reach sets week setup chat guide data
           - xchg qr upgrade idle offline update share

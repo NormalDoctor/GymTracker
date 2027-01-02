@@ -25,6 +25,10 @@ Preact                 MIT License (below)
 HTM                    Apache License 2.0 (below), https://github.com/developit/htm
 zxing-wasm             MIT License (below)
 ZXing-C++              Apache License 2.0 (below), https://github.com/zxing-cpp/zxing-cpp
+PaddleOCR              Apache License 2.0 (below), https://github.com/PaddlePaddle/PaddleOCR
+                       Copyright (c) PaddlePaddle Authors. It reads nutrition tables: PP-OCRv6 tiny for finding and reading,
+                       PP-OCRv6 small for reading numbers. Changed: only Latin letters, digits and signs are left, and the
+                       weights are stored in one byte each.
 
 
 ==============================================================================
@@ -252,7 +256,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ==============================================================================
-Apache License 2.0, for HTM and ZXing-C++
+Apache License 2.0, for HTM, ZXing-C++ and PaddleOCR
 ==============================================================================
 
 Apache License

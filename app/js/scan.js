@@ -42,7 +42,7 @@ const inTime = (asked, ms) => new Promise((ok, no) => {
   let late = false; const t = setTimeout(() => { late = true; no(new Error('No answer')); }, ms);
   asked.then(s => { clearTimeout(t); if (late) s.getTracks().forEach(x => x.stop()); else ok(s); }, e => { clearTimeout(t); no(e); });
 });
-export async function openCamera(video) {
+export async function openCamera(video, near = 2) {
   // Older phones keep the page waiting forever if the app itself may not use the camera yet, so that comes first
   if (android && !(await askCamera()).on) throw Object.assign(new Error('Not allowed'), { name: 'NotAllowedError' });
   if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error('No camera here'), { name: 'NotFoundError' });
@@ -51,7 +51,7 @@ export async function openCamera(video) {
   video.srcObject = stream; await video.play().catch(() => {});
   const track = stream.getVideoTracks()[0], can = track.getCapabilities?.() || {}, want = {};
   if (can.focusMode?.includes('continuous')) want.focusMode = 'continuous';
-  if (can.zoom?.max >= 2) want.zoom = Math.max(can.zoom.min || 1, 2);          // Lets you hold the phone far enough away to focus
+  if (can.zoom?.max >= near) want.zoom = Math.max(can.zoom.min || 1, near);    // Lets you hold the phone far enough away to focus
   if (Object.keys(want).length) track.applyConstraints({ advanced: [want] }).catch(() => {});
   return { torch: can.torch ? on => track.applyConstraints({ advanced: [{ torch: on }] }) : null, stop: () => { stream.getTracks().forEach(t => t.stop()); video.srcObject = null; } };
 }

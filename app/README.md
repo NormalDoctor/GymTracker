@@ -16,11 +16,16 @@ open <http://127.0.0.1:8123/>.
 - `js/lib/machines.js` keeps the setup of an exercise for each gym, `js/lib/supps.js` the stack of supplements. `js/screens/balance.js` adds up the sets per
   muscle, for a plan and for what was done.
 - `js/lib/food.js` has the food maths: amounts, totals, targets, goals per nutrient, best sources, search.
+- A batch of a recipe with other amounts is `mix` in the entry of the log, `{ items: [[food, how much, unit]], serves }`. `dish`, `dishOf`, `changes` and
+  `mixOf` in `js/lib/food.js` go by it, `js/screens/recipes.js` has the page to change it.
 - `js/lib/stats.js` works out averages, patterns and what stands out over days, weeks and months. `js/lib/weight.js` has the
   body weight trend, weekly averages and medians, pace and goal. `js/charts.js` draws both.
 - `js/lib/meals.js` knows how a day is split into meals, and which one is next.
 - `js/calendar.js` is the calendar with a sliding window, `js/drag.js` moves food around in the plan.
 - `js/scan.js` reads barcodes and QR codes on the device, with the camera or from a photo. `js/lib/codes.js` checks the numbers.
+- `js/table.js` reads nutrition tables, with the camera or from a photo, and adds up several looks. `js/reader/` finds and reads the writing in a worker,
+  `js/lib/label.js` understands it: rows, columns, and whether the energy fits the rest. `js/screens/table.js` has the page with the camera and what
+  the forms do with the numbers.
 - `js/code.js` turns something shared into a QR code and back. `js/lib/packed.js` is its small form, `js/lib/qr.js` draws the code.
 - `js/data/` has the ready-made exercises, workouts, programs, foods, recipes and the sample data.
 - `js/nav.js` knows where you are. `useDraft` (pages) and `useAsk` (dialogs) keep unfinished changes and ask before they are lost, `back` and
@@ -41,6 +46,10 @@ How it is built and released: `CLAUDE.md` and `notes/releasing.md` in the main f
 - **`rounded` in `js/screens/recap.js`** draws rounded corners itself, because Safari 15 has no `roundRect`.
 - **Photos are stored as bytes**, because Safari can't always store blobs.
 - **Files leave the app in two taps** (`HandOver` in `js/screens/data.js`): first they are made, then saved or shared. An iPhone gets the share sheet only.
+- **`js/reader/` does its own arithmetic.** A library for it would be 12 MB or more. This is 30 KB, made from `data/reader/letters.c`.
+- **Two readers see every number** in a nutrition table, a quick one and a careful one. Only what both read the same, or the column for a portion
+  confirms, counts as certain. Everything else is marked for a look at the pack.
+- **A tap on “Taken” stays in the shell** until the page is on the screen. Xiaomi freezes apps in the background, and what the page saved there was lost.
 - **`VERSION` in `js/db.js` stays 1.** A higher number would lock out the version before, which `start.js` goes back to in an emergency.
 - **Rows with `imp`** came in through a chatbot. A corrected file takes their place as long as they weren't changed since.
 
@@ -67,4 +76,4 @@ Mifflin-St Jeor formula. None of this is medical advice.
 Exercise drawings by Everkinetic (CC BY-SA 4.0, resized and recombined), body diagram from
 react-native-body-highlighter by Hicham Elabbassi (MIT), icons by Lucide (ISC), typeface Archivo by
 Omnibus-Type (OFL 1.1), Preact (MIT), HTM (Apache 2.0), zxing-wasm
-by Ze-Zheng Wu (MIT) and ZXing-C++ (Apache 2.0).
+by Ze-Zheng Wu (MIT), ZXing-C++ (Apache 2.0) and the text recognition of PaddleOCR (Apache 2.0).

@@ -60,7 +60,7 @@ export function ShopItem({ id }) {
 export function needs(dates) {
   const sum = new Map(), put = (id, grams) => { const [f, g] = F.toBuy(id, grams); sum.set(f, (sum.get(f) || 0) + g); };
   const texts = new Set();
-  for (const d of dates) for (const e of S.mealsOn(d)) { if (!e.plan) continue; if (e.f) put(e.f, e.g); else if (e.r && S.recipe(e.r)) { const r = S.recipe(e.r), k = e.g / (F.recipeInfo(r).g || 1); for (const i of r.items) if (i.f) put(i.f, F.itemG(i) * k); else texts.add(i.text); } }
+  for (const d of dates) for (const e of S.mealsOn(d)) { if (!e.plan) continue; if (e.f) put(e.f, e.g); else if (e.r && S.recipe(e.r)) { const r = F.dishOf(e), k = e.g / (F.dishInfo(e).g || 1); for (const i of r.items) if (i.f) put(i.f, F.itemG(i) * k); else texts.add(i.text); } }
   return [...[...sum].filter(([f]) => !F.isWater({ f }) && S.foodById(f)?.src !== 'r').map(([f, g]) => ({ f, g })), ...[...texts].map(t => ({ t }))];
 }
 export function FillList({ span }) {
