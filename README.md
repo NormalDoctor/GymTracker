@@ -9,7 +9,7 @@ Both are the same app, made from the same files. A backup of one can be restored
 
 | | Android app | Web version |
 | --- | --- | --- |
-| **Get it** | **[Download version 1.0](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.0.apk)** | **[Open the web version](https://normaldoctor.github.io/GymTracker/)** |
+| **Get it** | **[Download version 1.1](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.1.apk)** | **[Open the web version](https://normaldoctor.github.io/GymTracker/)** |
 | Runs on | Android 8 or newer | iPhone, Android, computer |
 | Internet | Never. The app has no permission to use it, so Android blocks every connection | Once, to store the app on the device |
 | When the rest is over | Rings even with the phone locked | Rings while the app is on the screen |
@@ -25,8 +25,9 @@ Your log stays when you update, in both of them.
   machine is taken, how you set up each exercise ("Seat 4, wide grip"), and more than one gym, each with its own setups and its own
   records on machines. Branches of one chain can share them. 250 exercises, 32 stretches among them.
 - **Food**: 4,700 foods and products, among them what Albert Heijn, Jumbo, Lidl and five chains of restaurants sell, a barcode scanner
-  and a scanner for the nutrition table on a pack that both work offline, recipes, a meal plan, a shopping list, about 40 nutrients, daily targets for calories and macros or only for
-  protein, how much of the calories is protein, similar foods to swap, food prices, and your supplements as a daily checklist.
+  and a scanner for the nutrition table on a pack that both work offline, recipes, batches of them with other amounts, a meal plan, a
+  shopping list, about 40 nutrients, daily targets for calories and macros or only for protein, how much of the calories is protein,
+  similar foods to swap, food prices, and your supplements as a daily checklist.
 - **Body weight**: the trend, weekly averages, pace and goal.
 - **Statistics** by day, week and month, and a monthly recap as a picture.
 - **Your data**: backups, export and import, sharing by QR code from phone to phone, spreadsheets, and a prompt for a chatbot that
@@ -36,10 +37,10 @@ Most of it can be switched off. A guide to all of it is in the app, in the setti
 
 ### Installing the Android app
 
-The newest version is **1.0** from 31 December 2026, the first full one. The app shows yours in its settings, under *The app*. If it says
-“pre-release” or “beta” there, 1.0 is newer, whatever the number.
+The newest version is **1.1** from 2 January 2027. The app shows yours in its settings, under *The app*. If it says “pre-release” or “beta”
+there, this one is newer, whatever the number.
 
-1. On your phone, download [GymTracker-1.0.apk](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.0.apk) (6 MB).
+1. On your phone, download [GymTracker-1.1.apk](https://github.com/NormalDoctor/GymTracker/raw/main/download/GymTracker-1.1.apk) (10 MB).
 2. Open the file. Android asks once whether your browser may install apps. Allow it. If Google Play Protect wants to scan the
    app first, let it. On newer Samsung phones, Auto Blocker stops apps that don't come from a store. Switch it off in the
    phone's settings under *Security and privacy*, install GymTracker, and switch it on again.
