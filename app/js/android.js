@@ -111,7 +111,8 @@ function remindNow() {
   if (r.supps.on && X.list().length) out.push({ id: 'supps', at: r.supps.at, ...supps(r.supps.days), title: 'Supplements', text: '', done: '', go: 'supps', tick: 'Taken' });
   return JSON.stringify(out);
 }
-// "Taken" was tapped in a notification, maybe while the app was closed
+// "Taken" was tapped in a notification, maybe while the app was closed or asleep. The phone keeps the tap until this asks for it: at the start, and
+// whenever the app is on the screen again.
 const tickNews = () => { for (const { id, day, what } of phone.ticked()) if (id === 'supps' && day <= ymd()) X.takeThese(day, String(what).split(' ')); };
 let shown = '', reminded = '';
 const later = debounce(() => { const w = widgetNow(), r = remindNow(); if (w !== shown) phone.widget(shown = w); if (r !== reminded) phone.remind(reminded = r); }, 700);
@@ -162,7 +163,7 @@ export function after() {
   try { restNews(JSON.parse(phone.info.rest || 'null')); } catch (e) { /* nothing happened meanwhile */ }
   S.follow(() => { rightNow(); later(); }); rightNow(); later();
   document.addEventListener('visibilitychange', () => { if (document.hidden) later.flush(); });      // The home screen comes next, and the widget is on it
-  tickNews(); phone.when('ticked', tickNews);
+  tickNews(); phone.when('ticked', tickNews); document.addEventListener('visibilitychange', () => { if (!document.hidden) tickNews(); });
   phone.when('rest', restNews); phone.when('open', open);
   // The screen listens only after it was drawn once
   setTimeout(open, 80);
